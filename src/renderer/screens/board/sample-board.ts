@@ -16,7 +16,7 @@ const STORE = 'online-store';
 
 const sampleTasks: SampleTask[] = [
   {
-    id: 1,
+    id: '1',
     title: ['Blurry product images on mobile', 'Gambar produk buram di HP'],
     description: [
       'Small images are stretched on phone screens.',
@@ -27,7 +27,7 @@ const sampleTasks: SampleTask[] = [
     source: { kind: 'local', by: 'Srikandi' },
   },
   {
-    id: 2,
+    id: '2',
     title: ['Order email sent twice', 'Email pesanan terkirim dua kali'],
     description: [
       'Buyers get two emails for one order.',
@@ -38,7 +38,7 @@ const sampleTasks: SampleTask[] = [
     source: { kind: 'github', number: 128, repository: STORE },
   },
   {
-    id: 3,
+    id: '3',
     title: ['App crashes when the cart is empty', 'Aplikasi tertutup saat keranjang kosong'],
     description: [
       'It happens after the last item is removed.',
@@ -49,7 +49,7 @@ const sampleTasks: SampleTask[] = [
     source: { kind: 'gitlab', number: 42, repository: 'store-app' },
   },
   {
-    id: 4,
+    id: '4',
     title: ['End-to-end tests', 'Tes menyeluruh'],
     description: [
       'Test sign-in, cart and payment from start to finish.',
@@ -58,10 +58,10 @@ const sampleTasks: SampleTask[] = [
     status: 'todo',
     priority: 'high',
     source: { kind: 'local', by: 'Dalang' },
-    waitsFor: 6,
+    waitsFor: '6',
   },
   {
-    id: 5,
+    id: '5',
     title: ['Filter products by category', 'Filter produk per kategori'],
     description: [
       'Buyers can narrow products down by category.',
@@ -72,7 +72,7 @@ const sampleTasks: SampleTask[] = [
     source: { kind: 'github', number: 117, repository: STORE },
   },
   {
-    id: 6,
+    id: '6',
     title: ['Google sign-in', 'Login Google'],
     description: [
       'Connects Google accounts to customer records.',
@@ -85,7 +85,7 @@ const sampleTasks: SampleTask[] = [
     steps: { done: 3, total: 5 },
   },
   {
-    id: 7,
+    id: '7',
     title: ['Checkout page', 'Halaman checkout'],
     description: ['A shorter, clearer checkout.', 'Checkout yang lebih singkat dan jelas.'],
     status: 'needs_you',

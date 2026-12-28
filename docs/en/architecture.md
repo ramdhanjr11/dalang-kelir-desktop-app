@@ -83,7 +83,9 @@ Every important change is written as an event in an append-only log. The board, 
 | `payload` | Data already checked against a schema |
 | `created_at` | UTC time |
 
-Old events are never edited. Keys, tokens and the contents of secret files never enter this log.
+Old events are never edited. Keys, tokens and the contents of secret files never enter this log. As a last safety net, known key formats are removed before an event is saved.
+
+SQLite is the one built into Electron (`node:sqlite`), so it needs no package. Schemas for events are in `src/shared/events.ts`, and upgrades of the store are in `src/main/platform/migrations.ts`.
 
 ## Connecting to AI
 

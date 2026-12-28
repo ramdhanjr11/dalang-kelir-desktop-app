@@ -15,8 +15,8 @@ function applyDecision(task: Task, decision: Decision | undefined): Task {
 export function useSampleBoard() {
   const { language } = useLanguage();
   const texts = useTexts().board;
-  const [decisions, setDecisions] = useState<Record<number, Decision>>({});
-  const [lastId, setLastId] = useState<number>();
+  const [decisions, setDecisions] = useState<Record<string, Decision>>({});
+  const [lastId, setLastId] = useState<string>();
 
   const sample = createSampleBoard(language);
   const tasks = sample.tasks.map((task) => applyDecision(task, decisions[task.id]));
