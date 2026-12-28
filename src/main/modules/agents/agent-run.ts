@@ -116,7 +116,6 @@ export class AgentRun {
   }
 
   readonly #handle = (event: AgentEvent): void => {
-    if (event.type === 'draft_started' || event.type === 'drafted') return;
     const { taskId } = this.#assignment.ref;
     switch (event.type) {
       case 'started':
@@ -140,11 +139,10 @@ export class AgentRun {
         this.#endTurn();
         break;
       case 'failed':
-        this.#stopLater({
-          reason: 'failed',
-          failure: this.#explain(event.reason),
-          detail: event.detail,
-        });
+        this.#fail(event.reason, event.detail);
+        break;
+      default:
+        // The rest is only for a chat.
         break;
     }
   };
@@ -159,9 +157,10 @@ export class AgentRun {
   }
 
   /** A session that cannot be resumed ends before it starts. */
-  #explain(failure: AgentFailure): AgentFailure {
+  #fail(reason: AgentFailure, detail: string): void {
     const isLost = this.#assignment.resume !== undefined && !this.#hasStarted;
-    return isLost && failure === 'stopped_unexpectedly' ? 'history_missing' : failure;
+    const failure = isLost && reason === 'stopped_unexpectedly' ? 'history_missing' : reason;
+    this.#stopLater({ reason: 'failed', failure, detail });
   }
 
   #stopLater(stop: AgentStop): void {

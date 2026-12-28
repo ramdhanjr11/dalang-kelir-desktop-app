@@ -68,21 +68,25 @@ it('reports the session, the answer and the cost', { timeout: 30_000 }, async ()
   expect(server.requests[0]).toContain('You are Bima.');
 });
 
-it('reports a draft before the answer, if asked for', { timeout: 30_000 }, async () => {
-  await run([{ text: 'Hello from Bima' }], { hasDrafts: true });
+it('reports a draft and the context in a chat', { timeout: 30_000 }, async () => {
+  await run([{ text: 'Hello from Bima' }], { isChat: true });
   expect(events.map(({ type }) => type)).toEqual([
     'started',
     'draft_started',
     'drafted',
     'said',
+    'context_used',
     'turn_ended',
   ]);
   expect(events[2]).toEqual({ type: 'drafted', text: 'Hello from Bima' });
+  const context = events.find((event) => event.type === 'context_used');
+  expect(context?.percent).toBeGreaterThanOrEqual(0);
+  expect(context?.percent).toBeLessThan(100);
 });
 
 it('stops one answer and goes on in the same session', { timeout: 50_000 }, async () => {
   const opened = await open([{ text: 'Once upon', isEndless: true }, { text: 'Back again' }], {
-    hasDrafts: true,
+    isChat: true,
   });
   await vi.waitFor(() => {
     expect(events).toContainEqual({ type: 'drafted', text: 'Once upon' });

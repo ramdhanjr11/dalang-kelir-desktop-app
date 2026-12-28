@@ -15,6 +15,13 @@ export const chat: Texts['chat'] = {
   send: 'Kirim',
   stop: 'Stop',
   stopped: 'Anda menghentikan jawaban ini.',
+  account: 'Ganti akun',
+  accountTitle: 'Lanjut dengan akun lain',
+  accountHelp:
+    'Masuk dulu ke akun Claude yang lain di Claude Code resmi. Setelah itu lanjutkan di sini. Dalang mendapat sesi baru dengan ringkasan obrolan ini.',
+  accountGo: 'Lanjutkan obrolan ini',
+  context: (percent) => `Konteks terpakai ${String(percent)}%`,
+  suggestions: ['Ringkas hari ini', 'Apa berikutnya?'],
   copy: 'Salin jawaban',
   copied: 'Tersalin',
   steps: (count) => `${String(count)} langkah`,

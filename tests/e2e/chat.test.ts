@@ -79,6 +79,10 @@ test('shows an answer while it is written and stops it', async () => {
   await expect(log.getByText('Word 5.', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: 'Stop', exact: true }).click();
   await expect(log.getByText('You stopped this answer.')).toBeVisible();
+  await expect(page.getByText('48% context used')).toBeVisible();
+  // The suggestions come back below the list and must not cover its end.
+  await expect(page.getByRole('button', { name: 'Summarise today' })).toBeVisible();
+  await expect(log.getByText('You stopped this answer.')).toBeInViewport({ ratio: 1 });
   await expect(log.getByText('Word 5.', { exact: false })).toBeVisible();
   await say('Table');
   await expect(log.getByRole('row')).toHaveCount(3);

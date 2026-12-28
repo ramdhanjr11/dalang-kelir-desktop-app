@@ -14,6 +14,13 @@ export const chat = {
   send: 'Send',
   stop: 'Stop',
   stopped: 'You stopped this answer.',
+  account: 'Change account',
+  accountTitle: 'Go on with another account',
+  accountHelp:
+    'First sign in to the other Claude account in the official Claude Code. Then go on here. Dalang gets a new session with a summary of this conversation.',
+  accountGo: 'Go on with this conversation',
+  context: (percent: number) => `${String(percent)}% context used`,
+  suggestions: ['Summarise today', 'What should come next?'],
   copy: 'Copy answer',
   copied: 'Copied',
   steps: (count: number) => (count === 1 ? '1 step' : `${String(count)} steps`),

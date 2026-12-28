@@ -43,3 +43,14 @@
   color: var(--text-soft);
   font-weight: 400;
 }
+
+.bare {
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+}
+
+/* The box around it shows the focus. */
+.bare:focus-visible {
+  outline: none;
+}
