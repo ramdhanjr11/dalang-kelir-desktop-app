@@ -21,7 +21,7 @@ function countTasks({ tasks, archivedCount }: Board) {
 export function ReadyBoard({ board, onDecide }: ReadyBoardProps) {
   const texts = useTexts().board;
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const [openId, setOpenId] = useState<number>();
+  const [openId, setOpenId] = useState<string>();
   const openTask = board.tasks.find((task) => task.id === openId);
 
   const decide = (task: Task, decision: 'approve' | 'changes') => {

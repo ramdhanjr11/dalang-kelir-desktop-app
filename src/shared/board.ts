@@ -1,8 +1,17 @@
-export type TaskStatus = 'issue' | 'todo' | 'running' | 'needs_you' | 'done';
-export type Priority = 'low' | 'medium' | 'high';
+import { z } from 'zod';
 
-export type TaskSource =
-  { kind: 'github' | 'gitlab'; number: number; repository: string } | { kind: 'local'; by: string };
+export const taskStatusSchema = z.enum(['issue', 'todo', 'running', 'needs_you', 'done']);
+export type TaskStatus = z.infer<typeof taskStatusSchema>;
+
+export const prioritySchema = z.enum(['low', 'medium', 'high']);
+export type Priority = z.infer<typeof prioritySchema>;
+
+export const taskSourceSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('github'), number: z.int().positive(), repository: z.string() }),
+  z.object({ kind: z.literal('gitlab'), number: z.int().positive(), repository: z.string() }),
+  z.object({ kind: z.literal('local'), by: z.string() }),
+]);
+export type TaskSource = z.infer<typeof taskSourceSchema>;
 
 /** One exact action that waits for the user. */
 export interface PendingAction {
@@ -13,14 +22,14 @@ export interface PendingAction {
 }
 
 export interface Task {
-  id: number;
+  id: string;
   title: string;
   description: string;
   status: TaskStatus;
   priority: Priority;
   source: TaskSource;
   /** The id of the task that must be done first. */
-  waitsFor?: number;
+  waitsFor?: string;
   agent?: string;
   steps?: { done: number; total: number };
   pendingAction?: PendingAction;

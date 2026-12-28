@@ -1,15 +1,21 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { _electron, expect, test, type ElectronApplication, type Page } from '@playwright/test';
 
 let app: ElectronApplication;
 let page: Page;
+let dataFolder: string;
 
 test.beforeAll(async () => {
-  app = await _electron.launch({ args: ['.'] });
+  dataFolder = await mkdtemp(join(tmpdir(), 'dalang-kelir-'));
+  app = await _electron.launch({ args: ['.', `--user-data-dir=${dataFolder}`] });
   page = await app.firstWindow();
 });
 
 test.afterAll(async () => {
   await app.close();
+  await rm(dataFolder, { recursive: true, force: true });
 });
 
 test('opens a visible window', async () => {
