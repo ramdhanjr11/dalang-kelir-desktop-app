@@ -1,4 +1,4 @@
-.description {
+.text {
   margin: 0;
 }
 
@@ -16,4 +16,17 @@
 
 .facts dd {
   margin: 0;
+}
+
+.text {
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger-text);
+}
+
+.error:empty {
+  display: none;
 }

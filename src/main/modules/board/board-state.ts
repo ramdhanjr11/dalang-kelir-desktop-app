@@ -1,0 +1,80 @@
+import type { Task } from '../../../shared/board';
+import type { AppEvent } from '../../../shared/events';
+import { Refusal } from '../../refusal';
+
+export interface PlacedTask extends Task {
+  position: number;
+}
+
+export interface TaskRef {
+  projectId: string;
+  taskId: string;
+}
+
+/** The tasks of every project, built from the event log. */
+export class BoardState {
+  readonly #projects = new Map<string, Map<string, PlacedTask>>();
+
+  tasksOf(projectId: string): PlacedTask[] {
+    const tasks = this.#projects.get(projectId)?.values() ?? [];
+    return [...tasks].sort((one, other) => one.position - other.position);
+  }
+
+  read(projectId: string): { doneCount: number; tasks: Task[] } {
+    const all = this.tasksOf(projectId);
+    const tasks = all.filter((task) => task.status !== 'done');
+    return { doneCount: all.length - tasks.length, tasks };
+  }
+
+  find({ projectId, taskId }: TaskRef): PlacedTask | undefined {
+    return this.#projects.get(projectId)?.get(taskId);
+  }
+
+  get(ref: TaskRef): PlacedTask {
+    const task = this.find(ref);
+    if (!task) throw new Refusal('not_found');
+    return task;
+  }
+
+  isWaiting({ projectId, taskId }: TaskRef): boolean {
+    const { waitsFor } = this.get({ projectId, taskId });
+    return waitsFor !== undefined && this.find({ projectId, taskId: waitsFor })?.status !== 'done';
+  }
+
+  /** The task directly above or below in the same column. */
+  findNeighbour(ref: TaskRef, direction: 'up' | 'down'): PlacedTask | undefined {
+    const { status } = this.get(ref);
+    const column = this.tasksOf(ref.projectId).filter((task) => task.status === status);
+    const index = column.findIndex(({ id }) => id === ref.taskId);
+    return column[direction === 'up' ? index - 1 : index + 1];
+  }
+
+  readonly apply = ({ type, projectId, payload }: AppEvent): void => {
+    switch (type) {
+      case 'task.added': {
+        const { taskId, waitsFor, ...rest } = payload;
+        const position = (this.tasksOf(projectId).at(-1)?.position ?? 0) + 1;
+        const task = { ...rest, id: taskId, position, ...(waitsFor && { waitsFor }) };
+        const tasks = this.#projects.get(projectId) ?? new Map<string, PlacedTask>();
+        this.#projects.set(projectId, tasks.set(taskId, task));
+        break;
+      }
+      case 'task.moved':
+        this.#change(projectId, payload.taskId, { status: payload.to });
+        break;
+      case 'task.prioritized':
+        this.#change(projectId, payload.taskId, { priority: payload.priority });
+        break;
+      case 'task.placed':
+        this.#change(projectId, payload.taskId, { position: payload.position });
+        break;
+      case 'project.added':
+        break;
+    }
+  };
+
+  #change(projectId: string, taskId: string, change: Partial<PlacedTask>): void {
+    const task = this.find({ projectId, taskId });
+    if (task) this.#projects.get(projectId)?.set(taskId, { ...task, ...change });
+  }
+}

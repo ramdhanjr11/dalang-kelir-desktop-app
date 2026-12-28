@@ -29,6 +29,16 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     version: z.literal(1),
     payload: z.object({ taskId: z.string().min(1), from: taskStatusSchema, to: taskStatusSchema }),
   }),
+  z.object({
+    type: z.literal('task.prioritized'),
+    version: z.literal(1),
+    payload: z.object({ taskId: z.string().min(1), priority: prioritySchema }),
+  }),
+  z.object({
+    type: z.literal('task.placed'),
+    version: z.literal(1),
+    payload: z.object({ taskId: z.string().min(1), position: z.number() }),
+  }),
 ]);
 export type EventContent = z.infer<typeof eventContentSchema>;
 

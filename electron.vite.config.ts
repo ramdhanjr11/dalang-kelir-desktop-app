@@ -4,6 +4,7 @@ import { contentSecurityPolicy } from './tools/content-security-policy';
 
 export default defineConfig({
   main: {},
+  preload: {},
   renderer: {
     // Inlined files would need a looser Content Security Policy.
     build: { assetsInlineLimit: 0 },

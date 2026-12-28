@@ -1,0 +1,53 @@
+import { z } from 'zod';
+import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
+import type { RequestName } from './request-names';
+
+const projectRef = z.object({ projectId: z.string().min(1) });
+const taskRef = projectRef.extend({ taskId: z.string().min(1) });
+
+export const requestSchemas = {
+  listProjects: z.undefined(),
+  chooseFolder: z.undefined(),
+  addProject: z.object({ name: z.string().trim().min(1).max(60), folder: z.string().min(1) }),
+  getBoard: projectRef,
+  addTask: projectRef.extend({
+    title: z.string().trim().min(1).max(200),
+    description: z.string().trim().max(5_000),
+    status: taskStatusSchema.extract(['issue', 'todo']),
+    priority: prioritySchema,
+  }),
+  approveIssue: taskRef,
+  setPriority: taskRef.extend({ priority: prioritySchema }),
+  reorderTask: taskRef.extend({ direction: z.enum(['up', 'down']) }),
+} satisfies Record<RequestName, z.ZodType>;
+
+export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
+
+interface Responses {
+  listProjects: Project[];
+  /** Null when the user closes the folder window without choosing. */
+  chooseFolder: string | null;
+  addProject: Project;
+  getBoard: Board;
+  addTask: null;
+  approveIssue: null;
+  setPriority: null;
+  reorderTask: null;
+}
+export type Response<Name extends RequestName> = Responses[Name];
+
+/** Why something was refused. The UI has a text for each in every language. */
+export type RefusalReason =
+  'not_allowed' | 'waits_for_other' | 'not_found' | 'name_taken' | 'folder_missing' | 'failed';
+
+export type Result<Value> = { ok: true; value: Value } | { ok: false; reason: RefusalReason };
+
+type Input<Name extends RequestName> =
+  undefined extends RequestInput<Name> ? [] : [input: RequestInput<Name>];
+
+export type DalangApi = {
+  [Name in RequestName]: (...input: Input<Name>) => Promise<Result<Response<Name>>>;
+} & {
+  /** Calls the listener after any saved change. Returns a function that stops it. */
+  onChange: (listener: () => void) => () => void;
+};

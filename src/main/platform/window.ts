@@ -11,7 +11,7 @@ function getPageUrl(): string {
   return pathToFileURL(join(__dirname, '../renderer/index.html')).href;
 }
 
-export async function openMainWindow(): Promise<void> {
+export function createMainWindow(): BrowserWindow {
   const window = new BrowserWindow({
     width: 1280,
     height: 940,
@@ -20,11 +20,20 @@ export async function openMainWindow(): Promise<void> {
     show: false,
     autoHideMenuBar: true,
     backgroundColor: BACKGROUND,
-    webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false },
+    webPreferences: {
+      preload: join(__dirname, '../preload/index.js'),
+      contextIsolation: true,
+      sandbox: true,
+      nodeIntegration: false,
+    },
   });
   window.once('ready-to-show', () => {
     window.show();
   });
+  return window;
+}
+
+export async function loadPage(window: BrowserWindow): Promise<void> {
   await window.loadURL(getPageUrl());
 }
 
