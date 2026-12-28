@@ -37,9 +37,10 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
   if (message.includes('Question')) {
     onEvent({ type: 'said', text: 'Which colour do you want?' });
   } else if (message.includes('Command')) {
-    const command = 'git rev-parse --is-inside-work-tree';
-    const text = await useTool('run_command', { command, reason: 'To look at the folder.' });
-    await useTool('finish_task', { summary: String(text) });
+    const command = 'git branch made-by-command';
+    const text = String(await useTool('run_command', { command, reason: 'To mark this point.' }));
+    if (text.startsWith('Not allowed')) onEvent({ type: 'said', text: 'I may not do this.' });
+    else await useTool('finish_task', { summary: text });
   } else {
     writeFileSync(join(folder, 'result.txt'), message);
     await useTool('finish_task', { summary: 'Done as asked.' });

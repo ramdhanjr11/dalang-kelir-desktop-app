@@ -63,11 +63,25 @@ test('runs a command only after a yes', async () => {
   await page.getByRole('button', { name: 'Close' }).click();
   await startTask('Command please');
   const banner = page.getByRole('region', { name: 'Needs your decision' });
-  await expect(banner.getByText('git rev-parse --is-inside-work-tree')).toBeVisible();
+  await expect(banner.getByText('git branch made-by-command')).toBeVisible();
   await expect(page.getByText('0 done, 1 to go, 1 waiting for you')).toBeVisible();
+  expect(await runGit(project, 'branch', '--list', 'made-by-command')).toBe('');
   await banner.getByRole('button', { name: 'Approve command' }).click();
   await expect(banner).toHaveCount(0);
   await expect(page.getByText('1 done, 0 to go, nothing waiting for you')).toBeVisible();
+  expect(await runGit(project, 'branch', '--list', 'made-by-command')).toContain('made-by');
+});
+
+test('refuses a command without a permission and logs it', async () => {
+  await startTask('Command please');
+  await expect(page.getByText('Waiting for your answer')).toBeVisible();
+  await page.getByRole('button', { name: 'Command please' }).click();
+  await page.getByRole('button', { name: 'See the work' }).click();
+  await page.getByText('Log', { exact: true }).click();
+  const log = page.getByRole('log', { name: 'Log' });
+  await expect(log.getByText('git branch made-by-command')).toBeVisible();
+  await expect(log.getByText('Refused by the permissions')).toBeVisible();
+  expect(await runGit(project, 'branch', '--list', 'made-by-command')).toBe('');
 });
 
 test('stops every agent and keeps the progress', async () => {
