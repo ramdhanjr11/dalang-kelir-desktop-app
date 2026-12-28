@@ -1,0 +1,33 @@
+.group {
+  display: flex;
+  border-radius: var(--r-control);
+  background: var(--card);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--r-control);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: var(--fill);
+}
+
+.option:has(:checked) {
+  background: var(--selected);
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
