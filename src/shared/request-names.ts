@@ -14,6 +14,8 @@ export const requestNames = [
   'stopAll',
   'decideAction',
   'setPermission',
+  'getRules',
+  'setRules',
   'getChat',
   'sendMessage',
   'getWork',

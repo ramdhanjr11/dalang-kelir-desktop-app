@@ -1,8 +1,9 @@
 import type { TaskStatus } from '../../shared/board';
-import { AGENT_LIMIT, type Dalang, type Supervisor, type WorkService } from '../modules/agents';
+import type { Dalang, Supervisor, WorkService } from '../modules/agents';
 import type { BoardService } from '../modules/board';
 import type { Broker, PermissionService } from '../modules/vault';
 import type { ProjectService } from '../modules/projects';
+import type { RulesService, Spending } from '../modules/rules';
 import type { Handlers } from './answer-request';
 
 interface Dependencies {
@@ -13,6 +14,8 @@ interface Dependencies {
   work: WorkService;
   broker: Broker;
   permissions: PermissionService;
+  rules: RulesService;
+  spending: Spending;
   chooseFolder: () => Promise<string | null>;
 }
 
@@ -103,16 +106,34 @@ function createWorkHandlers({
   };
 }
 
+function createRulesHandlers({
+  projects,
+  rules,
+  spending,
+}: Dependencies): Pick<Handlers, 'getRules' | 'setRules'> {
+  return {
+    getRules: ({ projectId }) => ({
+      rules: rules.read(projectId),
+      spentTodayUsd: spending.read(projectId),
+    }),
+    setRules: ({ projectId, ...input }) => {
+      rules.set(projects.get(projectId).id, input.rules);
+      return null;
+    },
+  };
+}
+
 export function createHandlers(dependencies: Dependencies): Handlers {
-  const { projects, board, dalang, permissions } = dependencies;
+  const { projects, board, dalang, permissions, rules } = dependencies;
   return {
     ...createAgentHandlers(dependencies),
     ...createPermissionHandlers(dependencies),
     ...createWorkHandlers(dependencies),
     ...createProjectHandlers(dependencies),
+    ...createRulesHandlers(dependencies),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
-      agentLimit: AGENT_LIMIT,
+      agentLimit: rules.read(projectId).agentLimit,
       permissions: permissions.read(projectId),
       isDalangThinking: dalang.read(projectId).isThinking,
       ...board.read(projectId),

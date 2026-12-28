@@ -35,6 +35,10 @@ stateDiagram-v2
 - Any other move is rejected. The rule lives only in the `board` module.
 - A task waiting for another task cannot start.
 - The number of agents running at once follows the limit in Rules.
+- Each agent has its own model, role and spending limit in Rules. Dalang picks an agent by its role.
+- When an agent reaches its limit, the task moves to Needs you. Only the user can let it go on.
+- When the daily limit of a project is reached, nothing new starts there until the next day or until the user raises it.
+- Dalang starts todos, approves issues and retries failed work alone only where Rules says so.
 
 ## 3. Actions that need permission
 

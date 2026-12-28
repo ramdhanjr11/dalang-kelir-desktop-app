@@ -141,3 +141,16 @@ test('keeps an agent working while another project is open', async () => {
     .click();
   await expect(cardsIn('In progress')).toHaveText(['Slow work']);
 });
+
+test('keeps the rules of a project after a restart and follows them', async () => {
+  await page.getByRole('button', { name: 'Rules' }).click();
+  await page.getByLabel('Agents working at once').selectOption('1');
+  await page.getByLabel('Model of Bima').selectOption('Haiku 5.5');
+  await running.close();
+  running = await launchApp(dataFolder, PRETEND_AGENT_APP);
+  page = running.page;
+  await startTask('Slow one');
+  await expect(page.getByText('1 of 1')).toBeVisible();
+  await startTask('Slow two');
+  await expect(page.getByText(/^All places for agents are taken/)).toBeVisible();
+});

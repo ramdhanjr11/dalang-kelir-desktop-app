@@ -2,17 +2,8 @@ import { join } from 'node:path';
 import { app, dialog } from 'electron';
 import { createHandlers } from './ipc/create-handlers';
 import { announceChanges, handleRequests } from './ipc/handle-requests';
-import {
-  createChanges,
-  createWorkService,
-  createWorkspaces,
-  Dalang,
-  Supervisor,
-  type AgentProvider,
-} from './modules/agents';
-import { createBoardService } from './modules/board';
-import { createProjectService } from './modules/projects';
-import { Broker, createPermissionService } from './modules/vault';
+import { createServices } from './create-services';
+import { createChanges, createWorkspaces, type AgentProvider } from './modules/agents';
 import { openDatabase } from './platform/database';
 import { createEventBus } from './platform/event-bus';
 import { createEventLog } from './platform/event-log';
@@ -25,17 +16,17 @@ async function start(provider: AgentProvider): Promise<void> {
   await app.whenReady();
   const database = openDatabase(join(app.getPath('userData'), 'dalang-kelir.sqlite'), migrations);
   const bus = createEventBus(createEventLog(database));
-  const projects = createProjectService({ bus, isFolder });
-  const board = createBoardService(bus);
   // Next to the data folder and not inside it, because agents may never read that one.
   const worktrees = `${app.getPath('userData')}-worktrees`;
-  const workspaces = createWorkspaces(worktrees);
-  const permissions = createPermissionService(bus);
-  const broker = new Broker({ bus, board, permissions });
-  const supervisor = new Supervisor({ bus, board, broker, projects, provider, workspaces });
+  const services = createServices({
+    bus,
+    provider,
+    workspaces: createWorkspaces(worktrees),
+    changes: createChanges(worktrees),
+    isFolder,
+  });
+  const { supervisor } = services;
   supervisor.recover();
-  const dalang = new Dalang({ bus, board, projects, provider, supervisor });
-  const work = createWorkService({ bus, board, projects, changes: createChanges(worktrees) });
   app.on('will-quit', () => {
     supervisor.close();
     database.close();
@@ -43,19 +34,7 @@ async function start(provider: AgentProvider): Promise<void> {
 
   restrictWebContents();
   const window = createMainWindow();
-  handleRequests(
-    window,
-    createHandlers({
-      projects,
-      board,
-      supervisor,
-      dalang,
-      work,
-      broker,
-      permissions,
-      chooseFolder: () => chooseFolder(window),
-    }),
-  );
+  handleRequests(window, createHandlers({ ...services, chooseFolder: () => chooseFolder(window) }));
   announceChanges(window, bus);
   await loadPage(window);
 }

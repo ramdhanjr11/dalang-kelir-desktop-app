@@ -10,6 +10,7 @@ interface ProjectHeadingProps {
   isAnyoneWorking: boolean;
   onAddTask: () => void;
   onOpenPermissions: () => void;
+  onOpenRules: () => void;
 }
 
 export function ProjectHeading({
@@ -17,6 +18,7 @@ export function ProjectHeading({
   isAnyoneWorking,
   onAddTask,
   onOpenPermissions,
+  onOpenRules,
 }: ProjectHeadingProps) {
   const texts = useTexts();
   const showNote = useNote();
@@ -46,6 +48,7 @@ export function ProjectHeading({
           </Button>
         )}
         <Button onClick={onOpenPermissions}>{texts.permissions.title}</Button>
+        <Button onClick={onOpenRules}>{texts.rules.title}</Button>
         <Button variant="primary" onClick={onAddTask}>
           {texts.board.addTask}
         </Button>

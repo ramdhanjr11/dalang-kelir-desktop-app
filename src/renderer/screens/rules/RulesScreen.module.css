@@ -1,0 +1,55 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.back {
+  align-self: flex-start;
+}
+
+.title {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.help {
+  margin: 4px 0 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.panel p {
+  margin: 0;
+}
+
+.soft {
+  color: var(--text-soft);
+  font-size: 14px;
+}

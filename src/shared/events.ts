@@ -6,6 +6,7 @@ import {
   decisionSchema,
   permissionLevelSchema,
 } from './permission';
+import { rulesSchema } from './rules';
 import { prioritySchema, taskSourceSchema, taskStatusSchema } from './board';
 
 const taskId = z.string().min(1);
@@ -100,6 +101,11 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     payload: z.object({ taskId, stop: agentStopSchema }),
   }),
   z.object({
+    type: z.literal('rules.set'),
+    version: z.literal(1),
+    payload: z.object({ rules: rulesSchema }),
+  }),
+  z.object({
     type: z.literal('permission.set'),
     version: z.literal(1),
     payload: z.object({ action: actionKindSchema, level: permissionLevelSchema }),
@@ -140,6 +146,12 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     type: z.literal('chat.dalang_said'),
     version: z.literal(1),
     payload: z.object({ text: z.string() }),
+  }),
+  z.object({
+    type: z.literal('chat.model_chosen'),
+    version: z.literal(1),
+    /** Recorded every time a session is opened. */
+    payload: z.object({ model: z.string().min(1) }),
   }),
   z.object({
     type: z.literal('chat.session_started'),

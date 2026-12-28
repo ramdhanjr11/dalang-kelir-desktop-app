@@ -1,15 +1,18 @@
 import { z } from 'zod';
-import { prioritySchema } from '../../../shared/board';
+import { prioritySchema, type Task } from '../../../shared/board';
+import type { Alone } from '../../../shared/rules';
 import { Refusal } from '../../refusal';
 import type { BoardService } from '../board';
+import type { RulesService } from '../rules';
 import type { AppTool } from './agent-provider';
-import { AGENT_LIMIT, type Supervisor } from './supervisor';
+import type { Supervisor } from './supervisor';
 import { defineAppTool } from './task-tools';
 
 interface DalangToolOptions {
   projectId: string;
   board: BoardService;
   supervisor: Supervisor;
+  rules: RulesService;
   onStarted: (taskId: string) => void;
 }
 
@@ -27,7 +30,8 @@ const refusals: Partial<Record<Refusal['reason'], string>> = {
   not_allowed: 'This is not possible with the current status. Read the board again.',
   not_found: 'There is no task with this id. Read the board again.',
   waits_for_other: 'This task waits for another one that is not done yet.',
-  limit_reached: `All ${String(AGENT_LIMIT)} places for agents are taken. It has to wait.`,
+  limit_reached: 'All places for agents are taken. It has to wait.',
+  daily_limit: 'The daily spending limit is reached. Only the user can raise it, in Rules.',
   no_repository:
     'Agents need a Git repository with at least one commit in the project folder. Tell the user.',
 };
@@ -49,13 +53,19 @@ export function createDalangTools(options: DalangToolOptions): AppTool[] {
   return [...createCardTools(options), ...createAgentTools(options)];
 }
 
-function createCardTools({ projectId, board }: DalangToolOptions): AppTool[] {
+const notAlone =
+  'Refused. In the rules of this project only the user may do this, on the Board. Tell them.';
+
+function createCardTools({ projectId, board, rules }: DalangToolOptions): AppTool[] {
   return [
     defineAppTool({
       name: 'read_board',
-      description: 'Read every unfinished task with its id, status, agent and progress.',
+      description: 'Read every unfinished task, and which agents there are and what they work on.',
       input: {},
-      run: () => JSON.stringify(board.read(projectId)),
+      run: () => {
+        const agents = rules.read(projectId).agents.map(({ name, role }) => ({ name, role }));
+        return JSON.stringify({ agents, ...board.read(projectId) });
+      },
     }),
     defineAppTool({
       name: 'add_task',
@@ -71,19 +81,42 @@ function createCardTools({ projectId, board }: DalangToolOptions): AppTool[] {
           }),
         ),
     }),
+    defineAppTool({
+      name: 'approve_issue',
+      description: 'Turn an issue into a todo.',
+      input: { task_id: taskId },
+      run: ({ task_id: id }) =>
+        answer(() => {
+          if (!rules.read(projectId).alone.approveIssues) return notAlone;
+          board.move({ projectId, taskId: id }, 'todo');
+          return 'It is a todo now.';
+        }),
+    }),
   ];
 }
 
+/** Whether Dalang may start this task. Spending more than planned is up to the user. */
+function mayStart({ stop }: Task, alone: Alone): boolean {
+  if (stop?.failure === 'over_budget') return false;
+  return stop?.reason === 'failed' ? alone.retryFailed : alone.startTasks;
+}
+
 function createAgentTools(options: DalangToolOptions): AppTool[] {
-  const { projectId, board, supervisor, onStarted } = options;
+  const { projectId, board, supervisor, rules, onStarted } = options;
   return [
     defineAppTool({
       name: 'start_task',
       description: 'Let an agent work on a todo, or go on with a paused one.',
-      input: { task_id: taskId, message: z.string().max(5_000).optional() },
-      run: ({ task_id: id, message }) =>
+      input: {
+        task_id: taskId,
+        agent: z.string().optional().describe('The name of the agent that fits best.'),
+        message: z.string().max(5_000).optional(),
+      },
+      run: ({ task_id: id, agent, message }) =>
         answer(async () => {
-          await supervisor.start({ projectId, taskId: id }, message);
+          const ref = { projectId, taskId: id };
+          if (!mayStart(board.get(ref), rules.read(projectId).alone)) return notAlone;
+          await supervisor.start(ref, message, agent);
           onStarted(id);
           return `Started. The agent is ${board.get({ projectId, taskId: id }).agent ?? ''}.`;
         }),
