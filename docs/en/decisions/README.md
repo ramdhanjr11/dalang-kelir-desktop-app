@@ -6,7 +6,6 @@ A record of choices that shape the app, so they are not discussed again.
 
 | No | Decision | Recommendation |
 |---|---|---|
-| [0001](0001-stack.md) | Base technology | Electron, TypeScript, React, SQLite, Claude Agent SDK |
 | [0002](0002-event-log.md) | How data is stored | An event log from the first version |
 | [0003](0003-sync-storage.md) | Sync storage | The user's own Google Drive, encrypted |
 
@@ -22,6 +21,7 @@ A record of choices that shape the app, so they are not discussed again.
 | Each agent's model can be set, and tasks can be scheduled | 2026-12-28 |
 | Code follows DRY and KISS, with short files | 2026-12-28 |
 | Documentation in English and Indonesian | 2026-12-28 |
+| [0001](0001-stack.md): Electron, TypeScript, React, SQLite and Claude Agent SDK | 2026-12-28 |
 
 ## How decisions are made
 

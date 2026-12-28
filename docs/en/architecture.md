@@ -1,6 +1,6 @@
 # Architecture
 
-One desktop app with clearly separated modules. There are no microservices and no plugin system. The technology choice is still [waiting for approval](decisions/0001-stack.md).
+One desktop app with clearly separated modules. There are no microservices and no plugin system. It uses Electron, TypeScript, React, SQLite and the Claude Agent SDK, for the reasons in [decision 0001](decisions/0001-stack.md).
 
 ## Overview
 

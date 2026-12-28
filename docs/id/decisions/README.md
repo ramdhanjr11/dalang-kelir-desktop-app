@@ -6,7 +6,6 @@ Tempat mencatat pilihan yang memengaruhi arah aplikasi, supaya tidak dibahas ula
 
 | No | Keputusan | Rekomendasi |
 |---|---|---|
-| [0001](0001-stack.md) | Teknologi dasar aplikasi | Electron, TypeScript, React, SQLite, Claude Agent SDK |
 | [0002](0002-event-log.md) | Cara menyimpan data | Catatan peristiwa sejak versi pertama |
 | [0003](0003-sync-storage.md) | Penyimpanan sync | Google Drive milik pengguna, terenkripsi |
 
@@ -22,6 +21,7 @@ Tempat mencatat pilihan yang memengaruhi arah aplikasi, supaya tidak dibahas ula
 | Model tiap wayang bisa diatur, dan tugas bisa dijadwalkan | 2026-12-28 |
 | Kode mengikuti DRY dan KISS, dengan file yang pendek | 2026-12-28 |
 | Dokumentasi dalam bahasa Inggris dan Indonesia | 2026-12-28 |
+| [0001](0001-stack.md): Electron, TypeScript, React, SQLite, dan Claude Agent SDK | 2026-12-28 |
 
 ## Cara mengambil keputusan
 
