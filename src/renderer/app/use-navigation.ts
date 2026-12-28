@@ -3,7 +3,7 @@ import { useState } from 'react';
 const STORAGE_KEY = 'panel';
 
 /** What the middle of the window shows. */
-export type Screen = 'chat' | 'board' | 'work' | 'rules' | 'report' | 'inbox';
+export type Screen = 'chat' | 'board' | 'work' | 'rules' | 'report' | 'inbox' | 'usage';
 /** What the right part shows next to the chat. */
 export type PanelTab = 'board' | 'agent' | 'changes';
 

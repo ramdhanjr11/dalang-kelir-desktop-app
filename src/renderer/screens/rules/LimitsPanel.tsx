@@ -1,4 +1,5 @@
 import { MOST_AGENTS_AT_ONCE, type Rules } from '../../../shared/rules';
+import { formatUsd } from '../../components/format-usd';
 import { GlassPanel } from '../../components/GlassPanel';
 import { Select } from '../../components/Select';
 import { useTexts } from '../../i18n/language';
@@ -33,7 +34,7 @@ export function LimitsPanel({ rules, spentTodayUsd, onChange }: LimitsPanelProps
           onChange({ dailyLimitUsd });
         }}
       />
-      <p>{texts.spentToday(`$${spentTodayUsd.toFixed(2)}`)}</p>
+      <p>{texts.spentToday(formatUsd(spentTodayUsd))}</p>
       <p className={styles['soft']}>{texts.limitHelp}</p>
     </GlassPanel>
   );

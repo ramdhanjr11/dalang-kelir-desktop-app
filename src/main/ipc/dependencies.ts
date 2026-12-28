@@ -5,7 +5,7 @@ import type { BoardService } from '../modules/board';
 import type { Broker, PermissionService } from '../modules/vault';
 import type { InboxService } from '../modules/inbox';
 import type { ProjectService } from '../modules/projects';
-import type { ReportsService } from '../modules/reports';
+import type { ReportsService, UsageService } from '../modules/reports';
 import type { Schedules } from '../modules/schedules';
 import type { RulesService, Spending } from '../modules/rules';
 
@@ -20,6 +20,7 @@ export interface Dependencies {
   rules: RulesService;
   spending: Spending;
   reports: ReportsService;
+  usage: UsageService;
   inbox: InboxService;
   schedules: Schedules;
   backups: Backups;
