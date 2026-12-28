@@ -45,6 +45,7 @@ src/
     screens/          one folder per screen
     components/       components from design.md
     i18n/             English and Indonesian text
+    motion/           soft movement between changes
   shared/             schemas, types and IPC contracts
 tests/
   integration/

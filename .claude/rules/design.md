@@ -13,3 +13,4 @@ Read `docs/en/design.md` before changing how anything looks. Most often missed:
 - Status always has text, not only colour.
 - Everything works from the keyboard, and click areas are at least 44 px.
 - Check the result in English and Indonesian.
+- Movement uses the `--motion*` tokens and respects reduced motion. See "Movement" in `docs/en/design.md`.

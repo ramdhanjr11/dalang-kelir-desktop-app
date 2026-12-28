@@ -39,7 +39,7 @@ export function TaskCard({ task, waitsForTitle, onOpen }: TaskCardProps) {
     ? texts.waitingFor(waitsForTitle)
     : texts.priorities[task.priority];
   return (
-    <Card className={styles['card']}>
+    <Card className={styles['card']} data-glide={task.id}>
       <h3 className={styles['title']}>
         <button type="button" className={styles['open']} onClick={onOpen}>
           {task.title}

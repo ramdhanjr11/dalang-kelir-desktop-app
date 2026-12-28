@@ -4,7 +4,10 @@ import styles from './StatusNote.module.css';
 export function StatusNote({ text }: { text: string }) {
   return (
     <p className={styles['note']} aria-live="polite">
-      {text}
+      {/* A new key plays the entrance again for every new message. */}
+      <span key={text} className={styles['text']}>
+        {text}
+      </span>
     </p>
   );
 }

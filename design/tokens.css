@@ -60,4 +60,19 @@
   --r-card: 16px;
   --r-control: 12px;
   --r-small: 8px;
+
+  /* Movement: a reaction, something small, something that travels */
+  --motion-fast: 120ms;
+  --motion: 200ms;
+  --motion-slow: 340ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Every movement uses these tokens, so this switches all of it off. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion: 0ms;
+    --motion-slow: 0ms;
+  }
 }

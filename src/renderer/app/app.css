@@ -44,6 +44,19 @@ code {
   outline-offset: 2px;
 }
 
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

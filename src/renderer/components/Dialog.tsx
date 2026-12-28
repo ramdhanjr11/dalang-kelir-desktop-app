@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { leaveSoftly } from '../motion/leave-softly';
 import styles from './Dialog.module.css';
 
 export interface DialogProps {
@@ -16,7 +17,10 @@ export function Dialog({ title, onClose, children }: DialogProps) {
   useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
-    return () => dialog?.close();
+    return () => {
+      if (dialog) leaveSoftly(dialog, styles['scrim']);
+      dialog?.close();
+    };
   }, []);
 
   return (

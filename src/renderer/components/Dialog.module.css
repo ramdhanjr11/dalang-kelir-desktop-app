@@ -8,10 +8,12 @@
   border-radius: var(--r-panel);
   background: var(--sheet);
   color: inherit;
+  animation: appear var(--motion) var(--ease);
 }
 
 .dialog::backdrop {
   background: var(--scrim);
+  animation: fade-in var(--motion) var(--ease);
 }
 
 .content {
@@ -26,4 +28,11 @@
   font-size: 24px;
   font-weight: 700;
   line-height: 1.25;
+}
+
+/* The fading picture of the scrim after the dialog has closed. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
 }
