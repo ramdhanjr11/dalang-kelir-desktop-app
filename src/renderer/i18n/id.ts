@@ -5,6 +5,7 @@ import { inbox } from './id-inbox';
 import { report } from './id-report';
 import { rules } from './id-rules';
 import { schedule } from './id-schedule';
+import { search } from './id-search';
 import { usage } from './id-usage';
 import { work } from './id-work';
 import { workspace } from './id-workspace';
@@ -59,6 +60,7 @@ export const id: Texts = {
   workspace,
   inbox,
   usage,
+  search,
   report,
   rules,
   schedule,

@@ -56,6 +56,10 @@
   white-space: nowrap;
 }
 
+.name {
+  flex: 1;
+}
+
 .agent {
   align-items: flex-start;
   gap: 10px;

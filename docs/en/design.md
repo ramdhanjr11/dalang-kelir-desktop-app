@@ -79,6 +79,8 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 | **AnswerFields** | Answers a question with a suggested answer or in your own words. Used on the Board, next to the chat and in the Inbox |
 | **KindTag** | What an item in the Inbox is. Amber when an agent waits for it |
 | **DayChart** | A bar for every day, with an optional limit line. One stop for Tab, then the arrow keys, Home and End |
+| **SearchDialog** | Ctrl+K: every project, screen and action, found by name. Focus stays in the field while the arrow keys choose |
+| **Keys** | A shortcut next to its action. All shortcuts are given out in `shortcuts.ts` |
 | **StatusNote** | The result of an action in one sentence, with `aria-live="polite"`. It floats at the top for 10 seconds and lets clicks through |
 | **SidePanel** | The work next to the chat: Board, Agent, Changes. Keeps its width while it moves in or out, and has no focus while hidden |
 | **Markdown** | Text of an AI with its formatting. HTML stays text, images are not loaded, and links show their address and open in the normal browser |

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { ProjectSummary } from '../../../shared/project';
+import { projectShortcut } from '../../app/shortcuts';
 import { Dialog } from '../../components/Dialog';
+import { Keys } from '../../components/Keys';
 import { useTexts } from '../../i18n/language';
 import { ProjectForm } from '../welcome/ProjectForm';
 import { AgentButton } from './AgentButton';
@@ -34,12 +36,13 @@ export function ProjectList({ projects, current, isCurrentOpen, onOpen }: Projec
   return (
     <nav aria-label={texts.list} className={styles['list']}>
       <h2 className={styles['title']}>{texts.list}</h2>
-      {shown.map(({ id, name, needsYou, activeTasks }) => (
+      {shown.map(({ id, name, needsYou, activeTasks }, index) => (
         <div key={id} className={styles['project']}>
           <button
             type="button"
             title={name}
             className={styles['open']}
+            aria-keyshortcuts={`Control+${String(index + 1)}`}
             aria-current={isCurrentOpen && id === current.id ? 'page' : undefined}
             onClick={() => {
               onOpen(id);
@@ -47,6 +50,7 @@ export function ProjectList({ projects, current, isCurrentOpen, onOpen }: Projec
           >
             <span className={styles['name']}>{name}</span>
             <NeedsYouBadge count={needsYou} />
+            <Keys>{projectShortcut(index)}</Keys>
           </button>
           {activeTasks.map((task) => (
             <AgentButton

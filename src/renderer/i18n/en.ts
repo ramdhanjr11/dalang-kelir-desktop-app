@@ -7,6 +7,7 @@ import { inbox } from './en-inbox';
 import { report } from './en-report';
 import { rules } from './en-rules';
 import { schedule } from './en-schedule';
+import { search } from './en-search';
 import { usage } from './en-usage';
 import { work } from './en-work';
 import { workspace } from './en-workspace';
@@ -95,6 +96,7 @@ export const en = {
   workspace,
   inbox,
   usage,
+  search,
   report,
   rules,
   schedule,

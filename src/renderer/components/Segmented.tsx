@@ -4,7 +4,7 @@ import styles from './Segmented.module.css';
 export interface SegmentedProps<Value extends string> {
   label: string;
   /** Two to four options. Use Select for more. */
-  options: readonly { value: Value; text: string; fullName?: string }[];
+  options: readonly { value: Value; text: string; fullName?: string; keys?: string }[];
   value: Value;
   onChange: (value: Value) => void;
 }
@@ -16,7 +16,7 @@ export function Segmented<Value extends string>(props: SegmentedProps<Value>) {
   return (
     <div role="radiogroup" aria-label={label} className={styles['group']}>
       {options.map((option) => (
-        <label key={option.value} className={styles['option']}>
+        <label key={option.value} title={option.keys} className={styles['option']}>
           <input
             type="radio"
             name={name}

@@ -114,3 +114,14 @@ test('answers a decision from the chat', async () => {
   await page.getByRole('button', { name: 'Approve command' }).click();
   await expect(page.getByRole('log').getByText('An agent is done.')).toBeVisible();
 });
+
+test('finds an action with the keyboard and keeps what was typed', async () => {
+  await page.getByLabel('Message to Dalang').fill('Half a sentence');
+  await page.keyboard.press('Control+k');
+  await page.keyboard.type('usage');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1, name: 'Usage' })).toBeVisible();
+  await page.keyboard.press('Control+d');
+  await expect(page.getByRole('radio', { name: 'Changes' })).toBeChecked();
+  await expect(page.getByLabel('Message to Dalang')).toHaveValue('Half a sentence');
+});
