@@ -1,4 +1,4 @@
-import { AGENT_LIMIT, type Supervisor } from '../modules/agents';
+import { AGENT_LIMIT, type Dalang, type Supervisor } from '../modules/agents';
 import type { BoardService } from '../modules/board';
 import type { Broker, PermissionService } from '../modules/vault';
 import type { ProjectService } from '../modules/projects';
@@ -8,14 +8,19 @@ interface Dependencies {
   projects: ProjectService;
   board: BoardService;
   supervisor: Supervisor;
+  dalang: Dalang;
   broker: Broker;
   permissions: PermissionService;
   chooseFolder: () => Promise<string | null>;
 }
 
-function createAgentHandlers(
-  supervisor: Supervisor,
-): Pick<Handlers, 'startTask' | 'pauseTask' | 'stopAll'> {
+function createAgentHandlers({
+  supervisor,
+  dalang,
+}: Dependencies): Pick<
+  Handlers,
+  'startTask' | 'pauseTask' | 'stopAll' | 'getChat' | 'sendMessage'
+> {
   return {
     startTask: async ({ message, ...ref }) => {
       await supervisor.start(ref, message);
@@ -26,7 +31,14 @@ function createAgentHandlers(
       return null;
     },
     stopAll: async () => {
+      // Dalang first, so it cannot start new agents.
+      await dalang.stopAll();
       await supervisor.stopAll();
+      return null;
+    },
+    getChat: ({ projectId }) => dalang.read(projectId),
+    sendMessage: ({ projectId, text }) => {
+      dalang.say(projectId, text);
       return null;
     },
   };
@@ -50,9 +62,9 @@ function createPermissionHandlers({
 }
 
 export function createHandlers(dependencies: Dependencies): Handlers {
-  const { projects, board, supervisor, permissions, chooseFolder } = dependencies;
+  const { projects, board, dalang, permissions, chooseFolder } = dependencies;
   return {
-    ...createAgentHandlers(supervisor),
+    ...createAgentHandlers(dependencies),
     ...createPermissionHandlers(dependencies),
     listProjects: () => projects.list(),
     chooseFolder,
@@ -61,6 +73,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
       project: projects.get(projectId),
       agentLimit: AGENT_LIMIT,
       permissions: permissions.read(projectId),
+      isDalangThinking: dalang.read(projectId).isThinking,
       ...board.read(projectId),
     }),
     addTask: ({ projectId, ...task }) => {

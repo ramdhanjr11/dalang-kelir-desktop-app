@@ -1,12 +1,11 @@
 import { once } from 'node:events';
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { runGit } from '../../src/main/platform/git';
 import {
   addProject,
   addTask,
   createDataFolder,
+  createRepository,
   launchApp,
   PRETEND_AGENT_APP,
   removeDataFolder,
@@ -20,14 +19,7 @@ let project: string;
 
 test.beforeEach(async () => {
   dataFolder = await createDataFolder();
-  project = join(dataFolder, 'project');
-  await mkdir(project);
-  await writeFile(join(project, 'readme.txt'), 'Hello');
-  await runGit(project, 'init', '--quiet');
-  await runGit(project, 'config', 'user.name', 'Test');
-  await runGit(project, 'config', 'user.email', 'test@example.com');
-  await runGit(project, 'add', '--all');
-  await runGit(project, 'commit', '--quiet', '--message', 'First');
+  project = await createRepository(dataFolder);
   running = await launchApp(dataFolder, PRETEND_AGENT_APP);
   page = running.page;
   await addProject(running, project);

@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { app, dialog } from 'electron';
 import { createHandlers } from './ipc/create-handlers';
 import { announceChanges, handleRequests } from './ipc/handle-requests';
-import { createWorkspaces, Supervisor, type AgentProvider } from './modules/agents';
+import { createWorkspaces, Dalang, Supervisor, type AgentProvider } from './modules/agents';
 import { createBoardService } from './modules/board';
 import { createProjectService } from './modules/projects';
 import { Broker, createPermissionService } from './modules/vault';
@@ -26,6 +26,7 @@ async function start(provider: AgentProvider): Promise<void> {
   const broker = new Broker({ bus, board, permissions });
   const supervisor = new Supervisor({ bus, board, broker, projects, provider, workspaces });
   supervisor.recover();
+  const dalang = new Dalang({ bus, board, projects, provider, supervisor });
   app.on('will-quit', () => {
     supervisor.close();
     database.close();
@@ -39,6 +40,7 @@ async function start(provider: AgentProvider): Promise<void> {
       projects,
       board,
       supervisor,
+      dalang,
       broker,
       permissions,
       chooseFolder: () => chooseFolder(window),

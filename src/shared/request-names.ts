@@ -13,6 +13,8 @@ export const requestNames = [
   'stopAll',
   'decideAction',
   'setPermission',
+  'getChat',
+  'sendMessage',
 ] as const;
 export type RequestName = (typeof requestNames)[number];
 

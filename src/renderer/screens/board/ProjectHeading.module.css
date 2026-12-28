@@ -1,0 +1,25 @@
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  margin: 6px 0 0;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}

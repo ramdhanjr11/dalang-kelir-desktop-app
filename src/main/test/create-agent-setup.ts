@@ -1,5 +1,6 @@
+import { resolve } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
-import { Supervisor, type Workspaces } from '../modules/agents';
+import { Dalang, Supervisor, type Workspaces } from '../modules/agents';
 import { createBoardService, type NewTask } from '../modules/board';
 import { createProjectService } from '../modules/projects';
 import { Broker, createPermissionService } from '../modules/vault';
@@ -11,7 +12,7 @@ import { FakeAgentProvider } from './fake-agent-provider';
 function createPretendWorkspaces() {
   const saved: string[] = [];
   const workspaces: Workspaces = {
-    prepare: (_folder, taskId) => Promise.resolve(`C:/work/${taskId}`),
+    prepare: (_folder, taskId) => Promise.resolve(resolve('/work', taskId)),
     save: (folder) => {
       saved.push(folder);
       return Promise.resolve();
@@ -31,7 +32,7 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
   const broker = new Broker({ bus, board, permissions });
   const supervisor = new Supervisor({ bus, board, broker, projects, provider, workspaces });
   const [first] = projects.list();
-  const { id: projectId } = first ?? projects.add({ name: 'Store', folder: 'C:/store' });
+  const { id: projectId } = first ?? projects.add({ name: 'Store', folder: resolve('/store') });
   const addTask = (title: string, change: Partial<NewTask> = {}) => ({
     projectId,
     taskId: board.add(projectId, {
@@ -52,6 +53,7 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
     provider,
     saved,
     supervisor,
+    dalang: new Dalang({ bus, board, projects, provider, supervisor }),
     projectId,
     addTask,
   };

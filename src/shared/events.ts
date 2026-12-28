@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { agentStopSchema } from './agent';
+import { agentFailureSchema, agentStopSchema } from './agent';
 import {
   actionKindSchema,
   actionSchema,
@@ -115,6 +115,32 @@ export const eventContentSchema = z.discriminatedUnion('type', [
       isOk: z.boolean(),
       result: z.string(),
     }),
+  }),
+  z.object({
+    type: z.literal('chat.you_said'),
+    version: z.literal(1),
+    payload: z.object({ text: z.string().min(1) }),
+  }),
+  z.object({
+    type: z.literal('chat.dalang_said'),
+    version: z.literal(1),
+    payload: z.object({ text: z.string() }),
+  }),
+  z.object({
+    type: z.literal('chat.session_started'),
+    version: z.literal(1),
+    payload: z.object({ sessionId: z.string().min(1) }),
+  }),
+  z.object({
+    type: z.literal('chat.turn_ended'),
+    version: z.literal(1),
+    /** The total since the session was last opened. */
+    payload: z.object({ costUsd: z.number().nonnegative() }),
+  }),
+  z.object({
+    type: z.literal('chat.failed'),
+    version: z.literal(1),
+    payload: z.object({ failure: agentFailureSchema, detail: z.string() }),
   }),
 ]);
 export type EventContent = z.infer<typeof eventContentSchema>;

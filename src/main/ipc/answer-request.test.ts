@@ -8,12 +8,13 @@ import { createHandlers } from './create-handlers';
 let handlers: Handlers;
 
 beforeEach(() => {
-  const { board, supervisor, broker, permissions } = createAgentSetup();
+  const { board, supervisor, dalang, broker, permissions } = createAgentSetup();
   const projects = createProjectService({ bus: createMemoryBus(), isFolder: () => true });
   handlers = createHandlers({
     projects,
     board,
     supervisor,
+    dalang,
     broker,
     permissions,
     chooseFolder: () => Promise.resolve(null),

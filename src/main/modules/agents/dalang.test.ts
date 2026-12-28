@@ -1,0 +1,136 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+import { createAgentSetup } from '../../test/create-agent-setup';
+import type { FakeSession } from '../../test/fake-agent-provider';
+
+let setup: ReturnType<typeof createAgentSetup>;
+
+beforeEach(() => {
+  setup = createAgentSetup();
+});
+
+function sessionAt(index: number): FakeSession {
+  const session = setup.provider.sessions.at(index);
+  if (!session) throw new Error('This session was not opened.');
+  return session;
+}
+
+const say = (text: string) => {
+  setup.dalang.say(setup.projectId, text);
+};
+const read = () => setup.dalang.read(setup.projectId);
+const textsOf = () =>
+  read().messages.map((message) => ('text' in message ? message.text : message.failure));
+
+const card = (title: string, kind: 'issue' | 'todo') => ({
+  title,
+  description: '',
+  kind,
+  priority: 'medium',
+});
+
+it('turns one message into an issue and a todo', async () => {
+  say('checkout error on mobile, add price filter');
+  const dalang = sessionAt(0);
+  await dalang.useAppTool('add_task', card('Checkout error on mobile', 'issue'));
+  await dalang.useAppTool('add_task', card('Add price filter', 'todo'));
+  expect(setup.board.read(setup.projectId).tasks).toMatchObject([
+    { title: 'Checkout error on mobile', status: 'issue', source: { by: 'Dalang' } },
+    { title: 'Add price filter', status: 'todo' },
+  ]);
+});
+
+it('answers messages one at a time', () => {
+  say('First');
+  say('Second');
+  const dalang = sessionAt(0);
+  expect(read().isThinking).toBe(true);
+  expect(dalang.received).toEqual(['First']);
+  dalang.emit({ type: 'said', text: 'Answer' });
+  dalang.emit({ type: 'turn_ended', costUsd: 0.1 });
+  expect(dalang.received).toEqual(['First', 'Second']);
+  dalang.emit({ type: 'turn_ended', costUsd: 0.2 });
+  expect(read().isThinking).toBe(false);
+  expect(textsOf()).toEqual(['First', 'Second', 'Answer']);
+});
+
+it('starts an agent on a todo and hears how it went', async () => {
+  say('Add a price filter');
+  const dalang = sessionAt(0);
+  const taskId = await dalang.useAppTool('add_task', card('Price filter', 'todo'));
+  expect(await dalang.useAppTool('start_task', { task_id: taskId })).toBe(
+    'Started. The agent is Bima.',
+  );
+  dalang.emit({ type: 'turn_ended', costUsd: 0.1 });
+
+  const agent = sessionAt(1);
+  await agent.useAppTool('finish_task', { summary: 'The filter works' });
+  agent.emit({ type: 'turn_ended', costUsd: 0.1 });
+  await vi.waitFor(() => {
+    expect(dalang.received.at(-1)).toContain('The filter works');
+  });
+});
+
+it('cannot start an issue the user has not approved', async () => {
+  say('Look at the cart');
+  const taskId = await sessionAt(0).useAppTool('add_task', card('Cart crash', 'issue'));
+  const answer = await sessionAt(0).useAppTool('start_task', { task_id: taskId });
+  expect(answer).toMatch(/^Refused/);
+  expect(setup.provider.sessions).toHaveLength(1);
+});
+
+it('may read the project but not change it', async () => {
+  say('Hello');
+  const dalang = sessionAt(0);
+  expect(await dalang.useBuiltInTool('Read', { file_path: 'readme.md' })).toEqual({
+    allowed: true,
+  });
+  for (const tool of ['Write', 'Edit', 'Bash']) {
+    const answer = await dalang.useBuiltInTool(tool, { file_path: 'readme.md', command: 'x' });
+    expect(answer.allowed, tool).toBe(false);
+  }
+});
+
+it('keeps the chat and the session after a restart', () => {
+  say('Hello');
+  sessionAt(0).emit({ type: 'said', text: 'Hi' });
+  setup = createAgentSetup(setup.database);
+  expect(read()).toMatchObject({
+    isThinking: false,
+    messages: [{ text: 'Hello' }, { text: 'Hi' }],
+  });
+  say('Go on');
+  expect(sessionAt(0).options.resume).toBe('session-1');
+  expect(sessionAt(0).received).toEqual(['Go on']);
+});
+
+it('tells a new session what was said when the old one is gone', async () => {
+  say('Call me Ram');
+  sessionAt(0).emit({ type: 'said', text: 'Sure' });
+  setup = createAgentSetup(setup.database);
+  setup.provider.canResume = false;
+  say('What is my name?');
+  await vi.waitFor(() => {
+    expect(setup.provider.sessions).toHaveLength(2);
+  });
+  expect(sessionAt(1).options.resume).toBeUndefined();
+  expect(sessionAt(1).received[0]).toMatch(
+    /User: Call me Ram[\s\S]*You: Sure[\s\S]*What is my name\?$/,
+  );
+  expect(textsOf()).not.toContain('history_missing');
+});
+
+it('shows a failure and works again with the next message', () => {
+  say('Hello');
+  sessionAt(0).emit({ type: 'failed', reason: 'signed_out', detail: 'Not signed in' });
+  expect(read().isThinking).toBe(false);
+  expect(textsOf()).toEqual(['Hello', 'signed_out']);
+  say('Again');
+  expect(sessionAt(-1).received).toEqual(['Again']);
+});
+
+it('stops thinking with Stop all', async () => {
+  say('Hello');
+  await setup.dalang.stopAll();
+  expect(sessionAt(0).isStopped).toBe(true);
+  expect(read().isThinking).toBe(false);
+});

@@ -43,6 +43,7 @@ export interface Board {
   doneCount: number;
   agentLimit: number;
   permissions: Permissions;
+  isDalangThinking: boolean;
   /** Unfinished tasks, in the order the user gave them. */
   tasks: Task[];
 }
