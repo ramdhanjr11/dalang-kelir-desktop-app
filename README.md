@@ -51,7 +51,7 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 ![Daily report grouped by project](design/screens/daily-report.png)
 
 ### Several computers
-- Sync through your own Google Drive, a database or your own server. Data is encrypted before it leaves the computer.
+- Sync through your own Google Drive. Data is encrypted before it leaves the computer.
 - Each project runs on one computer at a time. You can follow and approve from the others.
 - Export an encrypted backup. API keys are left out unless you include them.
 

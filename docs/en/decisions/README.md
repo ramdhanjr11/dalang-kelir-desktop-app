@@ -4,10 +4,7 @@ A record of choices that shape the app, so they are not discussed again.
 
 ## Waiting for a decision
 
-| No | Decision | Recommendation |
-|---|---|---|
-| [0002](0002-event-log.md) | How data is stored | An event log from the first version |
-| [0003](0003-sync-storage.md) | Sync storage | The user's own Google Drive, encrypted |
+Nothing right now.
 
 ## Decided
 
@@ -22,6 +19,8 @@ A record of choices that shape the app, so they are not discussed again.
 | Code follows DRY and KISS, with short files | 2026-12-28 |
 | Documentation in English and Indonesian | 2026-12-28 |
 | [0001](0001-stack.md): Electron, TypeScript, React, SQLite and Claude Agent SDK | 2026-12-28 |
+| [0002](0002-event-log.md): an event log in SQLite from the first version | 2026-12-28 |
+| [0003](0003-sync-storage.md): sync through the user's own Google Drive, encrypted | 2026-12-28 |
 
 ## How decisions are made
 

@@ -1,6 +1,6 @@
 # 0002: An event log as the source of data
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-28
 
 ## Problem
@@ -14,7 +14,7 @@ Account handovers, recovery after a crash, daily reports and sync all need a his
 | Event log in SQLite | Complete history, and the basis for sync is already there | Views have to be built from the log |
 | Ordinary tables only | Simpler at first | History and sync are hard to add later |
 
-## Recommendation
+## Decision
 
 An event log for what matters: messages, tasks, permissions and costs. Simple settings may still use ordinary tables, with their changes logged too.
 
