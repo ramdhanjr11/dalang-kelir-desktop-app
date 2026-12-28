@@ -21,6 +21,9 @@ Nilai token hanya ditulis di [design/tokens.css](../../design/tokens.css). Dokum
 | Aksi utama | `--action` | Send, Connect an account |
 | Aksi biasa | `--fill` | Cancel, Pause |
 | Teks utama dan pendukung | `--text`, `--text-soft` | Judul, keterangan |
+| Ikon kolom | `--issues`, `--todo`, `--go-solid` | Isu, Todo, Berjalan |
+| Latar proyek | `--project-main`, `--project-second` | Gunungan di belakang layar |
+| Tanda wayang | `--agent` | Inisial di tugas yang berjalan |
 
 - Satu area hanya punya satu tombol utama putih.
 - Kontras teks minimal 4,5:1.

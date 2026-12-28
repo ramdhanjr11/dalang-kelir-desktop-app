@@ -29,6 +29,7 @@
   --ask: rgba(250, 199, 117, 0.2);
   --ask-line: rgba(250, 199, 117, 0.55);
   --ask-text: #ffe0a8;
+  --ask-panel: rgba(74, 58, 42, 0.86);
 
   /* Start, allow, running */
   --go: rgba(111, 221, 184, 0.18);
@@ -41,6 +42,18 @@
   --danger-line: rgba(247, 150, 150, 0.55);
   --danger-text: #ffcfcf;
   --danger-solid: #f58f8f;
+
+  /* Column icons */
+  --issues: #f7a8a8;
+  --todo: #c4bff8;
+
+  /* Gunungan colours of a project: main and second */
+  --project-main: #453c9e;
+  --project-second: #0c5a47;
+
+  /* Agent marks */
+  --agent: #9fe1cb;
+  --agent-text: #141b33;
 
   /* Corners */
   --r-panel: 20px;

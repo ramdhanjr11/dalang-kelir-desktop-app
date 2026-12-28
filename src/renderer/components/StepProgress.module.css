@@ -1,0 +1,21 @@
+.bar {
+  display: flex;
+  gap: 4px;
+}
+
+.step {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--selected);
+}
+
+.done {
+  background: var(--go-solid);
+}
+
+.text {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}

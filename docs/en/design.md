@@ -21,6 +21,9 @@ Token values live only in [design/tokens.css](../../design/tokens.css). This doc
 | Main action | `--action` | Send, Connect an account |
 | Ordinary action | `--fill` | Cancel, Pause |
 | Main and supporting text | `--text`, `--text-soft` | Titles, descriptions |
+| Column icons | `--issues`, `--todo`, `--go-solid` | Issues, Todo, In progress |
+| Project background | `--project-main`, `--project-second` | Gunungan behind the screen |
+| Agent mark | `--agent` | The initial on a running task |
 
 - One area has only one white main button.
 - Text contrast is at least 4.5:1.

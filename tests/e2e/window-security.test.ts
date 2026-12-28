@@ -13,7 +13,7 @@ test.afterAll(async () => {
 });
 
 test('opens a visible window', async () => {
-  await expect(page.getByRole('heading', { name: 'Dalang Kelir' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Online store' })).toBeVisible();
   // The window appears just after the page is ready, so this waits for it.
   await expect
     .poll(() =>

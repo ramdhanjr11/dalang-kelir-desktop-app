@@ -1,16 +1,14 @@
-.page {
-  display: grid;
+.app {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  gap: 20px;
   min-height: 100vh;
-  place-items: center;
+  padding: 20px 32px 24px;
 }
 
-.welcome {
-  max-width: 480px;
-  padding: 32px;
-}
-
-.welcome h1 {
-  margin: 0;
-  font-size: 38px;
-  line-height: 1.15;
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }

@@ -1,0 +1,7 @@
+.tag {
+  padding: 2px 9px;
+  border-radius: var(--r-small);
+  background: var(--field);
+  font-size: 13px;
+  white-space: nowrap;
+}
