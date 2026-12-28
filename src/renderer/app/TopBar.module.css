@@ -17,5 +17,7 @@
 }
 
 .controls {
+  display: flex;
+  gap: 8px;
   margin-left: auto;
 }

@@ -1,4 +1,5 @@
 import type { Texts } from './en';
+import { report } from './id-report';
 import { rules } from './id-rules';
 import { work } from './id-work';
 
@@ -60,6 +61,7 @@ export const id: Texts = {
     send: 'Kirim',
   },
   work,
+  report,
   rules,
   permissions: {
     title: 'Izin',

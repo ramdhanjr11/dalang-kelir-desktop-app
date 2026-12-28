@@ -73,3 +73,30 @@ test('does not move anything when the system asks for reduced motion', async () 
   await expect(cardsIn('Todo')).toHaveText(['Cart crash']);
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
+
+test('copies the report of the day with own work', async () => {
+  await approveAndWatch('Cart crash');
+  await page.getByRole('button', { name: 'Report', exact: true }).click();
+  await page.getByLabel('Something you did yourself').fill('Called the shop');
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await expect(page.getByRole('listitem')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Leave out Cart crash' }).click();
+  await expect(page.getByRole('listitem')).toHaveCount(1);
+
+  // The real clipboard belongs to the person at this computer.
+  await running.app.evaluate(({ app, clipboard }) => {
+    clipboard.writeText = (text) => {
+      app.emit('pretend-copy', text);
+      return Promise.resolve();
+    };
+  });
+  const copied = running.app.evaluate(
+    ({ app }) =>
+      new Promise<string>((resolve) => {
+        app.once('pretend-copy' as 'ready', resolve as () => void);
+      }),
+  );
+  await page.getByRole('button', { name: 'Copy report' }).click();
+  await expect(page.getByText(/^The report is copied/)).toBeVisible();
+  expect(await copied).toMatch(/^Daily report, [\s\S]*Other work\n- Done: Called the shop$/);
+});

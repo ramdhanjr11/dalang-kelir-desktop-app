@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StatusNote } from '../components/StatusNote';
 import { useTexts } from '../i18n/language';
+import { ReportScreen } from '../screens/report/ReportScreen';
 import styles from './App.module.css';
 import { ProjectBackground } from './ProjectBackground';
 import { Screens } from './Screens';
@@ -11,6 +12,7 @@ import { useProjects } from './use-projects';
 export function App() {
   const texts = useTexts();
   const [note, setNote] = useState<Note>();
+  const [isReportOpen, setIsReportOpen] = useState(false);
   const state = useProjects();
   const { projects, current, open } = state;
   return (
@@ -32,11 +34,21 @@ export function App() {
           current={current}
           onOpen={(projectId) => {
             setNote(undefined);
+            setIsReportOpen(false);
             open(projectId);
+          }}
+          isReportOpen={isReportOpen}
+          onOpenReport={() => {
+            setNote(undefined);
+            setIsReportOpen(true);
           }}
         />
         <main className={styles['main']}>
-          <Screens key={current?.id} state={state} />
+          {isReportOpen ? (
+            <ReportScreen projects={projects} />
+          ) : (
+            <Screens key={current?.id} state={state} />
+          )}
         </main>
         <StatusNote text={note?.(texts) ?? ''} />
       </div>

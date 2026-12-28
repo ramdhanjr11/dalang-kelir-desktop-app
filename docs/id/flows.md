@@ -107,3 +107,6 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 2. Kelompokkan menjadi selesai, berjalan, menunggu, dan berikutnya.
 3. AI hanya merapikan kalimat. Status dan angka selalu dari catatan.
 4. Pengguna merapikan lalu menyalin. Laporan tidak pernah terkirim sendiri.
+
+- Pekerjaan sendiri bisa ditambah dan baris bisa dikeluarkan, per hari. Keduanya tersimpan.
+- Tugas yang dikerjakan lalu dijeda dihitung berjalan pada hari itu.

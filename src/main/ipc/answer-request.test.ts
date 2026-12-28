@@ -9,6 +9,7 @@ beforeEach(() => {
   handlers = createHandlers({
     ...createAgentSetup(),
     chooseFolder: () => Promise.resolve(null),
+    copyText: () => Promise.resolve(),
   });
 });
 

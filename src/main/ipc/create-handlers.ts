@@ -3,6 +3,7 @@ import type { Dalang, Supervisor, WorkService } from '../modules/agents';
 import type { BoardService } from '../modules/board';
 import type { Broker, PermissionService } from '../modules/vault';
 import type { ProjectService } from '../modules/projects';
+import type { ReportsService } from '../modules/reports';
 import type { RulesService, Spending } from '../modules/rules';
 import type { Handlers } from './answer-request';
 
@@ -16,7 +17,9 @@ interface Dependencies {
   permissions: PermissionService;
   rules: RulesService;
   spending: Spending;
+  reports: ReportsService;
   chooseFolder: () => Promise<string | null>;
+  copyText: (text: string) => Promise<void>;
 }
 
 function createAgentHandlers({
@@ -118,6 +121,34 @@ function createWorkHandlers({
   };
 }
 
+function createReportHandlers({
+  reports,
+  copyText,
+}: Dependencies): Pick<
+  Handlers,
+  'getReport' | 'addReportWork' | 'leaveOutOfReport' | 'restoreReport' | 'copyText'
+> {
+  return {
+    getReport: ({ day }) => reports.read(day),
+    addReportWork: (work) => {
+      reports.addWork(work);
+      return null;
+    },
+    leaveOutOfReport: (line) => {
+      reports.leaveOut(line);
+      return null;
+    },
+    restoreReport: ({ day }) => {
+      reports.restore(day);
+      return null;
+    },
+    copyText: async ({ text }) => {
+      await copyText(text);
+      return null;
+    },
+  };
+}
+
 function createRulesHandlers({
   projects,
   rules,
@@ -144,6 +175,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
     ...createWorkHandlers(dependencies),
     ...createProjectHandlers(dependencies),
     ...createRulesHandlers(dependencies),
+    ...createReportHandlers(dependencies),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
       agentLimit: rules.read(projectId).agentLimit,

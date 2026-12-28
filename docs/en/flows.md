@@ -107,3 +107,6 @@ A project runs on one computer. A source computer that comes back online must re
 2. Group them into done, in progress, waiting and next.
 3. AI only polishes the sentences. Status and numbers always come from the log.
 4. The user tidies the report and copies it. It is never sent automatically.
+
+- Own work can be added and lines can be left out, for one day at a time. Both are saved.
+- A task that was worked on and then paused counts as in progress on that day.
