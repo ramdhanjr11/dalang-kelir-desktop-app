@@ -21,6 +21,11 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     payload: z.object({ name: z.string().min(1), folder: z.string().min(1) }),
   }),
   z.object({
+    type: z.literal('project.pinned'),
+    version: z.literal(1),
+    payload: z.object({ isPinned: z.boolean() }),
+  }),
+  z.object({
     type: z.literal('task.added'),
     version: z.literal(1),
     payload: z.object({

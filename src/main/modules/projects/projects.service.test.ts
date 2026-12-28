@@ -23,3 +23,14 @@ it('refuses a folder that does not exist', () => {
     'folder_missing',
   );
 });
+
+it('pins the first three projects, and lets go of the oldest for a fourth', () => {
+  const projects = createService();
+  const ids = ['A', 'B', 'C', 'D'].map((name) => projects.add({ name, folder: 'C:/store' }).id);
+  const listPinned = () => ids.map((id) => projects.isPinned(id));
+  expect(listPinned()).toEqual([true, true, true, false]);
+  projects.pin(ids[3] ?? '', true);
+  expect(listPinned()).toEqual([false, true, true, true]);
+  projects.pin(ids[1] ?? '', false);
+  expect(listPinned()).toEqual([false, false, true, true]);
+});

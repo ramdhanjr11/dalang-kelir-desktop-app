@@ -7,7 +7,11 @@ import styles from './ProjectForm.module.css';
 
 type Problem = 'nameMissing' | 'folderMissing' | RefusalReason;
 
-export function ProjectForm() {
+interface ProjectFormProps {
+  onCreated: (projectId: string) => void;
+}
+
+export function ProjectForm({ onCreated }: ProjectFormProps) {
   const texts = useTexts();
   const [name, setName] = useState('');
   const [folder, setFolder] = useState('');
@@ -32,7 +36,8 @@ export function ProjectForm() {
       return;
     }
     const result = await window.dalang.addProject({ name, folder });
-    if (!result.ok) setProblem(result.reason);
+    if (result.ok) onCreated(result.value.id);
+    else setProblem(result.reason);
   };
 
   const describe = (reason: Problem) =>
