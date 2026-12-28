@@ -1,8 +1,6 @@
+import { dayOf } from '../../../shared/day';
 import type { AppEvent } from '../../../shared/events';
 import type { EventBus } from '../../platform/event-bus';
-
-/** The date on this computer, such as 2026-12-31. */
-export const dayOf = (time: string | Date): string => new Date(time).toLocaleDateString('sv');
 
 /** What was spent in every project on every day, in dollars. */
 export class Spending {

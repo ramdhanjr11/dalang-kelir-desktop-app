@@ -1,6 +1,7 @@
 import type { AgentFailure, AgentStop } from '../../shared/agent';
 import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
+import { report } from './en-report';
 import { rules } from './en-rules';
 import { work } from './en-work';
 
@@ -96,6 +97,7 @@ export const en = {
     send: 'Send',
   },
   work,
+  report,
   rules,
   permissions: {
     title: 'Permissions',

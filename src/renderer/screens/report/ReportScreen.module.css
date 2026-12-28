@@ -1,0 +1,65 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.help {
+  margin: 4px 0 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 28px;
+}
+
+.day {
+  margin: 0;
+  font-size: 22px;
+}
+
+.soft {
+  min-height: 1.5em;
+  margin: 2px 0 0;
+  color: var(--text-soft);
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.restore {
+  align-self: flex-start;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.form button {
+  /* Next to the fields, below their labels. */
+  margin-top: 26px;
+}

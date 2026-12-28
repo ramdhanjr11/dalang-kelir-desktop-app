@@ -1,0 +1,68 @@
+.groups {
+  display: flex;
+  flex-direction: column;
+  animation: appear var(--motion) var(--ease);
+}
+
+.groups section {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.name {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+  animation: appear var(--motion) var(--ease);
+}
+
+.status {
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status[data-status='done'] {
+  color: var(--go-text);
+}
+
+.status[data-status='needs_you'] {
+  color: var(--attention);
+}
+
+.leaveOut {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+  transition: background-color var(--motion) var(--ease);
+}
+
+.leaveOut:hover {
+  background: var(--card);
+  color: var(--text);
+}

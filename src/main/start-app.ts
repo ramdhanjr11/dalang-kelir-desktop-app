@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { app, dialog } from 'electron';
+import { app, clipboard, dialog } from 'electron';
 import { createHandlers } from './ipc/create-handlers';
 import { announceChanges, handleRequests } from './ipc/handle-requests';
 import { createServices } from './create-services';
@@ -34,7 +34,14 @@ async function start(provider: AgentProvider): Promise<void> {
 
   restrictWebContents();
   const window = createMainWindow();
-  handleRequests(window, createHandlers({ ...services, chooseFolder: () => chooseFolder(window) }));
+  handleRequests(
+    window,
+    createHandlers({
+      ...services,
+      chooseFolder: () => chooseFolder(window),
+      copyText: (text) => clipboard.writeText(text),
+    }),
+  );
   announceChanges(window, bus);
   await loadPage(window);
 }

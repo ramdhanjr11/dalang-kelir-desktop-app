@@ -51,6 +51,11 @@ function createRequests(board: Board) {
     setPermission: vi.fn<DalangApi['setPermission']>(() => succeed(null)),
     handOverTask: vi.fn<DalangApi['handOverTask']>(() => succeed(null)),
     handOverChat: vi.fn<DalangApi['handOverChat']>(() => succeed(null)),
+    getReport: vi.fn<DalangApi['getReport']>(() => fail()),
+    addReportWork: vi.fn<DalangApi['addReportWork']>(() => succeed(null)),
+    leaveOutOfReport: vi.fn<DalangApi['leaveOutOfReport']>(() => succeed(null)),
+    restoreReport: vi.fn<DalangApi['restoreReport']>(() => succeed(null)),
+    copyText: vi.fn<DalangApi['copyText']>(() => succeed(null)),
     getRules: vi.fn<DalangApi['getRules']>(() =>
       succeed({ rules: defaultRules, spentTodayUsd: 1.2 }),
     ),

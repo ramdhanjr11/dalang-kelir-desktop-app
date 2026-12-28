@@ -9,6 +9,7 @@ import {
 } from './modules/agents';
 import { createBoardService } from './modules/board';
 import { createProjectService } from './modules/projects';
+import { createReportsService } from './modules/reports';
 import { createRulesService, Spending } from './modules/rules';
 import { Broker, createPermissionService } from './modules/vault';
 import type { EventBus } from './platform/event-bus';
@@ -32,8 +33,20 @@ export function createServices({ bus, provider, workspaces, changes, isFolder }:
   const broker = new Broker({ bus, board, permissions });
   const shared = { bus, board, projects, provider, rules, spending };
   const work = createWorkService({ bus, board, projects, changes });
+  const reports = createReportsService(bus, projects);
   const handover = new Handover(bus, work);
   const supervisor = new Supervisor({ ...shared, broker, workspaces, handover });
   const dalang = new Dalang({ ...shared, supervisor });
-  return { board, projects, permissions, rules, spending, broker, supervisor, dalang, work };
+  return {
+    board,
+    projects,
+    permissions,
+    rules,
+    spending,
+    broker,
+    supervisor,
+    dalang,
+    work,
+    reports,
+  };
 }

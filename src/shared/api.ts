@@ -3,11 +3,13 @@ import { prioritySchema, taskStatusSchema, type Board, type Project } from './bo
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat } from './chat';
 import type { ProjectSummary } from './project';
+import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
 import type { RequestName } from './request-names';
 import type { ChangedFile, FileChange, Work } from './work';
 
 const projectRef = z.object({ projectId: z.string().min(1) });
+const reportRef = z.object({ day: daySchema });
 const taskRef = projectRef.extend({ taskId: z.string().min(1) });
 
 export const requestSchemas = {
@@ -38,6 +40,11 @@ export const requestSchemas = {
     message: z.string().trim().max(5_000).optional(),
   }),
   setPermission: projectRef.extend({ action: actionKindSchema, level: permissionLevelSchema }),
+  getReport: reportRef,
+  addReportWork: projectRef.extend({ day: daySchema, text: z.string().trim().min(1).max(300) }),
+  leaveOutOfReport: projectRef.extend({ day: daySchema, lineId: z.string().min(1) }),
+  restoreReport: reportRef,
+  copyText: z.object({ text: z.string().min(1).max(200_000) }),
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef,
@@ -73,6 +80,11 @@ interface Responses {
   stopAll: null;
   decideAction: null;
   setPermission: null;
+  getReport: Report;
+  addReportWork: null;
+  leaveOutOfReport: null;
+  restoreReport: null;
+  copyText: null;
   getRules: RulesReport;
   setRules: null;
   getChat: Chat;
