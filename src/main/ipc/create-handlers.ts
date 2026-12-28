@@ -1,30 +1,12 @@
 import type { TaskStatus } from '../../shared/board';
-import type { Dalang, Supervisor, WorkService } from '../modules/agents';
-import type { BoardService } from '../modules/board';
-import type { Broker, PermissionService } from '../modules/vault';
-import type { ProjectService } from '../modules/projects';
-import type { ReportsService } from '../modules/reports';
-import type { RulesService, Spending } from '../modules/rules';
 import type { Handlers } from './answer-request';
-
-interface Dependencies {
-  projects: ProjectService;
-  board: BoardService;
-  supervisor: Supervisor;
-  dalang: Dalang;
-  work: WorkService;
-  broker: Broker;
-  permissions: PermissionService;
-  rules: RulesService;
-  spending: Spending;
-  reports: ReportsService;
-  chooseFolder: () => Promise<string | null>;
-  copyText: (text: string) => Promise<void>;
-}
+import { createPlanningHandlers } from './create-planning-handlers';
+import type { Dependencies } from './dependencies';
 
 function createAgentHandlers({
   supervisor,
   dalang,
+  schedules,
 }: Dependencies): Pick<Handlers, 'startTask' | 'pauseTask' | 'handOverTask' | 'stopAll'> {
   return {
     startTask: async ({ message, ...ref }) => {
@@ -40,7 +22,8 @@ function createAgentHandlers({
       return null;
     },
     stopAll: async () => {
-      // Dalang first, so it cannot start new agents.
+      // Schedules and Dalang first, so they cannot start new agents.
+      schedules.hold();
       await dalang.stopAll();
       await supervisor.stopAll();
       return null;
@@ -85,6 +68,7 @@ function createProjectHandlers({
   projects,
   board,
   dalang,
+  schedules,
   chooseFolder,
 }: Dependencies): Pick<Handlers, 'listProjects' | 'chooseFolder' | 'addProject' | 'pinProject'> {
   return {
@@ -96,7 +80,7 @@ function createProjectHandlers({
         return {
           ...project,
           isPinned: projects.isPinned(project.id),
-          needsYou: count('needs_you'),
+          needsYou: count('needs_you') + schedules.countWaiting(project.id),
           running: count('running'),
           left: count('issue', 'todo'),
           isDalangThinking: dalang.read(project.id).isThinking,
@@ -121,66 +105,21 @@ function createWorkHandlers({
   };
 }
 
-function createReportHandlers({
-  reports,
-  copyText,
-}: Dependencies): Pick<
-  Handlers,
-  'getReport' | 'addReportWork' | 'leaveOutOfReport' | 'restoreReport' | 'copyText'
-> {
-  return {
-    getReport: ({ day }) => reports.read(day),
-    addReportWork: (work) => {
-      reports.addWork(work);
-      return null;
-    },
-    leaveOutOfReport: (line) => {
-      reports.leaveOut(line);
-      return null;
-    },
-    restoreReport: ({ day }) => {
-      reports.restore(day);
-      return null;
-    },
-    copyText: async ({ text }) => {
-      await copyText(text);
-      return null;
-    },
-  };
-}
-
-function createRulesHandlers({
-  projects,
-  rules,
-  spending,
-}: Dependencies): Pick<Handlers, 'getRules' | 'setRules'> {
-  return {
-    getRules: ({ projectId }) => ({
-      rules: rules.read(projectId),
-      spentTodayUsd: spending.read(projectId),
-    }),
-    setRules: ({ projectId, ...input }) => {
-      rules.set(projects.get(projectId).id, input.rules);
-      return null;
-    },
-  };
-}
-
 export function createHandlers(dependencies: Dependencies): Handlers {
-  const { projects, board, dalang, permissions, rules } = dependencies;
+  const { projects, board, dalang, permissions, rules, schedules } = dependencies;
   return {
     ...createAgentHandlers(dependencies),
     ...createChatHandlers(dependencies),
     ...createPermissionHandlers(dependencies),
     ...createWorkHandlers(dependencies),
     ...createProjectHandlers(dependencies),
-    ...createRulesHandlers(dependencies),
-    ...createReportHandlers(dependencies),
+    ...createPlanningHandlers(dependencies),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
       agentLimit: rules.read(projectId).agentLimit,
       permissions: permissions.read(projectId),
       isDalangThinking: dalang.read(projectId).isThinking,
+      waitingSchedules: schedules.countWaiting(projectId),
       ...board.read(projectId),
     }),
     addTask: ({ projectId, ...task }) => {

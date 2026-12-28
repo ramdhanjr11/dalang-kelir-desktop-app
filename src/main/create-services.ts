@@ -11,6 +11,7 @@ import { createBoardService } from './modules/board';
 import { createProjectService } from './modules/projects';
 import { createReportsService } from './modules/reports';
 import { createRulesService, Spending } from './modules/rules';
+import { Schedules } from './modules/schedules';
 import { Broker, createPermissionService } from './modules/vault';
 import type { EventBus } from './platform/event-bus';
 
@@ -36,6 +37,7 @@ export function createServices({ bus, provider, workspaces, changes, isFolder }:
   const reports = createReportsService(bus, projects);
   const handover = new Handover(bus, work);
   const supervisor = new Supervisor({ ...shared, broker, workspaces, handover });
+  const schedules = new Schedules({ bus, board, supervisor });
   const dalang = new Dalang({ ...shared, supervisor });
   return {
     board,
@@ -48,5 +50,6 @@ export function createServices({ bus, provider, workspaces, changes, isFolder }:
     dalang,
     work,
     reports,
+    schedules,
   };
 }

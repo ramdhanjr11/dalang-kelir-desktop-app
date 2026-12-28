@@ -1,6 +1,7 @@
 import type { Texts } from './en';
 import { report } from './id-report';
 import { rules } from './id-rules';
+import { schedule } from './id-schedule';
 import { work } from './id-work';
 
 export const id: Texts = {
@@ -63,6 +64,7 @@ export const id: Texts = {
   work,
   report,
   rules,
+  schedule,
   permissions: {
     title: 'Izin',
     help: 'Apa yang boleh dilakukan wayang di proyek ini. Setiap permintaan dicatat.',

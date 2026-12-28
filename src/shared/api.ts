@@ -5,10 +5,12 @@ import type { Chat } from './chat';
 import type { ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
+import { planSchema, type Schedule } from './schedule';
 import type { RequestName } from './request-names';
 import type { ChangedFile, FileChange, Work } from './work';
 
 const projectRef = z.object({ projectId: z.string().min(1) });
+const scheduleRef = projectRef.extend({ scheduleId: z.string().min(1) });
 const reportRef = z.object({ day: daySchema });
 const taskRef = projectRef.extend({ taskId: z.string().min(1) });
 
@@ -40,6 +42,11 @@ export const requestSchemas = {
     message: z.string().trim().max(5_000).optional(),
   }),
   setPermission: projectRef.extend({ action: actionKindSchema, level: permissionLevelSchema }),
+  getSchedules: projectRef,
+  addSchedule: projectRef.extend({ plan: planSchema }),
+  removeSchedule: scheduleRef,
+  approveSchedule: scheduleRef,
+  skipSchedule: scheduleRef,
   getReport: reportRef,
   addReportWork: projectRef.extend({ day: daySchema, text: z.string().trim().min(1).max(300) }),
   leaveOutOfReport: projectRef.extend({ day: daySchema, lineId: z.string().min(1) }),
@@ -80,6 +87,11 @@ interface Responses {
   stopAll: null;
   decideAction: null;
   setPermission: null;
+  getSchedules: Schedule[];
+  addSchedule: null;
+  removeSchedule: null;
+  approveSchedule: null;
+  skipSchedule: null;
   getReport: Report;
   addReportWork: null;
   leaveOutOfReport: null;

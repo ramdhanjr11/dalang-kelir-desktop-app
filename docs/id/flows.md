@@ -83,7 +83,10 @@ Akun tidak pernah berganti sendiri saat batas pemakaian habis.
 1. Jadwal jatuh tempo saat aplikasi terbuka.
 2. Dalang mengecek ketergantungan, batas biaya, dan jumlah wayang.
 3. Kalau lolos, tugas dimulai. Kalau tidak, tugas menunggu dan alasannya ditampilkan.
-4. Jadwal yang terlewat saat aplikasi tertutup menunggu persetujuan.
+4. Jadwal yang terlewat saat aplikasi tertutup atau komputer tidur menunggu persetujuan.
+
+- Tugas bisa dimulai sekali, setelah tugas lain, atau berulang. Jadwal berulang menambah tugas baru tiap kali, tetapi hanya setelah yang terakhir selesai.
+- Jadwal yang menunggu tempat kosong, batas, atau tugas lain mulai sendiri saat bisa. Setelah Hentikan semua, jadwal itu butuh persetujuan.
 
 ## 6. Pindah komputer
 

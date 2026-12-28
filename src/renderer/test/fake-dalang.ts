@@ -29,7 +29,15 @@ export function createSummary(change: Partial<ProjectSummary> = {}): ProjectSumm
 const permissions = { push: 'ask', command: 'ask', delete: 'deny' } as const;
 
 export function createBoard(tasks: Task[] = []): Board {
-  return { project, doneCount: 7, agentLimit: 3, permissions, isDalangThinking: false, tasks };
+  return {
+    project,
+    doneCount: 7,
+    agentLimit: 3,
+    permissions,
+    isDalangThinking: false,
+    waitingSchedules: 0,
+    tasks,
+  };
 }
 
 function createRequests(board: Board) {
@@ -51,6 +59,11 @@ function createRequests(board: Board) {
     setPermission: vi.fn<DalangApi['setPermission']>(() => succeed(null)),
     handOverTask: vi.fn<DalangApi['handOverTask']>(() => succeed(null)),
     handOverChat: vi.fn<DalangApi['handOverChat']>(() => succeed(null)),
+    getSchedules: vi.fn<DalangApi['getSchedules']>(() => succeed([])),
+    addSchedule: vi.fn<DalangApi['addSchedule']>(() => succeed(null)),
+    removeSchedule: vi.fn<DalangApi['removeSchedule']>(() => succeed(null)),
+    approveSchedule: vi.fn<DalangApi['approveSchedule']>(() => succeed(null)),
+    skipSchedule: vi.fn<DalangApi['skipSchedule']>(() => succeed(null)),
     getReport: vi.fn<DalangApi['getReport']>(() => fail()),
     addReportWork: vi.fn<DalangApi['addReportWork']>(() => succeed(null)),
     leaveOutOfReport: vi.fn<DalangApi['leaveOutOfReport']>(() => succeed(null)),

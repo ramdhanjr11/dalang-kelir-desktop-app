@@ -34,8 +34,13 @@ export async function createRepository(parent: string): Promise<string> {
 }
 
 /** Starts the built app with its own data folder, away from the data of the real app. */
-export async function launchApp(dataFolder: string, entry = '.'): Promise<RunningApp> {
-  const app = await _electron.launch({ args: [entry, `--user-data-dir=${dataFolder}`] });
+export async function launchApp(
+  dataFolder: string,
+  entry = '.',
+  ...options: string[]
+): Promise<RunningApp> {
+  const args = [entry, `--user-data-dir=${dataFolder}`, ...options];
+  const app = await _electron.launch({ args });
   const page = await app.firstWindow();
   await page.waitForLoadState();
   return { app, page, close: () => app.close() };

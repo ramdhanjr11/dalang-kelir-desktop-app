@@ -83,7 +83,10 @@ The account never changes by itself when a usage limit is reached.
 1. A schedule comes due while the app is open.
 2. Dalang checks dependencies, the spending limit and the number of agents.
 3. If everything passes, the task starts. If not, it waits and the reason is shown.
-4. A schedule missed while the app was closed waits for approval.
+4. A schedule missed while the app was closed or the computer slept waits for approval.
+
+- A task can start once, after another task, or on repeat. A repeating schedule adds a new task every time, but only after the last one is done.
+- A schedule that waits for a free place, a limit or another task starts by itself when it can. After Stop all it needs approval.
 
 ## 6. Moving to another computer
 

@@ -1,11 +1,13 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import type { Project } from '../../../shared/board';
 import type { Rules } from '../../../shared/rules';
 import { useLoaded } from '../../app/use-loaded';
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { LoadMessage } from '../../components/LoadMessage';
+import { Segmented } from '../../components/Segmented';
 import { useTexts } from '../../i18n/language';
+import { ScheduleView } from '../schedule/ScheduleView';
 import { AgentsPanel } from './AgentsPanel';
 import { AlonePanel } from './AlonePanel';
 import { LimitsPanel } from './LimitsPanel';
@@ -19,6 +21,7 @@ interface RulesScreenProps {
 export function RulesScreen({ project, onLeave }: RulesScreenProps) {
   const texts = useTexts();
   const showNote = useNote();
+  const [view, setView] = useState<'rules' | 'schedule'>('rules');
   const projectId = project.id;
   const load = useCallback(() => window.dalang.getRules({ projectId }), [projectId]);
   const { state, refresh } = useLoaded(load);
@@ -35,17 +38,32 @@ export function RulesScreen({ project, onLeave }: RulesScreenProps) {
       <Button className={styles['back']} onClick={onLeave}>
         <span aria-hidden="true">‹</span> {texts.work.back(project.name)}
       </Button>
-      <div>
-        <h1 className={styles['title']}>{texts.rules.title}</h1>
-        <p className={styles['help']}>{texts.rules.help}</p>
-      </div>
-      <div className={styles['columns']}>
-        <AgentsPanel projectId={projectId} rules={rules} onChange={change} />
-        <div className={styles['side']}>
-          <LimitsPanel rules={rules} spentTodayUsd={spentTodayUsd} onChange={change} />
-          <AlonePanel alone={rules.alone} onChange={change} />
+      <div className={styles['heading']}>
+        <div>
+          <h1 className={styles['title']}>{texts[view].title}</h1>
+          <p className={styles['help']}>{texts[view].help}</p>
         </div>
+        <Segmented
+          label={texts.schedule.view}
+          value={view}
+          onChange={setView}
+          options={[
+            { value: 'rules', text: texts.rules.title },
+            { value: 'schedule', text: texts.schedule.title },
+          ]}
+        />
       </div>
+      {view === 'schedule' ? (
+        <ScheduleView projectId={projectId} />
+      ) : (
+        <div className={styles['columns']}>
+          <AgentsPanel projectId={projectId} rules={rules} onChange={change} />
+          <div className={styles['side']}>
+            <LimitsPanel rules={rules} spentTodayUsd={spentTodayUsd} onChange={change} />
+            <AlonePanel alone={rules.alone} onChange={change} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
