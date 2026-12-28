@@ -51,7 +51,7 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 ![Laporan harian per proyek](../../design/screens/daily-report.png)
 
 ### Beberapa komputer
-- Sync lewat Google Drive Anda sendiri, database, atau server sendiri. Data dienkripsi sebelum keluar dari komputer.
+- Sync lewat Google Drive Anda sendiri. Data dienkripsi sebelum keluar dari komputer.
 - Satu proyek berjalan di satu komputer. Anda bisa memantau dan menyetujui dari komputer lain.
 - Ekspor cadangan terenkripsi. API key tidak ikut kecuali Anda menyertakannya.
 

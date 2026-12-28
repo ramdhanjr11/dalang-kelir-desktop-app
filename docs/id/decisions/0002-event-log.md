@@ -1,6 +1,6 @@
 # 0002: Catatan peristiwa sebagai sumber data
 
-- **Status:** Diusulkan
+- **Status:** Diterima
 - **Tanggal:** 2026-12-28
 
 ## Masalah
@@ -14,7 +14,7 @@ Serah terima antar akun, pemulihan setelah aplikasi mati, laporan harian, dan sy
 | Catatan peristiwa di SQLite | Riwayat lengkap, dan dasar sync sudah tersedia | Perlu membentuk tampilan dari catatan |
 | Tabel biasa saja | Lebih sederhana di awal | Riwayat dan sync sulit ditambahkan belakangan |
 
-## Rekomendasi
+## Keputusan
 
 Catatan peristiwa untuk hal yang penting: pesan, tugas, izin, dan biaya. Pengaturan sederhana tetap boleh memakai tabel biasa, dengan perubahannya ikut dicatat.
 

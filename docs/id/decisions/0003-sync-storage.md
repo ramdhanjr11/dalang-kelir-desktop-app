@@ -1,6 +1,6 @@
 # 0003: Penyimpanan sync
 
-- **Status:** Diusulkan
+- **Status:** Diterima
 - **Tanggal:** 2026-12-28
 
 ## Masalah
@@ -15,13 +15,14 @@ Data perlu sama di beberapa komputer tanpa membuka kredensial.
 | Database cloud | Lebih cepat | Satu layanan tambahan |
 | Server sendiri | Kendali penuh | Pembaruan dan cadangan diurus sendiri |
 
-## Rekomendasi
+## Keputusan
 
 Mulai dengan Google Drive memakai izin `drive.file`:
 
 - Tiap komputer hanya menulis ke file catatannya sendiri. File SQLite tidak pernah ditaruh di Drive.
 - Data dienkripsi sebelum diunggah, dan kunci pembukanya tidak disimpan di Drive.
 - API key hanya ikut kalau pengguna menyalakannya. Login Claude dan kunci SSH tidak pernah ikut.
+- Penyimpanan lain baru ditambahkan kalau Google Drive ternyata tidak cukup.
 
 ## Akibat
 

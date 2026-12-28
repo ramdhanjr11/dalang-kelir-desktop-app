@@ -1,6 +1,6 @@
 # Arsitektur
 
-Satu aplikasi desktop dengan modul yang terpisah jelas. Tidak ada microservice dan tidak ada sistem plugin. Pilihan teknologinya masih [menunggu persetujuan](decisions/0001-stack.md).
+Satu aplikasi desktop dengan modul yang terpisah jelas. Tidak ada microservice dan tidak ada sistem plugin. Teknologinya Electron, TypeScript, React, SQLite, dan Claude Agent SDK, dengan alasan di [keputusan 0001](decisions/0001-stack.md).
 
 ## Gambaran besar
 
