@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Board, Task, TaskSource, TaskStatus } from '../../../shared/board';
+import { useGlide } from '../../motion/use-glide';
 import { Segmented } from '../../components/Segmented';
 import { hostNames } from '../../components/source-text';
 import { useTexts } from '../../i18n/language';
@@ -16,6 +17,7 @@ interface BoardColumnsProps {
 
 export function BoardColumns({ board, onOpen }: BoardColumnsProps) {
   const texts = useTexts().board;
+  const ref = useGlide();
   const [filter, setFilter] = useState<SourceFilter>('all');
   const withStatus = (status: TaskStatus) => board.tasks.filter((task) => task.status === status);
   const issues = withStatus('issue').filter(
@@ -29,7 +31,7 @@ export function BoardColumns({ board, onOpen }: BoardColumnsProps) {
   };
 
   return (
-    <div className={styles['columns']}>
+    <div ref={ref} className={styles['columns']}>
       <BoardColumn
         {...shared}
         status="issue"

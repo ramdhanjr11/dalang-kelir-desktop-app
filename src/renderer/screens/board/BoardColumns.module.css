@@ -3,3 +3,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
+
+/* A travelling card passes over the other columns. */
+.columns > :has([data-gliding]) {
+  z-index: 1;
+}

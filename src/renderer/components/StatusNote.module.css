@@ -3,3 +3,8 @@
   margin: 0;
   text-align: center;
 }
+
+.text {
+  display: inline-block;
+  animation: appear var(--motion) var(--ease);
+}

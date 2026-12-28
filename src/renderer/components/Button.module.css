@@ -5,10 +5,17 @@
   border-radius: var(--r-control);
   font-weight: 600;
   cursor: pointer;
+  transition:
+    filter var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
 }
 
 .button:hover:enabled {
   filter: brightness(1.15);
+}
+
+.button:active:enabled {
+  transform: scale(0.97);
 }
 
 .button:disabled {

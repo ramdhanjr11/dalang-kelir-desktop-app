@@ -65,6 +65,21 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 
 Need a new component? Make sure no combination of the above is enough, then add it to this table in the same pull request.
 
+## Movement
+
+Movement shows what changed. It is short, soft and never in the way.
+
+| Token | Used for |
+|---|---|
+| `--motion-fast` | A reaction, such as hovering or pressing a button |
+| `--motion` | Something small that appears, leaves or changes |
+| `--motion-slow` | Something that travels, such as a card or step progress |
+
+- Every movement uses these tokens and `--ease`. They become 0 with `prefers-reduced-motion`, which switches all movement off.
+- The action, the text and the keyboard focus change at once. Movement only follows.
+- Items that change place get `data-glide` with their ID inside a container with `useGlide`. Items that disappear use `useLeaveSoftly`.
+- Move only `transform` and `opacity`, so it stays smooth. No loops, bounces or movement as decoration.
+
 ## Wording
 
 - The UI is in English first, with a complete Indonesian translation. Both languages use the same text keys.

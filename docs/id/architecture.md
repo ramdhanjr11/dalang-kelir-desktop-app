@@ -45,6 +45,7 @@ src/
     screens/          satu folder per layar
     components/       komponen dari design.md
     i18n/             teks Inggris dan Indonesia
+    motion/           gerakan halus saat ada perubahan
   shared/             skema, tipe, dan kontrak IPC
 tests/
   integration/

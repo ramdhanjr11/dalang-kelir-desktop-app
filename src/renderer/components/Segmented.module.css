@@ -1,5 +1,7 @@
 .group {
+  position: relative;
   display: flex;
+  anchor-scope: --chosen;
   border-radius: var(--r-control);
   background: var(--card);
 }
@@ -17,6 +19,7 @@
   border-radius: var(--r-control);
   font-weight: 600;
   cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease);
 }
 
 .option:hover {
@@ -24,7 +27,18 @@
 }
 
 .option:has(:checked) {
+  background: none;
+  anchor-name: --chosen;
+}
+
+/* One highlight that slides to the chosen option. */
+.group::before {
+  position: absolute;
+  inset: anchor(--chosen top) anchor(--chosen right) anchor(--chosen bottom) anchor(--chosen left);
+  border-radius: var(--r-control);
   background: var(--selected);
+  content: '';
+  transition: inset var(--motion) var(--ease);
 }
 
 .option:has(:focus-visible) {

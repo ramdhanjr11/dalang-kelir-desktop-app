@@ -1,5 +1,6 @@
 import type { PendingAction } from '../../shared/board';
 import { useTexts } from '../i18n/language';
+import { useLeaveSoftly } from '../motion/leave-softly';
 import { Button } from './Button';
 import styles from './DecisionBanner.module.css';
 import { GlassPanel } from './GlassPanel';
@@ -18,8 +19,9 @@ interface DecisionBannerProps {
 export function DecisionBanner(props: DecisionBannerProps) {
   const { action, origin, onApprove, onAskForChanges } = props;
   const texts = useTexts().board;
+  const ref = useLeaveSoftly();
   return (
-    <GlassPanel className={styles['banner']} aria-label={texts.needsDecision}>
+    <GlassPanel ref={ref} className={styles['banner']} aria-label={texts.needsDecision}>
       <svg aria-hidden="true" viewBox="0 0 24 24" className={styles['icon']}>
         <path d={handPath} />
       </svg>

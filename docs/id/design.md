@@ -65,6 +65,21 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 
 Butuh komponen baru? Pastikan kombinasi di atas tidak cukup, lalu tambahkan ke tabel ini pada PR yang sama.
 
+## Gerakan
+
+Gerakan menunjukkan apa yang berubah. Singkat, halus, dan tidak pernah menghalangi.
+
+| Token | Dipakai untuk |
+|---|---|
+| `--motion-fast` | Reaksi, seperti saat tombol disentuh atau ditekan |
+| `--motion` | Hal kecil yang muncul, hilang, atau berubah |
+| `--motion-slow` | Yang berpindah tempat, seperti kartu atau progres langkah |
+
+- Semua gerakan memakai token ini dan `--ease`. Nilainya menjadi 0 saat `prefers-reduced-motion` aktif, sehingga semua gerakan mati.
+- Aksi, teks, dan fokus keyboard langsung berubah. Gerakan hanya mengikuti.
+- Item yang berpindah diberi `data-glide` berisi ID-nya, di dalam wadah yang memakai `useGlide`. Item yang hilang memakai `useLeaveSoftly`.
+- Gerakkan hanya `transform` dan `opacity` supaya tetap mulus. Tanpa putaran terus-menerus, pantulan, atau gerakan sebagai hiasan.
+
 ## Kata-kata
 
 - UI berbahasa Inggris sebagai bahasa utama, dengan terjemahan Indonesia yang lengkap. Kunci teks sama di kedua bahasa.

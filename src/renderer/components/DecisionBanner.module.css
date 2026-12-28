@@ -6,6 +6,7 @@
   padding: 16px 20px;
   border-color: var(--ask-line);
   background: var(--ask-panel);
+  animation: appear var(--motion-slow) var(--ease);
 }
 
 .icon {
