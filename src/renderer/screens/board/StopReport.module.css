@@ -1,0 +1,16 @@
+.report p {
+  margin: 0;
+}
+
+.reason {
+  font-weight: 600;
+}
+
+.report .detail {
+  max-height: 180px;
+  margin-top: 6px;
+  overflow: auto;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

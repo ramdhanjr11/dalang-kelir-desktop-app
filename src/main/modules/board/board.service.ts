@@ -18,10 +18,20 @@ export interface BoardService {
   read: (projectId: string) => { doneCount: number; tasks: Task[] };
   /** Returns the id of the new task. */
   add: (projectId: string, task: NewTask) => string;
+  get: (ref: TaskRef) => Task;
+  /** Refuses a move that is not allowed now. Returns the current status. */
+  checkMove: (ref: TaskRef, to: TaskStatus) => TaskStatus;
   move: (ref: TaskRef, to: TaskStatus) => void;
   setPriority: (ref: TaskRef, priority: Priority) => void;
   /** Trades places with the task above or below it in the same column. */
   reorder: (ref: TaskRef, direction: 'up' | 'down') => void;
+}
+
+function checkMove(state: BoardState, ref: TaskRef, to: TaskStatus): TaskStatus {
+  const { status } = state.get(ref);
+  if (!isMoveAllowed(status, to)) throw new Refusal('not_allowed');
+  if (to === 'running' && state.isWaiting(ref)) throw new Refusal('waits_for_other');
+  return status;
 }
 
 export function createBoardService(bus: EventBus): BoardService {
@@ -37,12 +47,11 @@ export function createBoardService(bus: EventBus): BoardService {
       bus.record({ type: 'task.added', version: 1, projectId, payload });
       return taskId;
     },
-    move: ({ projectId, taskId }, to) => {
-      const { status: from } = state.get({ projectId, taskId });
-      if (!isMoveAllowed(from, to)) throw new Refusal('not_allowed');
-      if (to === 'running' && state.isWaiting({ projectId, taskId })) {
-        throw new Refusal('waits_for_other');
-      }
+    get: (ref) => state.get(ref),
+    checkMove: (ref, to) => checkMove(state, ref, to),
+    move: (ref, to) => {
+      const { projectId, taskId } = ref;
+      const from = checkMove(state, ref, to);
       bus.record({ type: 'task.moved', version: 1, projectId, payload: { taskId, from, to } });
     },
     setPriority: ({ projectId, taskId }, priority) => {

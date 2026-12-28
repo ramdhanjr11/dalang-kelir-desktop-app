@@ -11,11 +11,17 @@ export interface RunningApp {
 }
 
 export const createDataFolder = () => mkdtemp(join(tmpdir(), 'dalang-kelir-'));
-export const removeDataFolder = (path: string) => rm(path, { recursive: true, force: true });
+export const removeDataFolder = async (path: string): Promise<void> => {
+  const options = { recursive: true, force: true, maxRetries: 5, retryDelay: 100 };
+  await Promise.all([rm(path, options), rm(`${path}-worktrees`, options)]);
+};
+
+/** The same app, but its agents are pretend ones that cost nothing. */
+export const PRETEND_AGENT_APP = 'out/main/pretend-agent-app.js';
 
 /** Starts the built app with its own data folder, away from the data of the real app. */
-export async function launchApp(dataFolder: string): Promise<RunningApp> {
-  const app = await _electron.launch({ args: ['.', `--user-data-dir=${dataFolder}`] });
+export async function launchApp(dataFolder: string, entry = '.'): Promise<RunningApp> {
+  const app = await _electron.launch({ args: [entry, `--user-data-dir=${dataFolder}`] });
   const page = await app.firstWindow();
   await page.waitForLoadState();
   return { app, page, close: () => app.close() };

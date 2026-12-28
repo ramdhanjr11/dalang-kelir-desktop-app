@@ -33,6 +33,9 @@ export function installFakeDalang(board: Board = createBoard()) {
     approveIssue: vi.fn<DalangApi['approveIssue']>(() => succeed(null)),
     setPriority: vi.fn<DalangApi['setPriority']>(() => succeed(null)),
     reorderTask: vi.fn<DalangApi['reorderTask']>(() => succeed(null)),
+    startTask: vi.fn<DalangApi['startTask']>(() => succeed(null)),
+    pauseTask: vi.fn<DalangApi['pauseTask']>(() => succeed(null)),
+    stopAll: vi.fn<DalangApi['stopAll']>(() => succeed(null)),
     onChange: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

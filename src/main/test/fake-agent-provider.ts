@@ -40,11 +40,19 @@ export class FakeSession implements AgentSession {
 /** Never calls a real AI, so tests need no sign-in and cost nothing. */
 export class FakeAgentProvider implements AgentProvider {
   readonly sessions: FakeSession[] = [];
+  canResume = true;
 
   readonly open = (options: SessionOptions): FakeSession => {
     const session = new FakeSession(options);
     this.sessions.push(session);
-    session.emit({ type: 'started', sessionId: `session-${String(this.sessions.length)}` });
+    if (options.resume && !this.canResume) {
+      queueMicrotask(() => {
+        session.emit({ type: 'failed', reason: 'stopped_unexpectedly', detail: 'Unknown session' });
+      });
+    } else {
+      const sessionId = options.resume ?? `session-${String(this.sessions.length)}`;
+      session.emit({ type: 'started', sessionId });
+    }
     return session;
   };
 }

@@ -5,6 +5,6 @@
     "lib": ["ES2024", "DOM"],
     "types": ["node"]
   },
-  "include": ["tests/e2e/**/*.ts"],
+  "include": ["tests/e2e/**/*.ts", "src/main/**/*.ts", "src/shared/**/*.ts"],
   "references": []
 }

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createBoardService } from '../modules/board';
 import { createProjectService } from '../modules/projects';
+import { createAgentSetup } from '../test/create-agent-setup';
 import { createMemoryBus } from '../test/create-memory-bus';
 import { answerRequest, type Handlers } from './answer-request';
 import { createHandlers } from './create-handlers';
@@ -8,10 +8,12 @@ import { createHandlers } from './create-handlers';
 let handlers: Handlers;
 
 beforeEach(() => {
-  const bus = createMemoryBus();
+  const { board, supervisor } = createAgentSetup();
+  const projects = createProjectService({ bus: createMemoryBus(), isFolder: () => true });
   handlers = createHandlers({
-    projects: createProjectService({ bus, isFolder: () => true }),
-    board: createBoardService(bus),
+    projects,
+    board,
+    supervisor,
     chooseFolder: () => Promise.resolve(null),
   });
 });

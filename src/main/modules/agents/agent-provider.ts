@@ -1,13 +1,5 @@
 import type { ZodRawShape } from 'zod';
-
-/** Why an agent could not go on, in words the app understands. */
-export type AgentFailure =
-  | 'signed_out'
-  | 'usage_limit'
-  | 'over_budget'
-  | 'overloaded'
-  | 'model_missing'
-  | 'stopped_unexpectedly';
+import type { AgentFailure } from '../../../shared/agent';
 
 export type AgentEvent =
   | { type: 'started'; sessionId: string }
@@ -44,6 +36,7 @@ export interface SessionOptions {
   appTools: readonly AppTool[];
   /** Asked before every use of a built-in tool. */
   checkTool: (request: ToolRequest) => Promise<ToolAnswer>;
+  /** Failures and the end of a turn are only reported after `open` has returned. */
   onEvent: (event: AgentEvent) => void;
 }
 

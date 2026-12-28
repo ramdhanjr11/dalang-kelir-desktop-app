@@ -117,3 +117,59 @@ it('offers to try again after a failure', async () => {
   await userEvent.click(await screen.findByRole('button', { name: 'Try again' }));
   expect(await screen.findByRole('region', { name: 'Issues' })).not.toBeNull();
 });
+
+const waiting = createTask({
+  id: '5',
+  title: 'Checkout page',
+  status: 'needs_you',
+  agent: 'Arjuna',
+  stop: { reason: 'asked', detail: 'Which payment methods?' },
+});
+
+it('starts a task, but not one that waits for another', async () => {
+  const todo = createTask({ id: '6', title: 'Price filter', status: 'todo' });
+  const dalang = installFakeDalang(createBoard([...board.tasks, todo]));
+  await renderApp();
+  await userEvent.click(screen.getByRole('button', { name: 'End-to-end tests' }));
+  expect(screen.queryByRole('button', { name: 'Start' })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Price filter' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start' }));
+  expect(dalang.startTask).toHaveBeenCalledExactlyOnceWith({ projectId: 'store', taskId: '6' });
+});
+
+it('explains why an agent cannot start', async () => {
+  const todo = createTask({ id: '6', title: 'Price filter', status: 'todo' });
+  const dalang = installFakeDalang(createBoard([todo]));
+  dalang.startTask.mockResolvedValue({ ok: false, reason: 'no_repository' });
+  await renderApp();
+  await userEvent.click(screen.getByRole('button', { name: 'Price filter' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Start' }));
+  expect(screen.queryByText(/^Agents need a Git repository/)).not.toBeNull();
+});
+
+it('shows the question of an agent and sends the answer', async () => {
+  const dalang = installFakeDalang(createBoard([waiting]));
+  await renderApp();
+  expect(inColumn('In progress').queryByText('Waiting for your answer')).not.toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Checkout page' }));
+  expect(screen.queryByText('Which payment methods?')).not.toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Send answer' }));
+  expect(screen.queryByText('Write an answer first.')).not.toBeNull();
+  await userEvent.type(screen.getByRole('textbox', { name: 'Your answer' }), 'Cards{Enter}');
+  expect(dalang.startTask).toHaveBeenCalledExactlyOnceWith({
+    projectId: 'store',
+    taskId: '5',
+    message: 'Cards',
+  });
+});
+
+it('pauses one agent or all of them', async () => {
+  const dalang = installFakeDalang(board);
+  await renderApp();
+  await userEvent.click(screen.getByRole('button', { name: 'Google sign-in' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Pause' }));
+  expect(dalang.pauseTask).toHaveBeenCalledExactlyOnceWith({ projectId: 'store', taskId: '4' });
+  await userEvent.click(screen.getByRole('button', { name: 'Stop all agents' }));
+  expect(dalang.stopAll).toHaveBeenCalledOnce();
+});

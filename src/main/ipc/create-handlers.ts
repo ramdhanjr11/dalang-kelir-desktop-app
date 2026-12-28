@@ -1,18 +1,38 @@
+import { AGENT_LIMIT, type Supervisor } from '../modules/agents';
 import type { BoardService } from '../modules/board';
 import type { ProjectService } from '../modules/projects';
 import type { Handlers } from './answer-request';
 
-// Becomes a rule per project in issue #16.
-const AGENT_LIMIT = 3;
-
 interface Dependencies {
   projects: ProjectService;
   board: BoardService;
+  supervisor: Supervisor;
   chooseFolder: () => Promise<string | null>;
 }
 
-export function createHandlers({ projects, board, chooseFolder }: Dependencies): Handlers {
+function createAgentHandlers(
+  supervisor: Supervisor,
+): Pick<Handlers, 'startTask' | 'pauseTask' | 'stopAll'> {
   return {
+    startTask: async ({ message, ...ref }) => {
+      await supervisor.start(ref, message);
+      return null;
+    },
+    pauseTask: async (ref) => {
+      await supervisor.pause(ref);
+      return null;
+    },
+    stopAll: async () => {
+      await supervisor.stopAll();
+      return null;
+    },
+  };
+}
+
+export function createHandlers(dependencies: Dependencies): Handlers {
+  const { projects, board, supervisor, chooseFolder } = dependencies;
+  return {
+    ...createAgentHandlers(supervisor),
     listProjects: () => projects.list(),
     chooseFolder,
     addProject: (input) => projects.add(input),

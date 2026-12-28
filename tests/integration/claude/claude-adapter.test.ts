@@ -49,7 +49,7 @@ async function run(replies: Reply[], change: Partial<SessionOptions> = {}): Prom
   });
   session.send('Please begin');
   await vi.waitFor(() => {
-    expect(events.some(({ type }) => type === 'turn_ended')).toBe(true);
+    expect(events.some(({ type }) => type === 'turn_ended' || type === 'failed')).toBe(true);
   }, 20_000);
 }
 
@@ -116,4 +116,9 @@ it('reports nothing after it was stopped', { timeout: 30_000 }, async () => {
   session?.send('One more thing');
   await session?.stop();
   expect(events).toHaveLength(count);
+});
+
+it('fails before it starts when the earlier session is gone', { timeout: 30_000 }, async () => {
+  await run([], { resume: '7f0a4c1e-52a3-4d8e-9b39-0c7f6d1f2a55' });
+  expect(events[0]).toMatchObject({ type: 'failed', reason: 'stopped_unexpectedly' });
 });

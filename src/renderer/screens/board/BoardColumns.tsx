@@ -24,6 +24,7 @@ export function BoardColumns({ board, onOpen }: BoardColumnsProps) {
     (task) => filter === 'all' || task.source.kind === filter,
   );
   const todos = withStatus('todo');
+  const waiting = withStatus('needs_you');
   const running = withStatus('running');
   const shared = {
     onOpen,
@@ -61,7 +62,7 @@ export function BoardColumns({ board, onOpen }: BoardColumnsProps) {
       <BoardColumn
         {...shared}
         status="running"
-        tasks={running}
+        tasks={[...waiting, ...running]}
         countText={texts.runningCount(running.length, board.agentLimit)}
         emptyText={texts.noRunning}
       />

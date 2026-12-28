@@ -34,7 +34,8 @@ interface TaskCardProps {
 
 export function TaskCard({ task, waitsForTitle, onOpen }: TaskCardProps) {
   const texts = useTexts().board;
-  const isRunning = task.status === 'running';
+  const needsYou = task.status === 'needs_you';
+  const isRunning = task.status === 'running' || needsYou;
   const idleText = waitsForTitle
     ? texts.waitingFor(waitsForTitle)
     : texts.priorities[task.priority];
@@ -46,6 +47,7 @@ export function TaskCard({ task, waitsForTitle, onOpen }: TaskCardProps) {
         </button>
       </h3>
       {isRunning && task.steps && <StepProgress {...task.steps} />}
+      {needsYou && task.stop && <p className={styles['stop']}>{texts.stops[task.stop.reason]}</p>}
       <div className={styles['details']}>
         {isRunning && task.agent ? (
           <>

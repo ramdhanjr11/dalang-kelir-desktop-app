@@ -1,3 +1,4 @@
+import type { AgentFailure, AgentStop } from '../../shared/agent';
 import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
 
@@ -21,7 +22,28 @@ const refusals: Record<RefusalReason, string> = {
   not_found: 'This no longer exists. It may have just changed.',
   name_taken: 'Another project already has that name. Choose a different one.',
   folder_missing: 'That folder does not exist. Choose another one.',
+  limit_reached: 'All places for agents are taken. Pause one or wait until it is done.',
+  no_repository:
+    'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
   failed: 'That did not work and nothing was changed. Try again.',
+};
+
+const failures: Record<AgentFailure, string> = {
+  signed_out: 'Claude is signed out. Sign in with the official Claude Code, then try again.',
+  usage_limit: 'The usage limit of this Claude account is reached. Try again when it resets.',
+  over_budget: 'The spending limit for this task is reached.',
+  overloaded: 'Claude is too busy right now. Try again in a few minutes.',
+  model_missing: 'This account cannot use the chosen model.',
+  history_missing: 'The earlier conversation is gone. A new one starts with the saved files.',
+  stopped_unexpectedly: 'The agent stopped unexpectedly. Its files are kept.',
+};
+
+const stops: Record<AgentStop['reason'], string> = {
+  finished: 'Finished',
+  paused: 'Paused. The progress is kept.',
+  interrupted: 'The app closed while this was running. The progress is kept.',
+  asked: 'Waiting for your answer',
+  failed: 'Stopped by a problem',
 };
 
 export const en = {
@@ -82,6 +104,19 @@ export const en = {
     added: (title: string) => `${title} added to the Board.`,
     moveUp: 'Move up',
     moveDown: 'Move down',
+    failures,
+    stops,
+    start: 'Start',
+    goOn: 'Go on',
+    tryAgain: 'Try again',
+    pause: 'Pause',
+    stopAll: 'Stop all agents',
+    stoppedAll: 'All agents are paused. Their progress is kept.',
+    started: (title: string) => `${title} started.`,
+    paused: (title: string) => `${title} paused.`,
+    answer: 'Your answer',
+    answerMissing: 'Write an answer first.',
+    sendAnswer: 'Send answer',
   },
 };
 

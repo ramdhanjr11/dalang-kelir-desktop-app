@@ -1,0 +1,19 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const execute = promisify(execFile);
+
+/**
+ * Runs Git in a folder and returns what it printed. Hooks are off, because an agent can write
+ * files in a repository and a hook would run them without asking.
+ */
+export async function runGit(folder: string, ...command: string[]): Promise<string> {
+  const settings = ['-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false'];
+  const { stdout } = await execute('git', [...settings, '-c', 'core.longpaths=true', ...command], {
+    cwd: folder,
+    windowsHide: true,
+    timeout: 60_000,
+    maxBuffer: 20_000_000,
+  });
+  return stdout.trim();
+}
