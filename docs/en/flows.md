@@ -1,0 +1,100 @@
+# App flows
+
+The modules are described in [architecture.md](architecture.md).
+
+## 1. From chat to task
+
+```mermaid
+flowchart LR
+  A["You write to Dalang"] --> B["Dalang sorts the content"]
+  B -->|finding or bug| C["Issue"]
+  B -->|already approved| D["Todo"]
+  E["GitHub or GitLab"] --> C
+  F["An agent finds a problem"] --> C
+  C -->|you approve| D
+  D --> G["Dalang picks an agent"]
+```
+
+An issue is not worked on until it becomes a todo. The user can let Dalang move issues itself in Rules.
+
+## 2. Task status
+
+```mermaid
+stateDiagram-v2
+  [*] --> issue
+  [*] --> todo
+  issue --> todo: approved
+  todo --> running: started
+  running --> todo: paused
+  running --> needs_you: needs permission, an answer, or failed
+  needs_you --> running: decided, steps remain
+  needs_you --> done: approved, all steps finished
+  running --> done: finished without a decision
+```
+
+- Any other move is rejected. The rule lives only in the `board` module.
+- A task waiting for another task cannot start.
+- The number of agents running at once follows the limit in Rules.
+
+## 3. Actions that need permission
+
+```mermaid
+sequenceDiagram
+  participant W as Agent
+  participant B as Broker
+  participant U as You
+  participant S as Outside service
+  W->>B: Ask for an action, such as push
+  B->>B: Check the account's permission in this project
+  alt deny
+    B-->>W: Denied
+  else ask
+    B->>U: Show the action, target and effect
+    U-->>B: Approve or deny
+  end
+  opt auto or approved
+    B->>S: Run it with the key from Vault
+    S-->>B: Result
+    B-->>W: Result without the key
+  end
+  B->>B: Log the action and its result
+```
+
+## 4. Changing the model or account
+
+1. The agent finishes its current step, then stops.
+2. Dalang writes a handover summary: goal, decisions, changed files and remaining work.
+3. A new session starts with the new account or model and that summary.
+4. The task continues. The old history stays readable.
+
+The account never changes by itself when a usage limit is reached.
+
+## 5. Schedules
+
+1. A schedule comes due while the app is open.
+2. Dalang checks dependencies, the spending limit and the number of agents.
+3. If everything passes, the task starts. If not, it waits and the reason is shown.
+4. A schedule missed while the app was closed waits for approval.
+
+## 6. Moving to another computer
+
+```mermaid
+flowchart TD
+  A["Pick the target computer"] --> B{"Is the source computer online?"}
+  B -->|yes| C["Finish the running step"]
+  C --> D["Push the work to its own branch"]
+  D --> E["Release the project and sync"]
+  B -->|no| F["Warn: code that was not pushed stays behind"]
+  F --> G["Use the last sync"]
+  E --> H["The target computer takes the project"]
+  G --> H
+```
+
+A project runs on one computer. A source computer that comes back online must read the sync before it runs any agent.
+
+## 7. Daily report
+
+1. Take the day's events from the log.
+2. Group them into done, in progress, waiting and next.
+3. AI only polishes the sentences. Status and numbers always come from the log.
+4. The user tidies the report and copies it. It is never sent automatically.

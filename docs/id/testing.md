@@ -38,7 +38,7 @@ Uji di tingkat paling rendah yang bisa menangkap masalahnya. Layanan luar digant
 - [ ] Ukuran 1280 x 940 dan 980 x 700
 - [ ] Bisa dipakai dengan keyboard saja, fokus terlihat
 - [ ] Keadaan kosong, memuat, dan error sudah ada
-- [ ] Sesuai `DESIGN.md` dan layar di `design/`
+- [ ] Sesuai [design.md](design.md) dan [layar UI](screens.md)
 
 ## Kalau tes gagal
 

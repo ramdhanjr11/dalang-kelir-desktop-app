@@ -1,0 +1,78 @@
+# Dalang Kelir design system
+
+Style: calm, dark glassmorphism. Components are custom, with no UI framework. See the [list of screens](screens.md) for finished examples.
+
+Token values live only in [design/tokens.css](../../design/tokens.css). This document explains how to use them. If the two disagree, `tokens.css` is right.
+
+## Principles
+
+1. **Read, decide, move on.** Anything that needs the user is always at the top.
+2. **Glass holds content, content stays clear.** Two layers of glass at most, and code sits on a nearly solid background.
+3. **Colour has meaning.** Never use a status colour as decoration.
+4. **Brief first.** Details appear when opened.
+
+## Colour
+
+| Meaning | Token | Example |
+|---|---|---|
+| Waiting for a decision | `--ask*`, `--attention` | Approve push, Ask permission |
+| Start, allow, running | `--go*` | Start now, Auto permission |
+| Delete, revoke, deny, stop | `--danger*` | Remove, Stop all, Deny permission |
+| Main action | `--action` | Send, Connect an account |
+| Ordinary action | `--fill` | Cancel, Pause |
+| Main and supporting text | `--text`, `--text-soft` | Titles, descriptions |
+
+- One area has only one white main button.
+- Text contrast is at least 4.5:1.
+- Each project has its own gunungan colour in the background, so you always know where you are.
+
+## Type
+
+Plus Jakarta Sans for all text and JetBrains Mono for code, commands and addresses. In the app, fonts are bundled locally.
+
+| Used for | Size | Weight |
+|---|---|---|
+| Screen title | 38 px | 700 |
+| Dialog title | 22–24 px | 700 |
+| Panel title | 17–19 px | 600 |
+| Body | 15 px, line height 1.55 | 400 |
+| Supporting text | 13–14 px | 400 |
+
+## Components
+
+| Component | Rule |
+|---|---|
+| **GlassPanel** | `--glass`, `--blur`, `--line` border, `--r-panel` radius. The main container on a screen |
+| **Card** | `--card`, `--r-card` radius, no extra blur |
+| **Button** | Variants `primary`, `normal`, `go`, `ask`, `danger`. At least 44 px tall |
+| **IconButton** | 44 x 44 px and always has an `aria-label` |
+| **Segmented** | 2–4 options that replace each other. Use Select for more |
+| **PermissionSwitch** | Deny, Ask, Auto. Risky actions only offer Deny and Ask |
+| **Select** | The arrow sits 14 px from the right edge |
+| **TextField** | The label is always visible. The error below it says how to fix the problem |
+| **Checkbox** | 22 px, and the whole row is clickable |
+| **Dialog** | Solid `--sheet` over `--scrim`. Esc closes it, focus moves in when it opens and returns when it closes |
+| **DecisionBanner** | Amber, above the content. Shows the action, target, effect and exact command |
+| **TaskCard** | Title, priority and source. While running, also the steps and the agent's name |
+| **StepProgress** | Real steps, such as "3 of 5 steps". Never an estimated percentage |
+| **SourceTag** | `GitHub #112`, `GitLab #42` or `Local` |
+| **CountBadge** | An amber number, only for items waiting for the user |
+| **ProjectPicker** | At most 3 pinned tabs, the rest in a searchable list |
+| **StatusNote** | The result of an action in one sentence, with `aria-live="polite"` |
+
+Need a new component? Make sure no combination of the above is enough, then add it to this table in the same pull request.
+
+## Wording
+
+- The UI is in English first, with a complete Indonesian translation. Both languages use the same text keys.
+- Buttons use a clear verb: "Approve push", not "OK".
+- Confirmations state the effect, such as which projects lose access.
+- Empty screens explain the next step.
+
+## Accessibility and size
+
+- Every action works from the keyboard, and focus is clearly visible.
+- Status is never shown by colour alone.
+- Respect the system settings `prefers-reduced-motion` and `prefers-reduced-transparency`.
+- The base design is 1280 x 940 px. The minimum window width is 980 px.
+- A delete action that doesn't ask for confirmation must be undoable.

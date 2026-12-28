@@ -1,0 +1,78 @@
+# Sistem desain Dalang Kelir
+
+Gaya: glassmorphism gelap dan tenang. Komponen dibuat sendiri, tanpa framework UI. Contoh jadinya ada di [daftar layar](screens.md).
+
+Nilai token hanya ditulis di [design/tokens.css](../../design/tokens.css). Dokumen ini menjelaskan cara memakainya. Kalau keduanya berbeda, `tokens.css` yang benar.
+
+## Prinsip
+
+1. **Baca, putuskan, lanjut.** Hal yang butuh pengguna selalu di atas.
+2. **Kaca untuk wadah, isi tetap jelas.** Maksimal dua lapis kaca, dan kode memakai latar hampir solid.
+3. **Warna punya arti.** Jangan memakai warna status sebagai hiasan.
+4. **Ringkas dulu.** Rincian muncul saat dibuka.
+
+## Warna
+
+| Arti | Token | Contoh |
+|---|---|---|
+| Menunggu keputusan | `--ask*`, `--attention` | Approve push, izin Ask |
+| Mulai, izinkan, berjalan | `--go*` | Start now, izin Auto |
+| Hapus, cabut, tolak, hentikan | `--danger*` | Remove, Stop all, izin Deny |
+| Aksi utama | `--action` | Send, Connect an account |
+| Aksi biasa | `--fill` | Cancel, Pause |
+| Teks utama dan pendukung | `--text`, `--text-soft` | Judul, keterangan |
+
+- Satu area hanya punya satu tombol utama putih.
+- Kontras teks minimal 4,5:1.
+- Tiap proyek punya satu warna gunungan di latar sebagai penanda tempat.
+
+## Huruf
+
+Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan alamat. Di aplikasi, font disimpan lokal.
+
+| Dipakai untuk | Ukuran | Tebal |
+|---|---|---|
+| Judul layar | 38 px | 700 |
+| Judul dialog | 22–24 px | 700 |
+| Judul panel | 17–19 px | 600 |
+| Isi | 15 px, jarak baris 1,55 | 400 |
+| Keterangan | 13–14 px | 400 |
+
+## Komponen
+
+| Komponen | Aturan |
+|---|---|
+| **GlassPanel** | `--glass`, `--blur`, garis `--line`, radius `--r-panel`. Wadah utama di layar |
+| **Card** | `--card`, radius `--r-card`, tanpa blur tambahan |
+| **Button** | Varian `primary`, `normal`, `go`, `ask`, `danger`. Tinggi minimal 44 px |
+| **IconButton** | 44 x 44 px dan selalu punya `aria-label` |
+| **Segmented** | 2–4 pilihan yang saling menggantikan. Lebih dari itu pakai Select |
+| **PermissionSwitch** | Deny, Ask, Auto. Aksi berisiko hanya punya Deny dan Ask |
+| **Select** | Panah berjarak 14 px dari tepi kanan |
+| **TextField** | Label selalu terlihat. Error di bawahnya menjelaskan cara memperbaiki |
+| **Checkbox** | 22 px, seluruh baris bisa diklik |
+| **Dialog** | `--sheet` solid di atas `--scrim`. Esc menutup, fokus masuk saat dibuka dan kembali saat ditutup |
+| **DecisionBanner** | Kuning, di atas isi. Berisi aksi, tujuan, dampak, dan perintah persisnya |
+| **TaskCard** | Judul, prioritas, dan sumber. Saat berjalan ditambah langkah dan nama wayang |
+| **StepProgress** | Langkah nyata, misalnya "3 of 5 steps". Jangan memakai persentase perkiraan |
+| **SourceTag** | `GitHub #112`, `GitLab #42`, atau `Local` |
+| **CountBadge** | Angka kuning, hanya untuk jumlah yang menunggu pengguna |
+| **ProjectPicker** | Maksimal 3 tab tersemat, sisanya lewat daftar dengan pencarian |
+| **StatusNote** | Hasil aksi dalam satu kalimat, dengan `aria-live="polite"` |
+
+Butuh komponen baru? Pastikan kombinasi di atas tidak cukup, lalu tambahkan ke tabel ini pada PR yang sama.
+
+## Kata-kata
+
+- UI berbahasa Inggris sebagai bahasa utama, dengan terjemahan Indonesia yang lengkap. Kunci teks sama di kedua bahasa.
+- Tombol memakai kata kerja yang jelas: "Approve push", bukan "OK".
+- Konfirmasi menyebutkan akibatnya, misalnya proyek mana yang kehilangan akses.
+- Layar kosong menjelaskan langkah berikutnya.
+
+## Akses dan ukuran
+
+- Semua aksi bisa dilakukan dengan keyboard, dan fokus terlihat jelas.
+- Status tidak pernah hanya berupa warna.
+- Hormati pengaturan sistem `prefers-reduced-motion` dan `prefers-reduced-transparency`.
+- Rancangan dasar 1280 x 940 px. Lebar minimal jendela 980 px.
+- Aksi hapus yang tidak meminta konfirmasi harus bisa dibatalkan (Undo).

@@ -1,26 +1,26 @@
 name: Bug
-description: Ada yang tidak berjalan semestinya
+description: Something does not work as it should
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Jangan menyertakan kunci, token, atau data pribadi.
+      value: Do not include keys, tokens or personal data.
   - type: textarea
     id: actual
     attributes:
-      label: Apa yang terjadi?
+      label: What happened?
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Apa yang seharusnya terjadi?
+      label: What should have happened?
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Langkah untuk mengulangi
+      label: Steps to reproduce
       placeholder: |
         1.
         2.
@@ -29,8 +29,8 @@ body:
   - type: input
     id: environment
     attributes:
-      label: Versi aplikasi dan OS
+      label: App version and OS
   - type: textarea
     id: evidence
     attributes:
-      label: Gambar atau log
+      label: Images or logs

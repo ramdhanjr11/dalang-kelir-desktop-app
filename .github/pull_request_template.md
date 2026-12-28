@@ -1,30 +1,30 @@
-## Apa yang berubah
+## What changed
 
-<!-- Satu atau dua kalimat. -->
+<!-- One or two sentences. -->
 
 Closes #
 
-## Kenapa
+## Why
 
-## Cara menguji
+## How to test
 
 1.
 
-Hasil `npm run check`: <!-- lolos, gagal, atau belum dijalankan beserta alasannya -->
+Result of `npm run check`: <!-- passed, failed, or not run and why -->
 
-## Gambar
+## Images
 
-<!-- Untuk perubahan UI: bahasa Inggris dan Indonesia. Hapus bagian ini kalau tidak perlu. -->
+<!-- For UI changes: English and Indonesian. Remove this section if not needed. -->
 
-## Risiko
+## Risk
 
-<!-- Apa yang bisa rusak, dan cara membatalkannya. -->
+<!-- What could break, and how to undo it. -->
 
-## Daftar periksa
+## Checklist
 
-- [ ] Satu tujuan, tanpa perubahan di luar issue
-- [ ] Mengikuti batas ukuran di `.claude/rules/code.md`
-- [ ] Tidak ada kunci, token, atau data pribadi
-- [ ] Teks UI ada dalam dua bahasa
-- [ ] Dokumen terkait sudah diperbarui
-- [ ] Tidak ada keputusan yang masih tertunda
+- [ ] One goal, with no changes outside the issue
+- [ ] Within the size limits in `.claude/rules/code.md`
+- [ ] No keys, tokens or personal data
+- [ ] UI text exists in both languages
+- [ ] Related documents are updated in `docs/en/` and `docs/id/`
+- [ ] No decision is still open

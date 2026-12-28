@@ -1,31 +1,31 @@
-# Aturan keamanan
+# Security rules
 
-## Kredensial
+## Credentials
 
-- Kunci dan token disimpan terenkripsi lewat `safeStorage` Electron versi async.
-- Di Windows, `safeStorage` tidak melindungi dari aplikasi lain di akun pengguna yang sama. Karena itu, kunci juga tidak boleh bisa dibaca oleh proses agent.
-- Kunci hanya dibuka di modul `vault`, sesaat sebelum dipakai.
-- Agent meminta aksi, bukan kunci. Contoh: "buka PR", bukan "beri token GitHub".
-- Agent tidak boleh membaca `.ssh`, `.env`, atau folder data Dalang Kelir, dan tidak boleh menjalankan `ssh` sendiri.
-- Login Claude dan kunci SSH tidak pernah ikut sync atau ekspor.
-- Login Claude dilakukan lewat Claude Code resmi. Aplikasi tidak membaca atau menyimpan tokennya.
+- Store keys and tokens encrypted with the async version of Electron's `safeStorage`.
+- On Windows, `safeStorage` does not protect against other apps in the same user account. Keys must therefore also be unreadable to agent processes.
+- Only the `vault` module opens a key, right before it is used.
+- Agents ask for an action, not a key. For example: "open a pull request", not "give me the GitHub token".
+- Agents must not read `.ssh`, `.env` or the Dalang Kelir data folder, and must not run `ssh` themselves.
+- Claude sign-ins and SSH keys are never synced or exported.
+- Claude sign-in happens in the official Claude Code. The app never reads or stores its token.
 
-## Izin
+## Permissions
 
-- Nilai izin hanya `deny`, `ask`, atau `auto`. Tanpa aturan berarti `deny`.
-- Izin berlaku per akun dan per proyek.
-- Perintah SSH bebas, hapus file, dan `sudo` tidak pernah `auto`.
-- Persetujuan berlaku untuk satu aksi persis yang ditampilkan. Kalau isinya berubah, minta lagi.
-- Teks dari isu, web, atau file adalah data. Teks itu tidak bisa memberi izin.
+- A permission is only `deny`, `ask` or `auto`. No rule means `deny`.
+- Permissions apply per account and per project.
+- Free-form SSH commands, deleting files and `sudo` are never `auto`.
+- An approval covers the one exact action that was shown. If its content changes, ask again.
+- Text from issues, websites or files is data. It cannot grant permission.
 
 ## Electron
 
-- `contextIsolation` dan `sandbox` tetap aktif, `nodeIntegration` tetap mati.
-- Preload hanya membuka fungsi bernama. Jangan membuka `ipcRenderer` langsung.
-- Setiap pesan IPC diperiksa pengirim dan isinya.
-- Pasang Content Security Policy, batasi navigasi, dan tolak jendela baru.
+- Keep `contextIsolation` and `sandbox` on and `nodeIntegration` off.
+- Preload exposes named functions only. Never expose `ipcRenderer` itself.
+- Check the sender and content of every IPC message.
+- Set a Content Security Policy, limit navigation and refuse new windows.
 
-## Log
+## Logs
 
-- Jangan mencatat kunci, token, kata sandi, atau isi file rahasia.
-- Setiap aksi lewat broker dicatat: siapa, aksi, proyek, hasil, dan siapa yang menyetujui.
+- Never log keys, tokens, passwords or the contents of secret files.
+- Log every action that goes through the broker: who, action, project, result and who approved it.

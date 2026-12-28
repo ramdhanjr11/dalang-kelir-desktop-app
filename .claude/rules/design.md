@@ -3,13 +3,13 @@ paths:
   - "src/renderer/**/*.{ts,tsx,css}"
 ---
 
-# Aturan UI
+# UI rules
 
-Baca `DESIGN.md` sebelum mengubah tampilan. Yang paling sering terlewat:
+Read `docs/en/design.md` before changing how anything looks. Most often missed:
 
-- Pakai komponen yang sudah ada di `src/renderer/components/`. Jangan membuat varian baru di dalam layar.
-- Pakai token. Jangan menulis warna, radius, atau blur langsung di komponen.
-- Kuning hanya untuk hal yang menunggu keputusan pengguna.
-- Status selalu punya teks, tidak hanya warna.
-- Semua bisa dipakai dengan keyboard, dan area klik minimal 44 px.
-- Periksa tampilan dalam bahasa Inggris dan Indonesia.
+- Use the components in `src/renderer/components/`. Do not create new variants inside a screen.
+- Use tokens. Never write colours, radii or blur directly in a component.
+- Amber is only for things waiting for the user's decision.
+- Status always has text, not only colour.
+- Everything works from the keyboard, and click areas are at least 44 px.
+- Check the result in English and Indonesian.

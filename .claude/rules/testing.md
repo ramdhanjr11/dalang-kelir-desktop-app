@@ -4,12 +4,12 @@ paths:
   - "src/**/*.test.{ts,tsx}"
 ---
 
-# Aturan tes
+# Test rules
 
-Cara menjalankan dan jenis tes ada di `docs/testing.md`.
+Commands and kinds of tests are in `docs/en/testing.md`.
 
-- Uji perilaku yang terlihat, bukan isi di dalam fungsi.
-- Perbaikan bug dimulai dari tes yang gagal.
-- Tes tidak boleh memanggil AI, GitHub, SSH, atau Drive sungguhan. Pakai adapter palsu.
-- Jangan memakai kunci asli atau data pribadi sebagai contoh.
-- Jangan melewati, menghapus, atau melonggarkan tes supaya lolos.
+- Test visible behaviour, not the inside of a function.
+- A bug fix starts with a failing test.
+- Tests never call a real AI, GitHub, SSH or Drive. Use fake adapters.
+- Never use real keys or personal data as examples.
+- Never skip, delete or loosen a test to make it pass.

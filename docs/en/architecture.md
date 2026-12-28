@@ -1,0 +1,91 @@
+# Architecture
+
+One desktop app with clearly separated modules. There are no microservices and no plugin system. The technology choice is still [waiting for approval](decisions/0001-stack.md).
+
+## Overview
+
+```mermaid
+flowchart LR
+  UI["Renderer: React UI"] -->|typed IPC| Main["Main: app modules"]
+  Main --> Log[("SQLite: event log")]
+  Main --> Sup["Supervisor"]
+  Sup --> W1["Agent process 1"]
+  Sup --> W2["Agent process 2"]
+  W1 -->|asks for an action| Broker["Action broker"]
+  W2 -->|asks for an action| Broker
+  Broker --> Vault["Vault: permissions and keys"]
+  Broker --> Ext["GitHub, GitLab, SSH, others"]
+```
+
+- **Renderer** only shows data and sends commands. It never holds keys.
+- **Main** holds the business rules, data and permissions.
+- **Agent processes** are separate from each other. One failing does not stop the others.
+- **Broker** is the only way to reach outside services.
+
+## Folders
+
+```text
+src/
+  main/
+    index.ts          entry point, wires the modules together
+    ipc/              receives commands from the UI
+    platform/         SQLite, safeStorage, notifications
+    modules/
+      projects/       projects and their settings
+      board/          cards, status, dependencies
+      agents/         Dalang, agents, supervisor
+      vault/          accounts, permissions, keys, broker
+      rules/          models, spending limits, schedules
+      issues/         issues from GitHub and GitLab
+      reports/        daily report
+      sync/           computers, sync, export
+  preload/            narrow IPC bridge
+  renderer/
+    app/              shell and navigation
+    screens/          one folder per screen
+    components/       components from design.md
+    i18n/             English and Indonesian text
+  shared/             schemas, types and IPC contracts
+tests/
+  integration/
+  e2e/
+```
+
+Create a folder when it is needed, not all of them up front.
+
+## Inside a module
+
+| File | Job |
+|---|---|
+| `index.ts` | The only door for other modules |
+| `*.service.ts` | Business rules |
+| `*.store.ts` | Reads and writes data |
+| `*.adapter.ts` | Connection to an outside service, if any |
+| `*.test.ts` | Tests next to the code |
+
+## Dependency direction
+
+1. `renderer` and `main` may use `shared`. `shared` uses neither.
+2. `renderer` talks to `main` only through the IPC contracts in `shared`.
+3. Modules use other modules through `index.ts`, with no cycles.
+4. Business rules know nothing about Electron or an SDK. Both come in through adapters.
+
+## Data
+
+Every important change is written as an event in an append-only log. The board, reports, handovers and sync are all built from that same log.
+
+| Column | Content |
+|---|---|
+| `id` | Unique ID, ordered by time |
+| `project_id`, `device_id` | Where the event came from |
+| `type`, `version` | For example `task.moved`, version 1 |
+| `payload` | Data already checked against a schema |
+| `created_at` | UTC time |
+
+Old events are never edited. Keys, tokens and the contents of secret files never enter this log.
+
+## Connecting to AI
+
+Every AI is used through one interface, `AgentProvider`: start, resume, send a message, stop and receive events. Claude is the first adapter. Other adapters are only written when needed.
+
+The [Agent SDK documentation](https://code.claude.com/docs/en/agent-sdk/overview) does not allow third-party apps to offer claude.ai login without approval. If this app is ever shared with other people, they must use an API key.

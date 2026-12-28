@@ -1,5 +1,7 @@
 # Dalang Kelir Desktop App
 
+[Bahasa Indonesia](docs/id/README.md)
+
 A personal desktop app for getting work done with many AI agents while talking to just one. You brief **Dalang**, the orchestrator. Dalang splits the work, hands it to other agents, and comes back when it needs your decision.
 
 In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole show, and the *kelir* is the screen where it all becomes visible.
@@ -57,27 +59,32 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 
 ### Everywhere
 - English first, with Indonesian one click away.
-- One custom glass design system, described in [DESIGN.md](DESIGN.md).
+- One custom glass design system, described in [the design system](docs/en/design.md).
 
 ## Try the UI prototypes
 
-Open [design/ui/Main.dc.html](design/ui/Main.dc.html) from a local copy in your browser. The screens link to each other and use sample data. An internet connection is needed for React and the fonts.
+Clone this repository, then open [design/ui/Main.dc.html](design/ui/Main.dc.html) in your browser. The screens link to each other and use sample data. An internet connection is needed for React and the fonts.
 
 ## Documentation
 
-These documents are written in Indonesian.
+| Topic | English | Indonesian |
+|---|---|---|
+| Design system and components | [design](docs/en/design.md) | [desain](docs/id/design.md) |
+| All UI screens | [screens](docs/en/screens.md) | [layar](docs/id/screens.md) |
+| Architecture | [architecture](docs/en/architecture.md) | [arsitektur](docs/id/architecture.md) |
+| App flows | [flows](docs/en/flows.md) | [alur](docs/id/flows.md) |
+| How to test | [testing](docs/en/testing.md) | [cara menguji](docs/id/testing.md) |
+| Branches, pull requests and issues | [contributing](docs/en/contributing.md) | [cara bekerja](docs/id/contributing.md) |
+| Decisions, made and open | [decisions](docs/en/decisions/README.md) | [keputusan](docs/id/decisions/README.md) |
 
-| Topic | File |
+Rules for Claude are in English only: [CLAUDE.md](CLAUDE.md), [code](.claude/rules/code.md), [design](.claude/rules/design.md), [security](.claude/rules/security.md) and [testing](.claude/rules/testing.md).
+
+## Terms
+
+| Term | Meaning |
 |---|---|
-| Rules for Claude | [CLAUDE.md](CLAUDE.md) |
-| Code rules | [.claude/rules/code.md](.claude/rules/code.md) |
-| Security rules | [.claude/rules/security.md](.claude/rules/security.md) |
-| Design system and components | [DESIGN.md](DESIGN.md) |
-| Architecture | [docs/architecture.md](docs/architecture.md) |
-| Flows | [docs/flows.md](docs/flows.md) |
-| How to test | [docs/testing.md](docs/testing.md) |
-| Branches, pull requests and issues | [CONTRIBUTING.md](CONTRIBUTING.md) |
-| Decisions, made and open | [docs/decisions/README.md](docs/decisions/README.md) |
+| Dalang | The orchestrator, one per project |
+| Wayang | A worker agent, shown as "Agent" in the English UI |
 
 ## Roadmap
 

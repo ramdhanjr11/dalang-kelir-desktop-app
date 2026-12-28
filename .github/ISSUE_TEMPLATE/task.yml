@@ -1,18 +1,18 @@
 name: Task
-description: Fitur atau pekerjaan yang ingin dibuat
+description: A feature or piece of work to build
 labels: [enhancement]
 body:
   - type: textarea
     id: goal
     attributes:
-      label: Tujuan
-      description: Masalah apa yang diselesaikan, dan untuk siapa?
+      label: Goal
+      description: What problem does this solve, and for whom?
     validations:
       required: true
   - type: textarea
     id: done
     attributes:
-      label: Selesai kalau
+      label: Done when
       placeholder: |
         - [ ]
         - [ ]
@@ -21,8 +21,8 @@ body:
   - type: textarea
     id: out
     attributes:
-      label: Tidak termasuk
+      label: Not included
   - type: textarea
     id: related
     attributes:
-      label: Layar, dokumen, atau issue terkait
+      label: Related screens, documents or issues

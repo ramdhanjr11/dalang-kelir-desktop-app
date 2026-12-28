@@ -43,7 +43,7 @@ src/
   renderer/
     app/              kerangka dan navigasi
     screens/          satu folder per layar
-    components/       komponen dari DESIGN.md
+    components/       komponen dari design.md
     i18n/             teks Inggris dan Indonesia
   shared/             skema, tipe, dan kontrak IPC
 tests/

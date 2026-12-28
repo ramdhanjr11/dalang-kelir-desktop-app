@@ -1,0 +1,97 @@
+# Dalang Kelir Desktop App
+
+[English](../../README.md)
+
+Aplikasi desktop pribadi untuk bekerja dengan banyak AI agent, cukup dengan bicara ke satu agent. Anda memberi arahan ke **Dalang**, si orchestrator. Dalang membagi tugas ke agent lain dan kembali saat butuh keputusan Anda.
+
+Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adalah layar tempat semuanya terlihat.
+
+> **Status: tahap rancangan.** Repo ini berisi aturan, arsitektur, dan prototipe UI. Aplikasinya belum dibuat, jadi semua fitur di bawah masih rencana.
+
+![Papan berisi isu, todo, dan pekerjaan berjalan](../../design/screens/board.png)
+
+## Fitur
+
+### Satu obrolan per proyek
+- Tiap proyek punya Dalang, obrolan, papan, memori, dan izin sendiri.
+- Tulis bebas, misalnya "checkout error di HP, tambah filter harga", lalu Dalang mengubahnya menjadi kartu.
+- Ganti akun atau model tanpa kehilangan konteks pekerjaan.
+- Sematkan sampai tiga proyek sebagai tab dan cari sisanya. Proyek yang butuh Anda tampil lebih dulu.
+
+### Papan
+- Isu, todo, dan pekerjaan berjalan. Yang menunggu Anda selalu di atas.
+- Isu berasal dari GitHub, GitLab, Anda, atau agent sendiri.
+- Satu tugas bisa menunggu tugas lain selesai.
+
+### Detail agent
+- Langkah, perubahan kode, log, biaya, dan akun yang diizinkan untuk tiap agent.
+- Jeda satu agent, atau hentikan semuanya sekaligus.
+
+![Detail agent dengan langkah dan perubahan kode](../../design/screens/agent-detail.png)
+
+### Vault
+- Sambungkan GitHub, GitLab, Bitbucket, Unity, Google, hosting, database, server SSH, dan layanan lain.
+- Atur tiap aksi menjadi Deny, Ask, atau Auto, terpisah untuk setiap proyek.
+- Agent meminta aksi dan tidak pernah melihat kuncinya.
+- Untuk SSH, Anda melihat perintah persisnya sebelum menyetujui. Perintah bebas, hapus, dan sudo tidak pernah berjalan otomatis.
+
+![Vault dengan izin per proyek](../../design/screens/vault.png)
+
+### Aturan dan jadwal
+- Pilih model dan batas biaya untuk tiap agent.
+- Batasi jumlah agent yang berjalan bersamaan, dan tentukan apa yang boleh dilakukan Dalang sendiri.
+- Jadwalkan tugas sekali, berulang, atau setelah tugas lain.
+
+![Aturan agent, batas, dan keputusan](../../design/screens/rules-schedule.png)
+
+### Laporan harian
+- Garis besar pekerjaan semua proyek dalam satu hari: selesai, berjalan, menunggu, dan berikutnya.
+- Keluarkan baris yang tidak perlu, tambahkan pekerjaan Anda sendiri, lalu salin sebagai teks biasa.
+
+![Laporan harian per proyek](../../design/screens/daily-report.png)
+
+### Beberapa komputer
+- Sync lewat Google Drive Anda sendiri, database, atau server sendiri. Data dienkripsi sebelum keluar dari komputer.
+- Satu proyek berjalan di satu komputer. Anda bisa memantau dan menyetujui dari komputer lain.
+- Ekspor cadangan terenkripsi. API key tidak ikut kecuali Anda menyertakannya.
+
+![Komputer, penyimpanan sync, dan cadangan](../../design/screens/computers.png)
+
+### Di semua layar
+- Bahasa Inggris sebagai bahasa utama, dan bahasa Indonesia satu klik jauhnya.
+- Satu sistem desain kaca buatan sendiri, dijelaskan di [design.md](design.md).
+
+## Mencoba prototipe UI
+
+Klon repo ini, lalu buka [design/ui/Main.dc.html](../../design/ui/Main.dc.html) di browser. Semua layar saling terhubung dan memakai data contoh. Perlu internet untuk memuat React dan font.
+
+## Dokumentasi
+
+| Topik | File |
+|---|---|
+| Sistem desain dan komponen | [design.md](design.md) |
+| Semua layar UI | [screens.md](screens.md) |
+| Arsitektur | [architecture.md](architecture.md) |
+| Alur kerja aplikasi | [flows.md](flows.md) |
+| Cara menguji | [testing.md](testing.md) |
+| Branch, PR, dan issue | [contributing.md](contributing.md) |
+| Keputusan, yang sudah dan belum diambil | [decisions/README.md](decisions/README.md) |
+
+Aturan untuk Claude hanya tersedia dalam bahasa Inggris: [CLAUDE.md](../../CLAUDE.md), [kode](../../.claude/rules/code.md), [desain](../../.claude/rules/design.md), [keamanan](../../.claude/rules/security.md), dan [tes](../../.claude/rules/testing.md).
+
+## Istilah
+
+| Istilah | Arti | Di UI bahasa Inggris |
+|---|---|---|
+| Dalang | Orchestrator, satu per proyek | Dalang |
+| Wayang | Agent pekerja | Agent |
+| Papan | Daftar isu dan tugas satu proyek | Board |
+| Kotak | Tempat akun dan izinnya | Vault |
+
+## Urutan pengerjaan
+
+1. Satu proyek: obrolan, papan, dua agent, dan persetujuan aksi.
+2. Banyak proyek, aturan per agent, dan laporan harian.
+3. Vault: GitHub dulu, lalu GitLab, SSH, dan layanan lain.
+4. Jadwal, isu dari GitHub dan GitLab, dan cadangan terenkripsi.
+5. Sync antar komputer.

@@ -1,43 +1,43 @@
-# Aturan untuk Claude
+# Rules for Claude
 
-Dalang Kelir adalah aplikasi desktop pribadi yang mengatur banyak AI agent. Jawab pengguna dalam bahasa Indonesia. Tulis kode, nama branch, dan commit dalam bahasa Inggris.
+Dalang Kelir is a personal desktop app that runs many AI agents. Reply to the user in Indonesian. Write code, branch names, commits and rules in English.
 
-## Selalu berlaku
+## Always
 
-1. **Sederhana dulu.** Pilih solusi paling kecil yang memenuhi kebutuhan sekarang.
-2. **Satu sumber kebenaran.** Cari kode, token, atau aturan yang sudah ada sebelum membuat baru.
-3. **File pendek.** Maksimal 200 baris per file kode. Rinciannya di `.claude/rules/code.md`.
-4. **Kredensial tidak pernah bocor.** Jangan menaruh kunci atau token di kode, log, prompt agent, tes, atau repo.
-5. **Aksi sensitif lewat broker.** Agent tidak menjalankan push, SSH, hapus, atau deploy secara langsung.
-6. **Dua bahasa.** Teks UI ditulis dalam Inggris dan Indonesia pada perubahan yang sama.
-7. **Jujur soal hasil.** Laporkan tes yang gagal atau belum dijalankan apa adanya.
+1. **Simple first.** Choose the smallest solution that meets today's need.
+2. **One source of truth.** Look for existing code, tokens or rules before creating new ones.
+3. **Short files.** At most 200 lines per code file. Details are in `.claude/rules/code.md`.
+4. **Credentials never leak.** Never put keys or tokens in code, logs, agent prompts, tests or this repository.
+5. **Sensitive actions go through the broker.** Agents never push, use SSH, delete or deploy directly.
+6. **Two languages.** Write UI text in English and Indonesian in the same change. Do the same for `docs/en/` and `docs/id/`.
+7. **Honest results.** Report failing tests and checks you did not run.
 
-## Baca sebelum bekerja
+## Read before you work
 
-| Pekerjaan | Baca dulu |
+| Work | Read first |
 |---|---|
-| Mengubah susunan atau modul | `docs/architecture.md` |
-| Mengubah alur tugas, izin, atau sync | `docs/flows.md` |
-| Mengubah UI | `DESIGN.md` dan layar terkait di `design/` |
-| Menulis tes | `docs/testing.md` |
-| Membuat branch, PR, atau issue | `CONTRIBUTING.md` |
+| Changing structure or modules | `docs/en/architecture.md` |
+| Changing task, permission or sync flows | `docs/en/flows.md` |
+| Changing the UI | `docs/en/design.md` and the matching screen in `design/` |
+| Writing tests | `docs/en/testing.md` |
+| Creating a branch, pull request or issue | `docs/en/contributing.md` |
 
-Aturan di `.claude/rules/` dimuat otomatis saat file terkait dibuka.
+`docs/id/` is the Indonesian translation. There is no need to read both. Rules in `.claude/rules/` load automatically, some of them only when a matching file is opened.
 
-## Berhenti dan minta keputusan
+## Stop and ask for a decision
 
-Buka issue `Need decision`, atau tanyakan langsung, sebelum:
+Open a `Need decision` issue, or ask directly, before you:
 
-- menambah dependensi, layanan berbayar, atau bahasa pemrograman baru;
-- mengubah bentuk data yang sudah tersimpan;
-- melonggarkan izin, enkripsi, atau aturan di repo ini;
-- menghapus fitur atau data;
-- memilih arah yang sulit dibatalkan dan belum ada di `docs/decisions/README.md`.
+- add a dependency, a paid service or another programming language;
+- change the shape of data that is already stored;
+- loosen permissions, encryption or a rule in this repository;
+- remove a feature or data;
+- pick a direction that is hard to undo and not yet in `docs/en/decisions/README.md`.
 
-Sertakan pilihan, akibatnya, dan satu rekomendasi. Bagian lain yang tidak bergantung pada keputusan itu boleh dilanjutkan.
+Include the options, their effects and one recommendation. Work that does not depend on the decision may continue.
 
-## Selesai berarti
+## Done means
 
-- Kebutuhan di issue terpenuhi dan tidak ada perubahan di luar itu.
-- Pemeriksaan di `docs/testing.md` lolos.
-- Dokumen yang isinya berubah ikut diperbarui.
+- The need in the issue is met, with no changes outside it.
+- The checks in `docs/en/testing.md` pass.
+- Documents whose content changed are updated in both languages.

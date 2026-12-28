@@ -4,51 +4,51 @@ paths:
   - "tests/**/*.{ts,tsx}"
 ---
 
-# Aturan kode
+# Code rules
 
-## Batas ukuran
+## Size limits
 
-| Hal | Maksimal |
+| Item | Maximum |
 |---|---|
-| File kode | 200 baris, tanpa baris kosong dan komentar |
-| Fungsi biasa | 40 baris |
-| Komponen React | 100 baris |
-| Parameter fungsi | 3, lebih dari itu pakai satu objek |
-| Tingkat `if`/`for` bertumpuk | 3 |
+| Code file | 200 lines, not counting blank lines and comments |
+| Ordinary function | 40 lines |
+| React component | 100 lines |
+| Function parameters | 3, use one object for more |
+| Nested `if`/`for` levels | 3 |
 
-Kalau batas terlewati, pecah menurut tanggung jawab. Jangan memecah asal potong, misalnya `utils2.ts`. File hasil generate, migrasi, dan layar contoh di `design/` tidak dihitung.
+Past a limit, split by responsibility. Never cut a file arbitrarily into something like `utils2.ts`. Generated files, migrations and the sample screens in `design/` do not count.
 
-Batas ini dipasang di ESLint bersama kode pertama: `max-lines`, `max-lines-per-function`, `max-params`, dan `max-depth`.
+These limits go into ESLint together with the first code: `max-lines`, `max-lines-per-function`, `max-params` and `max-depth`.
 
 ## KISS
 
-- Tulis untuk kebutuhan hari ini. Jangan membuat opsi, lapisan, atau pola yang belum dipakai.
-- Fungsi biasa lebih baik daripada class kalau tidak ada state.
-- Keluar lebih awal (`return`) daripada `if` bertumpuk.
-- Pakai fitur bawaan platform sebelum menambah paket.
+- Write for today's need. Do not add options, layers or patterns that nothing uses yet.
+- Prefer a plain function to a class when there is no state.
+- Return early instead of nesting `if`.
+- Use what the platform offers before adding a package.
 
 ## DRY
 
-- **Pengetahuan** hanya ada di satu tempat sejak awal: aturan bisnis, skema data, konstanta, token desain, dan teks UI.
-- **Bentuk kode yang mirip** boleh berulang dua kali. Satukan pada kemunculan ketiga, dan hanya kalau alasannya berubah bersama.
-- Abstraksi yang salah lebih mahal daripada sedikit pengulangan.
+- **Knowledge** lives in one place from the start: business rules, data schemas, constants, design tokens and UI text.
+- **Similar-looking code** may appear twice. Combine it the third time, and only if all copies change for the same reason.
+- The wrong abstraction costs more than a little repetition.
 
 ## TypeScript
 
-- Mode `strict`. Tanpa `any`; pakai `unknown` lalu periksa.
-- Data dari luar (IPC, API, file, database) diperiksa dengan skema di batas masuk.
-- Tipe diturunkan dari skema, bukan ditulis dua kali.
-- Status memakai union, misalnya `'todo' | 'running'`, bukan beberapa boolean.
+- Use `strict` mode. No `any`; use `unknown`, then check it.
+- Check outside data (IPC, API, files, database) against a schema where it enters.
+- Derive types from schemas instead of writing them twice.
+- Use a union for status, such as `'todo' | 'running'`, not several booleans.
 
-## Susunan dan nama
+## Structure and names
 
-- Ikuti arah dependensi di `docs/architecture.md`. Modul lain hanya diimpor lewat `index.ts`-nya.
-- Nama file `kebab-case.ts`, komponen `PascalCase.tsx`, fungsi diawali kata kerja.
-- Hindari nama tanpa arti: `utils`, `helpers`, `data`, `manager`.
-- Komentar menjelaskan alasan, bukan mengulang isi kode.
+- Follow the dependency direction in `docs/en/architecture.md`. Import another module only through its `index.ts`.
+- Files are `kebab-case.ts`, components are `PascalCase.tsx`, and functions start with a verb.
+- Avoid empty names: `utils`, `helpers`, `data`, `manager`.
+- Comments explain why, not what the code already says.
 
-## Error
+## Errors
 
-- Jangan menelan error. Tangani, atau teruskan dengan konteks.
-- Pesan untuk pengguna menjelaskan apa yang terjadi dan apa yang bisa dilakukan.
-- Operasi yang bisa lama punya batas waktu dan bisa dibatalkan.
+- Never swallow an error. Handle it, or pass it on with context.
+- Messages for the user say what happened and what they can do.
+- Anything that can take long has a timeout and can be cancelled.
