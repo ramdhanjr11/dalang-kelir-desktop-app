@@ -4,7 +4,7 @@ import { Button } from '../../components/Button';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 import styles from './AgentRow.module.css';
-import { ModelSelect } from './ModelSelect';
+import { ModelSelect } from '../../components/ModelSelect';
 import { UsdSelect } from './UsdSelect';
 
 interface AgentRowProps {

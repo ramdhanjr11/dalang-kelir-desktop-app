@@ -3,9 +3,11 @@ import type { AppEvent } from './events';
 
 export const loggedEvents = [
   'agent.assigned',
+  'agent.told',
   'agent.said',
   'agent.used_tool',
   'agent.stopped',
+  'agent.handed_over',
   'action.requested',
   'action.decided',
   'action.finished',

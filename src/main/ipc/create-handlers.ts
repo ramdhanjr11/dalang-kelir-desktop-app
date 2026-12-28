@@ -22,10 +22,7 @@ interface Dependencies {
 function createAgentHandlers({
   supervisor,
   dalang,
-}: Dependencies): Pick<
-  Handlers,
-  'startTask' | 'pauseTask' | 'stopAll' | 'getChat' | 'sendMessage'
-> {
+}: Dependencies): Pick<Handlers, 'startTask' | 'pauseTask' | 'handOverTask' | 'stopAll'> {
   return {
     startTask: async ({ message, ...ref }) => {
       await supervisor.start(ref, message);
@@ -35,15 +32,30 @@ function createAgentHandlers({
       await supervisor.pause(ref);
       return null;
     },
+    handOverTask: async ({ model, ...ref }) => {
+      await supervisor.handOver(ref, model);
+      return null;
+    },
     stopAll: async () => {
       // Dalang first, so it cannot start new agents.
       await dalang.stopAll();
       await supervisor.stopAll();
       return null;
     },
+  };
+}
+
+function createChatHandlers({
+  dalang,
+}: Dependencies): Pick<Handlers, 'getChat' | 'sendMessage' | 'handOverChat'> {
+  return {
     getChat: ({ projectId }) => dalang.read(projectId),
     sendMessage: ({ projectId, text }) => {
       dalang.say(projectId, text);
+      return null;
+    },
+    handOverChat: async ({ projectId }) => {
+      await dalang.handOver(projectId);
       return null;
     },
   };
@@ -127,6 +139,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
   const { projects, board, dalang, permissions, rules } = dependencies;
   return {
     ...createAgentHandlers(dependencies),
+    ...createChatHandlers(dependencies),
     ...createPermissionHandlers(dependencies),
     ...createWorkHandlers(dependencies),
     ...createProjectHandlers(dependencies),

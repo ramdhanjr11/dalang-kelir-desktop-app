@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Work } from '../../../shared/work';
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
@@ -6,6 +7,7 @@ import { AnswerForm } from '../board/AnswerForm';
 import { StopReport } from '../board/StopReport';
 import { useMainAction } from '../board/use-main-action';
 import styles from './AgentHeading.module.css';
+import { HandOverDialog } from './HandOverDialog';
 import { formatTime } from './format-time';
 
 interface AgentHeadingProps {
@@ -18,6 +20,7 @@ export function AgentHeading({ projectId, work, onLeave }: AgentHeadingProps) {
   const texts = useTexts().work;
   const { language } = useLanguage();
   const showNote = useNote();
+  const [isHandingOver, setIsHandingOver] = useState(false);
   const { task, startedAt, projectName } = work;
   const { agent = '' } = task;
   const controls = {
@@ -48,12 +51,30 @@ export function AgentHeading({ projectId, work, onLeave }: AgentHeadingProps) {
               : texts.statuses.idle(agent)}
           </p>
         </div>
+        {agent && task.status !== 'done' && (
+          <Button
+            onClick={() => {
+              setIsHandingOver(true);
+            }}
+          >
+            {texts.handOver.open}
+          </Button>
+        )}
         {action && (
           <Button variant="primary" onClick={() => void action.run()}>
             {action.text}
           </Button>
         )}
       </div>
+      {isHandingOver && (
+        <HandOverDialog
+          projectId={projectId}
+          work={work}
+          onClose={() => {
+            setIsHandingOver(false);
+          }}
+        />
+      )}
       {task.stop && <StopReport stop={task.stop} />}
       {task.stop?.reason === 'asked' && <AnswerForm {...controls} />}
     </>

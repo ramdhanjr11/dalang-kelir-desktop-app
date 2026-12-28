@@ -53,6 +53,20 @@ export class Dalang {
     session.sayFromUser(text);
   }
 
+  /** The next message opens a new session that gets the conversation so far. */
+  async handOver(projectId: string): Promise<void> {
+    const { id } = this.#dependencies.projects.get(projectId);
+    const session = this.#sessions.get(id);
+    this.#sessions.delete(id);
+    await session?.stop();
+    this.#dependencies.bus.record({
+      type: 'chat.handed_over',
+      version: 1,
+      projectId: id,
+      payload: {},
+    });
+  }
+
   async stopAll(): Promise<void> {
     const sessions = [...this.#sessions.values()];
     this.#sessions.clear();

@@ -4,15 +4,16 @@ import { GlassPanel } from '../../components/GlassPanel';
 import { useTexts } from '../../i18n/language';
 import { AgentRow } from './AgentRow';
 import rowStyles from './AgentRow.module.css';
-import { ModelSelect } from './ModelSelect';
+import { DalangRow } from './DalangRow';
 import styles from './RulesScreen.module.css';
 
 interface AgentsPanelProps {
+  projectId: string;
   rules: Rules;
   onChange: (part: Partial<Rules>) => void;
 }
 
-export function AgentsPanel({ rules, onChange }: AgentsPanelProps) {
+export function AgentsPanel({ projectId, rules, onChange }: AgentsPanelProps) {
   const texts = useTexts().rules;
   const { agents, dalangModel } = rules;
   const nextName = agentNames.find((name) => !agents.some((agent) => agent.name === name));
@@ -25,19 +26,13 @@ export function AgentsPanel({ rules, onChange }: AgentsPanelProps) {
   return (
     <GlassPanel className={styles['panel']}>
       <h2>{texts.agents}</h2>
-      <div className={rowStyles['row']}>
-        <div className={rowStyles['who']}>
-          <h3>{texts.dalang}</h3>
-          <p className={styles['soft']}>{texts.dalangRole}</p>
-        </div>
-        <ModelSelect
-          label={texts.modelOf(texts.dalang)}
-          value={dalangModel}
-          onChange={(model) => {
-            onChange({ dalangModel: model });
-          }}
-        />
-      </div>
+      <DalangRow
+        projectId={projectId}
+        model={dalangModel}
+        onChange={(model) => {
+          onChange({ dalangModel: model });
+        }}
+      />
       {agents.map((agent) => (
         <AgentRow
           key={agent.name}

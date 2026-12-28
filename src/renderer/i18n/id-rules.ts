@@ -6,6 +6,10 @@ export const rules: Texts['rules'] = {
   agents: 'Wayang dan model',
   dalang: 'Dalang',
   dalangRole: 'Membagi pekerjaan dan bicara dengan Anda',
+  newSession: 'Mulai sesi baru',
+  newSessionReady:
+    'Pesan Anda berikutnya memulai sesi baru. Dalang tetap mendapat percakapan sejauh ini.',
+  newSessionHelp: 'Lakukan ini setelah Anda masuk ke akun Claude lain di Claude Code.',
   modelOf: (name) => `Model ${name}`,
   roleOf: (name) => `Yang dikerjakan ${name}`,
   roleExample: 'Misalnya: halaman dan desain',

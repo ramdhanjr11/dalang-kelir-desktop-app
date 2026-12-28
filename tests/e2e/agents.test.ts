@@ -154,3 +154,14 @@ test('keeps the rules of a project after a restart and follows them', async () =
   await startTask('Slow two');
   await expect(page.getByText(/^All places for agents are taken/)).toBeVisible();
 });
+
+test('hands running work over to another model', async () => {
+  await startTask('Slow page');
+  await page.getByRole('button', { name: 'Slow page' }).click();
+  await page.getByRole('button', { name: 'See the work' }).click();
+  await page.getByRole('button', { name: 'Change model or account' }).click();
+  await page.getByLabel('Go on with').selectOption('Sonnet 5.6');
+  await page.getByRole('button', { name: 'Hand over' }).click();
+  await expect(page.getByRole('definition').filter({ hasText: 'Sonnet 5.6' })).toBeVisible();
+  await expect(page.getByText(/is on this|has been on this since/)).toBeVisible();
+});

@@ -36,6 +36,16 @@ export const work = {
   cutLog: 'Only the newest part of the log is shown.',
   noLog: 'Nothing has happened yet.',
   startedWork: (agent: string) => `${agent} started`,
+  told: 'Message to the agent',
+  handedOver: (model: string) => `Handed over to a new session with ${model}`,
+  handOver: {
+    open: 'Change model or account',
+    help: 'The agent stops, and a new session goes on with a summary of the goal, your decisions, the changed files and what is left. The files and the log stay.',
+    account:
+      'To use another Claude account, first sign in to it with the official Claude Code. Dalang Kelir never changes the account by itself.',
+    model: 'Go on with',
+    start: 'Hand over',
+  },
   asked: 'Asked for permission',
   decisions,
   resultOk: 'Result',

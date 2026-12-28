@@ -75,6 +75,18 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     payload: z.object({ taskId, sessionId: z.string().min(1) }),
   }),
   z.object({
+    type: z.literal('agent.told'),
+    version: z.literal(1),
+    /** What the user or Dalang wrote to the agent. */
+    payload: z.object({ taskId, text: z.string().min(1) }),
+  }),
+  z.object({
+    type: z.literal('agent.handed_over'),
+    version: z.literal(1),
+    /** A new session goes on with this model and summary. */
+    payload: z.object({ taskId, model: z.string().min(1), summary: z.string() }),
+  }),
+  z.object({
     type: z.literal('agent.said'),
     version: z.literal(1),
     payload: z.object({ taskId, text: z.string() }),
@@ -157,6 +169,12 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     type: z.literal('chat.session_started'),
     version: z.literal(1),
     payload: z.object({ sessionId: z.string().min(1) }),
+  }),
+  z.object({
+    type: z.literal('chat.handed_over'),
+    version: z.literal(1),
+    /** The next message opens a new session. */
+    payload: z.object({}),
   }),
   z.object({
     type: z.literal('chat.turn_ended'),

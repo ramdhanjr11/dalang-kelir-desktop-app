@@ -34,7 +34,11 @@ stateDiagram-v2
 
 - Perpindahan lain ditolak. Aturannya hanya ada di modul `board`.
 - Tugas yang menunggu tugas lain tidak bisa dimulai.
-- Jumlah wayang yang berjalan bersamaan mengikuti batas di Rules.
+- Jumlah wayang yang berjalan bersamaan mengikuti batas di Aturan.
+- Tiap wayang punya model, peran, dan batas biaya sendiri di Aturan. Dalang memilih wayang menurut perannya.
+- Saat wayang mencapai batasnya, tugas pindah ke Perlu Anda. Hanya pengguna yang bisa mengizinkannya lanjut.
+- Saat batas harian proyek tercapai, tidak ada pekerjaan baru di sana sampai hari berikutnya atau sampai pengguna menaikkannya.
+- Dalang memulai todo, menyetujui isu, dan mengulang pekerjaan yang gagal sendiri hanya kalau Aturan mengizinkan.
 
 ## 3. Aksi yang butuh izin
 
@@ -66,10 +70,11 @@ sequenceDiagram
 
 ## 4. Ganti model atau akun
 
-1. Wayang menyelesaikan langkahnya, lalu berhenti.
-2. Dalang membuat ringkasan serah terima: tujuan, keputusan, file yang berubah, dan sisa tugas.
-3. Sesi baru dimulai dengan akun atau model baru dan ringkasan itu.
-4. Tugas dilanjutkan. Riwayat lama tetap bisa dibaca.
+1. Pengguna memilih modelnya. Untuk akun lain, ia masuk dulu lewat Claude Code resmi.
+2. Wayang berhenti, sama seperti dijeda. File-nya tetap ada.
+3. Aplikasi menulis ringkasan serah terima dari data yang tersimpan: tujuan, keputusan, file yang berubah, dan sisa tugas. Ini tidak butuh AI, jadi tetap bisa walau batas akun lama sudah habis.
+4. Sesi baru dimulai dengan akun atau model baru dan ringkasan itu.
+5. Tugas dilanjutkan. Riwayat lama tetap bisa dibaca.
 
 Akun tidak pernah berganti sendiri saat batas pemakaian habis.
 

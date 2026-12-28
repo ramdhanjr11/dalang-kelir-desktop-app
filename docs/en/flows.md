@@ -70,10 +70,11 @@ sequenceDiagram
 
 ## 4. Changing the model or account
 
-1. The agent finishes its current step, then stops.
-2. Dalang writes a handover summary: goal, decisions, changed files and remaining work.
-3. A new session starts with the new account or model and that summary.
-4. The task continues. The old history stays readable.
+1. The user chooses the model. For another account, they sign in with the official Claude Code first.
+2. The agent stops, as with a pause. Its files stay.
+3. The app writes a handover summary from what it has saved: goal, decisions, changed files and remaining work. This needs no AI, so it works even when the old account has reached its limit.
+4. A new session starts with the new account or model and that summary.
+5. The task continues. The old history stays readable.
 
 The account never changes by itself when a usage limit is reached.
 

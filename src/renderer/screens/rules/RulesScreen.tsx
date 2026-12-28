@@ -40,7 +40,7 @@ export function RulesScreen({ project, onLeave }: RulesScreenProps) {
         <p className={styles['help']}>{texts.rules.help}</p>
       </div>
       <div className={styles['columns']}>
-        <AgentsPanel rules={rules} onChange={change} />
+        <AgentsPanel projectId={projectId} rules={rules} onChange={change} />
         <div className={styles['side']}>
           <LimitsPanel rules={rules} spentTodayUsd={spentTodayUsd} onChange={change} />
           <AlonePanel alone={rules.alone} onChange={change} />

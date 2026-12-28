@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
+import { vi } from 'vitest';
 import { createServices } from '../create-services';
 import type { Changes, Workspaces } from '../modules/agents';
 import type { NewTask } from '../modules/board';
@@ -20,21 +21,22 @@ function createPretendWorkspaces() {
   return { workspaces, saved };
 }
 
-const noChanges: Changes = {
-  list: () => Promise.resolve([]),
-  read: () => Promise.resolve({ lines: [], isCut: false }),
-};
+const createPretendChanges = () => ({
+  list: vi.fn<Changes['list']>(() => Promise.resolve([])),
+  read: vi.fn<Changes['read']>(() => Promise.resolve({ lines: [], isCut: false })),
+});
 
 /** The app without a window, with pretend agents and pretend folders. */
 export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:', migrations)) {
   const bus = createMemoryBus(database);
   const provider = new FakeAgentProvider();
   const { workspaces, saved } = createPretendWorkspaces();
+  const changes = createPretendChanges();
   const services = createServices({
     bus,
     provider,
     workspaces,
-    changes: noChanges,
+    changes,
     isFolder: () => true,
   });
   const { board, projects } = services;
@@ -51,5 +53,5 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
       ...change,
     }),
   });
-  return { ...services, database, bus, provider, saved, projectId, addTask };
+  return { ...services, database, bus, provider, changes, saved, projectId, addTask };
 }

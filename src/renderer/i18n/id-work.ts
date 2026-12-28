@@ -27,6 +27,16 @@ export const work: Texts['work'] = {
   cutLog: 'Hanya bagian terbaru dari log yang ditampilkan.',
   noLog: 'Belum ada yang terjadi.',
   startedWork: (agent) => `${agent} mulai bekerja`,
+  told: 'Pesan untuk wayang',
+  handedOver: (model) => `Diserahkan ke sesi baru dengan ${model}`,
+  handOver: {
+    open: 'Ganti model atau akun',
+    help: 'Wayang berhenti, lalu sesi baru melanjutkan dengan ringkasan tujuan, keputusan Anda, file yang berubah, dan sisa pekerjaan. File dan log tetap ada.',
+    account:
+      'Untuk memakai akun Claude lain, masuk dulu ke akun itu lewat Claude Code resmi. Dalang Kelir tidak pernah mengganti akun sendiri.',
+    model: 'Lanjutkan dengan',
+    start: 'Serahkan',
+  },
   asked: 'Minta izin',
   decisions: {
     approved: 'Anda setujui',

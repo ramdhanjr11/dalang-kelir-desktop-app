@@ -40,7 +40,8 @@ export class DalangSession {
 
   /** Only for tasks that Dalang started itself. */
   reportStop(taskId: string, { reason, failure, detail }: AgentStop): void {
-    if (!this.#started.delete(taskId) || reason === 'paused') return;
+    // It may go on later, also with another model.
+    if (reason === 'paused' || !this.#started.delete(taskId)) return;
     const { title } = this.#dependencies.board.get({ projectId: this.#project.id, taskId });
     this.#waiting.push(
       `[App] The agent of "${title}" (${taskId}) stopped: ${failure ?? reason}. It said:\n${detail}\n\nStart what can go on now, if the user asked for it. Then tell the user in one or two sentences.`,

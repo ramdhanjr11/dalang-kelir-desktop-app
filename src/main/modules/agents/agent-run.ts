@@ -8,7 +8,8 @@ import type { Broker } from '../vault';
 import { createActionTools } from './action-tools';
 import type { AgentEvent, AgentProvider, AgentSession } from './agent-provider';
 import { checkFileTool, fileTools } from './file-policy';
-import { continueMessage, writeFirstMessage, writeInstructions } from './instructions';
+import type { Handover } from './handover';
+import { continueMessage, writeInstructions } from './instructions';
 import { recordStop } from './record-stop';
 import { createTaskTools } from './task-tools';
 import { branchOf, type Workspaces } from './workspaces.adapter';
@@ -19,6 +20,7 @@ export interface RunDependencies {
   broker: Broker;
   provider: AgentProvider;
   workspaces: Workspaces;
+  handover: Handover;
 }
 
 interface Assignment {
@@ -61,11 +63,12 @@ export class AgentRun {
   }
 
   async start(message: string | undefined): Promise<void> {
-    const { board, provider, workspaces } = this.#dependencies;
+    const { board, provider, workspaces, handover } = this.#dependencies;
     const { ref, agent, budgetUsd, project, resume, onOver } = this.#assignment;
     const { name, model } = agent;
     try {
       this.#folder = await workspaces.prepare(project.folder, ref.taskId);
+      const known = resume ? '' : await handover.write(ref);
       // Someone may have pressed Stop all in the meantime.
       if (this.#isOver) return;
       board.move(ref, 'running');
@@ -85,8 +88,9 @@ export class AgentRun {
         checkTool: (request) => Promise.resolve(checkFileTool(this.#folder, request)),
         onEvent: this.#handle,
       });
-      const first = resume ? continueMessage : writeFirstMessage(board.get(ref));
-      this.#session.send(message ?? first);
+      if (message)
+        this.#record({ type: 'agent.told', payload: { taskId: ref.taskId, text: message } });
+      this.#session.send([known, message].filter(Boolean).join('\n\n') || continueMessage);
     } finally {
       if (!this.#session) onOver();
     }

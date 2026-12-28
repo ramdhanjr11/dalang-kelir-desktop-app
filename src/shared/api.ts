@@ -28,6 +28,8 @@ export const requestSchemas = {
   /** The message is what the user answers to an agent that asked something. */
   startTask: taskRef.extend({ message: z.string().trim().max(5_000).optional() }),
   pauseTask: taskRef,
+  handOverTask: taskRef.extend({ model: z.string().min(1).max(100) }),
+  handOverChat: projectRef,
   stopAll: z.undefined(),
   /** The id makes sure that the answer belongs to the action that was shown. */
   decideAction: taskRef.extend({
@@ -66,6 +68,8 @@ interface Responses {
   reorderTask: null;
   startTask: null;
   pauseTask: null;
+  handOverTask: null;
+  handOverChat: null;
   stopAll: null;
   decideAction: null;
   setPermission: null;
