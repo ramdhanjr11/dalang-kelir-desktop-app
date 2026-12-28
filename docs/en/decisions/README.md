@@ -21,6 +21,7 @@ Nothing right now.
 | [0001](0001-stack.md): Electron, TypeScript, React, SQLite and Claude Agent SDK | 2026-12-28 |
 | [0002](0002-event-log.md): an event log in SQLite from the first version | 2026-12-28 |
 | [0003](0003-sync-storage.md): sync through the user's own Google Drive, encrypted | 2026-12-28 |
+| Work goes to `development` first, and `main` holds only tagged releases | 2026-12-28 |
 
 ## How decisions are made
 
