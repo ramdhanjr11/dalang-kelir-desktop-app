@@ -22,6 +22,7 @@ Tidak ada saat ini.
 | [0002](0002-event-log.md): catatan peristiwa di SQLite sejak versi pertama | 2026-12-28 |
 | [0003](0003-sync-storage.md): sync lewat Google Drive milik pengguna, terenkripsi | 2026-12-28 |
 | Pekerjaan masuk ke `development` dulu, dan `main` hanya berisi rilis bertag | 2026-12-28 |
+| Tanpa CI. Pemeriksaan dijalankan di komputer sebelum PR | 2026-12-28 |
 
 ## Cara mengambil keputusan
 

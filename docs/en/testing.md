@@ -9,7 +9,7 @@
 | `npm run test:e2e` | Main flows in the running app |
 | `npm run format` | Nothing. It fixes the format |
 
-`npm run check` must pass before a pull request is opened, and GitHub runs it again on every pull request. `test:e2e` opens real windows and runs only on your computer for now. Run it when you change the window, its protections or a main flow.
+`npm run check` must pass before a pull request is opened. This repository has no CI, so run it on your computer and write the result in the pull request. `test:e2e` opens real windows. Run it when you change the window, its protections or a main flow.
 
 ## Kinds of tests
 

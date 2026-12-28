@@ -9,7 +9,7 @@
 | `npm run test:e2e` | Alur utama di aplikasi yang berjalan |
 | `npm run format` | Tidak memeriksa, tetapi merapikan format |
 
-`npm run check` wajib lolos sebelum PR dibuka, dan GitHub menjalankannya lagi di setiap PR. `test:e2e` membuka jendela sungguhan dan untuk sementara hanya berjalan di komputer Anda. Jalankan saat mengubah jendela, pelindungnya, atau alur utama.
+`npm run check` wajib lolos sebelum PR dibuka. Repo ini tidak memakai CI, jadi jalankan di komputer Anda dan tulis hasilnya di PR. `test:e2e` membuka jendela sungguhan. Jalankan saat mengubah jendela, pelindungnya, atau alur utama.
 
 ## Jenis tes
 
