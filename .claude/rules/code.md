@@ -18,7 +18,7 @@ paths:
 
 Past a limit, split by responsibility. Never cut a file arbitrarily into something like `utils2.ts`. Generated files, migrations and the sample screens in `design/` do not count.
 
-These limits go into ESLint together with the first code: `max-lines`, `max-lines-per-function`, `max-params` and `max-depth`.
+`eslint.config.mjs` enforces these limits. Never raise one or switch it off to make a file pass.
 
 ## KISS
 

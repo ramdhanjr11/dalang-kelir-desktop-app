@@ -22,6 +22,7 @@ Nothing right now.
 | [0002](0002-event-log.md): an event log in SQLite from the first version | 2026-12-28 |
 | [0003](0003-sync-storage.md): sync through the user's own Google Drive, encrypted | 2026-12-28 |
 | Work goes to `development` first, and `main` holds only tagged releases | 2026-12-28 |
+| No CI. Checks run on the computer before a pull request | 2026-12-28 |
 
 ## How decisions are made
 

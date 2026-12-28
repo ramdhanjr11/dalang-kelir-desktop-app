@@ -1,7 +1,5 @@
 # Cara menguji
 
-> Perintah di bawah dibuat bersama kode pertama. Sampai saat itu, yang diperiksa hanya dokumen dan prototipe UI.
-
 ## Perintah
 
 | Perintah | Memeriksa |
@@ -9,8 +7,9 @@
 | `npm run check` | Format, lint, tipe, serta tes unit dan integrasi |
 | `npm run test` | Tes unit dan integrasi |
 | `npm run test:e2e` | Alur utama di aplikasi yang berjalan |
+| `npm run format` | Tidak memeriksa, tetapi merapikan format |
 
-`npm run check` wajib lolos sebelum PR dibuka.
+`npm run check` wajib lolos sebelum PR dibuka. Repo ini tidak memakai CI, jadi jalankan di komputer Anda dan tulis hasilnya di PR. `test:e2e` membuka jendela sungguhan. Jalankan saat mengubah jendela, pelindungnya, atau alur utama.
 
 ## Jenis tes
 

@@ -49,6 +49,7 @@ src/
 tests/
   integration/
   e2e/
+tools/                build tools, such as the Content Security Policy
 ```
 
 Create a folder when it is needed, not all of them up front.

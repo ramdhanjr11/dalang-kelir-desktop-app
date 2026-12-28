@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "lib": ["ES2024"],
+    "types": ["node"]
+  },
+  "include": [
+    "*.config.ts",
+    "*.config.mts",
+    "tools/**/*.ts",
+    "src/main/**/*.ts",
+    "tests/integration/**/*.ts"
+  ],
+  "references": []
+}

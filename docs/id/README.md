@@ -6,7 +6,7 @@ Aplikasi desktop pribadi untuk bekerja dengan banyak AI agent, cukup dengan bica
 
 Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adalah layar tempat semuanya terlihat.
 
-> **Status: tahap rancangan.** Repo ini berisi aturan, arsitektur, dan prototipe UI. Aplikasinya belum dibuat, jadi semua fitur di bawah masih rencana.
+> **Status: awal pengembangan.** Aplikasinya baru membuka jendela kosong yang sudah diamankan. Fitur di bawah masih rencana dan dibuat [tahap demi tahap](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones).
 
 ![Papan berisi isu, todo, dan pekerjaan berjalan](../../design/screens/board.png)
 
@@ -60,6 +60,17 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 ### Di semua layar
 - Bahasa Inggris sebagai bahasa utama, dan bahasa Indonesia satu klik jauhnya.
 - Satu sistem desain kaca buatan sendiri, dijelaskan di [design.md](design.md).
+
+## Menjalankan aplikasi
+
+Anda butuh [Node.js](https://nodejs.org) 24 atau lebih baru.
+
+```sh
+npm install
+npm run dev
+```
+
+Saat pertama dijalankan, Electron diunduh dulu, jadi butuh waktu lebih lama. Perintah lainnya ada di [Cara menguji](testing.md).
 
 ## Mencoba prototipe UI
 
