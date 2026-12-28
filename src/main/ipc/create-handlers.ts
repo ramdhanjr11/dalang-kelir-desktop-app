@@ -1,5 +1,6 @@
 import { AGENT_LIMIT, type Supervisor } from '../modules/agents';
 import type { BoardService } from '../modules/board';
+import type { Broker, PermissionService } from '../modules/vault';
 import type { ProjectService } from '../modules/projects';
 import type { Handlers } from './answer-request';
 
@@ -7,6 +8,8 @@ interface Dependencies {
   projects: ProjectService;
   board: BoardService;
   supervisor: Supervisor;
+  broker: Broker;
+  permissions: PermissionService;
   chooseFolder: () => Promise<string | null>;
 }
 
@@ -29,16 +32,35 @@ function createAgentHandlers(
   };
 }
 
+function createPermissionHandlers({
+  projects,
+  broker,
+  permissions,
+}: Dependencies): Pick<Handlers, 'decideAction' | 'setPermission'> {
+  return {
+    decideAction: ({ projectId, taskId, ...answer }) => {
+      broker.decide({ projectId, taskId }, answer);
+      return null;
+    },
+    setPermission: ({ projectId, action, level }) => {
+      permissions.set(projects.get(projectId).id, action, level);
+      return null;
+    },
+  };
+}
+
 export function createHandlers(dependencies: Dependencies): Handlers {
-  const { projects, board, supervisor, chooseFolder } = dependencies;
+  const { projects, board, supervisor, permissions, chooseFolder } = dependencies;
   return {
     ...createAgentHandlers(supervisor),
+    ...createPermissionHandlers(dependencies),
     listProjects: () => projects.list(),
     chooseFolder,
     addProject: (input) => projects.add(input),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
       agentLimit: AGENT_LIMIT,
+      permissions: permissions.read(projectId),
       ...board.read(projectId),
     }),
     addTask: ({ projectId, ...task }) => {

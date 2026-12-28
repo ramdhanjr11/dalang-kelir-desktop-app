@@ -1,11 +1,24 @@
 import type { DatabaseSync } from 'node:sqlite';
-import { Supervisor } from '../modules/agents';
+import { Supervisor, type Workspaces } from '../modules/agents';
 import { createBoardService, type NewTask } from '../modules/board';
 import { createProjectService } from '../modules/projects';
+import { Broker, createPermissionService } from '../modules/vault';
 import { openDatabase } from '../platform/database';
 import { migrations } from '../platform/migrations';
 import { createMemoryBus } from './create-memory-bus';
 import { FakeAgentProvider } from './fake-agent-provider';
+
+function createPretendWorkspaces() {
+  const saved: string[] = [];
+  const workspaces: Workspaces = {
+    prepare: (_folder, taskId) => Promise.resolve(`C:/work/${taskId}`),
+    save: (folder) => {
+      saved.push(folder);
+      return Promise.resolve();
+    },
+  };
+  return { workspaces, saved };
+}
 
 /** The app without a window, with pretend agents and pretend folders. */
 export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:', migrations)) {
@@ -13,15 +26,10 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
   const board = createBoardService(bus);
   const projects = createProjectService({ bus, isFolder: () => true });
   const provider = new FakeAgentProvider();
-  const saved: string[] = [];
-  const workspaces = {
-    prepare: (_folder: string, taskId: string) => Promise.resolve(`C:/work/${taskId}`),
-    save: (folder: string) => {
-      saved.push(folder);
-      return Promise.resolve();
-    },
-  };
-  const supervisor = new Supervisor({ bus, board, projects, provider, workspaces });
+  const { workspaces, saved } = createPretendWorkspaces();
+  const permissions = createPermissionService(bus);
+  const broker = new Broker({ bus, board, permissions });
+  const supervisor = new Supervisor({ bus, board, broker, projects, provider, workspaces });
   const [first] = projects.list();
   const { id: projectId } = first ?? projects.add({ name: 'Store', folder: 'C:/store' });
   const addTask = (title: string, change: Partial<NewTask> = {}) => ({
@@ -35,5 +43,16 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
       ...change,
     }),
   });
-  return { database, bus, board, projects, provider, workspaces, saved, supervisor, addTask };
+  return {
+    database,
+    bus,
+    board,
+    permissions,
+    broker,
+    provider,
+    saved,
+    supervisor,
+    projectId,
+    addTask,
+  };
 }

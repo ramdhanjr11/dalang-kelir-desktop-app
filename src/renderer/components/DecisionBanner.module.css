@@ -25,7 +25,8 @@
 }
 
 .content p {
-  margin: 4px 0 8px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
 }
 
 .question {

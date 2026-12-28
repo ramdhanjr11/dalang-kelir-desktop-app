@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
+import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { RequestName } from './request-names';
 
 const projectRef = z.object({ projectId: z.string().min(1) });
@@ -23,6 +24,13 @@ export const requestSchemas = {
   startTask: taskRef.extend({ message: z.string().trim().max(5_000).optional() }),
   pauseTask: taskRef,
   stopAll: z.undefined(),
+  /** The id makes sure that the answer belongs to the action that was shown. */
+  decideAction: taskRef.extend({
+    actionId: z.string().min(1),
+    isApproved: z.boolean(),
+    message: z.string().trim().max(5_000).optional(),
+  }),
+  setPermission: projectRef.extend({ action: actionKindSchema, level: permissionLevelSchema }),
 } satisfies Record<RequestName, z.ZodType>;
 
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
@@ -40,6 +48,8 @@ interface Responses {
   startTask: null;
   pauseTask: null;
   stopAll: null;
+  decideAction: null;
+  setPermission: null;
 }
 export type Response<Name extends RequestName> = Responses[Name];
 

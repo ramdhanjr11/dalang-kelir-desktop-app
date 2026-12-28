@@ -60,6 +60,10 @@ sequenceDiagram
   B->>B: Catat aksi dan hasilnya
 ```
 
+- Persetujuan terikat pada satu permintaan. Push terkunci ke satu commit dan satu alamat.
+- Perintah dan penghapusan file tidak pernah otomatis. Perintah berjalan dengan hak Anda, jadi baca dulu sebelum menyetujui.
+- Satu pertanyaan per tugas pada satu waktu. Kalau wayangnya berhenti, pertanyaannya ditarik.
+
 ## 4. Ganti model atau akun
 
 1. Wayang menyelesaikan langkahnya, lalu berhenti.

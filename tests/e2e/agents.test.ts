@@ -65,6 +65,19 @@ test('asks, waits for the answer and goes on', async () => {
   await expect(page.getByText('1 done, 0 to go, nothing waiting for you')).toBeVisible();
 });
 
+test('runs a command only after a yes', async () => {
+  await page.getByRole('button', { name: 'Permissions' }).click();
+  await page.getByLabel('Run commands').selectOption('Ask me every time');
+  await page.getByRole('button', { name: 'Close' }).click();
+  await startTask('Command please');
+  const banner = page.getByRole('region', { name: 'Needs your decision' });
+  await expect(banner.getByText('git rev-parse --is-inside-work-tree')).toBeVisible();
+  await expect(page.getByText('0 done, 1 to go, 1 waiting for you')).toBeVisible();
+  await banner.getByRole('button', { name: 'Approve command' }).click();
+  await expect(banner).toHaveCount(0);
+  await expect(page.getByText('1 done, 0 to go, nothing waiting for you')).toBeVisible();
+});
+
 test('stops every agent and keeps the progress', async () => {
   await startTask('Slow one');
   await startTask('Slow two');

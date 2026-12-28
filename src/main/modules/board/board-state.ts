@@ -79,6 +79,12 @@ export class BoardState {
       case 'agent.stopped':
         this.#change(projectId, payload.taskId, { stop: payload.stop });
         break;
+      case 'action.requested':
+        this.#change(projectId, payload.taskId, { pendingAction: payload.action });
+        break;
+      case 'action.decided':
+        this.#change(projectId, payload.taskId, { pendingAction: undefined });
+        break;
       default:
         break;
     }

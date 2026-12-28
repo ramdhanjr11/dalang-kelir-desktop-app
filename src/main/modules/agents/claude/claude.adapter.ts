@@ -7,8 +7,8 @@ import {
   type Query,
   type SDKUserMessage,
 } from '@anthropic-ai/claude-agent-sdk';
+import { createAgentEnvironment } from '../../../platform/agent-environment';
 import type { AgentProvider, AgentSession, AppTool, SessionOptions } from '../agent-provider';
-import { createAgentEnvironment } from './agent-environment';
 import { MessageQueue } from './message-queue';
 import { translateMessage } from './translate-message';
 
@@ -16,6 +16,9 @@ const APP_SERVER = 'dalang';
 const APP_TOOL_PREFIX = `mcp__${APP_SERVER}__`;
 
 type Environment = Record<string, string>;
+
+/** A tool may wait for the user, so Claude Code must not give up on it. One week. */
+const patience = { MCP_TOOL_TIMEOUT: String(7 * 24 * 60 * 60_000) };
 
 function toSdkTool({ name, description, input, run }: AppTool) {
   return tool(name, description, input, async (content: Record<string, unknown>) => {
@@ -60,7 +63,7 @@ function createSdkOptions(options: SessionOptions, environment: Environment): Op
     cwd: folder,
     model,
     ...(resume && { resume }),
-    env: { ...createAgentEnvironment(process.env), ...environment },
+    env: { ...createAgentEnvironment(process.env), ...patience, ...environment },
     systemPrompt: { type: 'preset', preset: 'claude_code', append: instructions },
     tools: [...builtInTools],
     allowedTools: appTools.map(({ name }) => `${APP_TOOL_PREFIX}${name}`),

@@ -11,6 +11,8 @@ export const requestNames = [
   'startTask',
   'pauseTask',
   'stopAll',
+  'decideAction',
+  'setPermission',
 ] as const;
 export type RequestName = (typeof requestNames)[number];
 

@@ -28,10 +28,13 @@ export class Supervisor {
 
   /** Puts tasks back in Todo whose agent was gone when the app closed or crashed. */
   recover(): void {
-    const { board, projects } = this.#dependencies;
+    const { board, broker, projects } = this.#dependencies;
     for (const { id: projectId } of projects.list()) {
-      const left = board.read(projectId).tasks.filter(({ status }) => status === 'running');
+      const left = board
+        .read(projectId)
+        .tasks.filter(({ status, pendingAction }) => status === 'running' || pendingAction);
       for (const { id: taskId } of left) {
+        broker.cancel({ projectId, taskId });
         const stop: AgentStop = { reason: 'interrupted', detail: '' };
         recordStop(this.#dependencies, { projectId, taskId }, stop);
       }

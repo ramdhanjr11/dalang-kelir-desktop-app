@@ -1,5 +1,11 @@
 import { z } from 'zod';
 import { agentStopSchema } from './agent';
+import {
+  actionKindSchema,
+  actionSchema,
+  decisionSchema,
+  permissionLevelSchema,
+} from './permission';
 import { prioritySchema, taskSourceSchema, taskStatusSchema } from './board';
 
 const taskId = z.string().min(1);
@@ -77,6 +83,38 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     type: z.literal('agent.stopped'),
     version: z.literal(1),
     payload: z.object({ taskId, stop: agentStopSchema }),
+  }),
+  z.object({
+    type: z.literal('permission.set'),
+    version: z.literal(1),
+    payload: z.object({ action: actionKindSchema, level: permissionLevelSchema }),
+  }),
+  z.object({
+    type: z.literal('action.requested'),
+    version: z.literal(1),
+    payload: z.object({ taskId, agent: z.string(), action: actionSchema }),
+  }),
+  z.object({
+    type: z.literal('action.decided'),
+    version: z.literal(1),
+    payload: z.object({
+      taskId,
+      actionId: z.string().min(1),
+      decision: decisionSchema,
+      by: z.enum(['you', 'rule', 'app']),
+      /** What the user wants instead. */
+      message: z.string().optional(),
+    }),
+  }),
+  z.object({
+    type: z.literal('action.finished'),
+    version: z.literal(1),
+    payload: z.object({
+      taskId,
+      actionId: z.string().min(1),
+      isOk: z.boolean(),
+      result: z.string(),
+    }),
   }),
 ]);
 export type EventContent = z.infer<typeof eventContentSchema>;

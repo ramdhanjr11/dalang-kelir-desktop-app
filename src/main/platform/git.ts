@@ -11,6 +11,8 @@ export async function runGit(folder: string, ...command: string[]): Promise<stri
   const settings = ['-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false'];
   const { stdout } = await execute('git', [...settings, '-c', 'core.longpaths=true', ...command], {
     cwd: folder,
+    // Nobody could answer a question in a hidden terminal.
+    env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
     windowsHide: true,
     timeout: 60_000,
     maxBuffer: 20_000_000,
