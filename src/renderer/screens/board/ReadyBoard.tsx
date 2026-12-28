@@ -6,14 +6,21 @@ import { useTexts } from '../../i18n/language';
 import { AddTaskDialog } from './AddTaskDialog';
 import { BoardColumns } from './BoardColumns';
 import styles from './ReadyBoard.module.css';
+import { PendingDecision } from './PendingDecision';
+import { PermissionsDialog } from './PermissionsDialog';
 import { TaskDetails } from './TaskDetails';
 
 export function ReadyBoard({ board }: { board: Board }) {
-  const texts = useTexts().board;
+  const allTexts = useTexts();
+  const texts = allTexts.board;
   const showNote = useNote();
   const [openId, setOpenId] = useState<string>();
-  const [isAdding, setIsAdding] = useState(false);
+  const [open, setOpen] = useState<'add' | 'permissions'>();
+  const close = () => {
+    setOpen(undefined);
+  };
   const openTask = board.tasks.find((task) => task.id === openId);
+  const asking = board.tasks.find((task) => task.pendingAction);
   const count = (status: TaskStatus) => board.tasks.filter((task) => task.status === status).length;
 
   const stopAll = async () => {
@@ -35,35 +42,44 @@ export function ReadyBoard({ board }: { board: Board }) {
           </p>
         </div>
         <div className={styles['actions']}>
-          {count('running') > 0 && (
+          {(count('running') > 0 || asking) && (
             <Button variant="danger" onClick={() => void stopAll()}>
               {texts.stopAll}
             </Button>
           )}
           <Button
+            onClick={() => {
+              setOpen('permissions');
+            }}
+          >
+            {allTexts.permissions.title}
+          </Button>
+          <Button
             variant="primary"
             onClick={() => {
-              setIsAdding(true);
+              setOpen('add');
             }}
           >
             {texts.addTask}
           </Button>
         </div>
       </div>
+      {asking?.pendingAction && (
+        <PendingDecision
+          key={asking.pendingAction.id}
+          projectId={board.project.id}
+          task={asking}
+          action={asking.pendingAction}
+        />
+      )}
       <BoardColumns
         board={board}
         onOpen={(task) => {
           setOpenId(task.id);
         }}
       />
-      {isAdding && (
-        <AddTaskDialog
-          projectId={board.project.id}
-          onClose={() => {
-            setIsAdding(false);
-          }}
-        />
-      )}
+      {open === 'add' && <AddTaskDialog projectId={board.project.id} onClose={close} />}
+      {open === 'permissions' && <PermissionsDialog board={board} onClose={close} />}
       {openTask && (
         <TaskDetails
           board={board}

@@ -31,6 +31,17 @@ export const id: Texts = {
     folderMissing: 'Pilih folder tempat Dalang bekerja.',
     create: 'Buat Dalang',
   },
+  permissions: {
+    title: 'Izin',
+    help: 'Apa yang boleh dilakukan wayang di proyek ini. Setiap permintaan dicatat.',
+    kinds: { push: 'Push hasil kerja', command: 'Jalankan perintah', delete: 'Hapus file' },
+    levels: {
+      deny: 'Jangan pernah',
+      ask: 'Tanya saya setiap kali',
+      auto: 'Selalu, tanpa bertanya',
+    },
+    neverAutomatic: 'Perintah dan penghapusan selalu butuh jawaban Anda.',
+  },
   board: {
     statuses: {
       issue: 'Isu',
@@ -49,10 +60,26 @@ export const id: Texts = {
         count.waiting ? String(count.waiting) : 'tidak ada yang'
       } menunggu Anda`,
     needsDecision: 'Perlu keputusan Anda',
-    askForChanges: 'Minta perbaikan',
-    approved: (title) => `${title} disetujui dan selesai.`,
-    reworking: (agent, title) => `${agent} memperbaiki ${title}.`,
-    doneBy: (title, agent) => `${title}, dikerjakan ${agent}.`,
+    waitingForDecision: 'Menunggu keputusan Anda',
+    questions: {
+      push: (agent) => `Izinkan ${agent} push hasil kerjanya?`,
+      command: (agent) => `Izinkan ${agent} menjalankan perintah ini?`,
+      delete: (agent) => `Izinkan ${agent} menghapus file ini?`,
+    },
+    approvals: { push: 'Setujui push', command: 'Setujui perintah', delete: 'Setujui hapus' },
+    effects: {
+      push: (target) => `Mengirim hasil kerja keluar dari komputer ini, ke ${target}.`,
+      command: (target) =>
+        `Berjalan sekali di ${target}. Perintah bisa menjangkau semua yang bisa Anda akses, juga di luar folder ini.`,
+      delete: () => 'Menghapus file dari salinan tugas ini. Folder Anda sendiri tidak berubah.',
+    },
+    requestOf: (title, reason) => `Untuk ${title}: ${reason}`,
+    deny: 'Tolak',
+    denyTitle: 'Tolak permintaan ini?',
+    denyHelp: 'Wayang melanjutkan tanpa itu. Anda bisa memberi tahu apa yang harus dilakukan.',
+    denyMessage: 'Sebaiknya bagaimana? (opsional)',
+    allowed: (agent) => `Disetujui. ${agent} melanjutkan.`,
+    denied: (agent) => `Ditolak. ${agent} melanjutkan tanpa itu.`,
     runningCount: (count, limit) => `${String(count)} dari ${String(limit)}`,
     steps: (done, total) => `${String(done)} dari ${String(total)} langkah`,
     waitingFor: (title) => `Menunggu ${title}`,

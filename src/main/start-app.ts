@@ -5,6 +5,7 @@ import { announceChanges, handleRequests } from './ipc/handle-requests';
 import { createWorkspaces, Supervisor, type AgentProvider } from './modules/agents';
 import { createBoardService } from './modules/board';
 import { createProjectService } from './modules/projects';
+import { Broker, createPermissionService } from './modules/vault';
 import { openDatabase } from './platform/database';
 import { createEventBus } from './platform/event-bus';
 import { createEventLog } from './platform/event-log';
@@ -21,7 +22,9 @@ async function start(provider: AgentProvider): Promise<void> {
   const board = createBoardService(bus);
   // Next to the data folder and not inside it, because agents may never read that one.
   const workspaces = createWorkspaces(`${app.getPath('userData')}-worktrees`);
-  const supervisor = new Supervisor({ bus, board, projects, provider, workspaces });
+  const permissions = createPermissionService(bus);
+  const broker = new Broker({ bus, board, permissions });
+  const supervisor = new Supervisor({ bus, board, broker, projects, provider, workspaces });
   supervisor.recover();
   app.on('will-quit', () => {
     supervisor.close();
@@ -32,7 +35,14 @@ async function start(provider: AgentProvider): Promise<void> {
   const window = createMainWindow();
   handleRequests(
     window,
-    createHandlers({ projects, board, supervisor, chooseFolder: () => chooseFolder(window) }),
+    createHandlers({
+      projects,
+      board,
+      supervisor,
+      broker,
+      permissions,
+      chooseFolder: () => chooseFolder(window),
+    }),
   );
   announceChanges(window, bus);
   await loadPage(window);

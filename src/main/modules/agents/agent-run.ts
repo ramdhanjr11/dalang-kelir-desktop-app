@@ -2,12 +2,14 @@ import type { AgentFailure, AgentStop } from '../../../shared/agent';
 import type { Project } from '../../../shared/board';
 import type { NewEvent } from '../../../shared/events';
 import type { EventBus } from '../../platform/event-bus';
-import { branchOf, type Workspaces } from './workspaces.adapter';
 import type { BoardService, TaskRef } from '../board';
+import type { Broker } from '../vault';
+import { createActionTools } from './action-tools';
 import type { AgentEvent, AgentProvider, AgentSession } from './agent-provider';
 import { checkFileTool, fileTools } from './file-policy';
 import { continueMessage, writeFirstMessage, writeInstructions } from './instructions';
 import { createTaskTools } from './task-tools';
+import { branchOf, type Workspaces } from './workspaces.adapter';
 
 // Becomes a rule per agent in issue #16.
 const MODEL = 'claude-opus-5-6';
@@ -15,6 +17,7 @@ const MODEL = 'claude-opus-5-6';
 export interface RunDependencies {
   bus: EventBus;
   board: BoardService;
+  broker: Broker;
   provider: AgentProvider;
   workspaces: Workspaces;
 }
@@ -56,7 +59,7 @@ export class AgentRun {
   #hasStarted = false;
   #lastText = '';
   #summary = '';
-  #isOver = false;
+  readonly #abort = new AbortController();
 
   constructor(dependencies: RunDependencies, assignment: Assignment) {
     this.#dependencies = dependencies;
@@ -69,6 +72,10 @@ export class AgentRun {
 
   get agent(): string {
     return this.#assignment.agent;
+  }
+
+  get #isOver(): boolean {
+    return this.#abort.signal.aborted;
   }
 
   async start(message: string | undefined): Promise<void> {
@@ -86,7 +93,7 @@ export class AgentRun {
         model: MODEL,
         ...(resume && { resume }),
         builtInTools: fileTools,
-        appTools: this.#createTools(),
+        appTools: [...this.#createTools(), ...this.#createActionTools()],
         checkTool: (request) => Promise.resolve(checkFileTool(this.#folder, request)),
         onEvent: this.#handle,
       });
@@ -100,9 +107,10 @@ export class AgentRun {
   /** Ends the process first, so the same task can never run twice. */
   async stop(stop: AgentStop): Promise<void> {
     if (this.#isOver) return;
-    this.#isOver = true;
+    this.#abort.abort();
     // Still preparing: `start` sees it and gives up before anything runs.
     if (!this.#session) return;
+    this.#dependencies.broker.cancel(this.#assignment.ref);
     await this.#session.stop();
     const saved = stop.reason === 'finished' ? await this.#saveWork(stop) : stop;
     this.#assignment.onOver();
@@ -111,7 +119,7 @@ export class AgentRun {
 
   /** Ends the process without saving anything. The next start of the app recovers the task. */
   abandon(): void {
-    this.#isOver = true;
+    this.#abort.abort();
     void this.#session?.stop();
   }
 
@@ -199,6 +207,18 @@ export class AgentRun {
       finish: (summary) => {
         this.#summary = summary;
       },
+    });
+  }
+
+  #createActionTools() {
+    const { broker, board, workspaces } = this.#dependencies;
+    const { ref } = this.#assignment;
+    return createActionTools({
+      folder: this.#folder,
+      branch: branchOf(ref.taskId),
+      save: () => workspaces.save(this.#folder, board.get(ref).title),
+      request: (action) =>
+        broker.request({ ref, agent: this.agent, signal: this.#abort.signal }, action),
     });
   }
 

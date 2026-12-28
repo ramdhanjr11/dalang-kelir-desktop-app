@@ -8,12 +8,14 @@ import { createHandlers } from './create-handlers';
 let handlers: Handlers;
 
 beforeEach(() => {
-  const { board, supervisor } = createAgentSetup();
+  const { board, supervisor, broker, permissions } = createAgentSetup();
   const projects = createProjectService({ bus: createMemoryBus(), isFolder: () => true });
   handlers = createHandlers({
     projects,
     board,
     supervisor,
+    broker,
+    permissions,
     chooseFolder: () => Promise.resolve(null),
   });
 });
@@ -49,4 +51,14 @@ it('refuses content that does not fit the request, without details', async () =>
     reason: 'failed',
   });
   expect(log).toHaveBeenCalledOnce();
+});
+
+it('never makes commands automatic, whatever the UI asks', async () => {
+  const added = await answerRequest(handlers, 'addProject', { name: 'Store', folder: 'C:/a' });
+  if (!added.ok) throw new Error(added.reason);
+  const input = { projectId: added.value.id, action: 'command', level: 'auto' };
+  expect(await answerRequest(handlers, 'setPermission', input)).toEqual({
+    ok: false,
+    reason: 'not_allowed',
+  });
 });

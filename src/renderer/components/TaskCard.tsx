@@ -47,7 +47,13 @@ export function TaskCard({ task, waitsForTitle, onOpen }: TaskCardProps) {
         </button>
       </h3>
       {isRunning && task.steps && <StepProgress {...task.steps} />}
-      {needsYou && task.stop && <p className={styles['stop']}>{texts.stops[task.stop.reason]}</p>}
+      {needsYou && (
+        <p className={styles['stop']}>
+          {task.stop && !task.pendingAction
+            ? texts.stops[task.stop.reason]
+            : texts.waitingForDecision}
+        </p>
+      )}
       <div className={styles['details']}>
         {isRunning && task.agent ? (
           <>

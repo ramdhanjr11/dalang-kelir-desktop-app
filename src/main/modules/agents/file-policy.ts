@@ -25,7 +25,7 @@ const normalizeName = (name: string) =>
     .replace(/:.*$/, '')
     .replace(/[. ]+$/, '');
 
-function isAllowedPath(folder: string, path: string): boolean {
+export function isAllowedPath(folder: string, path: string): boolean {
   const inside = relative(findRealPath(folder), findRealPath(resolve(folder, path)));
   const names = inside.split(sep);
   if (isAbsolute(inside) || names[0] === '..') return false;
@@ -35,7 +35,7 @@ function isAllowedPath(folder: string, path: string): boolean {
 /** Lets an agent read and change files of its own task only, and no secret files. */
 export function checkFileTool(folder: string, { tool, input }: ToolRequest): ToolAnswer {
   const field = fields[tool];
-  if (!field) return { allowed: false, message: `${tool} is not allowed. Work with the files.` };
+  if (!field) return { allowed: false, message: `${tool} is not allowed. Use the dalang tools.` };
   const path = input[field] ?? (tool in searchFields ? '.' : undefined);
   if (typeof path === 'string' && isAllowedPath(folder, path)) return { allowed: true };
   return {

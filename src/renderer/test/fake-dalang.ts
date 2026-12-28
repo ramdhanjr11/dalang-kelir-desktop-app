@@ -17,8 +17,10 @@ export function createTask(change: Partial<Task> & Pick<Task, 'id' | 'title'>): 
 
 export const project = { id: 'store', name: 'Online store', folder: 'C:/store' };
 
+const permissions = { push: 'ask', command: 'ask', delete: 'deny' } as const;
+
 export function createBoard(tasks: Task[] = []): Board {
-  return { project, doneCount: 7, agentLimit: 3, tasks };
+  return { project, doneCount: 7, agentLimit: 3, permissions, tasks };
 }
 
 /** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
@@ -36,6 +38,8 @@ export function installFakeDalang(board: Board = createBoard()) {
     startTask: vi.fn<DalangApi['startTask']>(() => succeed(null)),
     pauseTask: vi.fn<DalangApi['pauseTask']>(() => succeed(null)),
     stopAll: vi.fn<DalangApi['stopAll']>(() => succeed(null)),
+    decideAction: vi.fn<DalangApi['decideAction']>(() => succeed(null)),
+    setPermission: vi.fn<DalangApi['setPermission']>(() => succeed(null)),
     onChange: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

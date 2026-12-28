@@ -60,6 +60,10 @@ sequenceDiagram
   B->>B: Log the action and its result
 ```
 
+- An approval is bound to one request. A push is fixed to one commit and one address.
+- Commands and deleting files are never automatic. A command runs with your rights, so read it before you approve.
+- One question per task at a time. If its agent stops, the question is withdrawn.
+
 ## 4. Changing the model or account
 
 1. The agent finishes its current step, then stops.

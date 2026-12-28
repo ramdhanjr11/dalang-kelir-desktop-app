@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { AgentStop } from './agent';
+import type { Action, Permissions } from './permission';
 
 export const taskStatusSchema = z.enum(['issue', 'todo', 'running', 'needs_you', 'done']);
 export type TaskStatus = z.infer<typeof taskStatusSchema>;
@@ -14,14 +15,6 @@ export const taskSourceSchema = z.discriminatedUnion('kind', [
 ]);
 export type TaskSource = z.infer<typeof taskSourceSchema>;
 
-/** One exact action that waits for the user. */
-export interface PendingAction {
-  question: string;
-  approveText: string;
-  effect: string;
-  command: string;
-}
-
 export interface Task {
   id: string;
   title: string;
@@ -35,7 +28,8 @@ export interface Task {
   steps?: { done: number; total: number };
   /** How the agent stopped, until it is started again. */
   stop?: AgentStop;
-  pendingAction?: PendingAction;
+  /** The action that waits for the user. */
+  pendingAction?: Action;
 }
 
 export interface Project {
@@ -48,6 +42,7 @@ export interface Board {
   project: Project;
   doneCount: number;
   agentLimit: number;
+  permissions: Permissions;
   /** Unfinished tasks, in the order the user gave them. */
   tasks: Task[];
 }

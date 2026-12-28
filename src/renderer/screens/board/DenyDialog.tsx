@@ -1,0 +1,43 @@
+import { useState } from 'react';
+import { Button } from '../../components/Button';
+import { Dialog } from '../../components/Dialog';
+import { TextField } from '../../components/TextField';
+import { useTexts } from '../../i18n/language';
+import styles from './DialogForm.module.css';
+
+interface DenyDialogProps {
+  onDeny: (message: string) => void;
+  onClose: () => void;
+}
+
+export function DenyDialog({ onDeny, onClose }: DenyDialogProps) {
+  const texts = useTexts();
+  const [message, setMessage] = useState('');
+  return (
+    <Dialog title={texts.board.denyTitle} onClose={onClose}>
+      <form
+        className={styles['form']}
+        onSubmit={(event) => {
+          event.preventDefault();
+          onDeny(message.trim());
+        }}
+      >
+        <p>{texts.board.denyHelp}</p>
+        <TextField
+          label={texts.board.denyMessage}
+          value={message}
+          maxLength={5_000}
+          onChange={(event) => {
+            setMessage(event.target.value);
+          }}
+        />
+        <div className={styles['actions']}>
+          <Button onClick={onClose}>{texts.cancel}</Button>
+          <Button type="submit" variant="danger">
+            {texts.board.deny}
+          </Button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}
