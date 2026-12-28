@@ -1,0 +1,50 @@
+import type {
+  AgentEvent,
+  AgentProvider,
+  AgentSession,
+  SessionOptions,
+  ToolAnswer,
+} from '../modules/agents/agent-provider';
+
+/** One pretend agent. A test decides what it says and does. */
+export class FakeSession implements AgentSession {
+  readonly received: string[] = [];
+  isStopped = false;
+
+  constructor(readonly options: SessionOptions) {}
+
+  readonly send = (text: string): void => {
+    this.received.push(text);
+  };
+
+  readonly stop = (): Promise<void> => {
+    this.isStopped = true;
+    return Promise.resolve();
+  };
+
+  emit(event: AgentEvent): void {
+    if (!this.isStopped) this.options.onEvent(event);
+  }
+
+  useBuiltInTool(tool: string, input: Record<string, unknown>): Promise<ToolAnswer> {
+    return this.options.checkTool({ tool, input });
+  }
+
+  useAppTool(name: string, input: Record<string, unknown>): Promise<string> {
+    const found = this.options.appTools.find((tool) => tool.name === name);
+    if (!found) throw new Error(`The agent has no tool named ${name}.`);
+    return found.run(input);
+  }
+}
+
+/** Never calls a real AI, so tests need no sign-in and cost nothing. */
+export class FakeAgentProvider implements AgentProvider {
+  readonly sessions: FakeSession[] = [];
+
+  readonly open = (options: SessionOptions): FakeSession => {
+    const session = new FakeSession(options);
+    this.sessions.push(session);
+    session.emit({ type: 'started', sessionId: `session-${String(this.sessions.length)}` });
+    return session;
+  };
+}
