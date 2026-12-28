@@ -2,18 +2,20 @@ import { z } from 'zod';
 
 const id = z.string().min(1);
 
+/** Every time, a new task is made. */
+export const repeatPlanSchema = z.object({
+  kind: z.literal('repeat'),
+  title: z.string().trim().min(1).max(200),
+  description: z.string().max(20_000),
+  /** 0 is Sunday. */
+  days: z.array(z.int().min(0).max(6)).min(1).max(7),
+  /** On the clock of this computer, such as 08:30. */
+  time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+});
+
 export const planSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('once'), taskId: id, at: z.iso.datetime() }),
-  /** Every time, a new task is made. */
-  z.object({
-    kind: z.literal('repeat'),
-    title: z.string().trim().min(1).max(200),
-    description: z.string().max(20_000),
-    /** 0 is Sunday. */
-    days: z.array(z.int().min(0).max(6)).min(1).max(7),
-    /** On the clock of this computer, such as 08:30. */
-    time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
-  }),
+  repeatPlanSchema,
   z.object({ kind: z.literal('after'), taskId: id, afterTaskId: id }),
 ]);
 export type Plan = z.infer<typeof planSchema>;

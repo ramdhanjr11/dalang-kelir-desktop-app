@@ -35,10 +35,12 @@ src/
       board/          kartu, status, ketergantungan
       agents/         Dalang, wayang, supervisor
       vault/          akun, izin, kunci, broker
-      rules/          model, batas biaya, jadwal
+      rules/          model, batas biaya
+      schedules/      kapan tugas dimulai
       issues/         isu dari GitHub dan GitLab
       reports/        laporan harian
-      sync/           komputer, sync, ekspor
+      backups/        ekspor dan impor terenkripsi
+      sync/           komputer, sync
   preload/            jembatan IPC yang sempit
   renderer/
     app/              kerangka dan navigasi

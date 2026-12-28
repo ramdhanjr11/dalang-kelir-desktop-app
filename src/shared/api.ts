@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { importSchema, SHORTEST_PASSWORD, type BackupPreview } from './backup';
 import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat } from './chat';
@@ -52,6 +53,10 @@ export const requestSchemas = {
   leaveOutOfReport: projectRef.extend({ day: daySchema, lineId: z.string().min(1) }),
   restoreReport: reportRef,
   copyText: z.object({ text: z.string().min(1).max(200_000) }),
+  exportBackup: z.object({ password: z.string().min(SHORTEST_PASSWORD).max(200) }),
+  chooseBackup: z.undefined(),
+  openBackup: z.object({ password: z.string().min(1).max(200) }),
+  importBackup: importSchema,
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef,
@@ -97,6 +102,11 @@ interface Responses {
   leaveOutOfReport: null;
   restoreReport: null;
   copyText: null;
+  /** The name of the file, or null when the user changes their mind. */
+  exportBackup: string | null;
+  chooseBackup: string | null;
+  openBackup: BackupPreview;
+  importBackup: null;
   getRules: RulesReport;
   setRules: null;
   getChat: Chat;
@@ -117,6 +127,8 @@ export type RefusalReason =
   | 'limit_reached'
   | 'daily_limit'
   | 'no_repository'
+  | 'wrong_password'
+  | 'not_a_backup'
   | 'failed';
 
 export type Result<Value> = { ok: true; value: Value } | { ok: false; reason: RefusalReason };

@@ -1,0 +1,28 @@
+.project {
+  padding: 14px 16px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  overflow-wrap: anywhere;
+  animation: appear var(--motion) var(--ease);
+}
+
+.project h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.project ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.project .folder {
+  margin-top: 6px;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.project .warning {
+  margin: 6px 0 12px;
+  color: var(--attention);
+}

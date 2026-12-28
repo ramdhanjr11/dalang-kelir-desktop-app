@@ -4,6 +4,7 @@ import { createHandlers } from './ipc/create-handlers';
 import { announceChanges, handleRequests } from './ipc/handle-requests';
 import { createServices } from './create-services';
 import { createChanges, createWorkspaces, type AgentProvider } from './modules/agents';
+import { createBackupFiles } from './platform/backup-files';
 import { openDatabase } from './platform/database';
 import { createEventBus } from './platform/event-bus';
 import { createEventLog } from './platform/event-log';
@@ -44,6 +45,7 @@ async function start(provider: AgentProvider): Promise<void> {
     createHandlers({
       ...services,
       chooseFolder: () => chooseFolder(window),
+      backupFiles: createBackupFiles(window),
       copyText: (text) => clipboard.writeText(text),
     }),
   );

@@ -114,3 +114,13 @@ A project runs on one computer. A source computer that comes back online must re
 - Own work can be added and lines can be left out, for one day at a time. Both are saved.
 - A task that was worked on and then paused counts as in progress on that day.
 - Every task is explained in at most two lines. An agent writes them when it finishes: what it did and what the result is. Unfinished work shows its steps, and waiting work shows what it waits for.
+
+## 8. Encrypted backup
+
+1. The user chooses a password of at least 12 characters and where to save the file.
+2. The file holds the name, folder, rules, permissions and repeating schedules of every project. It never holds Boards, chats, keys or sign-ins.
+3. On import, the app shows what would change before anything does.
+4. An import adds new projects. If the user chooses so, it also replaces the settings of projects that are already here. It never removes a project.
+
+- The key comes from the password with scrypt. The content is encrypted with AES-256-GCM, so a changed file is refused.
+- A project whose folder is not on this computer is left out until the user chooses another folder.

@@ -1,5 +1,6 @@
 import type { TaskStatus } from '../../shared/board';
 import type { Handlers } from './answer-request';
+import { createBackupHandlers } from './create-backup-handlers';
 import { createPlanningHandlers } from './create-planning-handlers';
 import type { Dependencies } from './dependencies';
 
@@ -114,6 +115,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
     ...createWorkHandlers(dependencies),
     ...createProjectHandlers(dependencies),
     ...createPlanningHandlers(dependencies),
+    ...createBackupHandlers(dependencies),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
       agentLimit: rules.read(projectId).agentLimit,

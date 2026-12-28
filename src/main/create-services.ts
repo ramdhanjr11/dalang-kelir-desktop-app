@@ -1,3 +1,4 @@
+import { hostname } from 'node:os';
 import {
   createWorkService,
   Dalang,
@@ -7,6 +8,7 @@ import {
   type Changes,
   type Workspaces,
 } from './modules/agents';
+import { Backups } from './modules/backups';
 import { createBoardService } from './modules/board';
 import { createProjectService } from './modules/projects';
 import { createReportsService } from './modules/reports';
@@ -39,6 +41,8 @@ export function createServices({ bus, provider, workspaces, changes, isFolder }:
   const supervisor = new Supervisor({ ...shared, broker, workspaces, handover });
   const schedules = new Schedules({ bus, board, supervisor });
   const dalang = new Dalang({ ...shared, supervisor });
+  const computer = hostname();
+  const backups = new Backups({ projects, rules, permissions, schedules, isFolder, computer });
   return {
     board,
     projects,
@@ -51,5 +55,6 @@ export function createServices({ bus, provider, workspaces, changes, isFolder }:
     work,
     reports,
     schedules,
+    backups,
   };
 }

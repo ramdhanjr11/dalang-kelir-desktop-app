@@ -7,14 +7,21 @@ export type ActionKind = z.infer<typeof actionKindSchema>;
 export const permissionLevelSchema = z.enum(['deny', 'ask', 'auto']);
 export type PermissionLevel = z.infer<typeof permissionLevelSchema>;
 
-export type Permissions = Record<ActionKind, PermissionLevel>;
-
 /** What a user may choose. A command can do anything, so it is never automatic. */
 export const allowedLevels: Record<ActionKind, readonly PermissionLevel[]> = {
   push: ['deny', 'ask', 'auto'],
   command: ['deny', 'ask'],
   delete: ['deny', 'ask'],
 };
+
+const levelOf = (action: ActionKind) =>
+  permissionLevelSchema.refine((level) => allowedLevels[action].includes(level));
+export const permissionsSchema = z.object({
+  push: levelOf('push'),
+  command: levelOf('command'),
+  delete: levelOf('delete'),
+});
+export type Permissions = z.infer<typeof permissionsSchema>;
 
 /** One exact action, as the user sees it and as it is logged. */
 export const actionSchema = z.object({

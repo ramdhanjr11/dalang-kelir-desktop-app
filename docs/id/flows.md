@@ -114,3 +114,13 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 - Pekerjaan sendiri bisa ditambah dan baris bisa dikeluarkan, per hari. Keduanya tersimpan.
 - Tugas yang dikerjakan lalu dijeda dihitung berjalan pada hari itu.
 - Setiap tugas dijelaskan dalam maksimal dua baris. Wayang menulisnya saat selesai: apa yang dikerjakan dan apa hasilnya. Pekerjaan yang belum selesai menampilkan langkahnya, dan yang menunggu menampilkan apa yang ditunggu.
+
+## 8. Cadangan terenkripsi
+
+1. Pengguna memilih kata sandi minimal 12 karakter dan tempat menyimpan filenya.
+2. File berisi nama, folder, aturan, izin, dan jadwal berulang tiap proyek. Papan, obrolan, kunci, dan login tidak pernah ikut.
+3. Saat impor, aplikasi menampilkan yang akan berubah sebelum ada yang berubah.
+4. Impor menambah proyek baru. Jika dipilih, impor juga mengganti pengaturan proyek yang sudah ada. Proyek tidak pernah dihapus.
+
+- Kunci dibuat dari kata sandi dengan scrypt. Isinya dienkripsi dengan AES-256-GCM, sehingga file yang diubah akan ditolak.
+- Proyek yang foldernya tidak ada di komputer ini tidak ikut sampai pengguna memilih folder lain.

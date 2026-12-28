@@ -8,7 +8,8 @@ import { Refusal } from '../../refusal';
 export interface ProjectService {
   list: () => Project[];
   get: (projectId: string) => Project;
-  add: (input: { name: string; folder: string }) => Project;
+  /** A project from a backup keeps its id. */
+  add: (input: { id?: string; name: string; folder: string }) => Project;
   isPinned: (projectId: string) => boolean;
   /** Pinning one too many lets go of the one that was pinned first. */
   pin: (projectId: string, isPinned: boolean) => void;
@@ -53,13 +54,12 @@ export function createProjectService({ bus, isFolder }: Dependencies): ProjectSe
       const isFull = isPinned && pinned.size >= PINNED_LIMIT && oldest !== undefined;
       bus.record(...(isFull ? [createPin(oldest, false)] : []), createPin(projectId, isPinned));
     },
-    add: ({ name, folder }) => {
+    add: ({ id: projectId = randomUUID(), name, folder }) => {
       const isTaken = [...projects.values()].some(
         (project) => project.name.toLowerCase() === name.toLowerCase(),
       );
       if (isTaken) throw new Refusal('name_taken');
       if (!isFolder(folder)) throw new Refusal('folder_missing');
-      const projectId = randomUUID();
       bus.record({ type: 'project.added', version: 1, projectId, payload: { name, folder } });
       if (pinned.size < PINNED_LIMIT) bus.record(createPin(projectId, true));
       return get(projectId);
