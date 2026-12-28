@@ -84,6 +84,7 @@ function createRequests(board: Board) {
     removeSchedule: vi.fn<DalangApi['removeSchedule']>(() => succeed(null)),
     approveSchedule: vi.fn<DalangApi['approveSchedule']>(() => succeed(null)),
     skipSchedule: vi.fn<DalangApi['skipSchedule']>(() => succeed(null)),
+    getInbox: vi.fn<DalangApi['getInbox']>(() => succeed({ waiting: [], answered: [] })),
     getReport: vi.fn<DalangApi['getReport']>(() => fail()),
     addReportWork: vi.fn<DalangApi['addReportWork']>(() => succeed(null)),
     leaveOutOfReport: vi.fn<DalangApi['leaveOutOfReport']>(() => succeed(null)),

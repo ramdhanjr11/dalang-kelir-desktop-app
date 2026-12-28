@@ -3,6 +3,7 @@ import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
 import { backup } from './en-backup';
 import { chat } from './en-chat';
+import { inbox } from './en-inbox';
 import { report } from './en-report';
 import { rules } from './en-rules';
 import { schedule } from './en-schedule';
@@ -91,6 +92,7 @@ export const en = {
   chat,
   work,
   workspace,
+  inbox,
   report,
   rules,
   schedule,
@@ -168,6 +170,9 @@ export const en = {
     started: (title: string) => `${title} started.`,
     paused: (title: string) => `${title} paused.`,
     answer: 'Your answer',
+    chooseAnswer: 'Choose an answer',
+    ownAnswer: 'Or in your own words',
+    suggested: 'Suggested',
     answerMissing: 'Write an answer first.',
     sendAnswer: 'Send answer',
   },

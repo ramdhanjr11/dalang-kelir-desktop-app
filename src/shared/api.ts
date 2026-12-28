@@ -3,6 +3,7 @@ import { importSchema, SHORTEST_PASSWORD, type BackupPreview } from './backup';
 import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat, Draft } from './chat';
+import type { Inbox } from './inbox';
 import type { ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
@@ -48,6 +49,7 @@ export const requestSchemas = {
   removeSchedule: scheduleRef,
   approveSchedule: scheduleRef,
   skipSchedule: scheduleRef,
+  getInbox: z.undefined(),
   getReport: reportRef,
   addReportWork: projectRef.extend({ day: daySchema, text: z.string().trim().min(1).max(300) }),
   leaveOutOfReport: projectRef.extend({ day: daySchema, lineId: z.string().min(1) }),
@@ -99,6 +101,7 @@ interface Responses {
   removeSchedule: null;
   approveSchedule: null;
   skipSchedule: null;
+  getInbox: Inbox;
   getReport: Report;
   addReportWork: null;
   leaveOutOfReport: null;

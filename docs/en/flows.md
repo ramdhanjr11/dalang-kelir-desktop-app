@@ -68,6 +68,13 @@ sequenceDiagram
 - Commands and deleting files are never automatic. A command runs with your rights, so read it before you approve.
 - One question per task at a time. If its agent stops, the question is withdrawn.
 
+### Everything that waits for you
+
+- The Inbox lists permissions, questions, ideas and held schedules of every project.
+- An agent can suggest answers to its question. You can always use your own words.
+- An answer, an idea or a schedule is sent after 8 seconds, or as soon as you give the next answer. Until then you can undo it. If you close the app or stop all agents first, it was not given.
+- A permission is decided at once and cannot be undone.
+
 ## 4. Changing the model or account
 
 1. The user chooses the model. For another account, they sign in with the official Claude Code first.

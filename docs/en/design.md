@@ -76,6 +76,8 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 | **SourceTag** | `GitHub #112`, `GitLab #42` or `Local` |
 | **CountBadge** | An amber number, only for items waiting for the user |
 | **ProjectList** | At most 3 pinned projects with their working agents, the rest in a searchable list |
+| **AnswerFields** | Answers a question with a suggested answer or in your own words. Used on the Board, next to the chat and in the Inbox |
+| **KindTag** | What an item in the Inbox is. Amber when an agent waits for it |
 | **StatusNote** | The result of an action in one sentence, with `aria-live="polite"`. It floats at the top for 10 seconds and lets clicks through |
 | **SidePanel** | The work next to the chat: Board, Agent, Changes. Keeps its width while it moves in or out, and has no focus while hidden |
 | **Markdown** | Text of an AI with its formatting. HTML stays text, images are not loaded, and links show their address and open in the normal browser |

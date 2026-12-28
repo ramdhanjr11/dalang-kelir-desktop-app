@@ -1,0 +1,36 @@
+import type { Texts } from './en';
+
+export const inbox: Texts['inbox'] = {
+  open: 'Inbox',
+  title: 'Inbox',
+  help: 'Semua yang menunggu Anda, dari semua proyek.',
+  filter: 'Tampilkan',
+  filters: { all: 'Semua', permission: 'Izin', question: 'Pertanyaan', idea: 'Ide' },
+  kinds: { permission: 'Izin', question: 'Pertanyaan', idea: 'Ide', schedule: 'Jadwal' },
+  answers: {
+    approved: 'Disetujui',
+    denied: 'Ditolak',
+    told: 'Dijawab',
+    moved: 'Pindah ke Todo',
+    started: 'Dimulai',
+    skipped: 'Dilewati',
+  },
+  waiting: 'Menunggu Anda',
+  answered: 'Dijawab hari ini',
+  clear: 'Tidak ada yang menunggu Anda',
+  clearHelp: 'Pertanyaan, izin, dan ide baru akan muncul di sini dengan sendirinya.',
+  noneOfKind: 'Tidak ada yang jenis ini. Pilih Semua untuk melihat yang lain.',
+  from: (who, project) => `${who}, ${project}`,
+  you: 'Anda',
+  permissionTitle: {
+    push: 'Push hasil kerja',
+    command: 'Jalankan perintah',
+    delete: 'Hapus file',
+  },
+  details: 'Keterangan',
+  noDescription: 'Tidak ada keterangan.',
+  ideaHelp: 'Di Todo, tugas ini bisa dimulai. Tidak ada yang berjalan sendiri.',
+  held: (title) => `Jawaban Anda untuk “${title}” dikirim beberapa detik lagi.`,
+  undo: 'Urungkan',
+  openProject: (name) => `Buka di ${name}`,
+};

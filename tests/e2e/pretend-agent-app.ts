@@ -65,7 +65,13 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
     onEvent({ type: 'used_tool', tool: 'Write', detail: 'readme.txt' });
     return;
   }
-  if (message.includes('Question')) {
+  if (message.includes('Choice')) {
+    const options = [
+      { label: 'Blue', detail: 'Looks like the logo.', isBest: true },
+      { label: 'Green', detail: 'Easier to read.', isBest: false },
+    ];
+    await useTool('ask_user', { question: 'Which colour should the button have?', options });
+  } else if (message.includes('Question')) {
     onEvent({ type: 'said', text: 'Which colour do you want?' });
   } else if (message.includes('Command')) {
     const command = 'git branch made-by-command';
@@ -89,6 +95,7 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
 }
 
 /** Follows the words in a task: Slow never ends, Question asks,
+ * Choice asks with suggested answers,
  * Command runs a command, and anything else gets done. */
 const pretendProvider: AgentProvider = {
   open: (options) => {

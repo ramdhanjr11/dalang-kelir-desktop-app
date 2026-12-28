@@ -49,7 +49,8 @@ export class BoardState {
     return column[direction === 'up' ? index - 1 : index + 1];
   }
 
-  readonly apply = ({ type, projectId, payload }: AppEvent): void => {
+  readonly apply = (event: AppEvent): void => {
+    const { type, projectId, payload } = event;
     switch (type) {
       case 'task.added': {
         const { taskId, waitsFor, ...rest } = payload;
@@ -68,8 +69,24 @@ export class BoardState {
       case 'task.placed':
         this.#change(projectId, payload.taskId, { position: payload.position });
         break;
+      default:
+        this.#applyWork(event);
+        break;
+    }
+  };
+
+  /** What agents do on a task. */
+  #applyWork({ type, projectId, payload }: AppEvent): void {
+    switch (type) {
       case 'agent.assigned':
-        this.#change(projectId, payload.taskId, { agent: payload.agent, stop: undefined });
+        this.#change(projectId, payload.taskId, {
+          agent: payload.agent,
+          stop: undefined,
+          options: undefined,
+        });
+        break;
+      case 'agent.asked':
+        this.#change(projectId, payload.taskId, { options: payload.options });
         break;
       case 'agent.progressed':
         this.#change(projectId, payload.taskId, {
@@ -88,7 +105,7 @@ export class BoardState {
       default:
         break;
     }
-  };
+  }
 
   #change(projectId: string, taskId: string, change: Partial<PlacedTask>): void {
     const task = this.find({ projectId, taskId });

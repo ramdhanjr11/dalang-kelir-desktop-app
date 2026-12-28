@@ -1,5 +1,6 @@
 import { z, type ZodRawShape } from 'zod';
 import { REPORT_LINE } from '../../../shared/report';
+import { answerOptionSchema, type AnswerOption } from '../../../shared/agent';
 import type { AppTool } from './agent-provider';
 
 interface Definition<Shape extends ZodRawShape> {
@@ -19,6 +20,7 @@ export interface TaskReports {
   plan: (steps: string[]) => void;
   progress: (done: number, total: number) => void;
   problem: (title: string, description: string) => void;
+  ask: (question: string, options: AnswerOption[]) => void;
   finish: (end: { summary: string; did: string; result: string }) => void;
 }
 
@@ -40,6 +42,24 @@ function createFinishTool({ finish }: TaskReports): AppTool {
     run: (end) => {
       finish(end);
       return 'Saved. Stop now.';
+    },
+  });
+}
+
+function createAskTool({ ask }: TaskReports): AppTool {
+  return defineAppTool({
+    name: 'ask_user',
+    description: 'Ask the user one question that you cannot answer yourself, then end your turn.',
+    input: {
+      question: z.string().trim().min(1).max(5_000).describe('With all they need to know.'),
+      options: z
+        .array(answerOptionSchema)
+        .max(4)
+        .describe('Answers to choose from, with their effect. Mark at most one as best.'),
+    },
+    run: ({ question, options }) => {
+      ask(question, options);
+      return 'Saved. End your turn now. The answer comes as the next message.';
     },
   });
 }
@@ -74,6 +94,7 @@ export function createTaskTools(reports: TaskReports): AppTool[] {
         return 'Added to Issues. Go on with your own task.';
       },
     }),
+    createAskTool(reports),
     createFinishTool(reports),
   ];
 }

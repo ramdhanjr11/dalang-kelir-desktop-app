@@ -1,6 +1,7 @@
 import type { Texts } from './en';
 import { backup } from './id-backup';
 import { chat } from './id-chat';
+import { inbox } from './id-inbox';
 import { report } from './id-report';
 import { rules } from './id-rules';
 import { schedule } from './id-schedule';
@@ -55,6 +56,7 @@ export const id: Texts = {
   chat,
   work,
   workspace,
+  inbox,
   report,
   rules,
   schedule,
@@ -161,6 +163,9 @@ export const id: Texts = {
     started: (title) => `${title} dimulai.`,
     paused: (title) => `${title} dijeda.`,
     answer: 'Jawaban Anda',
+    chooseAnswer: 'Pilih jawaban',
+    ownAnswer: 'Atau dengan kata-kata Anda',
+    suggested: 'Disarankan',
     answerMissing: 'Tulis jawabannya dulu.',
     sendAnswer: 'Kirim jawaban',
   },

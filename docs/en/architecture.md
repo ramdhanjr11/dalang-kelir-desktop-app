@@ -39,6 +39,7 @@ src/
       schedules/      when tasks start
       issues/         issues from GitHub and GitLab
       reports/        daily report
+      inbox/          what waits for you in every project
       backups/        encrypted export and import
       sync/           computers, sync
   preload/            narrow IPC bridge

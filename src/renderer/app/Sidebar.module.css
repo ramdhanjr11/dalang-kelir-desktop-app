@@ -25,6 +25,10 @@
 }
 
 .item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
   min-height: 44px;
   padding: 0 12px;
   border: 0;

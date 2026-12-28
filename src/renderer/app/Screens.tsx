@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { LoadMessage } from '../components/LoadMessage';
 import { AgentScreen } from '../screens/agent/AgentScreen';
+import { InboxScreen } from '../screens/inbox/InboxScreen';
 import { ReportScreen } from '../screens/report/ReportScreen';
 import { RulesScreen } from '../screens/rules/RulesScreen';
 import { WelcomeScreen } from '../screens/welcome/WelcomeScreen';
@@ -25,6 +26,7 @@ export function Screens({ state, navigation }: ScreensProps) {
   if (status !== 'ready') return <LoadMessage status={status} onRetry={refresh} />;
   if (!current) return page(<WelcomeScreen onCreated={open} />);
   if (screen === 'report') return page(<ReportScreen projects={projects} />);
+  if (screen === 'inbox') return <InboxScreen onOpen={open} />;
   if (screen === 'rules') return page(<RulesScreen project={current} onLeave={goToChat} />);
   if (screen === 'work' && taskId) {
     return page(<AgentScreen projectId={current.id} taskId={taskId} onLeave={goToChat} />);
