@@ -1,7 +1,5 @@
 # How to test
 
-> The commands below are created together with the first code. Until then, only the documents and UI prototypes are checked.
-
 ## Commands
 
 | Command | Checks |
@@ -9,8 +7,9 @@
 | `npm run check` | Format, lint, types, and unit and integration tests |
 | `npm run test` | Unit and integration tests |
 | `npm run test:e2e` | Main flows in the running app |
+| `npm run format` | Nothing. It fixes the format |
 
-`npm run check` must pass before a pull request is opened.
+`npm run check` must pass before a pull request is opened, and GitHub runs it again on every pull request. `test:e2e` opens real windows and runs only on your computer for now. Run it when you change the window, its protections or a main flow.
 
 ## Kinds of tests
 

@@ -49,6 +49,7 @@ src/
 tests/
   integration/
   e2e/
+tools/                alat build, misalnya Content Security Policy
 ```
 
 Folder dibuat saat dibutuhkan, bukan semuanya di awal.

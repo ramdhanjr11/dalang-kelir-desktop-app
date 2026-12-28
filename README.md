@@ -6,7 +6,7 @@ A personal desktop app for getting work done with many AI agents while talking t
 
 In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole show, and the *kelir* is the screen where it all becomes visible.
 
-> **Status: design stage.** This repository holds the rules, architecture and UI prototypes. The app itself has not been built yet, so every feature below describes the plan.
+> **Status: early development.** The app opens an empty, secured window. The features below describe the plan and are built [stage by stage](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones).
 
 ![Board with issues, todos and work in progress](design/screens/board.png)
 
@@ -60,6 +60,17 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 ### Everywhere
 - English first, with Indonesian one click away.
 - One custom glass design system, described in [the design system](docs/en/design.md).
+
+## Run the app
+
+You need [Node.js](https://nodejs.org) 24 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+The first start downloads Electron, so it takes longer. The other commands are in [How to test](docs/en/testing.md).
 
 ## Try the UI prototypes
 
