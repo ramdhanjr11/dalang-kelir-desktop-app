@@ -68,7 +68,18 @@ export class BoardState {
       case 'task.placed':
         this.#change(projectId, payload.taskId, { position: payload.position });
         break;
-      case 'project.added':
+      case 'agent.assigned':
+        this.#change(projectId, payload.taskId, { agent: payload.agent, stop: undefined });
+        break;
+      case 'agent.progressed':
+        this.#change(projectId, payload.taskId, {
+          steps: { done: Math.min(payload.done, payload.total), total: payload.total },
+        });
+        break;
+      case 'agent.stopped':
+        this.#change(projectId, payload.taskId, { stop: payload.stop });
+        break;
+      default:
         break;
     }
   };

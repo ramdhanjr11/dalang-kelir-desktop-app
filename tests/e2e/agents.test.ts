@@ -1,0 +1,91 @@
+import { once } from 'node:events';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { expect, test, type Page } from '@playwright/test';
+import { runGit } from '../../src/main/platform/git';
+import {
+  addProject,
+  addTask,
+  createDataFolder,
+  launchApp,
+  PRETEND_AGENT_APP,
+  removeDataFolder,
+  type RunningApp,
+} from './launch-app';
+
+let running: RunningApp;
+let page: Page;
+let dataFolder: string;
+let project: string;
+
+test.beforeEach(async () => {
+  dataFolder = await createDataFolder();
+  project = join(dataFolder, 'project');
+  await mkdir(project);
+  await writeFile(join(project, 'readme.txt'), 'Hello');
+  await runGit(project, 'init', '--quiet');
+  await runGit(project, 'config', 'user.name', 'Test');
+  await runGit(project, 'config', 'user.email', 'test@example.com');
+  await runGit(project, 'add', '--all');
+  await runGit(project, 'commit', '--quiet', '--message', 'First');
+  running = await launchApp(dataFolder, PRETEND_AGENT_APP);
+  page = running.page;
+  await addProject(running, project);
+});
+
+test.afterEach(async () => {
+  await running.close();
+  await removeDataFolder(dataFolder);
+});
+
+const cardsIn = (column: string) =>
+  page.getByRole('region', { name: column }).getByRole('heading', { level: 3 });
+
+async function startTask(title: string) {
+  await addTask(page, title, 'Todo');
+  await page.getByRole('button', { name: title }).click();
+  await page.getByRole('button', { name: 'Start' }).click();
+}
+
+test('finishes a task on its own branch', async () => {
+  await startTask('Write a file');
+  await expect(page.getByText('1 done, 0 to go, nothing waiting for you')).toBeVisible();
+  const branches = await runGit(project, 'branch', '--list', 'dalang/*', '--format=%(refname)');
+  expect(await runGit(project, 'show', `${branches}:result.txt`)).toBe('Task: Write a file');
+  expect(await runGit(project, 'status', '--porcelain')).toBe('');
+});
+
+test('asks, waits for the answer and goes on', async () => {
+  await startTask('Question first');
+  await expect(page.getByText('Waiting for your answer')).toBeVisible();
+  await page.getByRole('button', { name: 'Question first' }).click();
+  await expect(page.getByText('Which colour do you want?')).toBeVisible();
+  await page.getByLabel('Your answer').fill('Blue');
+  await page.getByRole('button', { name: 'Send answer' }).click();
+  await expect(page.getByText('1 done, 0 to go, nothing waiting for you')).toBeVisible();
+});
+
+test('stops every agent and keeps the progress', async () => {
+  await startTask('Slow one');
+  await startTask('Slow two');
+  await expect(cardsIn('In progress')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Stop all agents' }).click();
+  await expect(cardsIn('Todo')).toHaveText(['Slow one', 'Slow two']);
+  await expect(page.getByRole('button', { name: 'Stop all agents' })).toHaveCount(0);
+});
+
+test('brings a task back to Todo after a crash', async () => {
+  await startTask('Slow one');
+  await expect(cardsIn('In progress')).toHaveCount(1);
+  // Playwright holds a launcher, and the app is a process below it.
+  const pid = await running.app.evaluate(() => process.pid);
+  const gone = once(running.app.process(), 'exit');
+  process.kill(pid, 'SIGKILL');
+  await gone;
+  running = await launchApp(dataFolder, PRETEND_AGENT_APP);
+  page = running.page;
+  await expect(cardsIn('Todo')).toHaveText(['Slow one']);
+  await page.getByRole('button', { name: 'Slow one' }).click();
+  await page.getByRole('button', { name: 'Go on' }).click();
+  await expect(cardsIn('In progress')).toHaveCount(1);
+});

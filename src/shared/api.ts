@@ -19,6 +19,10 @@ export const requestSchemas = {
   approveIssue: taskRef,
   setPriority: taskRef.extend({ priority: prioritySchema }),
   reorderTask: taskRef.extend({ direction: z.enum(['up', 'down']) }),
+  /** The message is what the user answers to an agent that asked something. */
+  startTask: taskRef.extend({ message: z.string().trim().max(5_000).optional() }),
+  pauseTask: taskRef,
+  stopAll: z.undefined(),
 } satisfies Record<RequestName, z.ZodType>;
 
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
@@ -33,12 +37,22 @@ interface Responses {
   approveIssue: null;
   setPriority: null;
   reorderTask: null;
+  startTask: null;
+  pauseTask: null;
+  stopAll: null;
 }
 export type Response<Name extends RequestName> = Responses[Name];
 
 /** Why something was refused. The UI has a text for each in every language. */
 export type RefusalReason =
-  'not_allowed' | 'waits_for_other' | 'not_found' | 'name_taken' | 'folder_missing' | 'failed';
+  | 'not_allowed'
+  | 'waits_for_other'
+  | 'not_found'
+  | 'name_taken'
+  | 'folder_missing'
+  | 'limit_reached'
+  | 'no_repository'
+  | 'failed';
 
 export type Result<Value> = { ok: true; value: Value } | { ok: false; reason: RefusalReason };
 

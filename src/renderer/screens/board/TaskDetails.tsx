@@ -4,8 +4,10 @@ import type { Board, Task } from '../../../shared/board';
 import { Dialog } from '../../components/Dialog';
 import { sourceText } from '../../components/source-text';
 import { useTexts } from '../../i18n/language';
+import { AnswerForm } from './AnswerForm';
 import { findBlocker } from './find-blocker';
 import { TaskActions } from './TaskActions';
+import { StopReport } from './StopReport';
 import styles from './TaskDetails.module.css';
 
 interface TaskDetailsProps {
@@ -19,6 +21,8 @@ export function TaskDetails({ board, task, onClose }: TaskDetailsProps) {
   const [refusal, setRefusal] = useState<RefusalReason>();
   const { source } = task;
   const blocker = findBlocker(board, task);
+
+  const shared = { projectId: board.project.id, task, onRefused: setRefusal, onClose };
 
   const describeSource = () => {
     if (source.kind !== 'local') {
@@ -36,13 +40,10 @@ export function TaskDetails({ board, task, onClose }: TaskDetailsProps) {
         <dt>{texts.board.assignedTo}</dt>
         <dd>{task.agent ?? texts.board.noAgent}</dd>
       </dl>
+      {task.stop && <StopReport stop={task.stop} />}
       {blocker && <p className={styles['text']}>{texts.board.waitingFor(blocker.title)}</p>}
-      <TaskActions
-        projectId={board.project.id}
-        task={task}
-        onRefused={setRefusal}
-        onClose={onClose}
-      />
+      {task.stop?.reason === 'asked' && <AnswerForm {...shared} />}
+      <TaskActions {...shared} isBlocked={blocker !== undefined} />
       <p className={styles['error']} aria-live="polite">
         {refusal && texts.refusals[refusal]}
       </p>

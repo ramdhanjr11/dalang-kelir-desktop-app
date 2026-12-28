@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { AgentStop } from './agent';
 
 export const taskStatusSchema = z.enum(['issue', 'todo', 'running', 'needs_you', 'done']);
 export type TaskStatus = z.infer<typeof taskStatusSchema>;
@@ -32,6 +33,8 @@ export interface Task {
   waitsFor?: string;
   agent?: string;
   steps?: { done: number; total: number };
+  /** How the agent stopped, until it is started again. */
+  stop?: AgentStop;
   pendingAction?: PendingAction;
 }
 

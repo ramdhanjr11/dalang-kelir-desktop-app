@@ -17,3 +17,9 @@
 .summary {
   margin: 6px 0 0;
 }
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}

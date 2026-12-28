@@ -88,6 +88,15 @@ Old events are never edited. Keys, tokens and the contents of secret files never
 
 SQLite is the one built into Electron (`node:sqlite`), so it needs no package. Schemas for events are in `src/shared/events.ts`, and upgrades of the store are in `src/main/platform/migrations.ts`.
 
+## How agents work
+
+- Each task gets its own Git worktree and branch, `dalang/<task id>`. The worktrees are in a folder next to the data folder, because agents may never read the data folder.
+- An agent reads and changes files inside its worktree only. Secret files and `.git` are closed. Anything else goes through the broker.
+- Finished work is committed to the branch of the task. Nothing is pushed.
+- Git hooks are off for commands of the app, because an agent could have written the hook.
+- Pausing ends the process. The files and the session stay, so the agent can go on later.
+- After a crash, running tasks go back to Todo. They start again only when someone starts them.
+
 ## Connecting to AI
 
 Every AI is used through one interface, `AgentProvider`: start, resume, send a message, stop and receive events. Claude is the first adapter. Other adapters are only written when needed.

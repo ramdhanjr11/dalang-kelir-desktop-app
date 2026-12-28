@@ -1,5 +1,8 @@
 import { z } from 'zod';
+import { agentStopSchema } from './agent';
 import { prioritySchema, taskSourceSchema, taskStatusSchema } from './board';
+
+const taskId = z.string().min(1);
 
 /**
  * What can happen in a project. Stored events are never edited, so a changed payload gets a
@@ -15,7 +18,7 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     type: z.literal('task.added'),
     version: z.literal(1),
     payload: z.object({
-      taskId: z.string().min(1),
+      taskId,
       title: z.string().min(1),
       description: z.string(),
       status: taskStatusSchema.extract(['issue', 'todo']),
@@ -27,17 +30,53 @@ export const eventContentSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('task.moved'),
     version: z.literal(1),
-    payload: z.object({ taskId: z.string().min(1), from: taskStatusSchema, to: taskStatusSchema }),
+    payload: z.object({ taskId, from: taskStatusSchema, to: taskStatusSchema }),
   }),
   z.object({
     type: z.literal('task.prioritized'),
     version: z.literal(1),
-    payload: z.object({ taskId: z.string().min(1), priority: prioritySchema }),
+    payload: z.object({ taskId, priority: prioritySchema }),
   }),
   z.object({
     type: z.literal('task.placed'),
     version: z.literal(1),
-    payload: z.object({ taskId: z.string().min(1), position: z.number() }),
+    payload: z.object({ taskId, position: z.number() }),
+  }),
+  z.object({
+    type: z.literal('agent.assigned'),
+    version: z.literal(1),
+    payload: z.object({ taskId, agent: z.string().min(1) }),
+  }),
+  z.object({
+    type: z.literal('agent.session_started'),
+    version: z.literal(1),
+    payload: z.object({ taskId, sessionId: z.string().min(1) }),
+  }),
+  z.object({
+    type: z.literal('agent.said'),
+    version: z.literal(1),
+    payload: z.object({ taskId, text: z.string() }),
+  }),
+  z.object({
+    type: z.literal('agent.used_tool'),
+    version: z.literal(1),
+    payload: z.object({ taskId, tool: z.string(), detail: z.string() }),
+  }),
+  z.object({
+    type: z.literal('agent.progressed'),
+    version: z.literal(1),
+    payload: z.object({ taskId, done: z.int().nonnegative(), total: z.int().positive() }),
+  }),
+  z.object({
+    type: z.literal('agent.cost'),
+    version: z.literal(1),
+    /** The total since the agent was last started. */
+    payload: z.object({ taskId, costUsd: z.number().nonnegative() }),
+  }),
+  z.object({
+    type: z.literal('agent.stopped'),
+    version: z.literal(1),
+    payload: z.object({ taskId, stop: agentStopSchema }),
   }),
 ]);
 export type EventContent = z.infer<typeof eventContentSchema>;

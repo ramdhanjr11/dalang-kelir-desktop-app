@@ -4,7 +4,8 @@ import type {
   SDKMessage,
   SDKResultMessage,
 } from '@anthropic-ai/claude-agent-sdk';
-import type { AgentEvent, AgentFailure } from '../agent-provider';
+import type { AgentFailure } from '../../../../shared/agent';
+import type { AgentEvent } from '../agent-provider';
 
 const failures: Partial<Record<SDKAssistantMessageError, AgentFailure>> = {
   authentication_failed: 'signed_out',
@@ -45,7 +46,8 @@ function translateResult(message: SDKResultMessage): AgentEvent[] {
   if (message.subtype === 'success') return [ended];
   const reason =
     message.subtype === 'error_max_budget_usd' ? 'over_budget' : 'stopped_unexpectedly';
-  return [ended, { type: 'failed', reason, detail: message.errors.join('\n') }];
+  // The failure comes first, so the end of the turn is not taken for an answer.
+  return [{ type: 'failed', reason, detail: message.errors.join('\n') }, ended];
 }
 
 /** Turns what the SDK says into events of the app. Most messages mean nothing to the app. */

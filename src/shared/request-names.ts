@@ -8,6 +8,9 @@ export const requestNames = [
   'approveIssue',
   'setPriority',
   'reorderTask',
+  'startTask',
+  'pauseTask',
+  'stopAll',
 ] as const;
 export type RequestName = (typeof requestNames)[number];
 

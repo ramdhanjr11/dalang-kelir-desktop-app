@@ -88,6 +88,15 @@ Peristiwa lama tidak diedit. Kunci, token, dan isi file rahasia tidak pernah mas
 
 SQLite yang dipakai adalah bawaan Electron (`node:sqlite`), jadi tidak perlu paket tambahan. Skema peristiwa ada di `src/shared/events.ts`, dan pembaruan penyimpanan ada di `src/main/platform/migrations.ts`.
 
+## Cara kerja wayang
+
+- Tiap tugas punya worktree Git dan branch sendiri, `dalang/<id tugas>`. Worktree ada di folder di sebelah folder data, karena wayang tidak pernah boleh membaca folder data.
+- Wayang hanya membaca dan mengubah file di dalam worktree-nya. File rahasia dan `.git` tertutup. Selain itu harus lewat broker.
+- Pekerjaan yang selesai di-commit ke branch tugasnya. Tidak ada yang di-push.
+- Hook Git dimatikan untuk perintah dari aplikasi, karena hook itu bisa saja ditulis wayang.
+- Jeda mengakhiri prosesnya. File dan sesinya tetap ada, jadi wayang bisa melanjutkan nanti.
+- Setelah crash, tugas yang berjalan kembali ke Todo. Tugas itu baru berjalan lagi kalau ada yang memulainya.
+
 ## Sambungan ke AI
 
 Semua AI dipakai lewat satu antarmuka `AgentProvider`: mulai, lanjutkan, kirim pesan, hentikan, dan terima peristiwa. Claude menjadi adapter pertama. Adapter AI lain baru dibuat saat dibutuhkan.
