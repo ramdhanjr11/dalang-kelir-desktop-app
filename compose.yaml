@@ -1,0 +1,5 @@
+services:
+  check:
+    build: .
+    # The checks need no network, so nothing can leave the container.
+    network_mode: none
