@@ -15,7 +15,7 @@ interface AgentSummaryProps {
 /** Who works on a task and what can be done about it, for a narrow place. */
 export function AgentSummary({ projectId, task, onOpenWork }: AgentSummaryProps) {
   const texts = useTexts();
-  const { controls, action } = useTaskControls(projectId, task);
+  const { controls, action, openTerminal } = useTaskControls(projectId, task);
   const { agent = '', title, status, stop } = task;
   return (
     <>
@@ -39,6 +39,7 @@ export function AgentSummary({ projectId, task, onOpenWork }: AgentSummaryProps)
           </Button>
         )}
         <Button onClick={onOpenWork}>{texts.work.open}</Button>
+        <Button onClick={() => void openTerminal()}>{texts.work.openTerminal}</Button>
       </div>
     </>
   );

@@ -70,6 +70,7 @@ export const requestSchemas = {
   getWork: taskRef,
   listChanges: taskRef,
   readChange: taskRef.extend({ path: z.string().min(1) }),
+  openTerminal: taskRef,
 } satisfies Record<RequestName, z.ZodType>;
 
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
@@ -124,6 +125,7 @@ interface Responses {
   getWork: Work;
   listChanges: ChangedFile[];
   readChange: FileChange;
+  openTerminal: null;
 }
 export type Response<Name extends RequestName> = Responses[Name];
 
@@ -137,6 +139,7 @@ export type RefusalReason =
   | 'limit_reached'
   | 'daily_limit'
   | 'no_repository'
+  | 'no_terminal'
   | 'wrong_password'
   | 'not_a_backup'
   | 'failed';

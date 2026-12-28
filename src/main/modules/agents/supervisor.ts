@@ -68,6 +68,13 @@ export class Supervisor {
     await run.start(message);
   }
 
+  /** The folder of a task that has an agent, for a user who wants to take over. */
+  prepareFolder(ref: TaskRef): Promise<string> {
+    const { board, projects, workspaces } = this.#dependencies;
+    if (!board.get(ref).agent) throw new Refusal('not_allowed');
+    return workspaces.prepare(projects.get(ref.projectId).folder, ref.taskId);
+  }
+
   async pause(ref: TaskRef): Promise<void> {
     const run = this.#runs.get(ref.taskId);
     if (run?.projectId !== ref.projectId) throw new Refusal('not_allowed');

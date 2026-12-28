@@ -21,7 +21,7 @@ export function AgentHeading({ projectId, work, onLeave }: AgentHeadingProps) {
   const [isHandingOver, setIsHandingOver] = useState(false);
   const { task, startedAt, projectName } = work;
   const { agent = '' } = task;
-  const { controls, action } = useTaskControls(projectId, task);
+  const { controls, action, openTerminal } = useTaskControls(projectId, task);
   const isWorking = task.status === 'running' && startedAt !== undefined;
 
   return (
@@ -41,6 +41,7 @@ export function AgentHeading({ projectId, work, onLeave }: AgentHeadingProps) {
               : texts.statuses.idle(agent)}
           </p>
         </div>
+        {agent && <Button onClick={() => void openTerminal()}>{texts.openTerminal}</Button>}
         {agent && task.status !== 'done' && (
           <Button
             onClick={() => {

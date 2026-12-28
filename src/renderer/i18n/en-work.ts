@@ -10,6 +10,8 @@ const decisions: Record<Decision, string> = {
 
 /** Texts of the screen of one agent. */
 export const work = {
+  openTerminal: 'Open in terminal',
+  terminalOpened: (title: string) => `A terminal opened in the folder of ${title}.`,
   open: 'See the work',
   back: (project: string) => `Back to ${project}`,
   statuses: {

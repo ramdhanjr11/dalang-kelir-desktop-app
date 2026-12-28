@@ -120,11 +120,17 @@ function createProjectHandlers({
 
 function createWorkHandlers({
   work,
-}: Dependencies): Pick<Handlers, 'getWork' | 'listChanges' | 'readChange'> {
+  supervisor,
+  openTerminal,
+}: Dependencies): Pick<Handlers, 'getWork' | 'listChanges' | 'readChange' | 'openTerminal'> {
   return {
     getWork: (ref) => work.read(ref),
     listChanges: (ref) => work.listChanges(ref),
     readChange: ({ path, ...ref }) => work.readChange(ref, path),
+    openTerminal: async (ref) => {
+      await openTerminal(await supervisor.prepareFolder(ref));
+      return null;
+    },
   };
 }
 
