@@ -3,6 +3,8 @@ import { joinClasses } from '../../components/join-classes';
 import { useTexts } from '../../i18n/language';
 import { Activity } from './Activity';
 import { Answer } from './Answer';
+import { AttachedFile } from './AttachedFile';
+import files from './AttachedFile.module.css';
 import styles from './Messages.module.css';
 
 export function Message({ message }: { message: ChatMessage }) {
@@ -16,6 +18,13 @@ export function Message({ message }: { message: ChatMessage }) {
       return (
         <div className={joinClasses(styles['message'], styles['you'])}>
           <span className="visually-hidden">{texts.chat.you}: </span>
+          {message.files && (
+            <ul className={files['files']}>
+              {message.files.map((name, index) => (
+                <AttachedFile key={index} name={name} />
+              ))}
+            </ul>
+          )}
           <p>{message.text}</p>
         </div>
       );

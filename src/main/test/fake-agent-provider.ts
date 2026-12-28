@@ -1,3 +1,4 @@
+import type { MessageFile } from '../../shared/message-file';
 import type {
   AgentEvent,
   AgentProvider,
@@ -9,13 +10,15 @@ import type {
 /** One pretend agent. A test decides what it says and does. */
 export class FakeSession implements AgentSession {
   readonly received: string[] = [];
+  readonly files: MessageFile[] = [];
   isStopped = false;
   isInterrupted = false;
 
   constructor(readonly options: SessionOptions) {}
 
-  readonly send = (text: string): void => {
+  readonly send = (text: string, files: readonly MessageFile[] = []): void => {
     this.received.push(text);
+    this.files.push(...files);
   };
 
   readonly interrupt = (): void => {

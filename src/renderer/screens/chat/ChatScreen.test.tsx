@@ -97,6 +97,7 @@ it('sends with Enter and starts a new line with Shift+Enter', async () => {
   expect(dalang.sendMessage).toHaveBeenCalledExactlyOnceWith({
     projectId: 'store',
     text: 'One\nTwo',
+    files: [],
   });
   expect(field).toHaveProperty('value', '');
 });
@@ -138,6 +139,7 @@ it('suggests a message while nothing is typed', async () => {
   expect(dalang.sendMessage).toHaveBeenCalledExactlyOnceWith({
     projectId: 'store',
     text: 'Summarise today',
+    files: [],
   });
 });
 

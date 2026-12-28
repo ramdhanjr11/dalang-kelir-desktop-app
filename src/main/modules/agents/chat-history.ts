@@ -9,6 +9,12 @@ interface Conversation {
   sessionId?: string | undefined;
 }
 
+function describe(message: Extract<ChatMessage, { text: string }>): string {
+  if (message.from === 'dalang') return `You: ${message.text}`;
+  const { text, files = [] } = message;
+  return `User: ${text}${files.length > 0 ? `\n(Attached then: ${files.join(', ')})` : ''}`;
+}
+
 /** What was said in the chat of every project, and which session Dalang goes on with. */
 export class ChatHistory {
   readonly #projects = new Map<string, Conversation>();
@@ -24,9 +30,7 @@ export class ChatHistory {
   /** The end of the conversation as text, for a Dalang that does not remember it. */
   summarize(projectId: string): string {
     return this.#of(projectId)
-      .messages.flatMap((message) =>
-        'text' in message ? [`${message.from === 'you' ? 'User' : 'You'}: ${message.text}`] : [],
-      )
+      .messages.flatMap((message) => ('text' in message ? [describe(message)] : []))
       .slice(-REMEMBERED)
       .join('\n\n');
   }
@@ -35,6 +39,9 @@ export class ChatHistory {
     switch (type) {
       case 'chat.you_said':
         this.#add(projectId, { id, createdAt, from: 'you', text: payload.text });
+        break;
+      case 'chat.you_attached':
+        this.#attach(projectId, payload.names);
         break;
       case 'chat.dalang_said':
         this.#add(projectId, { id, createdAt, from: 'dalang', text: payload.text });
@@ -78,6 +85,13 @@ export class ChatHistory {
     }
     const longer = { ...last, steps: [...last.steps, step] };
     conversation.messages = [...conversation.messages.slice(0, -1), longer];
+  }
+
+  #attach(projectId: string, files: string[]): void {
+    const conversation = this.#of(projectId);
+    const last = conversation.messages.at(-1);
+    if (last?.from !== 'you') return;
+    conversation.messages = [...conversation.messages.slice(0, -1), { ...last, files }];
   }
 
   #add(projectId: string, message: ChatMessage): void {

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { agentFailureSchema, agentStopSchema, answerOptionSchema } from './agent';
+import { agentStopSchema, answerOptionSchema } from './agent';
 import {
   actionKindSchema,
   actionSchema,
@@ -7,6 +7,7 @@ import {
   permissionLevelSchema,
 } from './permission';
 import { prioritySchema, taskSourceSchema, taskStatusSchema } from './board';
+import { chatEvents } from './chat-events';
 import { planningEvents } from './planning-events';
 
 const taskId = z.string().min(1);
@@ -157,55 +158,7 @@ export const eventContentSchema = z.discriminatedUnion('type', [
       result: z.string(),
     }),
   }),
-  z.object({
-    type: z.literal('chat.you_said'),
-    version: z.literal(1),
-    payload: z.object({ text: z.string().min(1) }),
-  }),
-  z.object({
-    type: z.literal('chat.dalang_said'),
-    version: z.literal(1),
-    payload: z.object({ text: z.string() }),
-  }),
-  z.object({
-    type: z.literal('chat.you_stopped'),
-    version: z.literal(1),
-    /** What Dalang had written until then. */
-    payload: z.object({ text: z.string() }),
-  }),
-  z.object({
-    type: z.literal('chat.dalang_did'),
-    version: z.literal(1),
-    payload: z.object({ tool: z.string().min(1), detail: z.string() }),
-  }),
-  z.object({
-    type: z.literal('chat.model_chosen'),
-    version: z.literal(1),
-    /** Recorded every time a session is opened. */
-    payload: z.object({ model: z.string().min(1) }),
-  }),
-  z.object({
-    type: z.literal('chat.session_started'),
-    version: z.literal(1),
-    payload: z.object({ sessionId: z.string().min(1) }),
-  }),
-  z.object({
-    type: z.literal('chat.handed_over'),
-    version: z.literal(1),
-    /** The next message opens a new session. */
-    payload: z.object({}),
-  }),
-  z.object({
-    type: z.literal('chat.turn_ended'),
-    version: z.literal(1),
-    /** The total since the session was last opened. */
-    payload: z.object({ costUsd: z.number().nonnegative() }),
-  }),
-  z.object({
-    type: z.literal('chat.failed'),
-    version: z.literal(1),
-    payload: z.object({ failure: agentFailureSchema, detail: z.string() }),
-  }),
+  ...chatEvents,
 ]);
 export type EventContent = z.infer<typeof eventContentSchema>;
 

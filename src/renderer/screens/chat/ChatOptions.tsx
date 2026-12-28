@@ -44,9 +44,9 @@ export function ChatOptions({ projectId, contextPercent }: ChatOptionsProps) {
       >
         {texts.chat.account}
       </Button>
-      <p className={styles['context']}>
-        {contextPercent !== undefined && texts.chat.context(contextPercent)}
-      </p>
+      {contextPercent !== undefined && (
+        <p className={styles['context']}>{texts.chat.context(contextPercent)}</p>
+      )}
       {isSwitching && (
         <AccountDialog
           projectId={projectId}

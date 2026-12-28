@@ -1,5 +1,6 @@
 import type { Chat, Draft } from '../../../shared/chat';
 import type { AppEvent, NewEvent } from '../../../shared/events';
+import type { MessageFile } from '../../../shared/message-file';
 import type { EventBus } from '../../platform/event-bus';
 import type { BoardService } from '../board';
 import type { ProjectService } from '../projects';
@@ -48,7 +49,7 @@ export class Dalang {
     };
   }
 
-  say(projectId: string, text: string): void {
+  say(projectId: string, text: string, files: MessageFile[] = []): void {
     const project = this.#dependencies.projects.get(projectId);
     if (this.#isOverLimit(projectId)) throw new Refusal('daily_limit');
     const session =
@@ -63,7 +64,7 @@ export class Dalang {
         },
       });
     this.#sessions.set(projectId, session);
-    session.sayFromUser(text);
+    session.sayFromUser(text, files);
   }
 
   /** Tells what Dalang is writing. None of it is stored before it is finished. */

@@ -1,5 +1,6 @@
 import type { ZodRawShape } from 'zod';
 import type { AgentFailure } from '../../../shared/agent';
+import type { MessageFile } from '../../../shared/message-file';
 
 export type AgentEvent =
   | { type: 'started'; sessionId: string }
@@ -50,7 +51,7 @@ export interface SessionOptions {
 }
 
 export interface AgentSession {
-  send: (text: string) => void;
+  send: (text: string, files?: readonly MessageFile[]) => void;
   /** Ends only the current turn. It still reports its end and cost. */
   interrupt: () => void;
   /** Resolves once the agent process has ended. Nothing is reported after that. */

@@ -17,6 +17,7 @@ import type {
   SessionOptions,
 } from '../agent-provider';
 import { APP_SERVER, APP_TOOL_PREFIX } from './app-tool-names';
+import { createContent } from './create-content';
 import { MessageQueue } from './message-queue';
 import { translateMessage } from './translate-message';
 
@@ -116,10 +117,10 @@ function openSession(options: SessionOptions, environment: Environment): AgentSe
   let isStopped = false;
   const finished = reportAll(stream, options, () => isStopped);
   return {
-    send: (text) => {
+    send: (text, files = []) => {
       messages.push({
         type: 'user',
-        message: { role: 'user', content: text },
+        message: { role: 'user', content: createContent(text, files) },
         parent_tool_use_id: null,
       });
     },

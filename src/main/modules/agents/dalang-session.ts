@@ -1,11 +1,12 @@
 import type { AgentFailure, AgentStop } from '../../../shared/agent';
+import type { MessageFile } from '../../../shared/message-file';
 import type { Project } from '../../../shared/board';
 import type { AgentEvent, AgentSession } from './agent-provider';
 import type { ChatHistory } from './chat-history';
 import type { ChatRecord, DalangDependencies } from './dalang';
 import { createDalangTools } from './dalang-tools';
 import { checkFileTool } from './file-policy';
-import { writeDalangInstructions } from './instructions';
+import { writeDalangInstructions, writeStopReport } from './instructions';
 
 const readingTools = ['Read', 'Glob', 'Grep'];
 const INTERRUPT_LIMIT_MS = 5_000;
@@ -16,16 +17,21 @@ interface DalangSessionOptions extends DalangDependencies {
   onDraft: (text: string) => void;
 }
 
+interface Outgoing {
+  text: string;
+  files?: readonly MessageFile[];
+}
+
 /** Dalang in one project. Messages wait their turn, so every answer belongs to one message. */
 export class DalangSession {
   readonly #dependencies: DalangSessionOptions;
   readonly #history: ChatHistory;
   readonly #project: Project;
-  readonly #waiting: string[] = [];
+  readonly #waiting: Outgoing[] = [];
   readonly #started = new Set<string>();
   #session: AgentSession | undefined;
   #model = '';
-  #current: string | undefined;
+  #current: Outgoing | undefined;
   #isResuming = false;
   #draft = '';
   contextPercent: number | undefined;
@@ -41,21 +47,21 @@ export class DalangSession {
     return this.#current !== undefined;
   }
 
-  sayFromUser(text: string): void {
+  sayFromUser(text: string, files: MessageFile[]): void {
     const earlier = this.#session ? '' : this.#recall();
-    this.#waiting.push(earlier + text);
+    this.#waiting.push({ text: earlier + text, files });
     this.#next();
     this.#record({ type: 'chat.you_said', payload: { text } });
+    const names = files.map(({ name }) => name);
+    if (names.length > 0) this.#record({ type: 'chat.you_attached', payload: { names } });
   }
 
   /** Only for tasks that Dalang started itself. */
-  reportStop(taskId: string, { reason, failure, detail }: AgentStop): void {
+  reportStop(taskId: string, stop: AgentStop): void {
     // It may go on later, also with another model.
-    if (reason === 'paused' || !this.#started.delete(taskId)) return;
+    if (stop.reason === 'paused' || !this.#started.delete(taskId)) return;
     const { title } = this.#dependencies.board.get({ projectId: this.#project.id, taskId });
-    this.#waiting.push(
-      `[App] The agent of "${title}" (${taskId}) stopped: ${failure ?? reason}. It said:\n${detail}\n\nStart what can go on now, if the user asked for it. Then tell the user in one or two sentences.`,
-    );
+    this.#waiting.push({ text: writeStopReport(`"${title}" (${taskId})`, stop) });
     this.#next();
   }
 
@@ -104,17 +110,17 @@ export class DalangSession {
   }
 
   /** Opens a new session first if the rules name another model now. */
-  async #deliver(text: string): Promise<void> {
+  async #deliver(message: Outgoing): Promise<void> {
     const { dalangModel } = this.#dependencies.rules.read(this.#project.id);
     const old = this.#session;
     if (old && this.#model !== dalangModel) {
       this.#session = undefined;
       await old.stop();
       // Someone may have pressed Stop all in the meantime.
-      if (this.#current !== text) return;
+      if (this.#current !== message) return;
     }
     this.#session ??= this.#open(dalangModel);
-    this.#session.send(text);
+    this.#session.send(message.text, message.files);
   }
 
   #open(model: string): AgentSession {
@@ -208,7 +214,7 @@ export class DalangSession {
       // The old session is gone, but the log still knows what was said.
       this.#isResuming = false;
       this.#record({ type: 'chat.failed', payload: { failure: 'history_missing', detail } });
-      if (lost !== undefined) this.#waiting.unshift(this.#recall() + lost);
+      if (lost) this.#waiting.unshift({ ...lost, text: this.#recall() + lost.text });
       this.#next();
       return;
     }

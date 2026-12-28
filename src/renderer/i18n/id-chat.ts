@@ -21,6 +21,19 @@ export const chat: Texts['chat'] = {
     'Masuk dulu ke akun Claude yang lain di Claude Code resmi. Setelah itu lanjutkan di sini. Dalang mendapat sesi baru dengan ringkasan obrolan ini.',
   accountGo: 'Lanjutkan obrolan ini',
   context: (percent) => `Konteks terpakai ${String(percent)}%`,
+  files: {
+    attach: 'Lampirkan file',
+    list: 'File terlampir',
+    remove: (name) => `Hapus ${name}`,
+    tooMany: (limit) => `Satu pesan paling banyak berisi ${String(limit)} file.`,
+    problems: {
+      secret: (name) => `${name} bisa berisi kunci atau kata sandi, jadi tidak bisa dikirim.`,
+      imageTooLarge: (name) => `${name} terlalu besar. Batas gambar adalah 3,5 MB.`,
+      textTooLarge: (name) => `${name} terlalu besar. Batas file teks adalah 200 KB.`,
+      otherKind: (name) =>
+        `${name} tidak bisa dibaca. Yang bisa hanya gambar PNG, JPEG, GIF, WebP, dan file teks.`,
+    },
+  },
   suggestions: ['Ringkas hari ini', 'Apa berikutnya?'],
   copy: 'Salin jawaban',
   copied: 'Tersalin',

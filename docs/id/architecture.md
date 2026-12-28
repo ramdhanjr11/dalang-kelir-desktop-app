@@ -89,7 +89,7 @@ Setiap perubahan penting ditulis sebagai peristiwa yang hanya bertambah. Tampila
 
 Peristiwa lama tidak diedit. Kunci, token, dan isi file rahasia tidak pernah masuk ke catatan ini. Sebagai pengaman terakhir, format kunci yang dikenal dihapus sebelum peristiwa disimpan.
 
-SQLite yang dipakai adalah bawaan Electron (`node:sqlite`), jadi tidak perlu paket tambahan. Skema peristiwa ada di `src/shared/events.ts`, dan pembaruan penyimpanan ada di `src/main/platform/migrations.ts`.
+SQLite yang dipakai adalah bawaan Electron (`node:sqlite`), jadi tidak perlu paket tambahan. Dari file yang dilampirkan ke pesan, hanya namanya yang disimpan, bukan isinya. Skema peristiwa ada di `src/shared/events.ts`, dan pembaruan penyimpanan ada di `src/main/platform/migrations.ts`.
 
 ## Cara kerja wayang
 

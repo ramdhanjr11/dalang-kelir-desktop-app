@@ -10,7 +10,10 @@ export function QuestionAnswer({ item }: { item: TaskItem }) {
   const { board } = useTexts();
   const { hold } = useHeldAnswer();
   // Kept while the answer is held, so undoing it brings the words back.
-  const { text, write } = useUnsent(item.id);
+  const { text, change } = useUnsent(item.id);
+  const write = (next: string) => {
+    change({ text: next });
+  };
   const { project, task } = item;
   const { stop, options } = task;
 

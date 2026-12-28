@@ -20,6 +20,19 @@ export const chat = {
     'First sign in to the other Claude account in the official Claude Code. Then go on here. Dalang gets a new session with a summary of this conversation.',
   accountGo: 'Go on with this conversation',
   context: (percent: number) => `${String(percent)}% context used`,
+  files: {
+    attach: 'Attach files',
+    list: 'Attached files',
+    remove: (name: string) => `Remove ${name}`,
+    tooMany: (limit: number) => `A message takes at most ${String(limit)} files.`,
+    problems: {
+      secret: (name: string) => `${name} may hold keys or passwords, so it cannot be sent.`,
+      imageTooLarge: (name: string) => `${name} is too large. A picture may have 3.5 MB.`,
+      textTooLarge: (name: string) => `${name} is too large. A text file may have 200 KB.`,
+      otherKind: (name: string) =>
+        `${name} cannot be read. Only PNG, JPEG, GIF and WebP pictures and text files work.`,
+    },
+  },
   suggestions: ['Summarise today', 'What should come next?'],
   copy: 'Copy answer',
   copied: 'Copied',
