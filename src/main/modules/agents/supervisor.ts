@@ -2,16 +2,16 @@ import type { AgentStop } from '../../../shared/agent';
 import { Refusal } from '../../refusal';
 import type { TaskRef } from '../board';
 import type { ProjectService } from '../projects';
-import { pickName } from './agent-names';
+import type { RulesService, Spending } from '../rules';
 import { AgentRun, type RunDependencies } from './agent-run';
+import { chooseAgent, findBudget } from './choose-agent';
 import { recordStop } from './record-stop';
 import { SessionHistory } from './session-history';
 
-// Becomes a rule per project in issue #16.
-export const AGENT_LIMIT = 3;
-
 export interface SupervisorDependencies extends RunDependencies {
   projects: ProjectService;
+  rules: RulesService;
+  spending: Spending;
 }
 
 const paused: AgentStop = { reason: 'paused', detail: '' };
@@ -43,20 +43,24 @@ export class Supervisor {
   }
 
   /** Starts an agent on a task, or lets the earlier one go on, with an answer if there is one. */
-  async start(ref: TaskRef, message?: string): Promise<void> {
-    const { board, projects } = this.#dependencies;
+  async start(ref: TaskRef, message?: string, wantedAgent?: string): Promise<void> {
+    const { board, projects, spending } = this.#dependencies;
+    const rules = this.#dependencies.rules.read(ref.projectId);
     const project = projects.get(ref.projectId);
     board.checkMove(ref, 'running');
     if (this.#runs.has(ref.taskId)) throw new Refusal('not_allowed');
     const others = [...this.#runs.values()].filter(({ projectId }) => projectId === ref.projectId);
-    if (others.length >= AGENT_LIMIT) throw new Refusal('limit_reached');
+    if (others.length >= rules.agentLimit) throw new Refusal('limit_reached');
 
-    const taken = new Set(others.map(({ agent }) => agent));
-    const earlier = board.get(ref).agent;
+    const agent = chooseAgent(rules, {
+      taken: new Set(others.map((run) => run.agent)),
+      preferred: [wantedAgent, board.get(ref).agent],
+    });
     const run = new AgentRun(this.#dependencies, {
       ref,
       project,
-      agent: earlier && !taken.has(earlier) ? earlier : pickName(taken),
+      agent,
+      budgetUsd: findBudget(rules, agent, spending.read(ref.projectId)),
       resume: this.#history.find(ref.taskId),
       onOver: () => this.#runs.delete(ref.taskId),
     });

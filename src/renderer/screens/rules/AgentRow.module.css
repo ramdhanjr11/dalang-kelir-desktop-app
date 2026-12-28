@@ -1,0 +1,24 @@
+.row {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  animation: appear var(--motion) var(--ease);
+}
+
+.who h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.add {
+  align-self: flex-start;
+}

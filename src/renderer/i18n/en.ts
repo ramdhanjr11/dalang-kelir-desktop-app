@@ -1,6 +1,7 @@
 import type { AgentFailure, AgentStop } from '../../shared/agent';
 import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
+import { rules } from './en-rules';
 import { work } from './en-work';
 
 const statuses: Record<TaskStatus, string> = {
@@ -24,6 +25,7 @@ const refusals: Record<RefusalReason, string> = {
   name_taken: 'Another project already has that name. Choose a different one.',
   folder_missing: 'That folder does not exist. Choose another one.',
   limit_reached: 'All places for agents are taken. Pause one or wait until it is done.',
+  daily_limit: 'The daily limit of this project is reached. Raise it in Rules, or go on tomorrow.',
   no_repository:
     'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
   failed: 'That did not work and nothing was changed. Try again.',
@@ -32,7 +34,8 @@ const refusals: Record<RefusalReason, string> = {
 const failures: Record<AgentFailure, string> = {
   signed_out: 'Claude is signed out. Sign in with the official Claude Code, then try again.',
   usage_limit: 'The usage limit of this Claude account is reached. Try again when it resets.',
-  over_budget: 'The spending limit for this task is reached.',
+  over_budget:
+    'The agent reached its spending limit. If you let it go on, it may spend that much again.',
   overloaded: 'Claude is too busy right now. Try again in a few minutes.',
   model_missing: 'This account cannot use the chosen model.',
   history_missing: 'The earlier conversation is gone. A new one starts with the saved files.',
@@ -93,6 +96,7 @@ export const en = {
     send: 'Send',
   },
   work,
+  rules,
   permissions: {
     title: 'Permissions',
     help: 'What agents may do in this project. Every request is logged.',

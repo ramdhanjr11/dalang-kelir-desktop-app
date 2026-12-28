@@ -7,8 +7,6 @@ import { createDalangTools } from './dalang-tools';
 import { checkFileTool } from './file-policy';
 import { writeDalangInstructions } from './instructions';
 
-// Becomes a rule per project in issue #16.
-const MODEL = 'claude-opus-5-6';
 const readingTools = ['Read', 'Glob', 'Grep'];
 
 /** Dalang in one project. Messages wait their turn, so every answer belongs to one message. */
@@ -19,6 +17,7 @@ export class DalangSession {
   readonly #waiting: string[] = [];
   readonly #started = new Set<string>();
   #session: AgentSession | undefined;
+  #model = '';
   #current: string | undefined;
   #isResuming = false;
 
@@ -70,25 +69,41 @@ export class DalangSession {
     if (this.isThinking) return;
     this.#current = this.#waiting.shift();
     if (this.#current === undefined) return;
-    this.#session ??= this.#open();
-    this.#session.send(this.#current);
+    void this.#deliver(this.#current);
   }
 
-  #open(): AgentSession {
-    const { board, provider, supervisor } = this.#dependencies;
+  /** Opens a new session first if the rules name another model now. */
+  async #deliver(text: string): Promise<void> {
+    const { dalangModel } = this.#dependencies.rules.read(this.#project.id);
+    const old = this.#session;
+    if (old && this.#model !== dalangModel) {
+      this.#session = undefined;
+      await old.stop();
+      // Someone may have pressed Stop all in the meantime.
+      if (this.#current !== text) return;
+    }
+    this.#session ??= this.#open(dalangModel);
+    this.#session.send(text);
+  }
+
+  #open(model: string): AgentSession {
+    const { board, provider, supervisor, rules } = this.#dependencies;
+    this.#model = model;
+    this.#record({ type: 'chat.model_chosen', payload: { model } });
     const { id: projectId, folder } = this.#project;
     const resume = this.#history.findSession(projectId);
     this.#isResuming = resume !== undefined;
-    const session = provider.open({
+    return provider.open({
       folder,
       instructions: writeDalangInstructions(this.#project),
-      model: MODEL,
+      model,
       ...(resume && { resume }),
       builtInTools: readingTools,
       appTools: createDalangTools({
         projectId,
         board,
         supervisor,
+        rules,
         onStarted: (taskId) => this.#started.add(taskId),
       }),
       checkTool: (request) =>
@@ -99,7 +114,6 @@ export class DalangSession {
         ),
       onEvent: this.#handle,
     });
-    return session;
   }
 
   readonly #handle = (event: AgentEvent): void => {

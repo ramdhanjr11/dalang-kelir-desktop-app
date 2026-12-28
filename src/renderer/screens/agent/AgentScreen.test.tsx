@@ -60,7 +60,7 @@ it('shows the steps, model, branch and cost', async () => {
   await openWork();
   const steps = screen.getAllByRole('listitem').map(({ textContent }) => textContent);
   expect(steps).toEqual(['✓Read the codeDone', 'Add the buttonIn progress', 'Test itUp next']);
-  for (const fact of ['dalang/sign-in', 'claude-opus-5-6', '$0.62']) {
+  for (const fact of ['dalang/sign-in', 'Opus 5.6', '$0.62']) {
     expect(screen.queryByText(fact), fact).not.toBeNull();
   }
 });

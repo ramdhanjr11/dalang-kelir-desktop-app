@@ -1,15 +1,8 @@
 import { resolve } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
-import {
-  createWorkService,
-  type Changes,
-  Dalang,
-  Supervisor,
-  type Workspaces,
-} from '../modules/agents';
-import { createBoardService, type NewTask } from '../modules/board';
-import { createProjectService } from '../modules/projects';
-import { Broker, createPermissionService } from '../modules/vault';
+import { createServices } from '../create-services';
+import type { Changes, Workspaces } from '../modules/agents';
+import type { NewTask } from '../modules/board';
 import { openDatabase } from '../platform/database';
 import { migrations } from '../platform/migrations';
 import { createMemoryBus } from './create-memory-bus';
@@ -35,13 +28,16 @@ const noChanges: Changes = {
 /** The app without a window, with pretend agents and pretend folders. */
 export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:', migrations)) {
   const bus = createMemoryBus(database);
-  const board = createBoardService(bus);
-  const projects = createProjectService({ bus, isFolder: () => true });
   const provider = new FakeAgentProvider();
   const { workspaces, saved } = createPretendWorkspaces();
-  const permissions = createPermissionService(bus);
-  const broker = new Broker({ bus, board, permissions });
-  const supervisor = new Supervisor({ bus, board, broker, projects, provider, workspaces });
+  const services = createServices({
+    bus,
+    provider,
+    workspaces,
+    changes: noChanges,
+    isFolder: () => true,
+  });
+  const { board, projects } = services;
   const [first] = projects.list();
   const { id: projectId } = first ?? projects.add({ name: 'Store', folder: resolve('/store') });
   const addTask = (title: string, change: Partial<NewTask> = {}) => ({
@@ -55,18 +51,5 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
       ...change,
     }),
   });
-  return {
-    database,
-    bus,
-    board,
-    permissions,
-    broker,
-    provider,
-    saved,
-    supervisor,
-    dalang: new Dalang({ bus, board, projects, provider, supervisor }),
-    work: createWorkService({ bus, board, projects, changes: noChanges }),
-    projectId,
-    addTask,
-  };
+  return { ...services, database, bus, provider, saved, projectId, addTask };
 }

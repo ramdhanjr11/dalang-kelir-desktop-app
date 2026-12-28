@@ -29,6 +29,8 @@ export interface SessionOptions {
   folder: string;
   instructions: string;
   model: string;
+  /** What the session may spend, in dollars. It fails with `over_budget` after that. */
+  budgetUsd?: number;
   /** The session to continue, with everything that was said in it. */
   resume?: string;
   /** Names of the agent's own tools it may see at all. */

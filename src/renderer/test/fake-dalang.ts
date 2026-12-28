@@ -2,6 +2,7 @@ import { vi } from 'vitest';
 import type { DalangApi, Result } from '../../shared/api';
 import type { Board, Task } from '../../shared/board';
 import type { ProjectSummary } from '../../shared/project';
+import { defaultRules } from '../../shared/rules';
 
 const succeed = <Value>(value: Value): Promise<Result<Value>> =>
   Promise.resolve({ ok: true, value });
@@ -31,11 +32,9 @@ export function createBoard(tasks: Task[] = []): Board {
   return { project, doneCount: 7, agentLimit: 3, permissions, isDalangThinking: false, tasks };
 }
 
-/** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
-export function installFakeDalang(board: Board = createBoard()) {
+function createRequests(board: Board) {
   const running = board.tasks.filter(({ status }) => status === 'running').length;
-  const listeners = new Set<() => void>();
-  const fake = {
+  return {
     listProjects: vi.fn<DalangApi['listProjects']>(() => succeed([createSummary({ running })])),
     pinProject: vi.fn<DalangApi['pinProject']>(() => succeed(null)),
     chooseFolder: vi.fn<DalangApi['chooseFolder']>(() => succeed('C:/store')),
@@ -50,11 +49,23 @@ export function installFakeDalang(board: Board = createBoard()) {
     stopAll: vi.fn<DalangApi['stopAll']>(() => succeed(null)),
     decideAction: vi.fn<DalangApi['decideAction']>(() => succeed(null)),
     setPermission: vi.fn<DalangApi['setPermission']>(() => succeed(null)),
+    getRules: vi.fn<DalangApi['getRules']>(() =>
+      succeed({ rules: defaultRules, spentTodayUsd: 1.2 }),
+    ),
+    setRules: vi.fn<DalangApi['setRules']>(() => succeed(null)),
     getChat: vi.fn<DalangApi['getChat']>(() => succeed({ messages: [], isThinking: false })),
     sendMessage: vi.fn<DalangApi['sendMessage']>(() => succeed(null)),
     getWork: vi.fn<DalangApi['getWork']>(() => fail()),
     listChanges: vi.fn<DalangApi['listChanges']>(() => succeed([])),
     readChange: vi.fn<DalangApi['readChange']>(() => succeed({ lines: [], isCut: false })),
+  };
+}
+
+/** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
+export function installFakeDalang(board: Board = createBoard()) {
+  const listeners = new Set<() => void>();
+  const fake = {
+    ...createRequests(board),
     onChange: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

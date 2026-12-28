@@ -57,12 +57,14 @@ function guardTools(checkTool: SessionOptions['checkTool']): Options {
 }
 
 function createSdkOptions(options: SessionOptions, environment: Environment): Options {
-  const { folder, instructions, model, resume, builtInTools, appTools, checkTool } = options;
+  const { folder, instructions, model, resume, budgetUsd } = options;
+  const { builtInTools, appTools, checkTool } = options;
   return {
     ...guardTools(checkTool),
     cwd: folder,
     model,
     ...(resume && { resume }),
+    ...(budgetUsd !== undefined && { maxBudgetUsd: budgetUsd }),
     env: { ...createAgentEnvironment(process.env), ...patience, ...environment },
     systemPrompt: { type: 'preset', preset: 'claude_code', append: instructions },
     tools: [...builtInTools],

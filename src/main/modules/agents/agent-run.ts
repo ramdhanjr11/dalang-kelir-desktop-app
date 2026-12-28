@@ -1,6 +1,7 @@
 import type { AgentFailure, AgentStop } from '../../../shared/agent';
 import type { Project } from '../../../shared/board';
 import type { NewEvent } from '../../../shared/events';
+import type { AgentRule } from '../../../shared/rules';
 import type { EventBus } from '../../platform/event-bus';
 import type { BoardService, TaskRef } from '../board';
 import type { Broker } from '../vault';
@@ -12,9 +13,6 @@ import { recordStop } from './record-stop';
 import { createTaskTools } from './task-tools';
 import { branchOf, type Workspaces } from './workspaces.adapter';
 
-// Becomes a rule per agent in issue #16.
-const MODEL = 'claude-opus-5-6';
-
 export interface RunDependencies {
   bus: EventBus;
   board: BoardService;
@@ -25,7 +23,9 @@ export interface RunDependencies {
 
 interface Assignment {
   ref: TaskRef;
-  agent: string;
+  agent: AgentRule;
+  /** What it may spend this time. */
+  budgetUsd?: number | undefined;
   project: Project;
   /** The session to go on with. */
   resume?: string | undefined;
@@ -53,7 +53,7 @@ export class AgentRun {
   }
 
   get agent(): string {
-    return this.#assignment.agent;
+    return this.#assignment.agent.name;
   }
 
   get #isOver(): boolean {
@@ -62,21 +62,23 @@ export class AgentRun {
 
   async start(message: string | undefined): Promise<void> {
     const { board, provider, workspaces } = this.#dependencies;
-    const { ref, agent, project, resume, onOver } = this.#assignment;
+    const { ref, agent, budgetUsd, project, resume, onOver } = this.#assignment;
+    const { name, model } = agent;
     try {
       this.#folder = await workspaces.prepare(project.folder, ref.taskId);
       // Someone may have pressed Stop all in the meantime.
       if (this.#isOver) return;
       board.move(ref, 'running');
-      this.#record({ type: 'agent.assigned', payload: { taskId: ref.taskId, agent } });
+      this.#record({ type: 'agent.assigned', payload: { taskId: ref.taskId, agent: name } });
       this.#record({
         type: 'agent.model_chosen',
-        payload: { taskId: ref.taskId, model: MODEL },
+        payload: { taskId: ref.taskId, model },
       });
       this.#session = provider.open({
         folder: this.#folder,
         instructions: writeInstructions(agent, project),
-        model: MODEL,
+        model,
+        ...(budgetUsd !== undefined && { budgetUsd }),
         ...(resume && { resume }),
         builtInTools: fileTools,
         appTools: [...this.#createTools(), ...this.#createActionTools()],

@@ -1,0 +1,37 @@
+import {
+  createWorkService,
+  Dalang,
+  Supervisor,
+  type AgentProvider,
+  type Changes,
+  type Workspaces,
+} from './modules/agents';
+import { createBoardService } from './modules/board';
+import { createProjectService } from './modules/projects';
+import { createRulesService, Spending } from './modules/rules';
+import { Broker, createPermissionService } from './modules/vault';
+import type { EventBus } from './platform/event-bus';
+
+/** What reaches outside the app, so tests can replace it. */
+export interface Outside {
+  bus: EventBus;
+  provider: AgentProvider;
+  workspaces: Workspaces;
+  changes: Changes;
+  isFolder: (path: string) => boolean;
+}
+
+/** Connects the business rules with each other. */
+export function createServices({ bus, provider, workspaces, changes, isFolder }: Outside) {
+  const board = createBoardService(bus);
+  const projects = createProjectService({ bus, isFolder });
+  const permissions = createPermissionService(bus);
+  const rules = createRulesService(bus);
+  const spending = new Spending(bus);
+  const broker = new Broker({ bus, board, permissions });
+  const shared = { bus, board, projects, provider, rules, spending };
+  const supervisor = new Supervisor({ ...shared, broker, workspaces });
+  const dalang = new Dalang({ ...shared, supervisor });
+  const work = createWorkService({ bus, board, projects, changes });
+  return { board, projects, permissions, rules, spending, broker, supervisor, dalang, work };
+}

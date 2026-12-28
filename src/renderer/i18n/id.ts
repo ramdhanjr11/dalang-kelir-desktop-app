@@ -1,4 +1,5 @@
 import type { Texts } from './en';
+import { rules } from './id-rules';
 import { work } from './id-work';
 
 export const id: Texts = {
@@ -12,6 +13,7 @@ export const id: Texts = {
     name_taken: 'Nama itu sudah dipakai proyek lain. Pilih nama yang berbeda.',
     folder_missing: 'Folder itu tidak ada. Pilih folder lain.',
     limit_reached: 'Semua tempat wayang terisi. Jeda salah satu atau tunggu sampai selesai.',
+    daily_limit: 'Batas harian proyek ini tercapai. Naikkan di Aturan, atau lanjutkan besok.',
     no_repository:
       'Wayang butuh repositori Git dengan minimal satu commit di folder proyek. Buat dulu, lalu coba lagi.',
     failed: 'Tidak berhasil, dan tidak ada yang berubah. Coba lagi.',
@@ -58,6 +60,7 @@ export const id: Texts = {
     send: 'Kirim',
   },
   work,
+  rules,
   permissions: {
     title: 'Izin',
     help: 'Apa yang boleh dilakukan wayang di proyek ini. Setiap permintaan dicatat.',
@@ -137,7 +140,8 @@ export const id: Texts = {
     failures: {
       signed_out: 'Claude belum login. Login lewat Claude Code resmi, lalu coba lagi.',
       usage_limit: 'Batas pemakaian akun Claude ini habis. Coba lagi setelah batasnya diperbarui.',
-      over_budget: 'Batas biaya tugas ini sudah tercapai.',
+      over_budget:
+        'Wayang mencapai batas biayanya. Kalau dilanjutkan, ia boleh memakai sebanyak itu lagi.',
       overloaded: 'Claude sedang terlalu sibuk. Coba lagi beberapa menit lagi.',
       model_missing: 'Akun ini tidak bisa memakai model yang dipilih.',
       history_missing: 'Percakapan sebelumnya sudah hilang. Yang baru mulai dari file tersimpan.',

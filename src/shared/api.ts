@@ -3,6 +3,7 @@ import { prioritySchema, taskStatusSchema, type Board, type Project } from './bo
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat } from './chat';
 import type { ProjectSummary } from './project';
+import { rulesSchema, type Rules } from './rules';
 import type { RequestName } from './request-names';
 import type { ChangedFile, FileChange, Work } from './work';
 
@@ -35,6 +36,8 @@ export const requestSchemas = {
     message: z.string().trim().max(5_000).optional(),
   }),
   setPermission: projectRef.extend({ action: actionKindSchema, level: permissionLevelSchema }),
+  getRules: projectRef,
+  setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef,
   sendMessage: projectRef.extend({ text: z.string().trim().min(1).max(20_000) }),
   getWork: taskRef,
@@ -43,6 +46,11 @@ export const requestSchemas = {
 } satisfies Record<RequestName, z.ZodType>;
 
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
+
+export interface RulesReport {
+  rules: Rules;
+  spentTodayUsd: number;
+}
 
 interface Responses {
   /** In the order they were added. */
@@ -61,6 +69,8 @@ interface Responses {
   stopAll: null;
   decideAction: null;
   setPermission: null;
+  getRules: RulesReport;
+  setRules: null;
   getChat: Chat;
   sendMessage: null;
   getWork: Work;
@@ -77,6 +87,7 @@ export type RefusalReason =
   | 'name_taken'
   | 'folder_missing'
   | 'limit_reached'
+  | 'daily_limit'
   | 'no_repository'
   | 'failed';
 
