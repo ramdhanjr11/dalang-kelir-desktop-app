@@ -1,0 +1,81 @@
+import { useState, type SyntheticEvent } from 'react';
+import type { Priority } from '../../../shared/board';
+import { useNote } from '../../app/use-note';
+import { Button } from '../../components/Button';
+import { Dialog } from '../../components/Dialog';
+import { PrioritySelect } from '../../components/PrioritySelect';
+import { Segmented } from '../../components/Segmented';
+import { TextField } from '../../components/TextField';
+import { useTexts } from '../../i18n/language';
+import styles from './AddTaskDialog.module.css';
+
+interface AddTaskDialogProps {
+  projectId: string;
+  onClose: () => void;
+}
+
+export function AddTaskDialog({ projectId, onClose }: AddTaskDialogProps) {
+  const texts = useTexts();
+  const showNote = useNote();
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [status, setStatus] = useState<'issue' | 'todo'>('todo');
+  const [priority, setPriority] = useState<Priority>('medium');
+  const [error, setError] = useState('');
+
+  const add = async (event: SyntheticEvent) => {
+    event.preventDefault();
+    if (!title.trim()) {
+      setError(texts.board.taskTitleMissing);
+      return;
+    }
+    const task = { projectId, title, description, status, priority };
+    const result = await window.dalang.addTask(task);
+    if (!result.ok) {
+      setError(texts.refusals[result.reason]);
+      return;
+    }
+    showNote(({ board }) => board.added(title.trim()));
+    onClose();
+  };
+
+  return (
+    <Dialog title={texts.board.addTask} onClose={onClose}>
+      <form className={styles['form']} onSubmit={(event) => void add(event)}>
+        <TextField
+          label={texts.board.taskTitle}
+          value={title}
+          maxLength={200}
+          error={error}
+          onChange={(event) => {
+            setTitle(event.target.value);
+            setError('');
+          }}
+        />
+        <TextField
+          label={texts.board.description}
+          value={description}
+          onChange={(event) => {
+            setDescription(event.target.value);
+          }}
+        />
+        <Segmented
+          label={texts.board.kind}
+          value={status}
+          onChange={setStatus}
+          options={[
+            { value: 'issue', text: texts.board.statuses.issue },
+            { value: 'todo', text: texts.board.statuses.todo },
+          ]}
+        />
+        <PrioritySelect value={priority} onChange={setPriority} />
+        <div className={styles['actions']}>
+          <Button onClick={onClose}>{texts.cancel}</Button>
+          <Button type="submit" variant="primary">
+            {texts.board.addTask}
+          </Button>
+        </div>
+      </form>
+    </Dialog>
+  );
+}

@@ -2,9 +2,32 @@ import type { Texts } from './en';
 
 export const id: Texts = {
   language: 'Bahasa',
-  sampleData: 'Data contoh',
   close: 'Tutup',
+  cancel: 'Batal',
+  refusals: {
+    not_allowed: 'Tugas ini belum bisa dipindah ke sana. Mungkin statusnya baru saja berubah.',
+    waits_for_other: 'Tugas ini menunggu tugas lain. Selesaikan yang itu dulu.',
+    not_found: 'Ini sudah tidak ada. Mungkin baru saja berubah.',
+    name_taken: 'Nama itu sudah dipakai proyek lain. Pilih nama yang berbeda.',
+    folder_missing: 'Folder itu tidak ada. Pilih folder lain.',
+    failed: 'Tidak berhasil, dan tidak ada yang berubah. Coba lagi.',
+  },
   tryAgain: 'Coba lagi',
+  loading: 'Memuat…',
+  loadFailed: 'Data Anda tidak bisa dimuat',
+  loadFailedHelp:
+    'Tidak ada yang berubah. Coba lagi, atau buka ulang aplikasi kalau masih terjadi.',
+  project: {
+    add: 'Tambah Dalang',
+    help: 'Tiap Dalang menjalankan satu proyek, dengan obrolan, papan, dan izinnya sendiri.',
+    name: 'Nama proyek',
+    nameMissing: 'Isi nama proyeknya dulu.',
+    folder: 'Folder kerja',
+    noFolder: 'Belum ada folder yang dipilih',
+    chooseFolder: 'Pilih folder',
+    folderMissing: 'Pilih folder tempat Dalang bekerja.',
+    create: 'Buat Dalang',
+  },
   board: {
     statuses: {
       issue: 'Isu',
@@ -33,6 +56,7 @@ export const id: Texts = {
     source: 'Sumber',
     allSources: 'Semua',
     local: 'Lokal',
+    addedByYou: 'Lokal, ditambahkan Anda',
     foundBy: (name) => `Lokal, ditemukan ${name}`,
     inRepository: (tag, repository) => `${tag} di ${repository}`,
     priority: 'Prioritas',
@@ -42,9 +66,15 @@ export const id: Texts = {
     noIssuesFromSource: 'Tidak ada isu dari sumber ini. Pilih Semua untuk melihat yang lain.',
     noTodos: 'Belum ada tugas. Isu pindah ke sini setelah Anda setujui.',
     noRunning: 'Tidak ada wayang berjalan. Mereka mulai dari tugas di Todo.',
-    loading: 'Memuat Papan…',
-    failed: 'Papan tidak bisa dimuat',
-    failedHelp:
-      'Tugas Anda tidak berubah. Coba lagi, atau buka ulang aplikasi kalau masih terjadi.',
+    addTask: 'Tambah tugas',
+    taskTitle: 'Judul',
+    taskTitleMissing: 'Isi judul tugasnya dulu.',
+    description: 'Keterangan (opsional)',
+    kind: 'Kolom',
+    moveToTodo: 'Jadikan todo',
+    movedToTodo: (title) => `${title} masuk Todo.`,
+    added: (title) => `${title} ditambahkan ke Papan.`,
+    moveUp: 'Naikkan',
+    moveDown: 'Turunkan',
   },
 };

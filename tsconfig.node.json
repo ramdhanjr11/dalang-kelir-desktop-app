@@ -10,6 +10,7 @@
     "*.config.mts",
     "tools/**/*.ts",
     "src/main/**/*.ts",
+    "src/preload/**/*.ts",
     "src/shared/**/*.ts",
     "tests/integration/**/*.ts"
   ],

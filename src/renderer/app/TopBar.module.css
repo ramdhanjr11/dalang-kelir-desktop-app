@@ -16,8 +16,6 @@
   line-height: 1.1;
 }
 
-.sample {
-  margin: 0 8px 0 auto;
-  color: var(--text-soft);
-  font-size: 14px;
+.controls {
+  margin-left: auto;
 }

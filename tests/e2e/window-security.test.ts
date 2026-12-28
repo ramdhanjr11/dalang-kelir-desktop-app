@@ -1,21 +1,24 @@
 import { expect, test, type ElectronApplication, type Page } from '@playwright/test';
-import { launchApp, type RunningApp } from './launch-app';
+import { createDataFolder, launchApp, removeDataFolder, type RunningApp } from './launch-app';
 
 let running: RunningApp;
 let app: ElectronApplication;
 let page: Page;
+let dataFolder: string;
 
 test.beforeAll(async () => {
-  running = await launchApp();
+  dataFolder = await createDataFolder();
+  running = await launchApp(dataFolder);
   ({ app, page } = running);
 });
 
 test.afterAll(async () => {
   await running.close();
+  await removeDataFolder(dataFolder);
 });
 
 test('opens a visible window', async () => {
-  await expect(page.getByRole('heading', { name: 'Online store' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Add a Dalang' })).toBeVisible();
   // The window appears just after the page is ready, so this waits for it.
   await expect
     .poll(() =>

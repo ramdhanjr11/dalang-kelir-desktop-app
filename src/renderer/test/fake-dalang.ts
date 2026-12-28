@@ -1,0 +1,50 @@
+import { vi } from 'vitest';
+import type { DalangApi, Result } from '../../shared/api';
+import type { Board, Task } from '../../shared/board';
+
+const succeed = <Value>(value: Value): Promise<Result<Value>> =>
+  Promise.resolve({ ok: true, value });
+
+export function createTask(change: Partial<Task> & Pick<Task, 'id' | 'title'>): Task {
+  return {
+    description: '',
+    status: 'issue',
+    priority: 'medium',
+    source: { kind: 'local', by: 'you' },
+    ...change,
+  };
+}
+
+export const project = { id: 'store', name: 'Online store', folder: 'C:/store' };
+
+export function createBoard(tasks: Task[] = []): Board {
+  return { project, doneCount: 7, agentLimit: 3, tasks };
+}
+
+/** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
+export function installFakeDalang(board: Board = createBoard()) {
+  const listeners = new Set<() => void>();
+  const fake = {
+    listProjects: vi.fn<DalangApi['listProjects']>(() => succeed([project])),
+    chooseFolder: vi.fn<DalangApi['chooseFolder']>(() => succeed('C:/store')),
+    addProject: vi.fn<DalangApi['addProject']>(() => succeed(project)),
+    getBoard: vi.fn<DalangApi['getBoard']>(() => succeed(board)),
+    addTask: vi.fn<DalangApi['addTask']>(() => succeed(null)),
+    approveIssue: vi.fn<DalangApi['approveIssue']>(() => succeed(null)),
+    setPriority: vi.fn<DalangApi['setPriority']>(() => succeed(null)),
+    reorderTask: vi.fn<DalangApi['reorderTask']>(() => succeed(null)),
+    onChange: (listener: () => void) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+  } satisfies DalangApi;
+  window.dalang = fake;
+  return {
+    ...fake,
+    announceChange: () => {
+      listeners.forEach((listener) => {
+        listener();
+      });
+    },
+  };
+}

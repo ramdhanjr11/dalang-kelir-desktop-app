@@ -35,10 +35,16 @@ export interface Task {
   pendingAction?: PendingAction;
 }
 
+export interface Project {
+  id: string;
+  name: string;
+  folder: string;
+}
+
 export interface Board {
-  projectName: string;
-  /** Finished tasks that are no longer on the Board. */
-  archivedCount: number;
+  project: Project;
+  doneCount: number;
   agentLimit: number;
+  /** Unfinished tasks, in the order the user gave them. */
   tasks: Task[];
 }

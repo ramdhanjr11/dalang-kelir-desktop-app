@@ -1,0 +1,14 @@
+/** What the UI may ask the main process. Kept apart so the preload script stays tiny. */
+export const requestNames = [
+  'listProjects',
+  'chooseFolder',
+  'addProject',
+  'getBoard',
+  'addTask',
+  'approveIssue',
+  'setPriority',
+  'reorderTask',
+] as const;
+export type RequestName = (typeof requestNames)[number];
+
+export const CHANGED_CHANNEL = 'changed';

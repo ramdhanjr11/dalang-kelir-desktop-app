@@ -1,74 +1,119 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it, vi } from 'vitest';
+import { expect, it } from 'vitest';
 import { App } from '../../app/App';
-import { BoardScreen, type BoardState } from './BoardScreen';
-import { createSampleBoard } from './sample-board';
+import { createBoard, createTask, installFakeDalang } from '../../test/fake-dalang';
+
+const board = createBoard([
+  createTask({ id: '1', title: 'Blurry images', priority: 'high' }),
+  createTask({
+    id: '2',
+    title: 'Cart crash',
+    source: { kind: 'gitlab', number: 42, repository: 'store-app' },
+  }),
+  createTask({ id: '3', title: 'End-to-end tests', status: 'todo', waitsFor: '4' }),
+  createTask({
+    id: '4',
+    title: 'Google sign-in',
+    status: 'running',
+    agent: 'Bima',
+    steps: { done: 3, total: 5 },
+  }),
+]);
 
 const inColumn = (name: string) => within(screen.getByRole('region', { name }));
 
-function renderState(state: BoardState) {
-  const onRetry = vi.fn();
-  render(<BoardScreen state={state} onDecide={vi.fn()} onRetry={onRetry} />);
-  return onRetry;
+async function renderApp() {
+  render(<App />);
+  await screen.findByRole('heading', { level: 1 });
 }
 
-it('places each task in the column of its status', () => {
-  render(<App />);
-  expect(inColumn('Issues').getAllByRole('listitem')).toHaveLength(3);
+it('places each task in the column of its status', async () => {
+  installFakeDalang(board);
+  await renderApp();
+  expect(inColumn('Issues').getAllByRole('listitem')).toHaveLength(2);
   expect(inColumn('Todo').queryByText('Waiting for Google sign-in')).not.toBeNull();
   expect(inColumn('In progress').queryByText('3 of 5 steps')).not.toBeNull();
-  expect(screen.queryByText('7 done, 7 to go, 1 waiting for you')).not.toBeNull();
+  expect(screen.queryByText('7 done, 4 to go, nothing waiting for you')).not.toBeNull();
 });
 
 it('shows only issues from the chosen source', async () => {
-  render(<App />);
+  installFakeDalang(board);
+  await renderApp();
   await userEvent.click(screen.getByRole('radio', { name: 'GitLab' }));
   const cards = inColumn('Issues').getAllByRole('listitem');
-  expect(cards.map((card) => within(card).getByRole('button').textContent)).toEqual([
-    'App crashes when the cart is empty',
-  ]);
+  expect(cards.map((card) => within(card).getByRole('button').textContent)).toEqual(['Cart crash']);
 });
 
-it('finishes the task after approval', async () => {
-  render(<App />);
-  await userEvent.click(screen.getByRole('button', { name: 'Approve push' }));
-  expect(screen.queryByRole('region', { name: 'Needs your decision' })).toBeNull();
-  expect(screen.queryByText('8 done, 6 to go, nothing waiting for you')).not.toBeNull();
-  expect(screen.queryByText('Checkout page approved and done.')).not.toBeNull();
-  expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 }));
-});
-
-it('returns the task to its agent when changes are asked for', async () => {
-  render(<App />);
-  await userEvent.click(screen.getByRole('button', { name: 'Ask for changes' }));
-  expect(inColumn('In progress').queryByText('Checkout page')).not.toBeNull();
-  expect(screen.queryByText('Srikandi is reworking Checkout page.')).not.toBeNull();
-});
-
-it('opens and closes the task details', async () => {
-  render(<App />);
-  await userEvent.click(screen.getByRole('button', { name: 'Order email sent twice' }));
-  const dialog = screen.getByRole('dialog', { name: 'Order email sent twice' });
-  expect(within(dialog).queryByText('GitHub #128 in online-store')).not.toBeNull();
-  await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
-  expect(screen.queryByRole('dialog')).toBeNull();
-});
-
-it('explains the next step in every empty column', () => {
-  renderState({ status: 'ready', board: { ...createSampleBoard('en'), tasks: [] } });
+it('explains the next step in every empty column', async () => {
+  installFakeDalang();
+  await renderApp();
   expect(inColumn('Issues').queryByText(/^No issues yet/)).not.toBeNull();
   expect(inColumn('Todo').queryByText(/^Nothing to do yet/)).not.toBeNull();
   expect(inColumn('In progress').queryByText(/^No agents are running/)).not.toBeNull();
 });
 
+it('approves an issue from its details', async () => {
+  const dalang = installFakeDalang(board);
+  await renderApp();
+  await userEvent.click(screen.getByRole('button', { name: 'Cart crash' }));
+  expect(screen.queryByText('GitLab #42 in store-app')).not.toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Move to Todo' }));
+  expect(dalang.approveIssue).toHaveBeenCalledExactlyOnceWith({ projectId: 'store', taskId: '2' });
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.queryByText('Cart crash moved to Todo.')).not.toBeNull();
+});
+
+it('keeps the details open and says why something was refused', async () => {
+  const dalang = installFakeDalang(board);
+  dalang.approveIssue.mockResolvedValue({ ok: false, reason: 'not_allowed' });
+  await renderApp();
+  await userEvent.click(screen.getByRole('button', { name: 'Cart crash' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Move to Todo' }));
+  const dialog = within(screen.getByRole('dialog', { name: 'Cart crash' }));
+  expect(dialog.queryByText(/^This task cannot move there now/)).not.toBeNull();
+});
+
+it('adds a task, and asks for a title first', async () => {
+  const dalang = installFakeDalang(board);
+  await renderApp();
+  await userEvent.click(screen.getByRole('button', { name: 'Add a task' }));
+  const dialog = within(screen.getByRole('dialog', { name: 'Add a task' }));
+  await userEvent.click(dialog.getByRole('button', { name: 'Add a task' }));
+  expect(dialog.queryByText('Give the task a title first.')).not.toBeNull();
+  await userEvent.type(dialog.getByRole('textbox', { name: 'Title' }), 'Price filter{Enter}');
+  expect(dalang.addTask).toHaveBeenCalledExactlyOnceWith({
+    projectId: 'store',
+    title: 'Price filter',
+    description: '',
+    status: 'todo',
+    priority: 'medium',
+  });
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('shows new data after a change', async () => {
+  const dalang = installFakeDalang(board);
+  await renderApp();
+  const tasks = [createTask({ id: '9', title: 'Price filter' })];
+  dalang.getBoard.mockResolvedValue({ ok: true, value: createBoard(tasks) });
+  await act(async () => {
+    dalang.announceChange();
+    await Promise.resolve();
+  });
+  expect(await screen.findByRole('button', { name: 'Price filter' })).not.toBeNull();
+});
+
 it('says that it is loading', () => {
-  renderState({ status: 'loading' });
-  expect(screen.getByRole('status').textContent).toBe('Loading the Board…');
+  installFakeDalang().listProjects.mockReturnValue(new Promise(() => undefined));
+  render(<App />);
+  expect(screen.getByRole('status').textContent).toBe('Loading…');
 });
 
 it('offers to try again after a failure', async () => {
-  const onRetry = renderState({ status: 'error' });
-  await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
-  expect(onRetry).toHaveBeenCalledOnce();
+  const dalang = installFakeDalang(board);
+  dalang.getBoard.mockResolvedValueOnce({ ok: false, reason: 'failed' });
+  render(<App />);
+  await userEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+  expect(await screen.findByRole('region', { name: 'Issues' })).not.toBeNull();
 });
