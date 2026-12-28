@@ -1,0 +1,59 @@
+import type { ZodRawShape } from 'zod';
+
+/** Why an agent could not go on, in words the app understands. */
+export type AgentFailure =
+  | 'signed_out'
+  | 'usage_limit'
+  | 'over_budget'
+  | 'overloaded'
+  | 'model_missing'
+  | 'stopped_unexpectedly';
+
+export type AgentEvent =
+  | { type: 'started'; sessionId: string }
+  | { type: 'said'; text: string }
+  | { type: 'used_tool'; tool: string; detail: string }
+  /** The agent finished answering. The cost is the total of this session so far, in dollars. */
+  | { type: 'turn_ended'; costUsd: number }
+  | { type: 'failed'; reason: AgentFailure; detail: string };
+
+export interface ToolRequest {
+  tool: string;
+  input: Record<string, unknown>;
+}
+
+export type ToolAnswer = { allowed: true } | { allowed: false; message: string };
+
+/** Something the app lets an agent do, next to the tools the agent brings itself. */
+export interface AppTool {
+  name: string;
+  description: string;
+  input: ZodRawShape;
+  /** Gets content that was checked against `input` and returns what the agent reads. */
+  run: (input: Record<string, unknown>) => Promise<string>;
+}
+
+export interface SessionOptions {
+  folder: string;
+  instructions: string;
+  model: string;
+  /** The session to continue, with everything that was said in it. */
+  resume?: string;
+  /** Names of the agent's own tools it may see at all. */
+  builtInTools: readonly string[];
+  appTools: readonly AppTool[];
+  /** Asked before every use of a built-in tool. */
+  checkTool: (request: ToolRequest) => Promise<ToolAnswer>;
+  onEvent: (event: AgentEvent) => void;
+}
+
+export interface AgentSession {
+  send: (text: string) => void;
+  /** Resolves once the agent process has ended. Nothing is reported after that. */
+  stop: () => Promise<void>;
+}
+
+/** The only door to an AI. Nothing outside an adapter knows which SDK is behind it. */
+export interface AgentProvider {
+  open: (options: SessionOptions) => AgentSession;
+}

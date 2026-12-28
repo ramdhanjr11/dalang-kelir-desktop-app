@@ -1,0 +1,119 @@
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { z } from 'zod';
+import {
+  createClaudeProvider,
+  type AgentEvent,
+  type AgentSession,
+  type SessionOptions,
+} from '../../../src/main/modules/agents';
+import { startPretendServer, type PretendServer, type Reply } from './pretend-server';
+
+let folder: string;
+let server: PretendServer;
+let session: AgentSession | undefined;
+let events: AgentEvent[];
+
+beforeEach(() => {
+  folder = mkdtempSync(join(tmpdir(), 'dalang-kelir-agent-'));
+  events = [];
+});
+
+afterEach(async () => {
+  await session?.stop();
+  session = undefined;
+  server.close();
+  rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+});
+
+async function run(replies: Reply[], change: Partial<SessionOptions> = {}): Promise<void> {
+  server = await startPretendServer(replies);
+  const provider = createClaudeProvider({
+    ANTHROPIC_BASE_URL: server.url,
+    ANTHROPIC_API_KEY: 'pretend',
+    CLAUDE_CONFIG_DIR: join(folder, 'config'),
+    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+    CLAUDE_CODE_MAX_RETRIES: '0',
+  });
+  session = provider.open({
+    folder,
+    instructions: 'You are Bima.',
+    model: 'claude-haiku-5-5',
+    builtInTools: ['Read', 'Write', 'Bash'],
+    appTools: [],
+    checkTool: () => Promise.resolve({ allowed: true }),
+    onEvent: (event) => events.push(event),
+    ...change,
+  });
+  session.send('Please begin');
+  await vi.waitFor(() => {
+    expect(events.some(({ type }) => type === 'turn_ended')).toBe(true);
+  }, 20_000);
+}
+
+it('reports the session, the answer and the cost', { timeout: 30_000 }, async () => {
+  await run([{ text: 'Hello from Bima' }]);
+  expect(events.map(({ type }) => type)).toEqual(['started', 'said', 'turn_ended']);
+  expect(events[1]).toEqual({ type: 'said', text: 'Hello from Bima' });
+  expect(server.requests[0]).toContain('You are Bima.');
+});
+
+it('asks before every tool, also a harmless one, and obeys a no', { timeout: 30_000 }, async () => {
+  const path = join(folder, 'new.txt');
+  const checkTool = vi.fn<SessionOptions['checkTool']>(({ tool }) =>
+    Promise.resolve(tool === 'Write' ? { allowed: false, message: 'Not now' } : { allowed: true }),
+  );
+  await run(
+    [
+      { tool: 'Bash', input: { command: 'echo hello' } },
+      { tool: 'Write', input: { file_path: path, content: 'x' } },
+    ],
+    { checkTool },
+  );
+  expect(checkTool.mock.calls.map(([request]) => request.tool)).toEqual(['Bash', 'Write']);
+  expect(existsSync(path)).toBe(false);
+  expect(server.requests.at(-1)).toContain('Not now');
+});
+
+it('runs a tool of the app with checked content', { timeout: 30_000 }, async () => {
+  const runTool = vi.fn(() => Promise.resolve('Card added'));
+  const addCard = {
+    name: 'add_card',
+    description: 'Adds a card',
+    input: { title: z.string() },
+    run: runTool,
+  };
+  await run([{ tool: 'mcp__dalang__add_card', input: { title: 'Price filter' } }], {
+    appTools: [addCard],
+  });
+  expect(runTool).toHaveBeenCalledExactlyOnceWith({ title: 'Price filter' });
+  expect(server.requests.at(-1)).toContain('Card added');
+});
+
+it('says when nobody is signed in', { timeout: 30_000 }, async () => {
+  await run([{ status: 401 }]);
+  expect(events).toContainEqual(expect.objectContaining({ type: 'failed', reason: 'signed_out' }));
+});
+
+it('continues a stopped session with everything that was said', { timeout: 50_000 }, async () => {
+  await run([{ text: 'Hello from Bima' }]);
+  const started = events.find((event) => event.type === 'started');
+  if (!started) throw new Error('The session did not start.');
+  await session?.stop();
+  server.close();
+
+  events = [];
+  await run([{ text: 'Welcome back' }], { resume: started.sessionId });
+  expect(events).toContainEqual({ type: 'said', text: 'Welcome back' });
+  expect(server.requests[0]).toContain('Hello from Bima');
+});
+
+it('reports nothing after it was stopped', { timeout: 30_000 }, async () => {
+  await run([{ text: 'Hello from Bima' }]);
+  const count = events.length;
+  session?.send('One more thing');
+  await session?.stop();
+  expect(events).toHaveLength(count);
+});
