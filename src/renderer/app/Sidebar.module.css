@@ -1,0 +1,65 @@
+.side {
+  min-height: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 16px 10px 12px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 12px;
+  font-weight: 700;
+}
+
+.logo {
+  width: 20px;
+  height: 28px;
+  fill: var(--attention);
+}
+
+.item {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion) var(--ease);
+}
+
+.item:hover {
+  background: var(--fill);
+}
+
+.item[aria-current] {
+  background: var(--selected);
+}
+
+.projects {
+  flex: 1;
+  min-height: 0;
+  margin: 8px -4px 0;
+  padding: 4px;
+  overflow-y: auto;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.controls button {
+  font-size: 14px;
+  padding-inline: 8px;
+}

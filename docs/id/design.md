@@ -75,8 +75,9 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **StepProgress** | Langkah nyata, misalnya "3 of 5 steps". Jangan memakai persentase perkiraan |
 | **SourceTag** | `GitHub #112`, `GitLab #42`, atau `Local` |
 | **CountBadge** | Angka kuning, hanya untuk jumlah yang menunggu pengguna |
-| **ProjectPicker** | Maksimal 3 tab tersemat, sisanya lewat daftar dengan pencarian |
-| **StatusNote** | Hasil aksi dalam satu kalimat, dengan `aria-live="polite"` |
+| **ProjectList** | Maksimal 3 proyek tersemat beserta wayangnya yang bekerja, sisanya lewat daftar dengan pencarian |
+| **StatusNote** | Hasil aksi dalam satu kalimat, dengan `aria-live="polite"`. Melayang di atas selama 10 detik dan tidak menghalangi klik |
+| **SidePanel** | Pekerjaan di samping obrolan: Papan, Wayang, Perubahan. Lebarnya tetap saat bergerak masuk atau keluar, dan tidak bisa difokus saat tersembunyi |
 | **Markdown** | Teks AI beserta formatnya. HTML tetap teks, gambar tidak dimuat, dan tautan menunjukkan alamatnya lalu terbuka di browser biasa |
 
 Butuh komponen baru? Pastikan kombinasi di atas tidak cukup, lalu tambahkan ke tabel ini pada PR yang sama.

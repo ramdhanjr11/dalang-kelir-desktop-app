@@ -57,6 +57,10 @@ export async function addProject({ app, page }: RunningApp, folder: string): Pro
   await page.getByRole('heading', { name: 'Online store' }).waitFor();
 }
 
+/** The card on the board. The name of its task is also next to its agent on the left. */
+export const openCard = (page: Page, title: string) =>
+  page.getByRole('heading', { level: 3 }).getByRole('button', { name: title }).click();
+
 export async function addTask(page: Page, title: string, column: 'Issues' | 'Todo') {
   await page.getByRole('button', { name: 'Add a task' }).click();
   const dialog = page.getByRole('dialog');

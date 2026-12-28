@@ -23,7 +23,7 @@ export function createTask(change: Partial<Task> & Pick<Task, 'id' | 'title'>): 
 export const project = { id: 'store', name: 'Online store', folder: 'C:/store' };
 
 export function createSummary(change: Partial<ProjectSummary> = {}): ProjectSummary {
-  const quiet = { needsYou: 0, running: 0, left: 0, isDalangThinking: false };
+  const quiet = { needsYou: 0, running: 0, left: 0, isDalangThinking: false, activeTasks: [] };
   return { ...project, isPinned: true, ...quiet, ...change };
 }
 

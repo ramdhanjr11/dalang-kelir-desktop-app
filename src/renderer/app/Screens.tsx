@@ -1,53 +1,33 @@
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { LoadMessage } from '../components/LoadMessage';
 import { AgentScreen } from '../screens/agent/AgentScreen';
-import { BoardScreen } from '../screens/board/BoardScreen';
+import { ReportScreen } from '../screens/report/ReportScreen';
 import { RulesScreen } from '../screens/rules/RulesScreen';
 import { WelcomeScreen } from '../screens/welcome/WelcomeScreen';
+import { WorkspaceScreen } from '../screens/workspace/WorkspaceScreen';
+import styles from './Screens.module.css';
+import type { Navigation } from './use-navigation';
 import type { ProjectsState } from './use-projects';
 
-/** Give it the project as key, so every project starts fresh on its Board. */
-export function Screens({ state }: { state: ProjectsState }) {
+interface ScreensProps {
+  state: ProjectsState;
+  navigation: Navigation;
+}
+
+/** Give it the project as key, so nothing of one project stays when another opens. */
+export function Screens({ state, navigation }: ScreensProps) {
   const { status, projects, current, open, refresh } = state;
-  const [view, setView] = useState<'chat' | 'board'>('board');
-  const [workOf, setWorkOf] = useState<string>();
-  const [isEditingRules, setIsEditingRules] = useState(false);
+  const { screen, taskId } = navigation;
+  const goToChat = () => {
+    navigation.goTo('chat');
+  };
+  const page = (content: ReactNode) => <div className={styles['page']}>{content}</div>;
   if (status !== 'ready') return <LoadMessage status={status} onRetry={refresh} />;
-  if (!current) return <WelcomeScreen onCreated={open} />;
-  if (isEditingRules) {
-    return (
-      <RulesScreen
-        project={current}
-        onLeave={() => {
-          setIsEditingRules(false);
-        }}
-      />
-    );
+  if (!current) return page(<WelcomeScreen onCreated={open} />);
+  if (screen === 'report') return page(<ReportScreen projects={projects} />);
+  if (screen === 'rules') return page(<RulesScreen project={current} onLeave={goToChat} />);
+  if (screen === 'work' && taskId) {
+    return page(<AgentScreen projectId={current.id} taskId={taskId} onLeave={goToChat} />);
   }
-  if (workOf) {
-    return (
-      <AgentScreen
-        projectId={current.id}
-        taskId={workOf}
-        onLeave={(next) => {
-          if (next) setView(next);
-          setWorkOf(undefined);
-        }}
-      />
-    );
-  }
-  return (
-    <BoardScreen
-      projectId={current.id}
-      view={view}
-      onView={setView}
-      onOpenWork={setWorkOf}
-      onOpenRules={() => {
-        setIsEditingRules(true);
-      }}
-      isAnyoneWorking={projects.some(
-        ({ running, needsYou, isDalangThinking }) => running + needsYou > 0 || isDalangThinking,
-      )}
-    />
-  );
+  return <WorkspaceScreen projectId={current.id} navigation={navigation} />;
 }

@@ -19,7 +19,6 @@ async function openChat(shown: Chat = chat) {
   const dalang = installFakeDalang();
   dalang.getChat.mockResolvedValue({ ok: true, value: shown });
   render(<App />);
-  await userEvent.click(await screen.findByRole('radio', { name: 'Chat' }));
   const log = within(await screen.findByRole('log', { name: 'Chat' }));
   return { dalang, log, field: screen.getByRole('textbox', { name: 'Message to Dalang' }) };
 }
@@ -145,8 +144,9 @@ it('suggests a message while nothing is typed', async () => {
 it('keeps an unsent message while another view is open', async () => {
   const { field } = await openChat();
   await userEvent.type(field, 'Half a though');
-  await userEvent.click(screen.getByRole('radio', { name: 'Board' }));
-  await userEvent.click(await screen.findByRole('radio', { name: 'Chat' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Full board' }));
+  expect(screen.queryByRole('textbox', { name: 'Message to Dalang' })).toBeNull();
+  await userEvent.click(screen.getByRole('button', { name: 'Back to chat' }));
   const again = await screen.findByRole('textbox', { name: 'Message to Dalang' });
   expect(again).toHaveProperty('value', 'Half a though');
 });

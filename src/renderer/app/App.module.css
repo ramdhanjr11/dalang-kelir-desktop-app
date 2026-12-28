@@ -1,14 +1,25 @@
+/* Every part scrolls by itself, so the message field always stays in view. */
 .app {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   box-sizing: border-box;
-  gap: 20px;
-  min-height: 100vh;
-  padding: 20px 32px 24px;
+  gap: 16px;
+  height: 100vh;
+  padding: 16px;
 }
 
 .main {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (width <= 1120px) {
+  .app {
+    grid-template-columns: 212px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
 }

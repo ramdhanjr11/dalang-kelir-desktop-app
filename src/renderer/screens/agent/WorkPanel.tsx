@@ -11,7 +11,7 @@ import styles from './WorkPanel.module.css';
 interface WorkPanelProps {
   projectId: string;
   work: Work;
-  onLeave: (view: 'chat') => void;
+  onLeave: () => void;
 }
 
 export function WorkPanel({ projectId, work, onLeave }: WorkPanelProps) {
@@ -37,13 +37,7 @@ export function WorkPanel({ projectId, work, onLeave }: WorkPanelProps) {
       )}
       <div className={styles['direction']}>
         <span>{texts.work.changeDirection}</span>
-        <Button
-          onClick={() => {
-            onLeave('chat');
-          }}
-        >
-          {texts.work.talkToDalang}
-        </Button>
+        <Button onClick={onLeave}>{texts.work.talkToDalang}</Button>
       </div>
     </GlassPanel>
   );

@@ -1,0 +1,90 @@
+import { useState } from 'react';
+import type { Board, Task } from '../../../shared/board';
+import type { Navigation } from '../../app/use-navigation';
+import { joinClasses } from '../../components/join-classes';
+import { AddTaskDialog } from '../board/AddTaskDialog';
+import { BoardColumns } from '../board/BoardColumns';
+import { PendingDecision } from '../board/PendingDecision';
+import { PermissionsDialog } from '../board/PermissionsDialog';
+import { TaskDetails } from '../board/TaskDetails';
+import { ChatScreen } from '../chat/ChatScreen';
+import { SidePanel } from './SidePanel';
+import styles from './Workspace.module.css';
+import { WorkspaceHeading } from './WorkspaceHeading';
+
+type OpenDialog = 'add' | 'permissions' | { taskId: string };
+
+interface WorkspaceProps {
+  board: Board;
+  navigation: Navigation;
+}
+
+/** The chat with the work next to it, or the board in full width. */
+export function Workspace({ board, navigation }: WorkspaceProps) {
+  const [open, setOpen] = useState<OpenDialog>();
+  const { id: projectId } = board.project;
+  const isBoard = navigation.screen === 'board';
+  const close = () => {
+    setOpen(undefined);
+  };
+  const addTask = () => {
+    setOpen('add');
+  };
+  const openTask = ({ id }: Task) => {
+    setOpen({ taskId: id });
+  };
+  const shown =
+    typeof open === 'object' ? board.tasks.find(({ id }) => id === open.taskId) : undefined;
+  const asking = board.tasks.find((task) => task.pendingAction);
+  const isWide = isBoard || !navigation.isPanelOpen;
+
+  return (
+    <div className={joinClasses(styles['workspace'], isWide ? styles['wide'] : undefined)}>
+      <div className={styles['middle']}>
+        <WorkspaceHeading
+          board={board}
+          navigation={navigation}
+          onAddTask={addTask}
+          onOpenPermissions={() => {
+            setOpen('permissions');
+          }}
+        />
+        {asking?.pendingAction && (
+          <PendingDecision
+            key={asking.pendingAction.id}
+            projectId={projectId}
+            task={asking}
+            action={asking.pendingAction}
+          />
+        )}
+        {isBoard ? (
+          <div className={styles['board']}>
+            <BoardColumns board={board} onOpen={openTask} />
+          </div>
+        ) : (
+          <ChatScreen projectId={projectId} />
+        )}
+      </div>
+      {!isBoard && (
+        <SidePanel
+          board={board}
+          navigation={navigation}
+          onAddTask={addTask}
+          onOpenTask={openTask}
+        />
+      )}
+      {open === 'add' && <AddTaskDialog projectId={projectId} onClose={close} />}
+      {open === 'permissions' && <PermissionsDialog board={board} onClose={close} />}
+      {shown && (
+        <TaskDetails
+          board={board}
+          task={shown}
+          onClose={close}
+          onOpenWork={() => {
+            navigation.openWork(shown.id);
+          }}
+        />
+      )}
+    </div>
+  );
+}

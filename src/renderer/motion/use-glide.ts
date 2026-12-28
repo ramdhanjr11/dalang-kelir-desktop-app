@@ -19,7 +19,8 @@ function measure(container: HTMLElement): Layout {
     const { left, top } = item.getBoundingClientRect();
     items.set(item.dataset['glide'] ?? '', { x: left - box.left, y: top - box.top });
   }
-  return { container: { x: box.left + scrollX, y: box.top + scrollY }, items };
+  // Unlike the box, the offset stays the same while a part of the window scrolls.
+  return { container: { x: container.offsetLeft, y: container.offsetTop }, items };
 }
 
 /** Without the hover and step movements that CSS runs itself. */

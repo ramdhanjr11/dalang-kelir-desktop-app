@@ -1,22 +1,39 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StatusNote } from '../components/StatusNote';
 import { useTexts } from '../i18n/language';
-import { ReportScreen } from '../screens/report/ReportScreen';
 import styles from './App.module.css';
 import { ProjectBackground } from './ProjectBackground';
 import { Screens } from './Screens';
-import { TopBar } from './TopBar';
+import { Sidebar } from './Sidebar';
+import { useNavigation } from './use-navigation';
 import { NoteContext, type Note } from './use-note';
 import { useProjects } from './use-projects';
 import { UnsentContext } from './use-unsent';
+
+/** Long enough to read two sentences without hurry. */
+const NOTE_STAYS_MS = 10_000;
 
 export function App() {
   const texts = useTexts();
   const [note, setNote] = useState<Note>();
   const [unsent] = useState(() => new Map<string, string>());
-  const [isReportOpen, setIsReportOpen] = useState(false);
+  const navigation = useNavigation();
   const state = useProjects();
-  const { projects, current, open } = state;
+  const { projects, current } = state;
+  useEffect(() => {
+    if (!note) return;
+    const timer = setTimeout(() => {
+      setNote(undefined);
+    }, NOTE_STAYS_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [note]);
+  const open = (projectId: string, taskId?: string) => {
+    setNote(undefined);
+    navigation.openProject(taskId);
+    state.open(projectId);
+  };
   return (
     <NoteContext
       value={(next) => {
@@ -31,27 +48,19 @@ export function App() {
             projects.findIndex(({ id }) => id === current?.id),
           )}
         />
-        <TopBar
+        <Sidebar
           projects={projects}
           current={current}
-          onOpen={(projectId) => {
-            setNote(undefined);
-            setIsReportOpen(false);
-            open(projectId);
-          }}
-          isReportOpen={isReportOpen}
+          onOpen={open}
+          isReportOpen={navigation.screen === 'report'}
           onOpenReport={() => {
             setNote(undefined);
-            setIsReportOpen(true);
+            navigation.goTo('report');
           }}
         />
         <main className={styles['main']}>
           <UnsentContext value={unsent}>
-            {isReportOpen ? (
-              <ReportScreen projects={projects} />
-            ) : (
-              <Screens key={current?.id} state={state} />
-            )}
+            <Screens key={current?.id} state={{ ...state, open }} navigation={navigation} />
           </UnsentContext>
         </main>
         <StatusNote text={note?.(texts) ?? ''} />

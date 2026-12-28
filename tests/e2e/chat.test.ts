@@ -18,7 +18,6 @@ test.beforeEach(async () => {
   running = await launchApp(dataFolder, PRETEND_AGENT_APP);
   page = running.page;
   await addProject(running, await createRepository(dataFolder));
-  await page.getByText('Chat', { exact: true }).click();
 });
 
 test.afterEach(async () => {
@@ -38,7 +37,6 @@ test('turns a message into cards, starts the work and reports back', async () =>
   await say('checkout error on mobile, add price filter');
   await expect(page.getByRole('log').getByText('I made the cards.')).toBeVisible();
   await expect(page.getByRole('log').getByText('An agent is done.')).toBeVisible();
-  await page.getByText('Board', { exact: true }).click();
   await expect(cardsIn('Issues')).toHaveText(['checkout error on mobile']);
   await expect(page.getByText('1 done, 1 to go, nothing waiting for you')).toBeVisible();
 });
@@ -49,7 +47,6 @@ test('keeps the chat after a restart', async () => {
   await running.close();
   running = await launchApp(dataFolder, PRETEND_AGENT_APP);
   page = running.page;
-  await page.getByText('Chat', { exact: true }).click();
   await expect(page.getByRole('log').getByText('Slow work')).toBeVisible();
   await expect(page.getByRole('log').getByText('I made the cards.')).toBeVisible();
 });
@@ -86,6 +83,27 @@ test('shows an answer while it is written and stops it', async () => {
   await expect(log.getByText('Word 5.', { exact: false })).toBeVisible();
   await say('Table');
   await expect(log.getByRole('row')).toHaveCount(3);
+});
+
+test('shows the work next to the chat, and hides it', async () => {
+  await say('Slow work');
+  await page.getByRole('button', { name: /^Bima/ }).click();
+  const panel = page.getByRole('complementary', { name: 'Work' });
+  await expect(panel.getByRole('heading', { name: 'Slow work' })).toBeVisible();
+  const chat = page.getByRole('log', { name: 'Chat' });
+  const widthOf = async () => (await chat.boundingBox())?.width ?? 0;
+  const before = await widthOf();
+  await page.getByRole('button', { name: 'Hide the side panel' }).click();
+  await expect(panel).toBeHidden();
+  await expect.poll(widthOf).toBeGreaterThan(before);
+
+  await running.close();
+  running = await launchApp(dataFolder, PRETEND_AGENT_APP);
+  page = running.page;
+  await expect(page.getByLabel('Message to Dalang')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('complementary', { name: 'Work' })).toBeHidden();
+  await page.getByRole('button', { name: 'Show the side panel' }).click();
+  await expect(cardsIn('Todo')).toHaveText(['Slow work']);
 });
 
 test('answers a decision from the chat', async () => {

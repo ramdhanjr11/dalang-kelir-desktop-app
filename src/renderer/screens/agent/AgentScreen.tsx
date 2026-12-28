@@ -11,8 +11,7 @@ import { WorkPanel } from './WorkPanel';
 interface AgentScreenProps {
   projectId: string;
   taskId: string;
-  /** Goes back, to another view if one is given. */
-  onLeave: (view?: 'chat') => void;
+  onLeave: () => void;
 }
 
 export function AgentScreen({ projectId, taskId, onLeave }: AgentScreenProps) {

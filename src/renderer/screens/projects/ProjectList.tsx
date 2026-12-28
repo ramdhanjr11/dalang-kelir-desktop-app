@@ -3,22 +3,26 @@ import type { ProjectSummary } from '../../../shared/project';
 import { Dialog } from '../../components/Dialog';
 import { useTexts } from '../../i18n/language';
 import { ProjectForm } from '../welcome/ProjectForm';
-import { findTabs } from './find-tabs';
+import { AgentButton } from './AgentButton';
+import { findShown } from './find-shown';
 import { NeedsYouBadge } from './NeedsYouBadge';
 import { ProjectPicker } from './ProjectPicker';
-import styles from './ProjectTabs.module.css';
+import styles from './ProjectList.module.css';
 
-interface ProjectTabsProps {
+interface ProjectListProps {
   projects: ProjectSummary[];
   current: ProjectSummary;
-  onOpen: (projectId: string) => void;
+  /** False while a screen about every project is open. */
+  isCurrentOpen: boolean;
+  /** With a task, its agent is shown too. */
+  onOpen: (projectId: string, taskId?: string) => void;
 }
 
-export function ProjectTabs({ projects, current, onOpen }: ProjectTabsProps) {
+export function ProjectList({ projects, current, isCurrentOpen, onOpen }: ProjectListProps) {
   const texts = useTexts().project;
   const [dialog, setDialog] = useState<'all' | 'add'>();
-  const tabs = findTabs(projects, current);
-  const hidden = projects.filter((project) => !tabs.includes(project));
+  const shown = findShown(projects, current);
+  const hidden = projects.filter((project) => !shown.includes(project));
   const close = () => {
     setDialog(undefined);
   };
@@ -28,26 +32,37 @@ export function ProjectTabs({ projects, current, onOpen }: ProjectTabsProps) {
   };
 
   return (
-    <nav aria-label={texts.list} className={styles['tabs']}>
-      {tabs.map(({ id, name, needsYou }) => (
-        <button
-          key={id}
-          type="button"
-          title={name}
-          className={styles['tab']}
-          aria-current={id === current.id ? 'page' : undefined}
-          onClick={() => {
-            onOpen(id);
-          }}
-        >
-          <span className={styles['name']}>{name}</span>
-          <NeedsYouBadge count={needsYou} />
-        </button>
+    <nav aria-label={texts.list} className={styles['list']}>
+      <h2 className={styles['title']}>{texts.list}</h2>
+      {shown.map(({ id, name, needsYou, activeTasks }) => (
+        <div key={id} className={styles['project']}>
+          <button
+            type="button"
+            title={name}
+            className={styles['open']}
+            aria-current={isCurrentOpen && id === current.id ? 'page' : undefined}
+            onClick={() => {
+              onOpen(id);
+            }}
+          >
+            <span className={styles['name']}>{name}</span>
+            <NeedsYouBadge count={needsYou} />
+          </button>
+          {activeTasks.map((task) => (
+            <AgentButton
+              key={task.id}
+              task={task}
+              onOpen={() => {
+                onOpen(id, task.id);
+              }}
+            />
+          ))}
+        </div>
       ))}
       {projects.length > 1 && (
         <button
           type="button"
-          className={styles['tab']}
+          className={styles['open']}
           aria-haspopup="dialog"
           onClick={() => {
             setDialog('all');
@@ -60,14 +75,12 @@ export function ProjectTabs({ projects, current, onOpen }: ProjectTabsProps) {
       <button
         type="button"
         className={styles['add']}
-        aria-label={texts.add}
-        title={texts.add}
         aria-haspopup="dialog"
         onClick={() => {
           setDialog('add');
         }}
       >
-        +
+        <span aria-hidden="true">+</span> {texts.add}
       </button>
       {dialog === 'all' && (
         <ProjectPicker projects={projects} onOpen={openProject} onClose={close} />
