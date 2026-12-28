@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dalang Kelir, Computers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--danger:rgba(240,105,105,.2);--danger-line:rgba(247,150,150,.55);--danger-text:#FFCFCF;--danger-solid:#F58F8F;--go:rgba(111,221,184,.18);--go-line:rgba(111,221,184,.5);--go-text:#B8F2DD;--go-solid:#6FDDB8;--ask:rgba(250,199,117,.2);--ask-line:rgba(250,199,117,.55);--ask-text:#FFE0A8;--glass:rgba(15,20,40,.62);--glass-strong:rgba(15,20,40,.78);--sheet:#1B2340;--code:rgba(13,17,33,.96);--scrim:rgba(8,11,24,.64);--field:rgba(10,14,30,.55);--card:rgba(255,255,255,.1);--fill:rgba(255,255,255,.14);--selected:rgba(255,255,255,.22);--line:rgba(255,255,255,.16);--line-strong:rgba(255,255,255,.28);--blur:28px;--r-panel:20px;--r-card:16px;--r-control:12px;--r-small:8px}
+html{color-scheme:dark}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+body{margin:0;background:#141B33}
+a{color:#FFFFFF}a:hover{color:#FAC775}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+select{appearance:none;-webkit-appearance:none;padding-left:14px !important;padding-right:38px !important;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-size:16px 16px !important;background-position:right 14px center !important}
+button>svg:only-child{display:block;margin:0 auto}
+option{background:#141B33;color:#FFFFFF}
+input,select{color-scheme:dark}
+button:hover{filter:brightness(1.15)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+@media (prefers-reduced-transparency: reduce){.glass{background:#141B33 !important}}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="position: relative; min-height: 100vh; box-sizing: border-box; padding: 20px 32px 32px; display: flex; flex-direction: column; gap: 22px; background: #141B33; color: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.55">
+  <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden">
+    <svg viewBox="0 0 200 280" style="position: absolute; top: -90px; right: -60px; width: 860px; height: 1204px">
+      <path d="M100 0C112 40 178 92 178 168C178 206 156 226 130 236L136 280L64 280L70 236C44 226 22 206 22 168C22 92 88 40 100 0Z" fill="{{ tint }}"></path>
+      <path d="M100 58V188M100 20C108 56 165 100 165 168C165 200 147 216 126 225M100 20C92 56 35 100 35 168C35 200 53 216 74 225M100 84C90 80 82 86 79 96M100 84C110 80 118 86 121 96M100 108C84 103 70 111 65 126M100 108C116 103 130 111 135 126M100 136C80 130 62 140 54 158M100 136C120 130 138 140 146 158M100 164C82 159 66 168 58 186M100 164C118 159 134 168 142 186M82 236V206H118V236M76 206L100 190L124 206" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+
+  <div style="position: relative; display: flex; justify-content: space-between; gap: 16px">
+  <a href="Main.dc.html" style="position: relative; align-self: flex-start; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; border-radius: var(--r-control); text-decoration: none; font-weight: 600; background: var(--glass)">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+    {{ w.back }}
+  </a>
+      <div role="group" aria-label="{{ w.language }}" style="display: flex; border-radius: var(--r-control); background: var(--glass)">
+        <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2"><button type="button" onClick="{{ lg.pick }}" aria-label="{{ lg.full }}" aria-pressed="{{ lg.on }}" style="min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; border-radius: var(--r-control); font-weight: 600; background: {{ lg.bg }}">{{ lg.n }}</button></sc-for>
+      </div>
+  </div>
+
+  <div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+    <div style="max-width: 620px">
+      <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">{{ w.title }}</h1>
+      <p style="margin: 8px 0 0; font-size: 16px; color: #E3E7F4">{{ w.lead }}</p>
+    </div>
+    <button type="button" onClick="{{ syncNow }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: var(--fill)">{{ w.syncNow }}</button>
+  </div>
+  <p aria-live="polite" style="position: relative; margin: -8px 0; min-height: 24px">{{ note }}</p>
+
+  <sc-if value="{{ clash }}" hint-placeholder-val="{{ true }}">
+    <section style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 20px; border-radius: var(--r-card); background: rgba(74,58,44,.92); border: 1px solid var(--ask-line)">
+      <div style="flex: 1 1 420px"><h2 style="margin: 0; font-size: 17px; font-weight: 600">{{ w.clash }}</h2><p style="margin: 2px 0 0; font-size: 14px; color: #F3EDE4">{{ w.clashD }}</p></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" onClick="{{ keepA }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: #FAC775; color: #412402">{{ w.keepA }}</button>
+        <button type="button" onClick="{{ keepB }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: var(--fill)">{{ w.keepB }}</button>
+      </div>
+    </section>
+  </sc-if>
+
+  <main style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px">
+    <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section class="glass" style="padding: 22px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600; margin-bottom: 14px">{{ w.yours }}</h2>
+        <ul style="list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 14px">
+          <sc-for list="{{ comps }}" as="c" hint-placeholder-count="3">
+            <li style="display: flex; align-items: center; gap: 12px">
+              <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: var(--r-control); background: var(--fill); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4zM9 20h6M12 16v4"></path></svg></span>
+              <span style="flex: 1; min-width: 0; line-height: 1.4"><span style="font-weight: 600">{{ c.n }}</span><br><span style="font-size: 13px; color: {{ c.fg }}">{{ c.sub }}</span></span>
+              <sc-if value="{{ c.other }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ c.drop }}" aria-label="{{ c.dropLabel }}" title="{{ c.dropLabel }}" style="flex: none; width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--danger-line); border-radius: var(--r-control); background: var(--danger); color: var(--danger-text)"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"></path></svg></button></sc-if>
+            </li>
+          </sc-for>
+        </ul>
+        <button type="button" onClick="{{ startAdd }}" style="width: 100%; min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: #FFFFFF; color: #141B33">{{ w.add }}</button>
+      </section>
+      <section class="glass" style="padding: 22px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600; margin-bottom: 12px">{{ w.store }}</h2>
+        <div role="group" aria-label="{{ w.store }}" style="display: flex; border-radius: var(--r-control); background: var(--field)">
+          <sc-for list="{{ stores }}" as="s" hint-placeholder-count="2"><button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="flex: 1 1 auto; min-height: 44px; padding: 0 8px; border: 0; border-radius: var(--r-control); font-size: 13px; white-space: nowrap; font-weight: 600; background: {{ s.bg }}; color: {{ s.fg }}">{{ s.n }}</button></sc-for>
+        </div>
+        <p style="margin: 12px 0 0; font-size: 14px; color: #E3E7F4">{{ storeText }}</p>
+        <label style="display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ sk }}" onChange="{{ flipSk }}" style="flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #FAC775"><span style="line-height: 1.45"><span style="font-weight: 600">{{ w.sk }}</span><br><span style="font-size: 14px; color: {{ skFg }}">{{ skText }}</span></span></label>
+      </section>
+      <section class="glass" style="padding: 22px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">{{ w.file }}</h2>
+        <p style="margin: 6px 0 14px; font-size: 14px; color: #E3E7F4">{{ w.fileD }}</p>
+        <div style="display: flex; gap: 8px">
+          <button type="button" onClick="{{ startOut }}" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: var(--fill)">{{ w.out }}</button>
+          <button type="button" onClick="{{ startIn }}" style="flex: 1; min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: var(--fill)">{{ w.in }}</button>
+        </div>
+      </section>
+      <section class="glass" style="padding: 22px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">{{ w.goes }}</h2>
+        <p style="margin: 6px 0 16px; font-size: 14px; color: #E3E7F4">{{ w.goesD }}</p>
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">{{ w.stays }}</h2>
+        <p style="margin: 6px 0 16px; font-size: 14px; color: #E3E7F4">{{ staysD }}</p>
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">{{ w.code }}</h2>
+        <p style="margin: 6px 0 0; font-size: 14px; color: #E3E7F4">{{ w.codeD }}</p>
+      </section>
+    </div>
+
+    <section class="glass" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 22px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+      <h2 style="margin: 0; font-size: 19px; font-weight: 600">{{ w.where }}</h2>
+      <p style="margin: 4px 0 16px; max-width: 600px; color: #E3E7F4">{{ w.whereD }}</p>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+          <li style="display: flex; align-items: center; gap: 14px; padding: 6px 8px 6px 14px; border-radius: var(--r-control); background: var(--card)">
+            <svg aria-hidden="true" viewBox="0 0 200 280" width="20" height="28" style="flex: none"><path d="M100 0C112 40 178 92 178 168C178 206 156 226 130 236L136 280L64 280L70 236C44 226 22 206 22 168C22 92 88 40 100 0Z" fill="{{ r.c }}" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="12"></path></svg>
+            <span style="flex: 1 1 200px; min-width: 0; line-height: 1.35"><span style="font-weight: 600">{{ r.n }}</span><br><span style="font-size: 13px; color: {{ r.fg }}">{{ r.sub }}</span></span>
+            <span style="flex: 0 1 150px; min-width: 0; font-size: 14px">{{ r.pc }}</span>
+            <button type="button" onClick="{{ r.move }}" aria-label="{{ r.moveLabel }}" style="flex: none; min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: var(--fill)">{{ w.move }}</button>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+  </main>
+
+  <sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; inset: 0; background: var(--scrim); display: flex; justify-content: center; align-items: flex-start; padding: 150px 20px 20px">
+      <section role="dialog" aria-modal="true" aria-label="{{ mtitle }}" onKeyDown="{{ esc }}" style="box-sizing: border-box; width: 100%; max-width: 540px; padding: 28px; border-radius: var(--r-panel); background: var(--sheet); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+          <h2 style="margin: 6px 0 0; font-size: 24px; line-height: 1.25; font-weight: 700">{{ mtitle }}</h2>
+          <button type="button" ref="{{ closeRef }}" onClick="{{ close }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: var(--fill)">{{ w.cancel }}</button>
+        </div>
+        <sc-if value="{{ isAdd }}" hint-placeholder-val="{{ false }}">
+          <form onSubmit="{{ join }}" style="display: flex; flex-direction: column; gap: 16px">
+            <p style="margin: 0">{{ w.addD }}</p>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600">{{ w.code8 }}<input value="{{ code }}" onChange="{{ setCode }}" placeholder="ABCD-1234" autocomplete="off" spellcheck="false" aria-describedby="pc-err" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); font-weight: 400"></label>
+            <label style="display: flex; flex-direction: column; gap: 8px; font-weight: 600">{{ w.pcName }}<input value="{{ name }}" onChange="{{ setName }}" aria-describedby="pc-err" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); font-weight: 400"></label>
+            <p id="pc-err" aria-live="polite" style="margin: 0; min-height: 23px; color: #F7C1C1">{{ err }}</p>
+            <button type="submit" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: #FFFFFF; color: #141B33">{{ w.add }}</button>
+          </form>
+        </sc-if>
+        <sc-if value="{{ isMove }}" hint-placeholder-val="{{ false }}">
+          <div role="group" aria-label="{{ w.moveTo }}">
+            <p style="margin: 0 0 8px; font-weight: 600">{{ w.moveTo }}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ targets }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 1px solid var(--line-strong); background: {{ t.bg }}; color: {{ t.fg }}">{{ t.n }}</button></sc-for></div>
+          </div>
+          <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px"><sc-for list="{{ steps }}" as="s" hint-placeholder-count="3"><li>{{ s.t }}</li></sc-for></ol>
+          <sc-if value="{{ warn }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px 14px; border-radius: var(--r-control); background: var(--ask); border: 1px solid var(--ask-line); color: var(--ask-text)">{{ warn }}</p></sc-if>
+          <button type="button" onClick="{{ doMove }}" disabled="{{ blocked }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: #FFFFFF; color: #141B33">{{ moveText }}</button>
+        </sc-if>
+        <sc-if value="{{ isOut }}" hint-placeholder-val="{{ false }}">
+          <div><h3 style="margin: 0; font-size: 15px; font-weight: 600">{{ w.inside }}</h3><p style="margin: 2px 0 0; color: #E3E7F4">{{ w.insideD }}</p></div>
+          <label style="display: flex; align-items: flex-start; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ keys }}" onChange="{{ flipKeys }}" style="flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #FAC775"><span><span style="font-weight: 600">{{ w.keys }}</span><br><span style="font-size: 14px; color: #E3E7F4">{{ w.keysD }}</span></span></label>
+          <sc-if value="{{ keys }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px 14px; border-radius: var(--r-control); background: var(--ask); border: 1px solid var(--ask-line); color: var(--ask-text)">{{ w.keysW }}</p></sc-if>
+          <div><h3 style="margin: 0; font-size: 15px; font-weight: 600">{{ w.never }}</h3><p style="margin: 2px 0 0; color: #E3E7F4">{{ w.neverD }}</p></div>
+          <p style="margin: 0; color: #E3E7F4">{{ w.pass }}</p>
+          <button type="button" onClick="{{ doOut }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: #FFFFFF; color: #141B33">{{ w.save }}</button>
+        </sc-if>
+        <sc-if value="{{ isIn }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0">{{ w.inD }}</p>
+          <button type="button" onClick="{{ openFile }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: #FFFFFF; color: #141B33">{{ w.choose }}</button>
+        </sc-if>
+        <sc-if value="{{ isLook }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0"><span style="font-weight: 600">dalang-backup-2026-12-27.dalang</span><br><span style="font-size: 14px; color: #E3E7F4">{{ w.look }}</span></p>
+          <div role="group" aria-label="{{ w.how }}" style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="min-height: 64px; padding: 10px 16px; border: 1px solid {{ m.line }}; border-radius: var(--r-control); background: {{ m.bg }}; text-align: left; line-height: 1.4"><span style="font-weight: 600">{{ m.n }}</span><br><span style="font-size: 14px; color: #E3E7F4">{{ m.d }}</span></button></sc-for>
+          </div>
+          <button type="button" onClick="{{ doIn }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: {{ inBg }}; color: {{ inFg }}">{{ inText }}</button>
+        </sc-if>
+        <sc-if value="{{ isDrop }}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; font-size: 16px">{{ dropText }}</p>
+          <p style="margin: 0; color: #E3E7F4">{{ w.lost }}</p>
+          <button type="button" onClick="{{ doDrop }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: var(--danger-solid); color: #3D0C0C">{{ w.drop }}</button>
+        </sc-if>
+      </section>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1560}}'>
+const L = (v, l) => (Array.isArray(v) ? v[l] : v);
+const say = (en, id) => [en((v) => L(v, 0)), id((v) => L(v, 1))];
+const readLang = () => { try { return localStorage.getItem('dalang-lang') === 'id' ? 1 : 0; } catch (e) { return 0; } };
+const langUi = (c) => ({ lang: c.state.l ? 'id' : 'en', langs: ['EN', 'ID'].map((n, k) => ({ n, full: ['English', 'Bahasa Indonesia'][k], on: c.state.l === k, bg: c.state.l === k ? 'var(--selected)' : 'transparent', pick: () => { try { localStorage.setItem('dalang-lang', n.toLowerCase()); } catch (e) {} c.setState({ l: k }); } })) });
+const tone = (on, k) => ({ line: on ? 'var(--' + k + '-line)' : 'transparent', bg: on ? 'var(--' + k + ')' : 'transparent', fg: on ? 'var(--' + k + '-text)' : '#DDE2F0' });
+const MORE = [['Clinic booking', 'Reservasi klinik', '#17508A'], ['Company site', 'Situs perusahaan', '#77450F'], ['Inventory', 'Inventaris', '#2C6328'], ['Mobile game', 'Game mobile', '#5E2A80'], ['Photo archive', 'Arsip foto', '#0C5A47'], ['Expense tracker', 'Pencatat pengeluaran', '#7E2A48'], ['Newsletter', 'Buletin', '#17508A'], ['Study notes', 'Catatan belajar', '#77450F'], ['Home dashboard', 'Dasbor rumah', '#2C6328']];
+const words = (W, l) => Object.fromEntries(Object.entries(W).map(([k, v]) => [k, L(v, l)]));
+const W = {
+  language: ['Language', 'Bahasa'], back: ['Back to the board', 'Kembali ke Papan'], title: ['Computers', 'Komputer'], lead: ['Chats, boards and rules follow you to every computer. You decide whether keys come along.', 'Obrolan, papan, dan aturan ikut ke semua komputer Anda. Anda yang menentukan apakah kunci ikut.'],
+  syncNow: ['Sync now', 'Sinkronkan sekarang'], yours: ['Your computers', 'Komputer Anda'], add: ['Add a computer', 'Tambah komputer'], store: ['Sync storage', 'Penyimpanan sync'], cancel: ['Cancel', 'Batal'], move: ['Move', 'Pindah'],
+  clash: ['One card was changed on two computers', 'Satu kartu diubah di dua komputer'], clashD: ['Filter products by category: Desktop PC set it to high priority, Laptop to low while it was offline.', 'Filter produk per kategori: Desktop PC mengubahnya ke prioritas tinggi, Laptop ke rendah saat offline.'], keepA: ['Keep high', 'Pakai tinggi'], keepB: ['Keep low', 'Pakai rendah'],
+  goes: ['Syncs everywhere', 'Ikut ke semua komputer'], goesD: ['Chats, boards, decisions, rules, schedules, costs and project permissions.', 'Obrolan, papan, keputusan, aturan, jadwal, biaya, dan izin per proyek.'],
+  sk: ['Sync API keys and tokens too', 'Sync juga API key dan token'], stays: ['Stays on each computer', 'Tetap di tiap komputer'],
+  code: ['Code goes through Git', 'Kode lewat Git'], codeD: ['Dalang saves unfinished work to its own branch before a project moves.', 'Dalang menyimpan pekerjaan yang belum selesai ke cabang khusus sebelum proyek pindah.'],
+  file: ['Backup file', 'File cadangan'], fileD: ['An encrypted copy for safekeeping or setting up a new computer.', 'Salinan terenkripsi untuk cadangan atau menyiapkan komputer baru.'], out: ['Export', 'Ekspor'], in: ['Import', 'Impor'],
+  inside: ['In the file', 'Isi file'], insideD: ['Settings, rules, schedules and project permissions.', 'Pengaturan, aturan, jadwal, dan izin per proyek.'], keys: ['Also include API keys and tokens', 'Sertakan juga API key dan token'], keysD: ['Off is safer. Without them, you sign in again after importing.', 'Lebih aman dibiarkan mati. Tanpa ini, Anda login lagi setelah impor.'], keysW: ['Anyone with this file and its password can use these accounts. Delete the file once you have imported it.', 'Siapa pun yang punya file dan kata sandinya bisa memakai akun ini. Hapus filenya setelah diimpor.'],
+  never: ['Never in the file', 'Tidak pernah ikut'], neverD: ['Your Claude sign-in and SSH keys. Set these up again on each computer.', 'Login Claude dan kunci SSH. Siapkan lagi di tiap komputer.'], pass: ['You choose a password in a separate secure window. Dalang can\'t recover it, so keep it in your password manager.', 'Kata sandi dibuat di jendela aman terpisah. Dalang tidak bisa memulihkannya, jadi simpan di password manager.'], save: ['Set password and save', 'Buat kata sandi dan simpan'],
+  inD: ['Choose a .dalang file. Its password is asked in a separate secure window, and nothing changes until you confirm.', 'Pilih file .dalang. Kata sandinya diminta di jendela aman terpisah, dan belum ada yang berubah sampai Anda konfirmasi.'], choose: ['Choose file', 'Pilih file'], look: ['Made on Laptop yesterday. 12 projects, 9 schedules, no API keys.', 'Dibuat di Laptop kemarin. 12 proyek, 9 jadwal, tanpa API key.'], how: ['How to import', 'Cara impor'],
+  where: ['Where each project runs', 'Tempat tiap proyek berjalan'], whereD: ['Agents work on one computer per project. From the others you can still chat, follow the board and approve.', 'Wayang bekerja di satu komputer per proyek. Dari komputer lain Anda tetap bisa mengobrol, melihat papan, dan menyetujui.'],
+  addD: ['Install Dalang on the other computer and choose Join. Then type the code it shows.', 'Pasang Dalang di komputer lain dan pilih Gabung. Lalu ketik kode yang muncul di sana.'], code8: ['Code from the other computer', 'Kode dari komputer lain'], pcName: ['Name for that computer', 'Nama komputer itu'], moveTo: ['Move to', 'Pindah ke'],
+  drop: ['Remove computer', 'Hapus komputer'], lost: ['If this computer was lost or stolen, also revoke its sign-ins and SSH keys at GitHub, your servers and other services.', 'Kalau komputer ini hilang atau dicuri, cabut juga login dan kunci SSH-nya di GitHub, server, dan layanan lain.']
+};
+const P = [['Online store', 'Toko online', '#453C9E'], ['Personal blog', 'Blog pribadi', '#0C5A47'], ['Report bot', 'Bot laporan', '#7E2A48'], ...MORE];
+const BUSY = { 0: 1, 1: 1, 3: 1, 9: 1 }, WAIT = { 0: 1, 4: 1, 6: 1 };
+// What a computer still lacks before a project can run there: "computer-project".
+const LACK = { '2-0': ['Web server', 'Server web'], '2-4': ['Web server', 'Server web'], '2-6': ['Unity studio', 'Unity studio'] };
+class Component extends DCLogic {
+  state = { l: readLang(), note: '', clash: true, store: 0, sk: false, modal: null, p: 0, to: 2, cut: 3, code: '', name: '', err: '', keys: false, mode: 0, uid: 3, run: [1, 1, 1, 2, 1, 1, 1, 1, 3, 1, 2, 1],
+    comps: [{ id: 1, n: 'Desktop PC', on: true }, { id: 2, n: 'Laptop', on: true }, { id: 3, n: ['Office PC', 'PC kantor'], on: false }] };
+  renderVals() {
+    const S = this.state, l = S.l, t_ = (v) => L(v, l), pc = (id) => S.comps.find((c) => c.id === id) || S.comps[0];
+    const lack = (c, p) => (c > 3 ? ['its accounts', 'akunnya'] : (S.sk && p === 6 ? undefined : LACK[c + '-' + p])), close = () => this.setState({ modal: null, err: '' }), openM = (o) => { this.focused = false; this.setState({ note: '', ...o }); };
+    const here = P[S.p], from = pc(S.run[S.p]), to = pc(S.to), cut = pc(S.cut), held = S.run.filter((c) => c === S.cut).length, need = lack(S.to, S.p), other = (id) => (S.comps.find((c) => c.id !== id && c.on) || S.comps[0]).id;
+    return {
+      ...langUi(this), w: words(W, l), note: t_(S.note), tint: '#17508A', clash: S.clash,
+      keepA: () => this.setState({ clash: false, note: ['High priority kept on every computer.', 'Prioritas tinggi dipakai di semua komputer.'] }), keepB: () => this.setState({ clash: false, note: ['Low priority kept on every computer.', 'Prioritas rendah dipakai di semua komputer.'] }),
+      syncNow: () => { const off = S.comps.filter((c) => !c.on); this.setState({ note: off.length ? say((v) => 'Up to date. ' + off.map((c) => v(c.n)).join(', ') + ' will catch up when it is back online.', (v) => 'Semua sudah terbaru. ' + off.map((c) => v(c.n)).join(', ') + ' menyusul saat online lagi.') : ['Every computer is up to date.', 'Semua komputer sudah terbaru.'] }); },
+      comps: S.comps.map((c) => ({ n: t_(c.n), other: c.id !== 1, fg: c.on ? '#B8F2DD' : '#CDD3E6', sub: t_(c.id === 1 ? ['This computer, synced', 'Komputer ini, tersinkron'] : c.on ? ['Online, synced', 'Online, tersinkron'] : ['Offline since yesterday, 17.20', 'Offline sejak kemarin, 17.20']), dropLabel: t_(['Remove ', 'Hapus ']) + t_(c.n), drop: () => openM({ modal: 'drop', cut: c.id }) })),
+      stores: ['Google Drive', 'Database', ['My server', 'Server sendiri']].map((n, k) => ({ n: t_(n), on: S.store === k, bg: S.store === k ? '#FFFFFF' : 'transparent', fg: S.store === k ? '#141B33' : '#FFFFFF', pick: () => this.setState({ store: k }) })),
+      sk: S.sk, flipSk: () => this.setState((q) => ({ sk: !q.sk })), skFg: S.sk ? '#FFE0A8' : '#CDD3E6',
+      skText: t_(S.sk ? ['Encrypted, but one hacked computer now exposes every key.', 'Terenkripsi, tetapi satu komputer yang diretas membuka semua kunci.'] : ['Off is safer. You sign in once on each computer.', 'Lebih aman dibiarkan mati. Anda login sekali di tiap komputer.']),
+      staysD: t_(S.sk ? ['Claude sign-in, SSH keys and folder locations.', 'Login Claude, kunci SSH, dan lokasi folder.'] : ['Account sign-ins, API keys, SSH keys and folder locations. You sign in once on each computer.', 'Login akun, API key, kunci SSH, dan lokasi folder. Anda login sekali di tiap komputer.']),
+      storeText: t_([['Kept in a Dalang folder in your own Drive. Files are encrypted first, so Google and anyone who gets into your Drive can\'t read them.', 'Disimpan di folder Dalang di Drive Anda sendiri. File dienkripsi dulu, jadi Google atau orang yang masuk ke Drive Anda tidak bisa membacanya.'], ['A hosted database, for faster updates between computers. Data is encrypted before it leaves this computer, so the provider can\'t read it.', 'Database cloud, untuk pembaruan antar komputer yang lebih cepat. Data dienkripsi sebelum keluar dari komputer ini, jadi penyedianya tidak bisa membacanya.'], ['Runs on a server you manage, so updates and backups are up to you. Data is still encrypted first.', 'Berjalan di server yang Anda kelola, jadi pembaruan dan cadangan Anda yang urus. Data tetap dienkripsi dulu.']][S.store]),
+      rows: P.map((p, k) => { const c = pc(S.run[k]), miss = lack(c.id, k); return { n: t_(p), c: p[2], pc: t_(c.n), fg: miss || (WAIT[k] && c.on) ? '#FAC775' : BUSY[k] && c.on ? '#B8F2DD' : '#CDD3E6',
+        sub: t_(miss ? say((v) => 'Sign in to ' + v(miss) + ' on ' + v(c.n), (v) => 'Login ke ' + v(miss) + ' di ' + v(c.n)) : !c.on ? ['Paused, computer is offline', 'Dijeda, komputernya offline'] : WAIT[k] ? ['Waiting for you', 'Menunggu Anda'] : BUSY[k] ? ['1 agent running', '1 wayang berjalan'] : ['Quiet', 'Sedang tenang']),
+        moveLabel: t_(['Move ', 'Pindahkan ']) + t_(p), move: () => openM({ modal: 'move', p: k, to: other(c.id) }) }; }),
+      modal: S.modal, isAdd: S.modal === 'add', isMove: S.modal === 'move', isDrop: S.modal === 'drop', isOut: S.modal === 'out', isIn: S.modal === 'in', isLook: S.modal === 'look',
+      startOut: () => openM({ modal: 'out', keys: false }), startIn: () => openM({ modal: 'in', mode: 0 }), openFile: () => openM({ modal: 'look' }), keys: S.keys, flipKeys: () => this.setState((q) => ({ keys: !q.keys })),
+      doOut: () => this.setState({ modal: null, note: S.keys ? ['Encrypted backup saved, with API keys and tokens.', 'Cadangan terenkripsi tersimpan, termasuk API key dan token.'] : ['Encrypted backup saved, without API keys.', 'Cadangan terenkripsi tersimpan, tanpa API key.'] }),
+      modes: [[['Add what is missing', 'Tambahkan yang belum ada'], ['Anything you already have stays as it is.', 'Yang sudah ada tidak berubah.']], [['Replace settings', 'Ganti pengaturan'], ['Settings, rules, schedules and permissions are replaced on all synced computers.', 'Pengaturan, aturan, jadwal, dan izin diganti di semua komputer yang tersinkron.']]].map((m, k) => ({ n: t_(m[0]), d: t_(m[1]), on: S.mode === k, line: S.mode === k ? '#FFFFFF' : 'var(--line)', bg: S.mode === k ? 'var(--fill)' : 'transparent', pick: () => this.setState({ mode: k }) })),
+      inBg: S.mode ? 'var(--danger-solid)' : '#FFFFFF', inFg: S.mode ? '#3D0C0C' : '#141B33', inText: t_(S.mode ? ['Replace settings', 'Ganti pengaturan'] : ['Add to this computer', 'Tambahkan ke komputer ini']),
+      doIn: () => this.setState({ modal: null, note: S.mode ? ['Settings replaced from the backup.', 'Pengaturan diganti dari cadangan.'] : ['Backup imported. You already had everything in it.', 'Cadangan diimpor. Semua isinya sudah ada di sini.'] }), close, esc: (e) => { if (e.key === 'Escape') close(); }, closeRef: (el) => { if (el && !this.focused) { this.focused = true; el.focus({ preventScroll: true }); } },
+      mtitle: S.modal === 'out' ? t_(['Export a backup', 'Ekspor cadangan']) : S.modal === 'in' || S.modal === 'look' ? t_(['Import a backup', 'Impor cadangan']) : S.modal === 'add' ? t_(W.add) : S.modal === 'move' ? t_(['Move ', 'Pindahkan ']) + t_(here) : t_(['Remove ', 'Hapus ']) + t_(cut.n) + '?',
+      startAdd: () => openM({ modal: 'add', code: '', name: '', err: '' }), code: S.code, name: S.name, err: t_(S.err), setCode: (e) => this.setState({ code: e.target.value, err: '' }), setName: (e) => this.setState({ name: e.target.value, err: '' }),
+      join: (e) => { e.preventDefault(); const n = S.name.trim();
+        if (!/^[a-z0-9]{4}-?[a-z0-9]{4}$/i.test(S.code.trim())) return this.setState({ err: ['The code has 8 letters and numbers.', 'Kodenya terdiri dari 8 huruf dan angka.'] });
+        if (!n) return this.setState({ err: ['Give the computer a name.', 'Isi nama komputernya.'] });
+        if (S.comps.some((c) => [].concat(c.n).some((x) => x.toLowerCase() === n.toLowerCase()))) return this.setState({ err: ['Another computer already has that name.', 'Nama itu sudah dipakai komputer lain.'] });
+        this.setState({ modal: null, uid: S.uid + 1, comps: [...S.comps, { id: S.uid + 1, n, on: true }], note: [n + ' joined. Sign in to your accounts there before you move a project to it.', n + ' bergabung. Login ke akun Anda di sana sebelum memindahkan proyek.'] }); },
+      targets: S.comps.filter((c) => c.id !== from.id).map((c) => ({ n: t_(c.n) + (c.on ? '' : t_([' (offline)', ' (offline)'])), on: c.id === S.to, bg: c.id === S.to ? '#FFFFFF' : 'transparent', fg: c.id === S.to ? '#141B33' : '#FFFFFF', pick: () => this.setState({ to: c.id }) })),
+      steps: (from.on ? [['Running agents finish their current step.', 'Wayang yang berjalan menyelesaikan langkahnya.'], ['Unfinished code is pushed to its own Git branch.', 'Kode yang belum selesai di-push ke cabang Git khusus.'], say((v) => v(to.n) + ' gets the branch and a summary, then continues.', (v) => v(to.n) + ' mengambil cabang dan ringkasannya, lalu melanjutkan.')] : [say((v) => v(to.n) + ' continues from the last sync, yesterday at 17.20.', (v) => v(to.n) + ' melanjutkan dari sync terakhir, kemarin pukul 17.20.'), say((v) => v(from.n) + ' stops running this project when it is back online.', (v) => v(from.n) + ' berhenti menjalankan proyek ini saat online lagi.')]).map((t) => ({ t: t_(t) })),
+      blocked: !to.on, warn: t_(!to.on ? say((v) => v(to.n) + ' is offline. Open Dalang there first.', (v) => v(to.n) + ' sedang offline. Buka Dalang di sana dulu.') : !from.on ? say((v) => 'Code that was never pushed from ' + v(from.n) + ' won\'t come along.', (v) => 'Kode yang belum di-push dari ' + v(from.n) + ' tidak ikut.') : need ? say((v) => 'Sign in to ' + v(need) + ' on ' + v(to.n) + ' first, or agents will wait there.', (v) => 'Login ke ' + v(need) + ' di ' + v(to.n) + ' dulu, atau wayang akan menunggu di sana.') : ''),
+      moveText: t_(['Move to ', 'Pindah ke ']) + t_(to.n), doMove: () => { if (to.on) this.setState({ modal: null, run: S.run.map((c, k) => (k === S.p ? to.id : c)), note: say((v) => v(here) + ' now runs on ' + v(to.n) + '.', (v) => v(here) + ' sekarang berjalan di ' + v(to.n) + '.') }); },
+      dropText: t_(say((v) => 'It stops syncing and can no longer open your Dalang data. Files already on it stay there.' + (held ? ' Its ' + held + (held > 1 ? ' projects move' : ' project moves') + ' to this computer.' : ''), (v) => 'Komputer ini berhenti sinkron dan tidak bisa lagi membuka data Dalang. File yang sudah ada di sana tetap ada.' + (held ? ' ' + held + ' proyeknya pindah ke komputer ini.' : ''))),
+      doDrop: () => this.setState({ modal: null, comps: S.comps.filter((c) => c.id !== cut.id), run: S.run.map((c) => (c === cut.id ? 1 : c)), note: say((v) => v(cut.n) + ' removed.', (v) => v(cut.n) + ' dihapus.') })
+    };
+  }
+}
+</script>
+</body>
+</html>

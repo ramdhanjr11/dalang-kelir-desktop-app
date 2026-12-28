@@ -1,0 +1,50 @@
+/* Sumber tunggal nilai desain. Penjelasannya ada di DESIGN.md. */
+:root {
+  /* Latar dan kaca */
+  --bg: #141b33;
+  --glass: rgba(15, 20, 40, 0.62);
+  --glass-strong: rgba(15, 20, 40, 0.78);
+  --sheet: #1b2340;
+  --code: rgba(13, 17, 33, 0.96);
+  --scrim: rgba(8, 11, 24, 0.64);
+  --blur: 28px;
+
+  /* Isi di dalam panel */
+  --field: rgba(10, 14, 30, 0.55);
+  --card: rgba(255, 255, 255, 0.1);
+  --fill: rgba(255, 255, 255, 0.14);
+  --selected: rgba(255, 255, 255, 0.22);
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.28);
+
+  /* Teks dan aksi utama */
+  --text: #ffffff;
+  --text-soft: #cdd3e6;
+  --action: #ffffff;
+  --action-text: #141b33;
+
+  /* Menunggu keputusan pengguna */
+  --attention: #fac775;
+  --attention-text: #412402;
+  --ask: rgba(250, 199, 117, 0.2);
+  --ask-line: rgba(250, 199, 117, 0.55);
+  --ask-text: #ffe0a8;
+
+  /* Mulai, izinkan, berjalan */
+  --go: rgba(111, 221, 184, 0.18);
+  --go-line: rgba(111, 221, 184, 0.5);
+  --go-text: #b8f2dd;
+  --go-solid: #6fddb8;
+
+  /* Hapus, cabut, tolak, hentikan */
+  --danger: rgba(240, 105, 105, 0.2);
+  --danger-line: rgba(247, 150, 150, 0.55);
+  --danger-text: #ffcfcf;
+  --danger-solid: #f58f8f;
+
+  /* Sudut */
+  --r-panel: 20px;
+  --r-card: 16px;
+  --r-control: 12px;
+  --r-small: 8px;
+}

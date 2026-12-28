@@ -1,0 +1,36 @@
+name: Bug
+description: Ada yang tidak berjalan semestinya
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Jangan menyertakan kunci, token, atau data pribadi.
+  - type: textarea
+    id: actual
+    attributes:
+      label: Apa yang terjadi?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Apa yang seharusnya terjadi?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah untuk mengulangi
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Versi aplikasi dan OS
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Gambar atau log

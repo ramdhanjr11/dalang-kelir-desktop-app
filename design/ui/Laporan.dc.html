@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dalang Kelir, Daily report</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--danger:rgba(240,105,105,.2);--danger-line:rgba(247,150,150,.55);--danger-text:#FFCFCF;--danger-solid:#F58F8F;--go:rgba(111,221,184,.18);--go-line:rgba(111,221,184,.5);--go-text:#B8F2DD;--go-solid:#6FDDB8;--ask:rgba(250,199,117,.2);--ask-line:rgba(250,199,117,.55);--ask-text:#FFE0A8;--glass:rgba(15,20,40,.62);--glass-strong:rgba(15,20,40,.78);--sheet:#1B2340;--code:rgba(13,17,33,.96);--scrim:rgba(8,11,24,.64);--field:rgba(10,14,30,.55);--card:rgba(255,255,255,.1);--fill:rgba(255,255,255,.14);--selected:rgba(255,255,255,.22);--line:rgba(255,255,255,.16);--line-strong:rgba(255,255,255,.28);--blur:28px;--r-panel:20px;--r-card:16px;--r-control:12px;--r-small:8px}
+html{color-scheme:dark}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+body{margin:0;background:#141B33}
+a{color:#FFFFFF}a:hover{color:#FAC775}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+select{appearance:none;-webkit-appearance:none;padding-left:14px !important;padding-right:38px !important;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-size:16px 16px !important;background-position:right 14px center !important}
+button>svg:only-child{display:block;margin:0 auto}
+::placeholder{color:#CDD3E6;opacity:1}
+option{background:#141B33;color:#FFFFFF}
+input,select{color-scheme:dark}
+button:hover{filter:brightness(1.15)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+@media (prefers-reduced-transparency: reduce){.glass{background:#141B33 !important}}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="position: relative; min-height: 100vh; box-sizing: border-box; padding: 20px 32px 32px; display: flex; flex-direction: column; gap: 22px; background: #141B33; color: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.55">
+  <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden">
+    <svg viewBox="0 0 200 280" style="position: absolute; top: -90px; right: -60px; width: 860px; height: 1204px">
+      <path d="M100 0C112 40 178 92 178 168C178 206 156 226 130 236L136 280L64 280L70 236C44 226 22 206 22 168C22 92 88 40 100 0Z" fill="{{ tint }}"></path>
+      <path d="M100 58V188M100 20C108 56 165 100 165 168C165 200 147 216 126 225M100 20C92 56 35 100 35 168C35 200 53 216 74 225M100 84C90 80 82 86 79 96M100 84C110 80 118 86 121 96M100 108C84 103 70 111 65 126M100 108C116 103 130 111 135 126M100 136C80 130 62 140 54 158M100 136C120 130 138 140 146 158M100 164C82 159 66 168 58 186M100 164C118 159 134 168 142 186M82 236V206H118V236M76 206L100 190L124 206" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+
+  <div style="position: relative; display: flex; justify-content: space-between; gap: 16px">
+  <a href="Main.dc.html" style="position: relative; align-self: flex-start; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; border-radius: var(--r-control); text-decoration: none; font-weight: 600; background: var(--glass)">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+    {{ w.back }}
+  </a>
+      <div role="group" aria-label="{{ w.language }}" style="display: flex; border-radius: var(--r-control); background: var(--glass)">
+        <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2"><button type="button" onClick="{{ lg.pick }}" aria-label="{{ lg.full }}" aria-pressed="{{ lg.on }}" style="min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; border-radius: var(--r-control); font-weight: 600; background: {{ lg.bg }}">{{ lg.n }}</button></sc-for>
+      </div>
+  </div>
+
+  <div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+    <div style="max-width: 620px">
+      <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">{{ w.title }}</h1>
+      <p style="margin: 8px 0 0; font-size: 16px; color: #E3E7F4">{{ w.lead }}</p>
+    </div>
+    <button type="button" onClick="{{ copy }}" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; padding: 0 22px; border: 0; background: #FFFFFF; color: #141B33">{{ w.copy }}</button>
+  </div>
+  <p aria-live="polite" style="position: relative; margin: -8px 0; min-height: 24px">{{ note }}</p>
+
+  <main style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px">
+    <section class="glass" style="flex: 999 1 600px; min-width: 0; box-sizing: border-box; padding: 26px 28px; background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line); border-radius: var(--r-panel); ">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <div><h2 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700">{{ date }}</h2><p style="margin: 4px 0 0; color: #E3E7F4">{{ sum }}</p></div>
+        <div style="display: flex; gap: 8px">
+          <button type="button" onClick="{{ older }}" disabled="{{ noOlder }}" aria-label="{{ w.older }}" title="{{ w.older }}" style="width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--r-control); background: var(--fill)"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+          <button type="button" onClick="{{ newer }}" disabled="{{ noNewer }}" aria-label="{{ w.newer }}" title="{{ w.newer }}" style="width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--r-control); background: var(--fill)"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+        </div>
+      </div>
+      <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
+        <section style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line)">
+          <h3 style="margin: 0 0 4px; font-size: 17px; font-weight: 600; color: {{ g.c }}">{{ g.n }}</h3>
+          <ul style="list-style: none; margin: 0; padding: 0">
+            <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="2">
+              <li style="display: flex; align-items: center; gap: 14px; min-height: 44px">
+                <span style="flex: 0 0 124px; font-size: 14px; font-weight: 500; color: {{ r.c }}">{{ r.tag }}</span>
+                <span style="flex: 1; min-width: 0">{{ r.t }}<sc-if value="{{ r.d }}" hint-placeholder-val="{{ false }}"><span style="color: #CDD3E6">, {{ r.d }}</span></sc-if></span>
+                <button type="button" onClick="{{ r.hide }}" aria-label="{{ r.hideLabel }}" title="{{ w.hide }}" style="flex: none; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--r-control); background: transparent; color: #CDD3E6"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+      </sc-for>
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 24px 0 8px">{{ w.empty }}</p></sc-if>
+      <sc-if value="{{ hidden }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ restore }}" style="margin-top: 14px; min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: var(--fill)">{{ hidden }}</button></sc-if>
+      <form onSubmit="{{ add }}" style="margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px">
+        <input value="{{ draft }}" onChange="{{ setDraft }}" aria-label="{{ w.own }}" placeholder="{{ w.own }}" style="flex: 3 1 260px; min-width: 0; padding: 0 14px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background-color: var(--field); ">
+        <select value="{{ dp }}" onChange="{{ setDp }}" aria-label="{{ w.project }}" style="flex: 1 1 170px; min-width: 0; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background-color: var(--field); "><sc-for list="{{ projs }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select>
+        <button type="submit" style="min-height: 44px; padding: 0 16px; border-radius: var(--r-control); font-weight: 600; border: 0; background: var(--fill)">{{ w.add }}</button>
+      </form>
+      <sc-if value="{{ manual }}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 8px; margin-top: 18px">{{ w.manual }}<textarea readonly rows="10" style="box-sizing: border-box; width: 100%; padding: 14px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background-color: var(--field); color: #FFFFFF; font: inherit">{{ manual }}</textarea></label></sc-if>
+    </section>
+
+    <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section class="glass" style="padding: 22px; background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line); border-radius: var(--r-panel); ">
+        <h2 style="margin: 0 0 12px; font-size: 17px; font-weight: 600">{{ w.group }}</h2>
+        <div role="group" aria-label="{{ w.group }}" style="display: flex; border-radius: var(--r-control); background: var(--field)"><sc-for list="{{ ways }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="flex: 1; min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--r-control); font-weight: 600; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.n }}</button></sc-for></div>
+        <h2 style="margin: 20px 0 6px; font-size: 17px; font-weight: 600">{{ w.include }}</h2>
+        <sc-for list="{{ parts }}" as="k" hint-placeholder-count="4"><label style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ k.on }}" onChange="{{ k.flip }}" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #6FDDB8"><span>{{ k.n }}</span></label></sc-for>
+        <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ det }}" onChange="{{ flipDet }}" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #6FDDB8"><span>{{ w.det }}</span></label>
+        <label style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px; font-weight: 600">{{ w.project }}<select value="{{ only }}" onChange="{{ setOnly }}" style="width: 100%; font-weight: 400; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background-color: var(--field); "><sc-for list="{{ filters }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select></label>
+      </section>
+      <section class="glass" style="padding: 22px; background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line); border-radius: var(--r-panel); ">
+        <h2 style="margin: 0 0 6px; font-size: 17px; font-weight: 600">{{ w.auto }}</h2>
+        <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer"><input type="checkbox" checked="{{ auto }}" onChange="{{ flipAuto }}" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #6FDDB8"><span>{{ w.autoOn }}</span></label>
+        <div style="display: flex; gap: 8px; margin-top: 8px">
+          <select value="{{ days }}" onChange="{{ setDays }}" disabled="{{ autoOff }}" aria-label="{{ w.days }}" style="flex: 3 1 0; min-width: 0; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background-color: var(--field); "><option value="all">{{ w.every }}</option><option value="week">{{ w.week }}</option></select>
+          <select value="{{ time }}" onChange="{{ setTime }}" disabled="{{ autoOff }}" aria-label="{{ w.time }}" style="flex: 2 1 0; min-width: 0; min-height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background-color: var(--field); "><option value="16.00">16.00</option><option value="17.00">17.00</option><option value="18.00">18.00</option><option value="21.00">21.00</option></select>
+        </div>
+        <p style="margin: 12px 0 0; font-size: 14px; color: #E3E7F4">{{ autoText }}</p>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1480}}'>
+const L = (v, l) => (Array.isArray(v) ? v[l] : v);
+const say = (en, id) => [en((v) => L(v, 0)), id((v) => L(v, 1))];
+const readLang = () => { try { return localStorage.getItem('dalang-lang') === 'id' ? 1 : 0; } catch (e) { return 0; } };
+const langUi = (c) => ({ lang: c.state.l ? 'id' : 'en', langs: ['EN', 'ID'].map((n, k) => ({ n, full: ['English', 'Bahasa Indonesia'][k], on: c.state.l === k, bg: c.state.l === k ? 'var(--selected)' : 'transparent', pick: () => { try { localStorage.setItem('dalang-lang', n.toLowerCase()); } catch (e) {} c.setState({ l: k }); } })) });
+const tone = (on, k) => ({ line: on ? 'var(--' + k + '-line)' : 'transparent', bg: on ? 'var(--' + k + ')' : 'transparent', fg: on ? 'var(--' + k + '-text)' : '#DDE2F0' });
+const MORE = [['Clinic booking', 'Reservasi klinik', '#17508A'], ['Company site', 'Situs perusahaan', '#77450F'], ['Inventory', 'Inventaris', '#2C6328'], ['Mobile game', 'Game mobile', '#5E2A80'], ['Photo archive', 'Arsip foto', '#0C5A47'], ['Expense tracker', 'Pencatat pengeluaran', '#7E2A48'], ['Newsletter', 'Buletin', '#17508A'], ['Study notes', 'Catatan belajar', '#77450F'], ['Home dashboard', 'Dasbor rumah', '#2C6328']];
+const words = (W, l) => Object.fromEntries(Object.entries(W).map(([k, v]) => [k, L(v, l)]));
+const W = {
+  language: ['Language', 'Bahasa'], back: ['Back to the board', 'Kembali ke Papan'], title: ['Daily report', 'Laporan harian'], lead: ['The main work from every project, taken from the board and activity log.', 'Garis besar pekerjaan semua proyek, diambil dari papan dan log aktivitas.'],
+  copy: ['Copy report', 'Salin laporan'], older: ['Previous day', 'Hari sebelumnya'], newer: ['Next day', 'Hari berikutnya'], hide: ['Leave out', 'Jangan sertakan'], empty: ['Nothing to report with these choices.', 'Tidak ada yang dilaporkan dengan pilihan ini.'],
+  own: ['Add something you did yourself', 'Tambah pekerjaan yang Anda lakukan sendiri'], add: ['Add', 'Tambah'], project: ['Project', 'Proyek'], manual: ['Copying was blocked here. Select this text and copy it.', 'Penyalinan diblokir di sini. Pilih teks ini lalu salin.'],
+  group: ['Group by', 'Kelompokkan'], include: ['Include', 'Sertakan'], det: ['Agent and issue number', 'Nama wayang dan nomor isu'],
+  auto: ['Automatic report', 'Laporan otomatis'], autoOn: ['Create a report for me', 'Buatkan laporan otomatis'], days: ['Days', 'Hari'], every: ['Every day', 'Tiap hari'], week: ['Weekdays', 'Hari kerja'], time: ['Time', 'Jam']
+};
+const P = [['Online store', 'Toko online'], ['Personal blog', 'Blog pribadi'], ['Report bot', 'Bot laporan'], ...MORE.map((m) => [m[0], m[1]]), ['Other work', 'Pekerjaan lain']];
+const ST = [['Done', 'Selesai', '#B8F2DD'], ['In progress', 'Berjalan', '#C9DBFF'], ['Needs you', 'Perlu Anda', '#FAC775'], ['Next', 'Berikutnya', '#CDD3E6']];
+// Each line: project, status, text, detail.
+const DAYS = [
+  { d: [2026, 11, 28], items: [
+    [0, 0, ['New checkout page built', 'Halaman checkout baru dibuat'], 'Srikandi'], [0, 1, ['Google sign-in, 3 of 5 steps', 'Login Google, 3 dari 5 langkah'], 'Bima, GitHub #112'], [0, 2, ['Approve pushing the checkout page to GitHub', 'Setujui push halaman checkout ke GitHub'], 'Srikandi'], [0, 3, ['End-to-end tests', 'Tes menyeluruh'], ''],
+    [1, 1, ['Dark theme, 2 of 4 steps', 'Tema gelap, 2 dari 4 langkah'], 'Arjuna, GitHub #19'], [1, 3, ['About me page', 'Halaman tentang saya'], ''],
+    [3, 1, ['Reminder messages, 1 of 4 steps', 'Pesan pengingat, 1 dari 4 langkah'], 'Bima, GitHub #14'],
+    [4, 0, ['Page loading made faster', 'Halaman dibuat lebih cepat dibuka'], 'Bima'], [4, 2, ['Approve a restart on Web server', 'Setujui mulai ulang di Server web'], 'Bima'],
+    [6, 0, ['Second level finished', 'Level kedua selesai'], 'Gatotkaca, GitHub #52'], [6, 2, ['Approve the Unity cloud build', 'Setujui cloud build Unity'], 'Gatotkaca'],
+    [9, 1, ['January issue, 2 of 3 steps', 'Edisi Januari, 2 dari 3 langkah'], 'Arjuna']] },
+  { d: [2026, 11, 27], items: [
+    [0, 0, ['Cart page works on phones', 'Halaman keranjang berfungsi di HP'], 'Srikandi'], [0, 1, ['New checkout page', 'Halaman checkout baru'], 'Srikandi'], [2, 0, ['Weekly report schedule set up', 'Jadwal laporan mingguan dibuat'], 'Nakula'], [6, 1, ['Second level', 'Level kedua'], 'Gatotkaca, GitHub #52'], [9, 3, ['January issue', 'Edisi Januari'], '']] },
+  { d: [2026, 11, 26], items: [
+    [0, 0, ['Product search made faster', 'Pencarian produk dipercepat'], 'Bima'], [1, 0, ['Three old posts updated', 'Tiga artikel lama diperbarui'], 'Arjuna'], [6, 0, ['First level finished', 'Level pertama selesai'], 'Gatotkaca']] }
+];
+class Component extends DCLogic {
+  state = { l: readLang(), note: '', k: 0, way: 0, parts: [true, true, true, true], det: false, only: 'all', off: {}, mine: {}, draft: '', dp: '12', auto: true, days: 'week', time: '17.00', manual: '' };
+  renderVals() {
+    const S = this.state, l = S.l, t_ = (v) => L(v, l), set = (o) => this.setState({ note: '', manual: '', ...o }), day = DAYS[S.k], off = S.off[S.k] || [];
+    const date = new Date(...day.d).toLocaleDateString(l ? 'id-ID' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const all = [...day.items, ...(S.mine[S.k] || [])].map((x, id) => ({ id, p: x[0], s: x[1], t: t_(x[2]), d: S.det ? t_(x[3]) : '' })).filter((x) => S.parts[x.s] && (S.only === 'all' || +S.only === x.p));
+    const list = all.filter((x) => !off.includes(x.id)), gone = all.length - list.length, count = (s) => list.filter((x) => x.s === s).length, np = new Set(list.map((x) => x.p)).size;
+    const row = (x, tag, c) => ({ t: x.t, d: x.d, tag, c, hide: () => set({ off: { ...S.off, [S.k]: [...off, x.id] } }), hideLabel: t_(['Leave out: ', 'Jangan sertakan: ']) + x.t });
+    const groups = (S.way ? ST.map((s, k) => ({ n: t_(s), c: s[2], rows: list.filter((x) => x.s === k).map((x) => row(x, t_(P[x.p]), '#E3E7F4')) })) : P.map((p, k) => ({ n: t_(p), c: '#FFFFFF', rows: list.filter((x) => x.p === k).sort((x, y) => x.s - y.s).map((x) => row(x, t_(ST[x.s]), ST[x.s][2])) }))).filter((g) => g.rows.length);
+    const bits = [[0, ['done', 'selesai']], [1, ['in progress', 'berjalan']], [2, ['waiting for you', 'menunggu Anda']]].filter(([s]) => count(s)).map(([s, n]) => count(s) + ' ' + t_(n));
+    // The copied text is read by other people, so it speaks as the user.
+    const mine = (n) => (n === t_(ST[2]) ? t_(['Waiting for me', 'Menunggu saya']) : n);
+    const text = [t_(W.title) + ', ' + date, ...groups.map((g) => mine(g.n) + '\n' + g.rows.map((r) => '- ' + mine(r.tag) + ': ' + r.t + (r.d ? ' (' + (r.d === t_(['you', 'Anda']) ? t_(['me', 'saya']) : r.d) + ')' : '')).join('\n'))].join('\n\n');
+    const names = P.map((p, k) => ({ v: String(k), n: t_(p) }));
+    return {
+      ...langUi(this), w: words(W, l), note: t_(S.note), tint: '#453C9E', date, groups, empty: !list.length, manual: S.manual,
+      sum: list.length ? (bits.length ? bits.join(', ') + t_([', across ', ', di ']) : '') + np + t_([np > 1 ? ' projects' : ' project', ' proyek']) : '',
+      older: () => set({ k: S.k + 1 }), newer: () => set({ k: S.k - 1 }), noOlder: S.k === DAYS.length - 1, noNewer: S.k === 0,
+      hidden: gone ? t_(['Bring back ' + gone + (gone > 1 ? ' hidden lines' : ' hidden line'), 'Kembalikan ' + gone + ' baris']) : '', restore: () => set({ off: { ...S.off, [S.k]: [] } }),
+      draft: S.draft, dp: S.dp, projs: names, setDraft: (e) => this.setState({ draft: e.target.value }), setDp: (e) => this.setState({ dp: e.target.value }),
+      add: (e) => { e.preventDefault(); const t = S.draft.trim(); if (!t) return this.setState({ note: ['Write what you did first.', 'Tulis dulu apa yang Anda kerjakan.'] });
+        set({ draft: '', mine: { ...S.mine, [S.k]: [...(S.mine[S.k] || []), [+S.dp, 0, t, ['you', 'Anda']]] }, note: ['Added to the report.', 'Ditambahkan ke laporan.'] }); },
+      ways: [['Project', 'Proyek'], ['Status', 'Status']].map((n, k) => ({ n: t_(n), on: S.way === k, bg: S.way === k ? '#FFFFFF' : 'transparent', fg: S.way === k ? '#141B33' : '#FFFFFF', pick: () => set({ way: k }) })),
+      parts: ST.map((s, k) => ({ n: t_(s), on: S.parts[k], flip: () => set({ parts: S.parts.map((v, z) => (z === k ? !v : v)) }) })), det: S.det, flipDet: () => set({ det: !S.det }),
+      only: S.only, setOnly: (e) => set({ only: e.target.value }), filters: [{ v: 'all', n: t_(['All projects', 'Semua proyek']) }, ...names],
+      auto: S.auto, autoOff: !S.auto, flipAuto: () => set({ auto: !S.auto }), days: S.days, setDays: (e) => set({ days: e.target.value }), time: S.time, setTime: (e) => set({ time: e.target.value }),
+      autoText: t_(S.auto ? ['Dalang notifies you when it is ready. It is never sent to anyone by itself.', 'Dalang memberi tahu saat laporan siap. Laporan tidak pernah dikirim sendiri ke siapa pun.'] : ['You can still open this page any time.', 'Halaman ini tetap bisa dibuka kapan saja.']),
+      copy: async () => { if (!list.length) return this.setState({ note: W.empty }); try { await navigator.clipboard.writeText(text); this.setState({ manual: '', note: ['Report copied.', 'Laporan disalin.'] }); } catch (e) { this.setState({ manual: text, note: ['The report text is below the list.', 'Teks laporan ada di bawah daftar.'] }); } }
+    };
+  }
+}
+</script>
+</body>
+</html>

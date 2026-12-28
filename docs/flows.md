@@ -1,0 +1,100 @@
+# Alur aplikasi
+
+Susunan modulnya ada di [architecture.md](architecture.md).
+
+## 1. Dari obrolan menjadi tugas
+
+```mermaid
+flowchart LR
+  A["Anda menulis ke Dalang"] --> B["Dalang memilah isi"]
+  B -->|temuan atau bug| C["Isu"]
+  B -->|sudah disetujui| D["Todo"]
+  E["GitHub atau GitLab"] --> C
+  F["Wayang menemukan masalah"] --> C
+  C -->|Anda setujui| D
+  D --> G["Dalang memilih wayang"]
+```
+
+Isu tidak dikerjakan sebelum menjadi todo. Pengguna bisa mengizinkan Dalang memindahkannya sendiri lewat Rules.
+
+## 2. Status tugas
+
+```mermaid
+stateDiagram-v2
+  [*] --> issue
+  [*] --> todo
+  issue --> todo: disetujui
+  todo --> running: dimulai
+  running --> todo: dijeda
+  running --> needs_you: butuh izin, jawaban, atau gagal
+  needs_you --> running: diputuskan, masih ada langkah
+  needs_you --> done: disetujui, semua langkah selesai
+  running --> done: selesai tanpa keputusan
+```
+
+- Perpindahan lain ditolak. Aturannya hanya ada di modul `board`.
+- Tugas yang menunggu tugas lain tidak bisa dimulai.
+- Jumlah wayang yang berjalan bersamaan mengikuti batas di Rules.
+
+## 3. Aksi yang butuh izin
+
+```mermaid
+sequenceDiagram
+  participant W as Wayang
+  participant B as Broker
+  participant U as Anda
+  participant S as Layanan luar
+  W->>B: Minta aksi, misalnya push
+  B->>B: Cek izin akun di proyek ini
+  alt deny
+    B-->>W: Ditolak
+  else ask
+    B->>U: Tampilkan aksi, tujuan, dan dampak
+    U-->>B: Setuju atau tolak
+  end
+  opt auto atau disetujui
+    B->>S: Jalankan dengan kunci dari Vault
+    S-->>B: Hasil
+    B-->>W: Hasil tanpa kunci
+  end
+  B->>B: Catat aksi dan hasilnya
+```
+
+## 4. Ganti model atau akun
+
+1. Wayang menyelesaikan langkahnya, lalu berhenti.
+2. Dalang membuat ringkasan serah terima: tujuan, keputusan, file yang berubah, dan sisa tugas.
+3. Sesi baru dimulai dengan akun atau model baru dan ringkasan itu.
+4. Tugas dilanjutkan. Riwayat lama tetap bisa dibaca.
+
+Akun tidak pernah berganti sendiri saat batas pemakaian habis.
+
+## 5. Jadwal
+
+1. Jadwal jatuh tempo saat aplikasi terbuka.
+2. Dalang mengecek ketergantungan, batas biaya, dan jumlah wayang.
+3. Kalau lolos, tugas dimulai. Kalau tidak, tugas menunggu dan alasannya ditampilkan.
+4. Jadwal yang terlewat saat aplikasi tertutup menunggu persetujuan.
+
+## 6. Pindah komputer
+
+```mermaid
+flowchart TD
+  A["Pilih komputer tujuan"] --> B{"Komputer asal online?"}
+  B -->|ya| C["Selesaikan langkah berjalan"]
+  C --> D["Push pekerjaan ke cabang khusus"]
+  D --> E["Lepas proyek dan sync"]
+  B -->|tidak| F["Beri tahu: kode yang belum di-push tidak ikut"]
+  F --> G["Pakai sync terakhir"]
+  E --> H["Komputer tujuan mengambil proyek"]
+  G --> H
+```
+
+Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus membaca sync dulu sebelum menjalankan wayang.
+
+## 7. Laporan harian
+
+1. Ambil peristiwa hari itu dari catatan.
+2. Kelompokkan menjadi selesai, berjalan, menunggu, dan berikutnya.
+3. AI hanya merapikan kalimat. Status dan angka selalu dari catatan.
+4. Pengguna merapikan lalu menyalin. Laporan tidak pernah terkirim sendiri.

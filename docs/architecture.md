@@ -1,0 +1,91 @@
+# Arsitektur
+
+Satu aplikasi desktop dengan modul yang terpisah jelas. Tidak ada microservice dan tidak ada sistem plugin. Pilihan teknologinya masih [menunggu persetujuan](decisions/0001-stack.md).
+
+## Gambaran besar
+
+```mermaid
+flowchart LR
+  UI["Renderer: React UI"] -->|IPC bertipe| Main["Main: modul aplikasi"]
+  Main --> Log[("SQLite: catatan peristiwa")]
+  Main --> Sup["Supervisor"]
+  Sup --> W1["Proses wayang 1"]
+  Sup --> W2["Proses wayang 2"]
+  W1 -->|minta aksi| Broker["Broker aksi"]
+  W2 -->|minta aksi| Broker
+  Broker --> Vault["Vault: izin dan kunci"]
+  Broker --> Ext["GitHub, GitLab, SSH, lainnya"]
+```
+
+- **Renderer** hanya menampilkan data dan mengirim perintah. Tidak pernah memegang kunci.
+- **Main** memegang aturan bisnis, data, dan izin.
+- **Proses wayang** terpisah satu sama lain. Satu yang gagal tidak menghentikan yang lain.
+- **Broker** satu-satunya jalan ke layanan luar.
+
+## Susunan folder
+
+```text
+src/
+  main/
+    index.ts          titik masuk dan perakitan modul
+    ipc/              penerima perintah dari UI
+    platform/         SQLite, safeStorage, notifikasi
+    modules/
+      projects/       proyek dan pengaturannya
+      board/          kartu, status, ketergantungan
+      agents/         Dalang, wayang, supervisor
+      vault/          akun, izin, kunci, broker
+      rules/          model, batas biaya, jadwal
+      issues/         isu dari GitHub dan GitLab
+      reports/        laporan harian
+      sync/           komputer, sync, ekspor
+  preload/            jembatan IPC yang sempit
+  renderer/
+    app/              kerangka dan navigasi
+    screens/          satu folder per layar
+    components/       komponen dari DESIGN.md
+    i18n/             teks Inggris dan Indonesia
+  shared/             skema, tipe, dan kontrak IPC
+tests/
+  integration/
+  e2e/
+```
+
+Folder dibuat saat dibutuhkan, bukan semuanya di awal.
+
+## Isi satu modul
+
+| File | Tugas |
+|---|---|
+| `index.ts` | Satu-satunya pintu untuk modul lain |
+| `*.service.ts` | Aturan bisnis |
+| `*.store.ts` | Baca dan tulis data |
+| `*.adapter.ts` | Sambungan ke layanan luar, kalau ada |
+| `*.test.ts` | Tes di sebelah kodenya |
+
+## Arah dependensi
+
+1. `renderer` dan `main` boleh memakai `shared`. `shared` tidak memakai keduanya.
+2. `renderer` bicara dengan `main` hanya lewat kontrak IPC di `shared`.
+3. Modul memakai modul lain lewat `index.ts`, tanpa lingkaran.
+4. Aturan bisnis tidak mengenal Electron atau SDK. Keduanya masuk lewat adapter.
+
+## Data
+
+Setiap perubahan penting ditulis sebagai peristiwa yang hanya bertambah. Tampilan papan, laporan, serah terima, dan sync dibentuk dari catatan yang sama.
+
+| Kolom | Isi |
+|---|---|
+| `id` | ID unik yang urut waktu |
+| `project_id`, `device_id` | Asal peristiwa |
+| `type`, `version` | Misalnya `task.moved`, versi 1 |
+| `payload` | Data yang sudah diperiksa skema |
+| `created_at` | Waktu UTC |
+
+Peristiwa lama tidak diedit. Kunci, token, dan isi file rahasia tidak pernah masuk ke catatan ini.
+
+## Sambungan ke AI
+
+Semua AI dipakai lewat satu antarmuka `AgentProvider`: mulai, lanjutkan, kirim pesan, hentikan, dan terima peristiwa. Claude menjadi adapter pertama. Adapter AI lain baru dibuat saat dibutuhkan.
+
+[Dokumentasi Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) melarang aplikasi pihak ketiga menawarkan login claude.ai tanpa persetujuan. Kalau aplikasi ini nanti dibagikan ke orang lain, mereka harus memakai API key.

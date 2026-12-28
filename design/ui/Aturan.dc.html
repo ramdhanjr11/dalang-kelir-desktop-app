@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dalang Kelir, Rules and schedule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--danger:rgba(240,105,105,.2);--danger-line:rgba(247,150,150,.55);--danger-text:#FFCFCF;--danger-solid:#F58F8F;--go:rgba(111,221,184,.18);--go-line:rgba(111,221,184,.5);--go-text:#B8F2DD;--go-solid:#6FDDB8;--ask:rgba(250,199,117,.2);--ask-line:rgba(250,199,117,.55);--ask-text:#FFE0A8;--glass:rgba(15,20,40,.62);--glass-strong:rgba(15,20,40,.78);--sheet:#1B2340;--code:rgba(13,17,33,.96);--scrim:rgba(8,11,24,.64);--field:rgba(10,14,30,.55);--card:rgba(255,255,255,.1);--fill:rgba(255,255,255,.14);--selected:rgba(255,255,255,.22);--line:rgba(255,255,255,.16);--line-strong:rgba(255,255,255,.28);--blur:28px;--r-panel:20px;--r-card:16px;--r-control:12px;--r-small:8px}
+html{color-scheme:dark}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+body{margin:0;background:#141B33}
+a{color:#FFFFFF}a:hover{color:#FAC775}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+select{appearance:none;-webkit-appearance:none;padding-left:14px !important;padding-right:38px !important;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-size:16px 16px !important;background-position:right 14px center !important}
+button>svg:only-child{display:block;margin:0 auto}
+option{background:#141B33;color:#FFFFFF}
+input,select{color-scheme:dark}
+button:hover{filter:brightness(1.15)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+@media (prefers-reduced-transparency: reduce){.glass{background:#141B33 !important}}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="position: relative; min-height: 100vh; box-sizing: border-box; padding: 20px 32px 32px; display: flex; flex-direction: column; gap: 22px; background: #141B33; color: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.55">
+  <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden">
+    <svg viewBox="0 0 200 280" style="position: absolute; top: -90px; right: -60px; width: 860px; height: 1204px">
+      <path d="M100 0C112 40 178 92 178 168C178 206 156 226 130 236L136 280L64 280L70 236C44 226 22 206 22 168C22 92 88 40 100 0Z" fill="{{ tint }}"></path>
+      <path d="M100 58V188M100 20C108 56 165 100 165 168C165 200 147 216 126 225M100 20C92 56 35 100 35 168C35 200 53 216 74 225M100 84C90 80 82 86 79 96M100 84C110 80 118 86 121 96M100 108C84 103 70 111 65 126M100 108C116 103 130 111 135 126M100 136C80 130 62 140 54 158M100 136C120 130 138 140 146 158M100 164C82 159 66 168 58 186M100 164C118 159 134 168 142 186M82 236V206H118V236M76 206L100 190L124 206" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+
+  <div style="position: relative; display: flex; justify-content: space-between; gap: 16px">
+  <a href="Main.dc.html" style="position: relative; align-self: flex-start; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; border-radius: var(--r-control); text-decoration: none; font-weight: 600; background: var(--glass)">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+    {{ w.back }}
+  </a>
+      <div role="group" aria-label="{{ w.language }}" style="display: flex; border-radius: var(--r-control); background: var(--glass)">
+        <sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2"><button type="button" onClick="{{ lg.pick }}" aria-label="{{ lg.full }}" aria-pressed="{{ lg.on }}" style="min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; border-radius: var(--r-control); font-weight: 600; background: {{ lg.bg }}">{{ lg.n }}</button></sc-for>
+      </div>
+  </div>
+
+  <div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+    <div style="max-width: 560px">
+      <h1 style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">{{ title }}</h1>
+      <p style="margin: 8px 0 0; font-size: 16px; color: #E3E7F4">{{ lead }}</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <button type="button" class="glass" onClick="{{ pk.show }}" aria-haspopup="dialog" style="min-height: 54px; padding: 0 16px 0 18px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--glass); backdrop-filter: blur(var(--blur)); font-weight: 600; display: flex; align-items: center; gap: 10px"><span>{{ w.pick }}</span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9.5l6 6 6-6"></path></svg></button>
+      <div role="group" aria-label="{{ w.view }}" class="glass" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--r-card); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)"><sc-for list="{{ views }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--r-control); font-weight: 600; background: {{ t.bg }}">{{ t.n }}</button></sc-for></div>
+    </div>
+  </div>
+  <p aria-live="polite" style="position: relative; margin: -8px 0; min-height: 24px">{{ note }}</p>
+
+  <sc-if value="{{ isRules }}" hint-placeholder-val="{{ true }}">
+    <main style="position: relative; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section class="glass" style="flex: 3 1 600px; min-width: 0; background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 19px; font-weight: 600">{{ w.agents }}</h2>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px; border-radius: var(--r-card); background: var(--fill)">
+          <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 20px 20px 12px 12px; background: #FAC775; color: #141B33; font-weight: 700; display: flex; align-items: center; justify-content: center">D</span>
+          <div style="flex: 1 1 200px; line-height: 1.4"><h3 style="margin: 0; font-size: 16px; font-weight: 600">Dalang</h3><p style="margin: 0; font-size: 14px; color: #DDE2F0">{{ leadRole }}</p></div>
+          <select aria-label="{{ leadLabel }}" value="{{ leadModel }}" onChange="{{ setLead }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 180px"><sc-for list="{{ leadModels }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select>
+          <span style="width: 144px"></span>
+        </div>
+        <div aria-hidden="true" style="display: flex; justify-content: flex-end; gap: 14px; padding: 6px 14px 0; font-size: 13px; color: #CDD3E6"><span style="width: 180px">{{ w.model }}</span><span style="width: 144px; white-space: nowrap">{{ w.cap }}</span></div>
+        <sc-for list="{{ agents }}" as="a" hint-placeholder-count="4">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 14px; border-radius: var(--r-card); background: var(--card)">
+            <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 20px 20px 12px 12px; background: {{ a.c }}; color: #141B33; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ a.i }}</span>
+            <div style="flex: 1 1 200px; min-width: 0"><h3 style="margin: 0; font-size: 16px; font-weight: 600">{{ a.n }}</h3><input aria-label="{{ a.rl }}" value="{{ a.r }}" onChange="{{ a.setR }}" style="box-sizing: border-box; width: 100%; min-height: 32px; padding: 0; border: 0; border-bottom: 1px solid var(--line-strong); background: transparent; font-size: 14px; color: #DDE2F0"></div>
+            <select aria-label="{{ a.ml }}" value="{{ a.m }}" onChange="{{ a.setM }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 180px"><sc-for list="{{ models }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select>
+            <select aria-label="{{ a.cl }}" value="{{ a.cap }}" onChange="{{ a.setC }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 86px"><sc-for list="{{ caps }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select>
+            <button type="button" onClick="{{ a.cut }}" disabled="{{ a.only }}" aria-label="{{ a.xl }}" style="min-height: 44px; width: 44px; padding: 0; border: 1px solid var(--danger-line); border-radius: var(--r-control); background: var(--danger); color: var(--danger-text)"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1.5 1.5 0 001.5 1.4h7A1.5 1.5 0 0017 19l1-12M9 7V4.6a1 1 0 011-1h4a1 1 0 011 1V7"></path></svg></button>
+          </div>
+        </sc-for>
+        <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ addAgent }}" style="align-self: flex-start; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--r-control); background: var(--fill); font-weight: 600">{{ w.add }}</button></sc-if>
+      </section>
+      <div style="flex: 2 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section class="glass" style="background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-size: 19px; font-weight: 600">{{ w.limits }}</h2>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px"><span>{{ w.once }}</span><span style="display: flex; align-items: center; gap: 6px"><button type="button" onClick="{{ dn }}" disabled="{{ minOff }}" aria-label="{{ w.less }}" style="width: 44px; height: 44px; border: 0; border-radius: var(--r-control); background: var(--fill); font-size: 20px">−</button><strong style="min-width: 32px; text-align: center; font-size: 19px">{{ max }}</strong><button type="button" onClick="{{ up }}" disabled="{{ maxOff }}" aria-label="{{ w.more }}" style="width: 44px; height: 44px; border: 0; border-radius: var(--r-control); background: var(--fill); font-size: 20px">+</button></span></div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px"><span>{{ w.day }}</span><select aria-label="{{ w.day }}" value="{{ day }}" onChange="{{ setDay }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 132px"><sc-for list="{{ days }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><span>{{ w.full }}</span><span role="group" aria-label="{{ w.full }}" style="display: flex; border-radius: var(--r-control); background: var(--field)"><sc-for list="{{ fulls }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="flex: 1 1 auto; min-height: 44px; padding: 0 13px; border: 0; border-radius: var(--r-control); font-size: 14px; font-weight: 600; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.n }}</button></sc-for></span></div>
+        </section>
+        <section class="glass" style="background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 19px; font-weight: 600">{{ w.alone }}</h2>
+          <sc-for list="{{ decs }}" as="d" hint-placeholder-count="4"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px"><span style="flex: 1 1 150px">{{ d.n }}</span><span role="group" aria-label="{{ d.n }}" style="display: flex; border-radius: var(--r-control); background: var(--field)"><sc-for list="{{ d.opts }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="flex: 1 1 auto; min-height: 44px; padding: 0 13px; border: 1px solid {{ o.line }}; border-radius: var(--r-control); font-size: 14px; font-weight: 600; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.n }}</button></sc-for></span></div></sc-for>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #DDE2F0">{{ w.vault }} <a href="Kotak.dc.html">{{ w.vaultl }}</a>.</p>
+        </section>
+      </div>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isSched }}" hint-placeholder-val="{{ false }}">
+    <main style="position: relative; display: flex; flex-direction: column; gap: 20px">
+      <section class="glass" style="background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 19px; font-weight: 600">{{ w.week }}</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px">
+          <sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+            <div style="min-height: 150px; box-sizing: border-box; padding: 12px; border-radius: var(--r-card); background: {{ d.bg }}; display: flex; flex-direction: column; gap: 8px">
+              <h3 style="margin: 0; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600"><span>{{ d.n }}</span><span>{{ d.num }}</span></h3>
+              <sc-for list="{{ d.items }}" as="x" hint-placeholder-count="1"><div style="padding: 7px 9px; border-radius: var(--r-small); background: {{ x.c }}; color: #141B33; font-size: 13px; line-height: 1.35"><strong>{{ x.time }}</strong><br>{{ x.n }}</div></sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <form class="glass" onSubmit="{{ save }}" style="flex: 1 1 380px; min-width: 0; background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-size: 19px; font-weight: 600">{{ w.plan }}</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px"><label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 130px; font-size: 14px; font-weight: 600">{{ w.task }}<select aria-label="{{ w.task }}" value="{{ f.task }}" onChange="{{ setTask }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 100%; font-weight: 400"><sc-for list="{{ tasks }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select></label><label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 130px; font-size: 14px; font-weight: 600">{{ w.agent }}<select aria-label="{{ w.agent }}" value="{{ f.w }}" onChange="{{ setW }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 100%; font-weight: 400"><sc-for list="{{ whos }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select></label></div>
+          <span role="group" aria-label="{{ w.when }}" style="display: flex; border-radius: var(--r-control); background: var(--field)"><sc-for list="{{ kinds }}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="flex: 1 1 auto; min-height: 44px; padding: 0 13px; border: 0; border-radius: var(--r-control); font-size: 14px; font-weight: 600; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.n }}</button></sc-for></span>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px">
+            <sc-if value="{{ isOnce }}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 130px; font-size: 14px; font-weight: 600">{{ w.date }}<input type="date" min="{{ minDate }}" value="{{ f.date }}" onChange="{{ setDate }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 100%; font-weight: 400"></label></sc-if>
+            <sc-if value="{{ isRep }}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 130px; font-size: 14px; font-weight: 600">{{ w.rep }}<select aria-label="{{ w.rep }}" value="{{ f.rep }}" onChange="{{ setRep }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 100%; font-weight: 400"><sc-for list="{{ reps }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select></label></sc-if>
+            <sc-if value="{{ hasTime }}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 130px; font-size: 14px; font-weight: 600">{{ w.time }}<input type="time" value="{{ f.time }}" onChange="{{ setTime }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 100%; font-weight: 400"></label></sc-if>
+            <sc-if value="{{ isAfter }}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 130px; font-size: 14px; font-weight: 600">{{ w.dep }}<select aria-label="{{ w.dep }}" value="{{ f.dep }}" onChange="{{ setDep }}" style="box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); width: 100%; font-weight: 400"><sc-for list="{{ deps }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.n }}</option></sc-for></select></label></sc-if>
+          </div>
+          <button type="submit" style="min-height: 44px; border: 0; border-radius: var(--r-control); background: #FFFFFF; color: #141B33; font-weight: 700">{{ w.save }}</button>
+        </form>
+        <section class="glass" style="flex: 2 1 560px; min-width: 0; background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 19px; font-weight: 600">{{ w.all }}</h2>
+          <sc-if value="{{ noSch }}" hint-placeholder-val="{{ false }}"><p style="margin: 0">{{ noText }}</p></sc-if>
+          <sc-for list="{{ sch }}" as="x" hint-placeholder-count="3">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 14px; border-radius: var(--r-card); background: var(--card); color: {{ x.fg }}">
+              <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 20px 20px 12px 12px; background: {{ x.c }}; color: #141B33; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ x.i }}</span>
+              <div style="flex: 1 1 240px; line-height: 1.45"><h3 style="margin: 0; font-size: 16px; font-weight: 600">{{ x.n }}</h3><p style="margin: 0; font-size: 14px">{{ x.state }}{{ x.when }}</p><p style="margin: 0; font-size: 13px; color: #CDD3E6">{{ x.who }}</p></div>
+              <button type="button" onClick="{{ x.flip }}" aria-label="{{ x.tl }}" style="min-height: 44px; padding: 0 16px; border: 1px solid {{ x.fline }}; border-radius: var(--r-control); background: {{ x.fbg }}; color: {{ x.ffg }}; font-weight: 600">{{ x.tt }}</button>
+              <button type="button" onClick="{{ x.cut }}" aria-label="{{ x.rl }}" style="min-height: 44px; min-width: 44px; border: 1px solid var(--danger-line); border-radius: var(--r-control); background: var(--danger); color: var(--danger-text)"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1.5 1.5 0 001.5 1.4h7A1.5 1.5 0 0017 19l1-12M9 7V4.6a1 1 0 011-1h4a1 1 0 011 1V7"></path></svg></button>
+            </div>
+          </sc-for>
+          <p style="margin: 4px 0 0; font-size: 14px; color: #DDE2F0">{{ w.open }}</p>
+        </section>
+      </div>
+    </main>
+  </sc-if>
+  <sc-if value="{{ pk.open }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ pk.outside }}" style="position: absolute; inset: 0; background: var(--scrim); display: flex; justify-content: center; align-items: flex-start; padding: 90px 20px 20px">
+      <section role="dialog" aria-modal="true" aria-label="{{ pk.title }}" onKeyDown="{{ pk.esc }}" style="box-sizing: border-box; width: 100%; max-width: 560px; padding: 24px; border-radius: var(--r-panel); background: var(--sheet); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+          <h2 style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 700">{{ pk.title }}</h2>
+          <button type="button" onClick="{{ pk.close }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-control); background: var(--fill); font-weight: 600">{{ pk.closeText }}</button>
+        </div>
+        <form onSubmit="{{ pk.first }}" style="display: flex">
+          <input ref="{{ pk.focus }}" type="text" aria-label="{{ pk.hint }}" placeholder="{{ pk.hint }}" value="{{ pk.q }}" onChange="{{ pk.type }}" style="box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field)">
+        </form>
+        <div style="max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 2px">
+          <sc-for list="{{ pk.groups }}" as="g" hint-placeholder-count="2">
+            <section style="display: flex; flex-direction: column; gap: 4px">
+              <sc-if value="{{ g.n }}" hint-placeholder-val="{{ true }}"><h3 style="margin: 0 0 2px; font-size: 14px; font-weight: 600; color: {{ g.c }}">{{ g.n }}</h3></sc-if>
+              <sc-for list="{{ g.rows }}" as="x" hint-placeholder-count="3">
+                <div style="display: flex; align-items: center; border-radius: var(--r-control); background: {{ x.bg }}">
+                <button type="button" onClick="{{ x.pick }}" aria-pressed="{{ x.on }}" style="flex: 1; min-width: 0; min-height: 52px; padding: 6px 12px; border: 0; border-radius: var(--r-control); background: transparent; text-align: left; display: flex; align-items: center; gap: 14px">
+                  <svg aria-hidden="true" viewBox="0 0 200 280" width="20" height="28" style="flex: none"><path d="M100 0C112 40 178 92 178 168C178 206 156 226 130 236L136 280L64 280L70 236C44 226 22 206 22 168C22 92 88 40 100 0Z" fill="{{ x.c }}" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="12"></path></svg>
+                  <span style="min-width: 0; line-height: 1.35"><span style="font-weight: 600">{{ x.n }}</span><br><span style="font-size: 13px; color: #CDD3E6">{{ x.sub }}</span></span>
+                </button>
+                </div>
+              </sc-for>
+            </section>
+          </sc-for>
+          <sc-if value="{{ pk.none }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0">{{ pk.none }}</p></sc-if>
+        </div>
+      </section>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":940}}'>
+const L = (v, l) => (Array.isArray(v) ? v[l] : v);
+const say = (en, id) => [en((v) => L(v, 0)), id((v) => L(v, 1))];
+const readLang = () => { try { return localStorage.getItem('dalang-lang') === 'id' ? 1 : 0; } catch (e) { return 0; } };
+const langUi = (c) => ({ lang: c.state.l ? 'id' : 'en', langs: ['EN', 'ID'].map((n, k) => ({ n, full: ['English', 'Bahasa Indonesia'][k], on: c.state.l === k, bg: c.state.l === k ? 'var(--selected)' : 'transparent', pick: () => { try { localStorage.setItem('dalang-lang', n.toLowerCase()); } catch (e) {} c.setState({ l: k }); } })) });
+const tone = (on, k) => ({ line: on ? 'var(--' + k + '-line)' : 'transparent', bg: on ? 'var(--' + k + ')' : 'transparent', fg: on ? 'var(--' + k + '-text)' : '#DDE2F0' });
+const MORE = [['Clinic booking', 'Reservasi klinik', '#17508A'], ['Company site', 'Situs perusahaan', '#77450F'], ['Inventory', 'Inventaris', '#2C6328'], ['Mobile game', 'Game mobile', '#5E2A80'], ['Photo archive', 'Arsip foto', '#0C5A47'], ['Expense tracker', 'Pencatat pengeluaran', '#7E2A48'], ['Newsletter', 'Buletin', '#17508A'], ['Study notes', 'Catatan belajar', '#77450F'], ['Home dashboard', 'Dasbor rumah', '#2C6328']];
+const readProj = (max) => { try { return Math.min(max - 1, Math.max(0, Number(localStorage.getItem('dalang-project')) || 0)); } catch (e) { return 0; } };
+const saveProj = (k) => { try { localStorage.setItem('dalang-project', String(k)); } catch (e) {} };
+const picker = (c, items, cur, go, groups) => {
+  const s = c.state, l = s.l, q = s.pq.trim().toLowerCase(), shut = () => c.setState({ pko: false, pq: '' });
+  const pick = (k) => { saveProj(k); shut(); go(k); };
+  const found = items.map((x, k) => ({ ...x, k })).filter((x) => !q || [].concat(x.n).some((n) => n.toLowerCase().includes(q)));
+  const rows = groups.map((g, j) => ({ n: L(g[0], l), c: g[1], rows: found.filter((x) => (x.g || 0) === j).map((x) => ({ ...x, n: L(x.n, l), sub: L(x.sub, l), on: x.k === cur, bg: x.k === cur ? 'var(--selected)' : 'transparent', pick: () => pick(x.k) })) })).filter((g) => g.rows.length);
+  return { open: s.pko, q: s.pq, groups: rows, title: L(['All projects (' + items.length + ')', 'Semua proyek (' + items.length + ')'], l), hint: L(['Search projects', 'Cari proyek'], l), closeText: L(['Close', 'Tutup'], l), none: found.length ? '' : L(['No project matches that name.', 'Tidak ada proyek dengan nama itu.'], l),
+    show: () => { c.focused = false; c.setState({ pko: true, pq: '' }); }, close: shut, outside: (e) => { if (e.target === e.currentTarget) shut(); }, esc: (e) => { if (e.key === 'Escape') shut(); }, type: (e) => c.setState({ pq: e.target.value }), first: (e) => { e.preventDefault(); if (rows.length) rows[0].rows[0].pick(); },
+    focus: (el) => { if (el && !c.focused) { c.focused = true; el.focus({ preventScroll: true }); } } };
+};
+const words = (W, l) => Object.fromEntries(Object.entries(W).map(([k, v]) => [k, L(v, l)]));
+const W = {
+  language: ['Language', 'Bahasa'], back: ['Back to the board', 'Kembali ke Papan'], pick: ['Switch project', 'Ganti proyek'], view: ['View', 'Tampilan'],
+  rules: ['Rules', 'Aturan'], sched: ['Schedule', 'Jadwal'],
+  agents: ['Agents and models', 'Agent dan model'], add: ['Add an agent', 'Tambah agent'], role: ['Works on', 'Mengerjakan'], model: ['Model', 'Model'], cap: ['Limit per task', 'Batas per tugas'],
+  limits: ['Limits', 'Batas'], once: ['Agents at once', 'Agent bersamaan'], less: ['Fewer agents', 'Kurangi agent'], more: ['More agents', 'Tambah jumlah agent'], day: ['Daily budget', 'Anggaran harian'], full: ['When a limit is reached', 'Saat batas tercapai'],
+  alone: ['What Dalang may do alone', 'Yang boleh diputuskan Dalang'], vault: ['Access to GitHub, Unity and other accounts is set in the', 'Akses ke GitHub, Unity, dan akun lain diatur di'], vaultl: ['Vault', 'Kotak'],
+  week: ['This week', 'Minggu ini'], plan: ['Schedule a task', 'Jadwalkan tugas'], task: ['Task', 'Tugas'], agent: ['Agent', 'Agent'], when: ['When', 'Kapan'], date: ['Date', 'Tanggal'], time: ['Time', 'Jam'], rep: ['Repeats', 'Berulang'], dep: ['After this task is done', 'Setelah tugas ini selesai'], save: ['Add to schedule', 'Masukkan ke jadwal'],
+  all: ['All schedules', 'Semua jadwal'], open: ['Schedules run while Dalang is open on this computer. Missed ones wait for your OK.', 'Jadwal berjalan selama Dalang terbuka di komputer ini. Yang terlewat menunggu persetujuan Anda.']
+};
+const P = [['Online store', 'Toko online'], ['Personal blog', 'Blog pribadi'], ['Report bot', 'Bot laporan'], ...MORE.map((m) => [m[0], m[1]])], TINT = ['#453C9E', '#0C5A47', '#7E2A48', ...MORE.map((m) => m[2])];
+const DAYS = [['Monday', 'Senin'], ['Tuesday', 'Selasa'], ['Wednesday', 'Rabu'], ['Thursday', 'Kamis'], ['Friday', 'Jumat'], ['Saturday', 'Sabtu'], ['Sunday', 'Minggu']];
+const DATES = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03'];
+const REP = { daily: ['Every day', 'Setiap hari'], work: ['Every weekday', 'Setiap hari kerja'], ...Object.fromEntries(DAYS.map((d, k) => ['d' + k, ['Every ' + d[0], 'Setiap ' + d[1]]])) };
+const MODELS = ['Opus 5.6', 'Sonnet 5.6', 'Haiku 5.5'];
+const AUTO = ['Dalang chooses', 'Dalang yang memilih'];
+const COL = { Dalang: '#FAC775', Bima: '#9FE1CB', Srikandi: '#F4C0D1', Arjuna: '#B5D4F4', Gatotkaca: '#F5C4B3', Anoman: '#D3D1C7', Semar: '#CECBF6', Nakula: '#C0DD97' };
+const DEC = [['Start tasks from Todo', 'Memulai tugas dari Todo'], ['Turn issues into todos', 'Mengubah isu jadi todo'], ['Retry failed work', 'Mengulang tugas yang gagal'], ['Move a task to a stronger model', 'Memindah tugas ke model lebih kuat']];
+const who = (n, r, m, cap) => ({ n, r, m, cap });
+class Component extends DCLogic {
+  state = { l: readLang(), p: readProj(12), pko: false, pq: '', view: 'rules', note: '', uid: 50, f: { task: 0, w: 'auto', kind: 'once', date: DATES[1], time: '09:00', rep: 'daily', dep: 0 },
+    ps: [
+      { lead: 'Opus 5.6', max: 3, day: '$5', full: 'ask', dec: [1, 0, 1, 0],
+        agents: [who('Bima', ['Server and sign-in', 'Server dan login'], 'Sonnet 5.6', '$2'), who('Srikandi', ['Pages and design', 'Halaman dan desain'], 'Opus 5.6', '$2'), who('Arjuna', ['Small features', 'Fitur kecil'], 'Haiku 5.5', '$1'), who('Gatotkaca', ['Testing', 'Pengujian'], 'auto', '$1')],
+        tasks: [['End-to-end tests', 'Tes menyeluruh'], ['Filter products by category', 'Filter produk per kategori'], ['Google sign-in', 'Login Google'], ['Check for new issues', 'Periksa isu baru']],
+        sch: [{ id: 1, task: 3, w: 'Arjuna', kind: 'repeat', rep: 'work', time: '08:00', on: true }, { id: 2, task: 1, w: 'Srikandi', kind: 'once', date: DATES[2], time: '10:00', on: true }, { id: 3, task: 0, w: 'Gatotkaca', kind: 'after', dep: 2, on: true }] },
+      { lead: 'Sonnet 5.6', max: 1, day: '$2', full: 'ask', dec: [1, 1, 1, 0],
+        agents: [who('Arjuna', ['Theme and writing', 'Tema dan tulisan'], 'Sonnet 5.6', '$1')],
+        tasks: [['About me page', 'Halaman tentang saya'], ['Dark theme', 'Tema gelap'], ['Check for broken links', 'Periksa tautan rusak']],
+        sch: [{ id: 11, task: 2, w: 'auto', kind: 'repeat', rep: 'd4', time: '20:00', on: true }] },
+      { lead: 'Haiku 5.5', max: 1, day: '$1', full: 'light', dec: [1, 0, 1, 0],
+        agents: [who('Nakula', ['Data and reports', 'Data dan laporan'], 'Haiku 5.5', '$1')],
+        tasks: [['Weekly report', 'Laporan mingguan'], ['Email summary', 'Ringkasan lewat email']],
+        sch: [{ id: 21, task: 0, w: 'Nakula', kind: 'repeat', rep: 'd0', time: '07:00', on: true }, { id: 22, task: 1, w: 'Nakula', kind: 'after', dep: 0, on: true }] },
+      ...MORE.map((m, k) => ({ lead: k === 3 ? 'Opus 5.6' : 'Sonnet 5.6', max: k === 3 ? 2 : 1, day: '$2', full: 'ask', dec: [1, 0, 1, 0], agents: k === 3 ? [who('Gatotkaca', ['Gameplay', 'Permainan'], 'Opus 5.6', '$5'), who('Srikandi', ['Art and menus', 'Gambar dan menu'], 'Sonnet 5.6', '$2')] : [who(['Bima', 'Srikandi', 'Arjuna'][k % 3], ['General work', 'Tugas umum'], 'auto', '$1')],
+        tasks: [['Check for new issues', 'Periksa isu baru'], ['Weekly clean-up', 'Beres-beres mingguan']], sch: k % 3 ? [] : [{ id: 100 + k, task: 1, w: 'auto', kind: 'repeat', rep: 'd5', time: '10:00', on: true }] }))
+    ] };
+  renderVals() {
+    const S = this.state, l = S.l, t_ = (v) => L(v, l), p = S.ps[S.p], f = S.f, on = 'var(--selected)', here = P[S.p];
+    const put = (patch, note) => this.setState((s) => ({ note: note || '', ps: s.ps.map((q, k) => (k === s.p ? { ...q, ...patch(q) } : q)) }));
+    const setF = (o) => this.setState((s) => ({ f: { ...s.f, ...o }, note: '' })), val = (k) => (e) => setF({ [k]: e.target.value });
+    const seg = (opts, cur, pick) => opts.map(([k, n]) => ({ n: t_(n), on: cur === k, bg: cur === k ? '#FFFFFF' : 'transparent', fg: cur === k ? '#141B33' : '#FFFFFF', pick: () => pick(k) }));
+    const modelName = (w) => { if (w === 'auto') return ''; const a = p.agents.find((x) => x.n === w); return a ? (a.m === 'auto' ? t_(AUTO) : a.m) : ''; };
+    const whenOf = (x) => x.kind === 'after' ? say((v) => 'After ' + v(p.tasks[x.dep]), (v) => 'Setelah ' + v(p.tasks[x.dep]) + ' selesai') : x.kind === 'repeat' ? say((v) => v(REP[x.rep]) + ', ' + x.time, (v) => v(REP[x.rep]) + ', ' + x.time) : (() => { const [y, m, d] = x.date.split('-').map(Number); const g = new Date(y, m - 1, d); return ['en-GB', 'id-ID'].map((c) => g.toLocaleDateString(c, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + x.time); })();
+    const hits = (x, k) => x.on && (x.kind === 'once' ? x.date === DATES[k] : x.kind === 'repeat' && (x.rep === 'daily' || (x.rep === 'work' && k < 5) || x.rep === 'd' + k));
+    const opt = (v, n) => ({ v: String(v), n: t_(n) });
+    return {
+      ...langUi(this), w: words(W, l), note: t_(S.note), title: t_(here), lead: t_(['How Dalang runs this project. Other projects keep their own rules.', 'Cara Dalang menjalankan proyek ini. Proyek lain punya aturannya sendiri.']), tint: TINT[S.p],
+      pk: picker(this, S.ps.map((q, k) => { const a = q.agents.length, c = q.sch.length; return { n: P[k], c: TINT[k], sub: [a + (a > 1 ? ' agents, ' : ' agent, ') + (c ? c + (c > 1 ? ' schedules' : ' schedule') : 'no schedule'), a + ' agent, ' + (c ? c + ' jadwal' : 'tanpa jadwal')] }; }), S.p, (k) => this.setState({ p: k, note: '', f: { ...f, task: 0, w: 'auto', dep: 1 } }), [['', '']]),
+      isRules: S.view === 'rules', isSched: S.view === 'sched', views: [['rules', W.rules], ['sched', W.sched]].map(([k, n]) => ({ n: t_(n), on: S.view === k, bg: S.view === k ? on : 'transparent', pick: () => this.setState({ view: k, note: '' }) })),
+      models: [...MODELS.map((m) => opt(m, m)), opt('auto', AUTO)], leadModels: MODELS.map((m) => opt(m, m)), caps: ['$1', '$2', '$5', '$10'].map((m) => opt(m, m)),
+      leadModel: p.lead, leadLabel: t_(['Model for Dalang', 'Model untuk Dalang']), leadRole: t_(['Splits the work and talks to you', 'Membagi tugas dan bicara dengan Anda']), setLead: (e) => { const m = e.target.value; put(() => ({ lead: m }), ['Dalang now uses ' + m + ' in this project.', 'Dalang memakai ' + m + ' di proyek ini.']); },
+      agents: p.agents.map((a, i) => {
+        const set = (o, note) => put((q) => ({ agents: q.agents.map((x, k) => (k === i ? { ...x, ...o } : x)) }), note);
+        return { ...a, r: t_(a.r), i: a.n[0], c: COL[a.n], ml: t_(['Model for ', 'Model untuk ']) + a.n, cl: t_(['Limit per task for ', 'Batas per tugas untuk ']) + a.n, rl: t_(['What this agent works on: ', 'Yang dikerjakan ']) + a.n,
+          only: p.agents.length < 2, xl: t_(['Remove agent: ', 'Hapus agent: ']) + a.n, cut: () => put((q) => ({ agents: q.agents.filter((x) => x.n !== a.n), sch: q.sch.map((x) => (x.w === a.n ? { ...x, w: 'auto' } : x)) }), [a.n + ' was removed. Dalang will reassign its scheduled tasks.', a.n + ' dihapus. Dalang akan membagi ulang tugas terjadwalnya.']),
+          setR: (e) => set({ r: e.target.value }), setC: (e) => set({ cap: e.target.value }), setM: (e) => { const m = e.target.value; set({ m }, m === 'auto' ? ['Dalang will choose a model for ' + a.n + ' per task.', 'Dalang memilih model ' + a.n + ' untuk tiap tugas.'] : [a.n + ' now uses ' + m + '.', a.n + ' sekarang memakai ' + m + '.']); } };
+      }),
+      canAdd: p.agents.length < 6, addAgent: () => { const n = Object.keys(COL).slice(1).find((x) => !p.agents.some((a) => a.n === x)); put((q) => ({ agents: [...q.agents, who(n, ['General work', 'Tugas umum'], 'auto', '$1')] }), [n + ' joined this project.', n + ' bergabung di proyek ini.']); },
+      max: p.max, minOff: p.max <= 1, maxOff: p.max >= 5, dn: () => put((q) => ({ max: Math.max(1, q.max - 1) })), up: () => put((q) => ({ max: Math.min(5, q.max + 1) })),
+      day: p.day, days: ['$1', '$2', '$5', '$10', '$20'].map((m) => opt(m, m)), setDay: (e) => { const v = e.target.value; put(() => ({ day: v })); },
+      fulls: seg([['ask', ['Pause and ask me', 'Jeda dan tanya saya']], ['light', ['Use a lighter model', 'Pakai model lebih ringan']]], p.full, (k) => put(() => ({ full: k }))),
+      decs: DEC.map((n, i) => ({ n: t_(n), opts: seg([[0, ['Ask me', 'Tanya saya']], [1, ['Go ahead', 'Langsung']]], p.dec[i], (k) => put((q) => ({ dec: q.dec.map((x, z) => (z === i ? k : x)) }))).map((o, k) => ({ ...o, ...tone(o.on, ['ask', 'go'][k]) })) })),
+      week: DAYS.map((d, k) => ({ n: t_(d), num: Number(DATES[k].slice(8)), bg: k === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.06)', items: p.sch.filter((x) => hits(x, k)).sort((a, b) => a.time.localeCompare(b.time)).map((x) => ({ n: t_(p.tasks[x.task]), time: x.time, c: x.w === 'auto' ? COL.Dalang : COL[x.w] })) })),
+      f: { ...f, task: String(f.task), dep: String(f.dep) }, tasks: p.tasks.map((n, k) => opt(k, n)), deps: p.tasks.map((n, k) => opt(k, n)), whos: [opt('auto', AUTO), ...p.agents.map((a) => opt(a.n, a.n))], reps: Object.keys(REP).map((k) => opt(k, REP[k])), minDate: DATES[0],
+      kinds: seg([['once', ['Once', 'Sekali']], ['repeat', ['Repeat', 'Berulang']], ['after', ['After a task', 'Setelah tugas']]], f.kind, (k) => setF({ kind: k })), isOnce: f.kind === 'once', isRep: f.kind === 'repeat', isAfter: f.kind === 'after', hasTime: f.kind !== 'after',
+      setTask: (e) => setF({ task: Number(e.target.value) }), setDep: (e) => setF({ dep: Number(e.target.value) }), setW: val('w'), setDate: val('date'), setTime: val('time'), setRep: val('rep'),
+      save: (e) => { e.preventDefault();
+        if (f.kind === 'after' && f.dep === f.task) return this.setState({ note: ['A task can\'t wait for itself. Choose another one.', 'Tugas tidak bisa menunggu dirinya sendiri. Pilih yang lain.'] });
+        if (f.kind === 'after' && p.sch.some((x) => x.kind === 'after' && x.task === f.dep && x.dep === f.task)) return this.setState({ note: ['Those two tasks would wait for each other.', 'Kedua tugas itu akan saling menunggu.'] });
+        if (f.kind !== 'after' && !f.time) return this.setState({ note: ['Choose a time first.', 'Pilih jamnya dulu.'] });
+        if (f.kind === 'once' && (!f.date || f.date < DATES[0])) return this.setState({ note: ['Choose today or a later date.', 'Pilih hari ini atau tanggal setelahnya.'] });
+        const x = { ...f, id: S.uid + 1, on: true }, wh = whenOf(x);
+        this.setState({ uid: S.uid + 1 }); put((q) => ({ sch: [...q.sch, x] }), say((v) => v(p.tasks[x.task]) + ' is scheduled: ' + v(wh) + '.', (v) => v(p.tasks[x.task]) + ' dijadwalkan: ' + v(wh) + '.')); },
+      noSch: !p.sch.length, noText: t_(['Nothing scheduled yet.', 'Belum ada jadwal.']),
+      sch: p.sch.map((x) => { const n = p.tasks[x.task], m = modelName(x.w);
+        return { n: t_(n), when: t_(whenOf(x)), who: (x.w === 'auto' ? t_(AUTO) : x.w) + (m ? ', ' + m : ''), i: x.w === 'auto' ? 'D' : x.w[0], c: x.w === 'auto' ? COL.Dalang : COL[x.w], fg: x.on ? '#FFFFFF' : '#B9C0D6', state: x.on ? '' : t_(['Paused. ', 'Dijeda. ']),
+          fline: x.on ? 'transparent' : 'var(--go-line)', fbg: x.on ? 'var(--fill)' : 'var(--go)', ffg: x.on ? '#FFFFFF' : 'var(--go-text)', tt: t_(x.on ? ['Pause', 'Jeda'] : ['Resume', 'Lanjutkan']), tl: t_(x.on ? ['Pause: ', 'Jeda: '] : ['Resume: ', 'Lanjutkan: ']) + t_(n), flip: () => put((q) => ({ sch: q.sch.map((y) => (y.id === x.id ? { ...y, on: !y.on } : y)) })),
+          rl: t_(['Remove: ', 'Hapus: ']) + t_(n), cut: () => put((q) => ({ sch: q.sch.filter((y) => y.id !== x.id) }), say((v) => v(n) + ' was removed from the schedule.', (v) => v(n) + ' dihapus dari jadwal.')) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

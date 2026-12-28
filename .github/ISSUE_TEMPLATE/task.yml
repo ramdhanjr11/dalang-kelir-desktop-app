@@ -1,0 +1,28 @@
+name: Task
+description: Fitur atau pekerjaan yang ingin dibuat
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Tujuan
+      description: Masalah apa yang diselesaikan, dan untuk siapa?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Selesai kalau
+      placeholder: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: Tidak termasuk
+  - type: textarea
+    id: related
+    attributes:
+      label: Layar, dokumen, atau issue terkait

@@ -1,0 +1,34 @@
+name: Need decision
+description: Pekerjaan tertahan karena butuh pilihan pemilik repo
+title: "Need decision: "
+labels: [need-decision]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Apa yang perlu diputuskan?
+      description: Satu pertanyaan saja.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Pilihan dan akibatnya
+      placeholder: |
+        A. ...
+        B. ...
+    validations:
+      required: true
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Rekomendasi dan alasannya
+    validations:
+      required: true
+  - type: textarea
+    id: blocked
+    attributes:
+      label: Pekerjaan yang tertahan
+      description: Sebutkan juga bagian yang tetap bisa dilanjutkan.
+    validations:
+      required: true
