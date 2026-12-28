@@ -5,6 +5,10 @@ export const rules = {
   agents: 'Agents and models',
   dalang: 'Dalang',
   dalangRole: 'Splits the work and talks to you',
+  newSession: 'Start a new session',
+  newSessionReady:
+    'Your next message starts a new session. Dalang still gets the conversation so far.',
+  newSessionHelp: 'Do this after you signed in to another Claude account in Claude Code.',
   modelOf: (name: string) => `Model of ${name}`,
   roleOf: (name: string) => `What ${name} works on`,
   roleExample: 'For example: pages and design',

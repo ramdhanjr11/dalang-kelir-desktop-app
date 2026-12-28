@@ -1,6 +1,7 @@
 import {
   createWorkService,
   Dalang,
+  Handover,
   Supervisor,
   type AgentProvider,
   type Changes,
@@ -30,8 +31,9 @@ export function createServices({ bus, provider, workspaces, changes, isFolder }:
   const spending = new Spending(bus);
   const broker = new Broker({ bus, board, permissions });
   const shared = { bus, board, projects, provider, rules, spending };
-  const supervisor = new Supervisor({ ...shared, broker, workspaces });
-  const dalang = new Dalang({ ...shared, supervisor });
   const work = createWorkService({ bus, board, projects, changes });
+  const handover = new Handover(bus, work);
+  const supervisor = new Supervisor({ ...shared, broker, workspaces, handover });
+  const dalang = new Dalang({ ...shared, supervisor });
   return { board, projects, permissions, rules, spending, broker, supervisor, dalang, work };
 }

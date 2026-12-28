@@ -49,6 +49,8 @@ function createRequests(board: Board) {
     stopAll: vi.fn<DalangApi['stopAll']>(() => succeed(null)),
     decideAction: vi.fn<DalangApi['decideAction']>(() => succeed(null)),
     setPermission: vi.fn<DalangApi['setPermission']>(() => succeed(null)),
+    handOverTask: vi.fn<DalangApi['handOverTask']>(() => succeed(null)),
+    handOverChat: vi.fn<DalangApi['handOverChat']>(() => succeed(null)),
     getRules: vi.fn<DalangApi['getRules']>(() =>
       succeed({ rules: defaultRules, spentTodayUsd: 1.2 }),
     ),

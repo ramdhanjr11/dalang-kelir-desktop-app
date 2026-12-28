@@ -1,3 +1,4 @@
+import { modelNames } from '../../../shared/rules';
 import type { LogEntry } from '../../../shared/work';
 import type { Texts } from '../../i18n/en';
 
@@ -12,6 +13,13 @@ export function describeEntry({ type, payload }: LogEntry, texts: Texts): Descri
   switch (type) {
     case 'agent.assigned':
       return { title: texts.work.startedWork(payload.agent) };
+    case 'agent.told':
+      return { title: texts.work.told, detail: payload.text };
+    case 'agent.handed_over':
+      return {
+        title: texts.work.handedOver(modelNames[payload.model] ?? payload.model),
+        detail: payload.summary,
+      };
     case 'agent.said':
       return { detail: payload.text };
     case 'agent.used_tool':

@@ -120,3 +120,15 @@ it('leads to the chat and back to the Board', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Talk to Dalang' }));
   expect(await screen.findByRole('log', { name: 'Chat' })).not.toBeNull();
 });
+
+it('hands the work over to another model', async () => {
+  const dalang = await openWork();
+  await userEvent.click(screen.getByRole('button', { name: 'Change model or account' }));
+  await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Go on with' }), 'Sonnet 5.6');
+  await userEvent.click(screen.getByRole('button', { name: 'Hand over' }));
+  expect(dalang.handOverTask).toHaveBeenCalledWith({
+    projectId: project.id,
+    taskId: 'sign-in',
+    model: 'claude-sonnet-5-6',
+  });
+});

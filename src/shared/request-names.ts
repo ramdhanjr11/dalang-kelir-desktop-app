@@ -11,6 +11,8 @@ export const requestNames = [
   'reorderTask',
   'startTask',
   'pauseTask',
+  'handOverTask',
+  'handOverChat',
   'stopAll',
   'decideAction',
   'setPermission',

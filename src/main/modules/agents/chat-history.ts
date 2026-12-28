@@ -44,6 +44,9 @@ export class ChatHistory {
       case 'chat.session_started':
         this.#of(projectId).sessionId = payload.sessionId;
         break;
+      case 'chat.handed_over':
+        this.#of(projectId).sessionId = undefined;
+        break;
       case 'chat.failed':
         if (payload.failure === 'history_missing') this.#of(projectId).sessionId = undefined;
         else this.#add(projectId, { id, createdAt, from: 'app', ...payload });

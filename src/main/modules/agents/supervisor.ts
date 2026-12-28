@@ -59,7 +59,7 @@ export class Supervisor {
     const run = new AgentRun(this.#dependencies, {
       ref,
       project,
-      agent,
+      agent: { ...agent, model: this.#history.findModel(ref.taskId) ?? agent.model },
       budgetUsd: findBudget(rules, agent, spending.read(ref.projectId)),
       resume: this.#history.find(ref.taskId),
       onOver: () => this.#runs.delete(ref.taskId),
@@ -72,6 +72,18 @@ export class Supervisor {
     const run = this.#runs.get(ref.taskId);
     if (run?.projectId !== ref.projectId) throw new Refusal('not_allowed');
     await run.stop(paused);
+  }
+
+  /** Goes on with the same work in a new session, with this model and the account in use now. */
+  async handOver(ref: TaskRef, model: string): Promise<void> {
+    const { board, bus, handover } = this.#dependencies;
+    if (!board.get(ref).agent) throw new Refusal('not_allowed');
+    if (this.#runs.has(ref.taskId)) await this.pause(ref);
+    board.checkMove(ref, 'running');
+    const { projectId, taskId } = ref;
+    const payload = { taskId, model, summary: await handover.write(ref) };
+    bus.record({ type: 'agent.handed_over', version: 1, projectId, payload });
+    await this.start(ref);
   }
 
   async stopAll(): Promise<void> {

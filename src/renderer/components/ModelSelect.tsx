@@ -1,5 +1,5 @@
-import { modelNames } from '../../../shared/rules';
-import { Select } from '../../components/Select';
+import { modelNames } from '../../shared/rules';
+import { Select } from './Select';
 
 interface ModelSelectProps {
   label: string;

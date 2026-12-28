@@ -13,3 +13,4 @@ export { Dalang } from './dalang';
 export { Supervisor } from './supervisor';
 export { createWorkService, type WorkService } from './work.service';
 export { createWorkspaces, type Workspaces } from './workspaces.adapter';
+export { Handover } from './handover';

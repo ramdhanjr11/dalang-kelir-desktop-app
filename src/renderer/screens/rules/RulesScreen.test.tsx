@@ -58,3 +58,10 @@ it('switches what Dalang may do alone', async () => {
   await userEvent.click(group.querySelectorAll('input')[1] as HTMLElement);
   expect(lastRules()?.rules.alone).toEqual({ ...defaultRules.alone, approveIssues: true });
 });
+
+it('lets Dalang go on in a new session', async () => {
+  const { dalang } = await openRules();
+  await userEvent.click(screen.getByRole('button', { name: 'Start a new session' }));
+  expect(dalang.handOverChat).toHaveBeenCalledOnce();
+  expect(await screen.findByText(/^Your next message starts a new session/)).not.toBeNull();
+});
