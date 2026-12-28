@@ -1,4 +1,5 @@
 import type { Texts } from './en';
+import { work } from './id-work';
 
 export const id: Texts = {
   language: 'Bahasa',
@@ -45,6 +46,7 @@ export const id: Texts = {
     missing: 'Tulis pesannya dulu.',
     send: 'Kirim',
   },
+  work,
   permissions: {
     title: 'Izin',
     help: 'Apa yang boleh dilakukan wayang di proyek ini. Setiap permintaan dicatat.',

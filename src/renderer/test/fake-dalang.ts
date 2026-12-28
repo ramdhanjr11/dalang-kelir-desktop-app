@@ -5,6 +5,8 @@ import type { Board, Task } from '../../shared/board';
 const succeed = <Value>(value: Value): Promise<Result<Value>> =>
   Promise.resolve({ ok: true, value });
 
+const fail = (): Promise<Result<never>> => Promise.resolve({ ok: false, reason: 'not_found' });
+
 export function createTask(change: Partial<Task> & Pick<Task, 'id' | 'title'>): Task {
   return {
     description: '',
@@ -42,6 +44,9 @@ export function installFakeDalang(board: Board = createBoard()) {
     setPermission: vi.fn<DalangApi['setPermission']>(() => succeed(null)),
     getChat: vi.fn<DalangApi['getChat']>(() => succeed({ messages: [], isThinking: false })),
     sendMessage: vi.fn<DalangApi['sendMessage']>(() => succeed(null)),
+    getWork: vi.fn<DalangApi['getWork']>(() => fail()),
+    listChanges: vi.fn<DalangApi['listChanges']>(() => succeed([])),
+    readChange: vi.fn<DalangApi['readChange']>(() => succeed({ lines: [], isCut: false })),
     onChange: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

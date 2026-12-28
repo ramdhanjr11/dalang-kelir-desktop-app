@@ -54,6 +54,16 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     payload: z.object({ taskId, agent: z.string().min(1) }),
   }),
   z.object({
+    type: z.literal('agent.model_chosen'),
+    version: z.literal(1),
+    payload: z.object({ taskId, model: z.string().min(1) }),
+  }),
+  z.object({
+    type: z.literal('agent.planned'),
+    version: z.literal(1),
+    payload: z.object({ taskId, steps: z.array(z.string().min(1)).min(1) }),
+  }),
+  z.object({
     type: z.literal('agent.session_started'),
     version: z.literal(1),
     payload: z.object({ taskId, sessionId: z.string().min(1) }),

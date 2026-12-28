@@ -5,7 +5,7 @@ import styles from './LoadMessage.module.css';
 
 interface LoadMessageProps {
   status: 'loading' | 'error';
-  onRetry: () => Promise<void>;
+  onRetry: () => void;
 }
 
 export function LoadMessage({ status, onRetry }: LoadMessageProps) {
@@ -21,7 +21,7 @@ export function LoadMessage({ status, onRetry }: LoadMessageProps) {
     <GlassPanel className={styles['message']} role="alert">
       <h1>{texts.loadFailed}</h1>
       <p>{texts.loadFailedHelp}</p>
-      <Button variant="primary" onClick={() => void onRetry()}>
+      <Button variant="primary" onClick={onRetry}>
         {texts.tryAgain}
       </Button>
     </GlassPanel>

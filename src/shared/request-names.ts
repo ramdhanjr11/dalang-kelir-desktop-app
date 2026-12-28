@@ -15,6 +15,9 @@ export const requestNames = [
   'setPermission',
   'getChat',
   'sendMessage',
+  'getWork',
+  'listChanges',
+  'readChange',
 ] as const;
 export type RequestName = (typeof requestNames)[number];
 

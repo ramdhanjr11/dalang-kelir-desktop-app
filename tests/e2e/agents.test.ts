@@ -94,3 +94,19 @@ test('brings a task back to Todo after a crash', async () => {
   await page.getByRole('button', { name: 'Go on' }).click();
   await expect(cardsIn('In progress')).toHaveCount(1);
 });
+
+test('shows the work of an agent and scrolls through a large change', async () => {
+  await startTask('Slow work');
+  await page.getByRole('button', { name: 'Slow work' }).click();
+  await page.getByRole('button', { name: 'See the work' }).click();
+  await expect(page.getByRole('listitem')).toHaveCount(3);
+  const change = page.getByRole('region', { name: 'Changes in large.txt' });
+  await change.evaluate((view) => {
+    view.scrollTop = view.scrollHeight;
+  });
+  await expect(change.getByText('4000', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /^readme\.txt/ }).click();
+  await expect(page.getByText('+Hello again')).toBeVisible();
+  await page.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.getByRole('button', { name: 'Go on' })).toBeVisible();
+});

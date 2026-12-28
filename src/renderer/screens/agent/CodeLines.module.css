@@ -1,0 +1,44 @@
+.view {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-radius: var(--r-control);
+  background: var(--code);
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 13px;
+  animation: fade-in var(--motion) var(--ease);
+}
+
+.lines {
+  overflow: hidden;
+}
+
+/* The height is also in CodeLines.tsx. */
+.line {
+  display: flex;
+  height: 26px;
+  line-height: 26px;
+  white-space: pre;
+}
+
+.number {
+  flex: none;
+  width: 52px;
+  padding-right: 16px;
+  color: var(--text-soft);
+  text-align: right;
+}
+
+.added {
+  background: var(--go);
+  color: var(--go-text);
+}
+
+.removed {
+  background: var(--danger);
+  color: var(--danger-text);
+}
+
+.gap {
+  color: var(--text-soft);
+}

@@ -1,0 +1,23 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  gap: 16px;
+  height: calc(100vh - 270px);
+  min-height: 460px;
+  padding: 20px;
+}
+
+.switch {
+  align-self: flex-start;
+  min-width: 220px;
+}
+
+.direction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-soft);
+}

@@ -14,9 +14,10 @@ interface TaskDetailsProps {
   board: Board;
   task: Task;
   onClose: () => void;
+  onOpenWork: () => void;
 }
 
-export function TaskDetails({ board, task, onClose }: TaskDetailsProps) {
+export function TaskDetails({ board, task, onClose, onOpenWork }: TaskDetailsProps) {
   const texts = useTexts();
   const [refusal, setRefusal] = useState<RefusalReason>();
   const { source } = task;
@@ -43,7 +44,7 @@ export function TaskDetails({ board, task, onClose }: TaskDetailsProps) {
       {task.stop && <StopReport stop={task.stop} />}
       {blocker && <p className={styles['text']}>{texts.board.waitingFor(blocker.title)}</p>}
       {task.stop?.reason === 'asked' && <AnswerForm {...shared} />}
-      <TaskActions {...shared} isBlocked={blocker !== undefined} />
+      <TaskActions {...shared} isBlocked={blocker !== undefined} onOpenWork={onOpenWork} />
       <p className={styles['error']} aria-live="polite">
         {refusal && texts.refusals[refusal]}
       </p>
