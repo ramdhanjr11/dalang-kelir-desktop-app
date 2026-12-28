@@ -17,6 +17,7 @@ export interface BoardNavigation {
   view: 'chat' | 'board';
   onView: (view: 'chat' | 'board') => void;
   onOpenWork: (taskId: string) => void;
+  isAnyoneWorking: boolean;
 }
 
 export function ReadyBoard({
@@ -24,6 +25,7 @@ export function ReadyBoard({
   view,
   onView,
   onOpenWork,
+  isAnyoneWorking,
 }: { board: Board } & BoardNavigation) {
   const texts = useTexts();
   const [open, setOpen] = useState<OpenDialog>();
@@ -39,6 +41,7 @@ export function ReadyBoard({
     <>
       <ProjectHeading
         board={board}
+        isAnyoneWorking={isAnyoneWorking}
         onAddTask={() => {
           setOpen('add');
         }}

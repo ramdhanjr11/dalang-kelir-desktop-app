@@ -27,7 +27,7 @@ Token values live only in [design/tokens.css](../../design/tokens.css). This doc
 
 - One area has only one white main button.
 - Text contrast is at least 4.5:1.
-- Each project has its own gunungan colour in the background, so you always know where you are.
+- Each project has its own gunungan colour in the background, so you always know where you are. The pairs are in `design/tokens.css` and repeat after six projects.
 
 ## Type
 

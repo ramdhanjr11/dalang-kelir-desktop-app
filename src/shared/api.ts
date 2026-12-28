@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat } from './chat';
+import type { ProjectSummary } from './project';
 import type { RequestName } from './request-names';
 import type { ChangedFile, FileChange, Work } from './work';
 
@@ -12,6 +13,7 @@ export const requestSchemas = {
   listProjects: z.undefined(),
   chooseFolder: z.undefined(),
   addProject: z.object({ name: z.string().trim().min(1).max(60), folder: z.string().min(1) }),
+  pinProject: projectRef.extend({ isPinned: z.boolean() }),
   getBoard: projectRef,
   addTask: projectRef.extend({
     title: z.string().trim().min(1).max(200),
@@ -43,10 +45,12 @@ export const requestSchemas = {
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
 
 interface Responses {
-  listProjects: Project[];
+  /** In the order they were added. */
+  listProjects: ProjectSummary[];
   /** Null when the user closes the folder window without choosing. */
   chooseFolder: string | null;
   addProject: Project;
+  pinProject: null;
   getBoard: Board;
   addTask: null;
   approveIssue: null;

@@ -124,3 +124,20 @@ test('shows the work of an agent and scrolls through a large change', async () =
   await page.getByRole('button', { name: 'Pause' }).click();
   await expect(page.getByRole('button', { name: 'Go on' })).toBeVisible();
 });
+
+test('keeps an agent working while another project is open', async () => {
+  await startTask('Slow work');
+  await page.getByRole('button', { name: 'Add a Dalang' }).click();
+  await page.getByLabel('Project name').fill('Blog');
+  await page.getByRole('button', { name: 'Choose folder' }).click();
+  await page.getByRole('button', { name: 'Create Dalang' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Blog' })).toBeVisible();
+  await expect(cardsIn('In progress')).toHaveCount(0);
+  await page.getByRole('button', { name: 'All 2' }).click();
+  await expect(page.getByText('1 agent running')).toBeVisible();
+  await page
+    .getByRole('button', { name: /^Online store/ })
+    .last()
+    .click();
+  await expect(cardsIn('In progress')).toHaveText(['Slow work']);
+});

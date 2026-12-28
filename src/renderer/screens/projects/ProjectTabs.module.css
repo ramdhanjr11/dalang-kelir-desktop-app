@@ -1,0 +1,58 @@
+.tabs {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tab {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 60px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--motion) var(--ease);
+}
+
+.tab:hover {
+  background: var(--fill);
+}
+
+.tab[aria-current] {
+  background: var(--selected);
+}
+
+.name {
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.add {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-control);
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease);
+}
+
+.add:hover {
+  background: var(--fill);
+}
+
+.help {
+  margin: 0;
+}

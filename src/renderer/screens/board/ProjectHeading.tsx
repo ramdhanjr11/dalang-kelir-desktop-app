@@ -6,18 +6,21 @@ import styles from './ProjectHeading.module.css';
 
 interface ProjectHeadingProps {
   board: Board;
+  /** Also in another project, because Stop all is for every project. */
+  isAnyoneWorking: boolean;
   onAddTask: () => void;
   onOpenPermissions: () => void;
 }
 
-export function ProjectHeading({ board, onAddTask, onOpenPermissions }: ProjectHeadingProps) {
+export function ProjectHeading({
+  board,
+  isAnyoneWorking,
+  onAddTask,
+  onOpenPermissions,
+}: ProjectHeadingProps) {
   const texts = useTexts();
   const showNote = useNote();
   const count = (status: TaskStatus) => board.tasks.filter((task) => task.status === status).length;
-  const isWorking =
-    board.isDalangThinking ||
-    count('running') > 0 ||
-    board.tasks.some((task) => task.pendingAction);
 
   const stopAll = async () => {
     const result = await window.dalang.stopAll();
@@ -37,7 +40,7 @@ export function ProjectHeading({ board, onAddTask, onOpenPermissions }: ProjectH
         </p>
       </div>
       <div className={styles['actions']}>
-        {isWorking && (
+        {isAnyoneWorking && (
           <Button variant="danger" onClick={() => void stopAll()}>
             {texts.board.stopAll}
           </Button>

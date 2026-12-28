@@ -27,7 +27,7 @@ Nilai token hanya ditulis di [design/tokens.css](../../design/tokens.css). Dokum
 
 - Satu area hanya punya satu tombol utama putih.
 - Kontras teks minimal 4,5:1.
-- Tiap proyek punya satu warna gunungan di latar sebagai penanda tempat.
+- Tiap proyek punya satu warna gunungan di latar sebagai penanda tempat. Pasangan warnanya ada di `design/tokens.css` dan berulang setelah enam proyek.
 
 ## Huruf
 

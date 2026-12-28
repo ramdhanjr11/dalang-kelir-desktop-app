@@ -1,6 +1,7 @@
 import { vi } from 'vitest';
 import type { DalangApi, Result } from '../../shared/api';
 import type { Board, Task } from '../../shared/board';
+import type { ProjectSummary } from '../../shared/project';
 
 const succeed = <Value>(value: Value): Promise<Result<Value>> =>
   Promise.resolve({ ok: true, value });
@@ -19,6 +20,11 @@ export function createTask(change: Partial<Task> & Pick<Task, 'id' | 'title'>): 
 
 export const project = { id: 'store', name: 'Online store', folder: 'C:/store' };
 
+export function createSummary(change: Partial<ProjectSummary> = {}): ProjectSummary {
+  const quiet = { needsYou: 0, running: 0, left: 0, isDalangThinking: false };
+  return { ...project, isPinned: true, ...quiet, ...change };
+}
+
 const permissions = { push: 'ask', command: 'ask', delete: 'deny' } as const;
 
 export function createBoard(tasks: Task[] = []): Board {
@@ -27,9 +33,11 @@ export function createBoard(tasks: Task[] = []): Board {
 
 /** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
 export function installFakeDalang(board: Board = createBoard()) {
+  const running = board.tasks.filter(({ status }) => status === 'running').length;
   const listeners = new Set<() => void>();
   const fake = {
-    listProjects: vi.fn<DalangApi['listProjects']>(() => succeed([project])),
+    listProjects: vi.fn<DalangApi['listProjects']>(() => succeed([createSummary({ running })])),
+    pinProject: vi.fn<DalangApi['pinProject']>(() => succeed(null)),
     chooseFolder: vi.fn<DalangApi['chooseFolder']>(() => succeed('C:/store')),
     addProject: vi.fn<DalangApi['addProject']>(() => succeed(project)),
     getBoard: vi.fn<DalangApi['getBoard']>(() => succeed(board)),

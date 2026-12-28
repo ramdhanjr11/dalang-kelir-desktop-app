@@ -3,6 +3,7 @@ export const requestNames = [
   'listProjects',
   'chooseFolder',
   'addProject',
+  'pinProject',
   'getBoard',
   'addTask',
   'approveIssue',

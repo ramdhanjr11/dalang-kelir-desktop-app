@@ -12,6 +12,7 @@
   width: 800px;
   height: 1120px;
   fill: var(--project-main);
+  transition: fill calc(var(--motion-slow) * 2) var(--ease);
 }
 
 .second {
@@ -21,4 +22,5 @@
   width: 520px;
   height: 728px;
   fill: var(--project-second);
+  transition: fill calc(var(--motion-slow) * 2) var(--ease);
 }

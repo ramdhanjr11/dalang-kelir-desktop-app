@@ -1,3 +1,4 @@
+import type { TaskStatus } from '../../shared/board';
 import { AGENT_LIMIT, type Dalang, type Supervisor, type WorkService } from '../modules/agents';
 import type { BoardService } from '../modules/board';
 import type { Broker, PermissionService } from '../modules/vault';
@@ -62,6 +63,36 @@ function createPermissionHandlers({
   };
 }
 
+function createProjectHandlers({
+  projects,
+  board,
+  dalang,
+  chooseFolder,
+}: Dependencies): Pick<Handlers, 'listProjects' | 'chooseFolder' | 'addProject' | 'pinProject'> {
+  return {
+    listProjects: () =>
+      projects.list().map((project) => {
+        const { tasks } = board.read(project.id);
+        const count = (...statuses: TaskStatus[]) =>
+          tasks.filter(({ status }) => statuses.includes(status)).length;
+        return {
+          ...project,
+          isPinned: projects.isPinned(project.id),
+          needsYou: count('needs_you'),
+          running: count('running'),
+          left: count('issue', 'todo'),
+          isDalangThinking: dalang.read(project.id).isThinking,
+        };
+      }),
+    chooseFolder,
+    addProject: (input) => projects.add(input),
+    pinProject: ({ projectId, isPinned }) => {
+      projects.pin(projectId, isPinned);
+      return null;
+    },
+  };
+}
+
 function createWorkHandlers({
   work,
 }: Dependencies): Pick<Handlers, 'getWork' | 'listChanges' | 'readChange'> {
@@ -73,14 +104,12 @@ function createWorkHandlers({
 }
 
 export function createHandlers(dependencies: Dependencies): Handlers {
-  const { projects, board, dalang, permissions, chooseFolder } = dependencies;
+  const { projects, board, dalang, permissions } = dependencies;
   return {
     ...createAgentHandlers(dependencies),
     ...createPermissionHandlers(dependencies),
     ...createWorkHandlers(dependencies),
-    listProjects: () => projects.list(),
-    chooseFolder,
-    addProject: (input) => projects.add(input),
+    ...createProjectHandlers(dependencies),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
       agentLimit: AGENT_LIMIT,
