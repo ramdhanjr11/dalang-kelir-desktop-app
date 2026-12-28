@@ -12,6 +12,8 @@ export const chat = {
   keys: 'Enter sends. Shift+Enter starts a new line.',
   missing: 'Write a message first.',
   send: 'Send',
+  stop: 'Stop',
+  stopped: 'You stopped this answer.',
   copy: 'Copy answer',
   copied: 'Copied',
   steps: (count: number) => (count === 1 ? '1 step' : `${String(count)} steps`),

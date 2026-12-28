@@ -162,6 +162,12 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     payload: z.object({ text: z.string() }),
   }),
   z.object({
+    type: z.literal('chat.you_stopped'),
+    version: z.literal(1),
+    /** What Dalang had written until then. */
+    payload: z.object({ text: z.string() }),
+  }),
+  z.object({
     type: z.literal('chat.dalang_did'),
     version: z.literal(1),
     payload: z.object({ tool: z.string().min(1), detail: z.string() }),

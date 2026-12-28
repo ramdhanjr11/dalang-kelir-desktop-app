@@ -35,11 +35,18 @@ function createAgentHandlers({
 function createChatHandlers({
   dalang,
   openLink,
-}: Dependencies): Pick<Handlers, 'getChat' | 'sendMessage' | 'handOverChat' | 'openLink'> {
+}: Dependencies): Pick<
+  Handlers,
+  'getChat' | 'sendMessage' | 'stopAnswer' | 'handOverChat' | 'openLink'
+> {
   return {
     getChat: ({ projectId }) => dalang.read(projectId),
     sendMessage: ({ projectId, text }) => {
       dalang.say(projectId, text);
+      return null;
+    },
+    stopAnswer: ({ projectId }) => {
+      dalang.interrupt(projectId);
       return null;
     },
     handOverChat: async ({ projectId }) => {

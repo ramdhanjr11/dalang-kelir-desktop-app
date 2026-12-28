@@ -3,6 +3,9 @@ import type { AgentFailure } from '../../../shared/agent';
 
 export type AgentEvent =
   | { type: 'started'; sessionId: string }
+  /** The agent begins to write. What it wrote before and did not say is void. */
+  | { type: 'draft_started' }
+  | { type: 'drafted'; text: string }
   | { type: 'said'; text: string }
   | { type: 'used_tool'; tool: string; detail: string }
   /** The agent finished answering. The cost is the total of this session so far, in dollars. */
@@ -33,6 +36,8 @@ export interface SessionOptions {
   budgetUsd?: number;
   /** The session to continue, with everything that was said in it. */
   resume?: string;
+  /** Report also what the agent is still writing. */
+  hasDrafts?: boolean;
   /** Names of the agent's own tools it may see at all. */
   builtInTools: readonly string[];
   appTools: readonly AppTool[];
@@ -44,6 +49,8 @@ export interface SessionOptions {
 
 export interface AgentSession {
   send: (text: string) => void;
+  /** Ends only the current turn. It still reports its end and cost. */
+  interrupt: () => void;
   /** Resolves once the agent process has ended. Nothing is reported after that. */
   stop: () => Promise<void>;
 }

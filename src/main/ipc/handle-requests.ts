@@ -1,5 +1,7 @@
 import { ipcMain, type BrowserWindow, type IpcMainInvokeEvent } from 'electron';
-import { CHANGED_CHANNEL, requestNames } from '../../shared/request-names';
+import type { Draft } from '../../shared/chat';
+import { CHANGED_CHANNEL, DRAFT_CHANNEL, requestNames } from '../../shared/request-names';
+import type { Dalang } from '../modules/agents';
 import type { EventBus } from '../platform/event-bus';
 import { answerRequest, type Handlers } from './answer-request';
 
@@ -20,5 +22,25 @@ export function handleRequests(window: BrowserWindow, handlers: Handlers): void 
 export function announceChanges(window: BrowserWindow, bus: EventBus): void {
   bus.onRecorded(() => {
     if (!window.isDestroyed()) window.webContents.send(CHANGED_CHANNEL);
+  });
+}
+
+const SEND_DRAFT_EVERY = 50;
+
+/** Sends what Dalang is writing, but not every single word on its own. */
+export function announceDrafts(window: BrowserWindow, dalang: Dalang): void {
+  const waiting = new Map<string, Draft>();
+  dalang.onDraft((draft) => {
+    if (waiting.size === 0) {
+      setTimeout(() => {
+        const drafts = [...waiting.values()];
+        waiting.clear();
+        if (window.isDestroyed()) return;
+        drafts.forEach((newest) => {
+          window.webContents.send(DRAFT_CHANNEL, newest);
+        });
+      }, SEND_DRAFT_EVERY);
+    }
+    waiting.set(draft.projectId, draft);
   });
 }

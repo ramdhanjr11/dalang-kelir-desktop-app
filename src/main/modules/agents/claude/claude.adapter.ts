@@ -56,11 +56,12 @@ function guardTools(checkTool: SessionOptions['checkTool']): Options {
 
 function createSdkOptions(options: SessionOptions, environment: Environment): Options {
   const { folder, instructions, model, resume, budgetUsd } = options;
-  const { builtInTools, appTools, checkTool } = options;
+  const { builtInTools, appTools, checkTool, hasDrafts = false } = options;
   return {
     ...guardTools(checkTool),
     cwd: folder,
     model,
+    includePartialMessages: hasDrafts,
     ...(resume && { resume }),
     ...(budgetUsd !== undefined && { maxBudgetUsd: budgetUsd }),
     env: { ...createAgentEnvironment(process.env), ...patience, ...environment },
@@ -99,6 +100,12 @@ function openSession(options: SessionOptions, environment: Environment): AgentSe
         type: 'user',
         message: { role: 'user', content: text },
         parent_tool_use_id: null,
+      });
+    },
+    interrupt: () => {
+      stream.interrupt().catch((error: unknown) => {
+        if (isStopped) return;
+        options.onEvent({ type: 'failed', reason: 'stopped_unexpectedly', detail: String(error) });
       });
     },
     stop: async () => {

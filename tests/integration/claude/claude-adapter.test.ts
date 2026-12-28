@@ -28,7 +28,7 @@ afterEach(async () => {
   rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 });
 
-async function run(replies: Reply[], change: Partial<SessionOptions> = {}): Promise<void> {
+async function open(replies: Reply[], change: Partial<SessionOptions> = {}): Promise<AgentSession> {
   server = await startPretendServer(replies);
   const provider = createClaudeProvider({
     ANTHROPIC_BASE_URL: server.url,
@@ -48,9 +48,17 @@ async function run(replies: Reply[], change: Partial<SessionOptions> = {}): Prom
     ...change,
   });
   session.send('Please begin');
-  await vi.waitFor(() => {
+  return session;
+}
+
+const waitForEnd = () =>
+  vi.waitFor(() => {
     expect(events.some(({ type }) => type === 'turn_ended' || type === 'failed')).toBe(true);
   }, 20_000);
+
+async function run(replies: Reply[], change: Partial<SessionOptions> = {}): Promise<void> {
+  await open(replies, change);
+  await waitForEnd();
 }
 
 it('reports the session, the answer and the cost', { timeout: 30_000 }, async () => {
@@ -58,6 +66,35 @@ it('reports the session, the answer and the cost', { timeout: 30_000 }, async ()
   expect(events.map(({ type }) => type)).toEqual(['started', 'said', 'turn_ended']);
   expect(events[1]).toEqual({ type: 'said', text: 'Hello from Bima' });
   expect(server.requests[0]).toContain('You are Bima.');
+});
+
+it('reports a draft before the answer, if asked for', { timeout: 30_000 }, async () => {
+  await run([{ text: 'Hello from Bima' }], { hasDrafts: true });
+  expect(events.map(({ type }) => type)).toEqual([
+    'started',
+    'draft_started',
+    'drafted',
+    'said',
+    'turn_ended',
+  ]);
+  expect(events[2]).toEqual({ type: 'drafted', text: 'Hello from Bima' });
+});
+
+it('stops one answer and goes on in the same session', { timeout: 50_000 }, async () => {
+  const opened = await open([{ text: 'Once upon', isEndless: true }, { text: 'Back again' }], {
+    hasDrafts: true,
+  });
+  await vi.waitFor(() => {
+    expect(events).toContainEqual({ type: 'drafted', text: 'Once upon' });
+  }, 20_000);
+  opened.interrupt();
+  await vi.waitFor(() => {
+    expect(events.at(-1)?.type).toBe('turn_ended');
+  }, 5_000);
+  events = [];
+  opened.send('Go on');
+  await waitForEnd();
+  expect(events).toContainEqual({ type: 'said', text: 'Back again' });
 });
 
 it('asks before every tool, also a harmless one, and obeys a no', { timeout: 30_000 }, async () => {

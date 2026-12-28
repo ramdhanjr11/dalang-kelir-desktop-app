@@ -10,11 +10,16 @@ import type {
 export class FakeSession implements AgentSession {
   readonly received: string[] = [];
   isStopped = false;
+  isInterrupted = false;
 
   constructor(readonly options: SessionOptions) {}
 
   readonly send = (text: string): void => {
     this.received.push(text);
+  };
+
+  readonly interrupt = (): void => {
+    this.isInterrupted = true;
   };
 
   readonly stop = (): Promise<void> => {

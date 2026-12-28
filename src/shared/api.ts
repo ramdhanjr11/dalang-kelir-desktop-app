@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { importSchema, SHORTEST_PASSWORD, type BackupPreview } from './backup';
 import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
 import { actionKindSchema, permissionLevelSchema } from './permission';
-import type { Chat } from './chat';
+import type { Chat, Draft } from './chat';
 import type { ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
@@ -62,6 +62,7 @@ export const requestSchemas = {
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef,
   sendMessage: projectRef.extend({ text: z.string().trim().min(1).max(20_000) }),
+  stopAnswer: projectRef,
   getWork: taskRef,
   listChanges: taskRef,
   readChange: taskRef.extend({ path: z.string().min(1) }),
@@ -113,6 +114,7 @@ interface Responses {
   setRules: null;
   getChat: Chat;
   sendMessage: null;
+  stopAnswer: null;
   getWork: Work;
   listChanges: ChangedFile[];
   readChange: FileChange;
@@ -143,4 +145,6 @@ export type DalangApi = {
 } & {
   /** Calls the listener after any saved change. Returns a function that stops it. */
   onChange: (listener: () => void) => () => void;
+  /** Calls the listener while Dalang writes. Returns a function that stops it. */
+  onDraft: (listener: (draft: Draft) => void) => () => void;
 };

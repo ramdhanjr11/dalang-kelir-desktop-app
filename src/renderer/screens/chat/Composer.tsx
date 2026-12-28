@@ -4,7 +4,12 @@ import { TextArea } from '../../components/TextArea';
 import { useTexts } from '../../i18n/language';
 import styles from './Composer.module.css';
 
-export function Composer({ projectId }: { projectId: string }) {
+interface ComposerProps {
+  projectId: string;
+  isThinking: boolean;
+}
+
+export function Composer({ projectId, isThinking }: ComposerProps) {
   const texts = useTexts();
   const [text, setText] = useState('');
   const [error, setError] = useState<string>();
@@ -20,6 +25,11 @@ export function Composer({ projectId }: { projectId: string }) {
     if (result.ok) return;
     setText((typed) => typed || text);
     setError(texts.refusals[result.reason]);
+  };
+
+  const stop = async () => {
+    const result = await window.dalang.stopAnswer({ projectId });
+    if (!result.ok) setError(texts.refusals[result.reason]);
   };
 
   return (
@@ -48,9 +58,15 @@ export function Composer({ projectId }: { projectId: string }) {
           void send();
         }}
       />
-      <Button type="submit" variant="primary">
-        {texts.chat.send}
-      </Button>
+      {isThinking ? (
+        <Button key="stop" variant="danger" onClick={() => void stop()}>
+          {texts.chat.stop}
+        </Button>
+      ) : (
+        <Button key="send" type="submit" variant="primary">
+          {texts.chat.send}
+        </Button>
+      )}
     </form>
   );
 }

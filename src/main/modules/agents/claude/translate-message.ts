@@ -2,6 +2,7 @@ import type {
   SDKAssistantMessage,
   SDKAssistantMessageError,
   SDKMessage,
+  SDKPartialAssistantMessage,
   SDKResultMessage,
 } from '@anthropic-ai/claude-agent-sdk';
 import type { AgentFailure } from '../../../../shared/agent';
@@ -43,6 +44,12 @@ function translateAssistant({ message, error }: SDKAssistantMessage): AgentEvent
   });
 }
 
+function translatePartial({ event }: SDKPartialAssistantMessage): AgentEvent[] {
+  if (event.type === 'message_start') return [{ type: 'draft_started' }];
+  if (event.type !== 'content_block_delta' || event.delta.type !== 'text_delta') return [];
+  return [{ type: 'drafted', text: event.delta.text }];
+}
+
 function translateResult(message: SDKResultMessage): AgentEvent[] {
   const ended: AgentEvent = { type: 'turn_ended', costUsd: message.total_cost_usd };
   if (message.subtype === 'success') return [ended];
@@ -58,6 +65,7 @@ export function translateMessage(message: SDKMessage): AgentEvent[] {
     return [{ type: 'started', sessionId: message.session_id }];
   }
   if (message.type === 'assistant') return translateAssistant(message);
+  if (message.type === 'stream_event') return translatePartial(message);
   if (message.type === 'result') return translateResult(message);
   return [];
 }

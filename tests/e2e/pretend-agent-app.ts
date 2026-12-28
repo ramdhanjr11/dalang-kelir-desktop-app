@@ -16,6 +16,20 @@ const table = [
   '```',
 ].join('\n');
 
+/** Writes word by word and never finishes. */
+function writeForever({ onEvent }: SessionOptions): () => void {
+  let count = 0;
+  onEvent({ type: 'draft_started' });
+  const timer = setInterval(() => {
+    count += 1;
+    onEvent({ type: 'drafted', text: `Word ${String(count)}. ` });
+  }, 20);
+  return () => {
+    clearInterval(timer);
+    onEvent({ type: 'turn_ended', costUsd: 0.01 });
+  };
+}
+
 /** Makes a card of every part of a message, and starts the todos. */
 async function lead({ appTools, onEvent }: SessionOptions, message: string) {
   const useTool = (name: string, input: Record<string, unknown>) =>
@@ -81,12 +95,20 @@ const pretendProvider: AgentProvider = {
     const onEvent: SessionOptions['onEvent'] = (event) => {
       if (!isStopped) options.onEvent(event);
     };
+    let stopWriting: () => void = () => undefined;
     onEvent({ type: 'started', sessionId: options.resume ?? options.folder });
     return {
       send: (message) => {
         const isDalang = options.appTools.some(({ name }) => name === 'add_task');
+        if (isDalang && message === 'Long') {
+          stopWriting = writeForever({ ...options, onEvent });
+          return;
+        }
         const answer = isDalang ? lead : work;
         setTimeout(() => void answer({ ...options, onEvent }, message), 50);
+      },
+      interrupt: () => {
+        stopWriting();
       },
       stop: () => {
         isStopped = true;

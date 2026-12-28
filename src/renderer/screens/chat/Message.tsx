@@ -11,7 +11,7 @@ export function Message({ message }: { message: ChatMessage }) {
     case 'work':
       return <Activity steps={message.steps} />;
     case 'dalang':
-      return <Answer text={message.text} />;
+      return <Answer {...message} />;
     case 'you':
       return (
         <div className={joinClasses(styles['message'], styles['you'])}>

@@ -51,9 +51,19 @@
   fill: var(--attention);
 }
 
+/* No animation: the finished answer takes the place of its draft without a blink. */
 .answer {
   align-self: stretch;
-  animation: appear var(--motion) var(--ease);
+}
+
+.stopped {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.tools[hidden] {
+  display: none;
 }
 
 .tools {

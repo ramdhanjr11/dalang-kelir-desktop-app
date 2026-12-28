@@ -7,7 +7,8 @@ export interface ChatStep {
 }
 
 export type ChatMessage = { id: string; createdAt: string } & (
-  | { from: 'you' | 'dalang'; text: string }
+  | { from: 'you'; text: string }
+  | { from: 'dalang'; text: string; isStopped?: true }
   | { from: 'work'; steps: ChatStep[] }
   | { from: 'app'; failure: AgentFailure; detail: string }
 );
@@ -16,4 +17,12 @@ export interface Chat {
   /** The newest part of the conversation, oldest first. */
   messages: ChatMessage[];
   isThinking: boolean;
+}
+
+/** An answer that is still being written. It is never stored. */
+export interface Draft {
+  projectId: string;
+  /** The newest message when it was written. A newer one replaces the draft. */
+  after: string | undefined;
+  text: string;
 }
