@@ -23,6 +23,8 @@ Tidak ada saat ini.
 | [0003](0003-sync-storage.md): sync lewat Google Drive milik pengguna, terenkripsi | 2026-12-28 |
 | Pekerjaan masuk ke `development` dulu, dan `main` hanya berisi rilis bertag | 2026-12-28 |
 | Tanpa CI. Pemeriksaan dijalankan di komputer sebelum PR | 2026-12-28 |
+| Layar kerja tiga bagian, dengan satu Inbox untuk semua proyek. Menggantikan susunan satu kolom | 2026-12-29 |
+| `react-markdown` menampilkan jawaban di obrolan | 2026-12-29 |
 
 ## Cara mengambil keputusan
 

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dalang Kelir, Usage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--danger:rgba(240,105,105,.2);--danger-line:rgba(247,150,150,.55);--danger-text:#FFCFCF;--danger-solid:#F58F8F;--go:rgba(111,221,184,.18);--go-line:rgba(111,221,184,.5);--go-text:#B8F2DD;--go-solid:#6FDDB8;--ask:rgba(250,199,117,.2);--ask-line:rgba(250,199,117,.55);--ask-text:#FFE0A8;--glass:rgba(15,20,40,.62);--glass-strong:rgba(15,20,40,.78);--sheet:#1B2340;--code:rgba(13,17,33,.96);--scrim:rgba(8,11,24,.64);--field:rgba(10,14,30,.55);--card:rgba(255,255,255,.1);--fill:rgba(255,255,255,.14);--selected:rgba(255,255,255,.22);--line:rgba(255,255,255,.16);--line-strong:rgba(255,255,255,.28);--blur:28px;--r-panel:20px;--r-card:16px;--r-control:12px;--r-small:8px;--motion-fast:120ms;--motion:200ms;--motion-slow:340ms;--ease:cubic-bezier(.2,.8,.2,1)}
+html{color-scheme:dark}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+body{margin:0;background:#141B33}
+a{color:#FFFFFF}a:hover{color:#FAC775}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;transition:filter var(--motion-fast) var(--ease),background-color var(--motion) var(--ease),transform var(--motion-fast) var(--ease)}
+button:hover,a.tap:hover{filter:brightness(1.15)}
+button:active{transform:scale(.98)}
+a.tap{color:#FFFFFF;text-decoration:none}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+input::placeholder,textarea::placeholder{color:#CDD3E6;opacity:1}
+select{appearance:none;-webkit-appearance:none;padding-left:14px !important;padding-right:38px !important;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") !important;background-repeat:no-repeat !important;background-size:16px 16px !important;background-position:right 14px center !important}
+select.mini{padding-left:10px !important;padding-right:32px !important;background-position:right 11px center !important}
+option{background:#141B33;color:#FFFFFF}
+.app{position:relative;box-sizing:border-box;height:100vh;min-height:680px;padding:16px;display:grid;gap:16px;grid-template-columns:264px minmax(0,1fr)}
+.app.three{grid-template-columns:264px minmax(0,1fr) 352px}
+.t{border-collapse:separate;border-spacing:0;width:100%}
+.t th,.t td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{font-weight:600}.t thead th{color:#CDD3E6;font-weight:400;font-size:13px}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes beat{50%{opacity:.35}}
+.rise{animation:rise var(--motion-slow) var(--ease)}.fade{animation:fade var(--motion) var(--ease)}
+.bar{transform-origin:bottom;animation:grow var(--motion-slow) var(--ease)}
+.beat{animation:beat 1.1s ease-in-out infinite}.beat:nth-child(2){animation-delay:.15s}.beat:nth-child(3){animation-delay:.3s}
+@media (max-width:1120px){.app{grid-template-columns:212px minmax(0,1fr);gap:12px;padding:12px}.app.three{grid-template-columns:212px minmax(0,1fr) 300px}.wide{display:none !important}}
+@media (max-width:820px){.app,.app.three{display:flex;flex-direction:column;height:auto}.split{flex-direction:column}.split>*{width:auto !important}}
+@media (prefers-reduced-transparency: reduce){.glass{background:#141B33 !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div lang="{{ lang }}" style="position: relative; min-height: 100vh; background: #141B33; color: #FFFFFF; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.55">
+  <div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden">
+    <svg viewBox="0 0 200 280" style="position: absolute; top: -70px; right: -80px; width: 800px; height: 1120px"><path d="M100 0C112 40 178 92 178 168C178 206 156 226 130 236L136 280L64 280L70 236C44 226 22 206 22 168C22 92 88 40 100 0Z" fill="{{ c1 }}"></path><path d="M100 58V188M100 20C108 56 165 100 165 168C165 200 147 216 126 225M100 20C92 56 35 100 35 168C35 200 53 216 74 225M100 84C90 80 82 86 79 96M100 84C110 80 118 86 121 96M100 108C84 103 70 111 65 126M100 108C116 103 130 111 135 126M100 136C80 130 62 140 54 158M100 136C120 130 138 140 146 158M100 164C82 159 66 168 58 186M100 164C118 159 134 168 142 186M82 236V206H118V236M76 206L100 190L124 206" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+    <svg viewBox="0 0 200 280" style="position: absolute; bottom: -260px; left: -150px; width: 520px; height: 728px"><path d="M100 0C112 40 178 92 178 168C178 206 156 226 130 236L136 280L64 280L70 236C44 226 22 206 22 168C22 92 88 40 100 0Z" fill="{{ c2 }}"></path></svg>
+  </div>
+  <div class="app">
+  <aside class="glass" aria-label="{{ f.nav }}" style="box-sizing: border-box; min-height: 0; min-width: 0; padding: 14px 10px 12px; display: flex; flex-direction: column; gap: 8px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+    <span style="display: flex; align-items: center; gap: 10px; padding: 0 12px 6px; font-weight: 700"><svg aria-hidden="true" viewBox="0 0 200 280" width="20" height="28"><path d="M100 0C112 40 178 92 178 168C178 206 156 226 130 236L136 280L64 280L70 236C44 226 22 206 22 168C22 92 88 40 100 0Z" fill="#FAC775"></path></svg>Dalang Kelir</span>
+    <button type="button" onClick="{{ f.showPal }}" aria-haspopup="dialog" style="min-height: 44px; padding: 0 10px 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field); display: flex; align-items: center; gap: 10px; text-align: left; color: #CDD3E6"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20"></path></svg><span style="flex: 1; min-width: 0">{{ f.find }}</span><span class="wide" style="font-size: 13px; white-space: nowrap">Ctrl K</span></button>
+    <nav aria-label="{{ f.nav }}" style="display: flex; flex-direction: column; gap: 2px">
+      <a class="tap" href="Inbox.dc.html" style="min-height: 44px; padding: 0 12px; border-radius: var(--r-control); display: flex; align-items: center; gap: 10px; font-weight: 600; background: transparent"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 13l3-8h10l3 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 13h5l1.5 2.5h3L15 13h5"></path></svg><span style="flex: 1">{{ f.inbox }}</span><sc-if value="{{ f.hasTotal }}" hint-placeholder-val="{{ true }}"><span style="flex: none; background: #FAC775; color: #412402; border-radius: var(--r-small); padding: 0 7px; font-size: 13px; font-weight: 600">{{ f.total }}<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{ f.needs }}</span></span></sc-if></a>
+      <a class="tap" href="Pemakaian.dc.html" aria-current="page" style="min-height: 44px; padding: 0 12px; border-radius: var(--r-control); display: flex; align-items: center; gap: 10px; font-weight: 600; background: var(--selected)"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 20V11M12 20V5M19 20v-6"></path></svg><span style="flex: 1">{{ f.usage }}</span></a>
+      <a class="tap" href="Laporan.dc.html" style="min-height: 44px; padding: 0 12px; border-radius: var(--r-control); display: flex; align-items: center; gap: 10px; font-weight: 600; background: transparent"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"></path></svg><span style="flex: 1">{{ f.report }}</span></a>
+    </nav>
+    <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 4px -4px 0; padding: 0 4px">
+      <h2 style="margin: 0; padding: 4px 12px 6px; font-size: 13px; font-weight: 400; color: #CDD3E6">{{ f.projects }}</h2>
+      <sc-for list="{{ f.list }}" as="p" hint-placeholder-count="4">
+        <div style="margin-bottom: 4px">
+          <a class="tap" href="Kerja.dc.html" onClick="{{ p.open }}" style="width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-control); display: flex; align-items: center; gap: 8px; text-align: left; font-weight: 600; background: {{ p.bg }}"><span style="flex: 1; min-width: 0">{{ p.n }}</span><sc-if value="{{ p.hasNeed }}" hint-placeholder-val="{{ false }}"><span style="flex: none; background: #FAC775; color: #412402; border-radius: var(--r-small); padding: 0 7px; font-size: 13px; font-weight: 600">{{ p.need }}<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{ f.needs }}</span></span></sc-if></a>
+          <sc-for list="{{ p.team }}" as="a" hint-placeholder-count="1"><a class="tap" href="Kerja.dc.html" onClick="{{ a.open }}" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 5px 10px 5px 14px; border: 1px solid {{ a.line }}; border-radius: var(--r-control); display: flex; gap: 10px; text-align: left; background: transparent"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: {{ a.dot }}"></span><span style="min-width: 0; line-height: 1.4"><span style="font-weight: 600; font-size: 14px">{{ a.w }}</span><span style="font-size: 13px; color: #CDD3E6">, {{ a.s }}</span><br><span style="font-size: 13px; color: #CDD3E6">{{ a.n }}</span></span></a></sc-for>
+        </div>
+      </sc-for>
+      <button type="button" onClick="{{ f.showPal }}" aria-haspopup="dialog" style="width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-control); background: transparent; text-align: left; color: #CDD3E6">{{ f.all }}</button>
+    </div>
+    <div style="padding: 10px 12px 0; border-top: 1px solid var(--line); font-size: 14px">
+      <div style="display: flex; justify-content: space-between; gap: 8px"><span style="color: #CDD3E6">{{ f.today }}</span><span>{{ f.spent }}</span></div>
+      <div aria-hidden="true" style="height: 6px; margin: 6px 0 10px; border-radius: 3px; background: var(--fill)"><div style="width: 41.5%; height: 6px; border-radius: 3px; background: #6FDDB8"></div></div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <div role="group" aria-label="{{ f.language }}" style="display: flex; border-radius: var(--r-control); background: var(--card)"><sc-for list="{{ langs }}" as="lg" hint-placeholder-count="2"><button type="button" onClick="{{ lg.pick }}" aria-label="{{ lg.full }}" aria-pressed="{{ lg.on }}" style="min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; border-radius: var(--r-control); font-weight: 600; background: {{ lg.bg }}">{{ lg.n }}</button></sc-for></div>
+      <button type="button" onClick="{{ f.toggleStop }}" style="flex: 1 1 100px; min-height: 44px; padding: 0 10px; border: 1px solid {{ f.stopLine }}; border-radius: var(--r-control); background: {{ f.stopBg }}; color: {{ f.stopFg }}; font-weight: 600">{{ f.stopAll }}</button>
+    </div>
+  </aside>
+  <main style="min-height: 0; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px">
+    <div style="padding: 4px 4px 0"><h1 style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">{{ w.title }}</h1><p style="margin: 4px 0 0; color: #E3E7F4">{{ w.intro }}</p></div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+      <div class="glass" role="group" aria-label="{{ w.period }}" style="display: flex; border-radius: var(--r-control); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)"><sc-for list="{{ spans }}" as="s" hint-placeholder-count="3"><button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-control); font-weight: 600; background: {{ s.bg }}">{{ s.n }}</button></sc-for></div>
+      <select aria-label="{{ w.project }}" value="{{ p }}" onChange="{{ setP }}" style="min-height: 46px; min-width: 190px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background-color: rgba(15,20,40,.78)"><option value="all">{{ w.every }}</option><sc-for list="{{ choices }}" as="c" hint-placeholder-count="4"><option value="{{ c.k }}">{{ c.n }}</option></sc-for></select>
+      <button type="button" onClick="{{ flip }}" aria-pressed="{{ asTable }}" style="min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--r-control); background: var(--fill); font-weight: 600; margin-left: auto; background: rgba(70,78,112,.8)">{{ flipText }}</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+      <sc-for list="{{ tiles }}" as="x" hint-placeholder-count="4"><div class="glass" style="padding: 16px 20px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)"><p style="margin: 0; font-size: 14px; color: #CDD3E6">{{ x.n }}</p><p style="margin: 2px 0; font-size: 30px; line-height: 1.25; font-weight: 700">{{ x.v }}</p><p style="margin: 0; font-size: 13px; color: #CDD3E6">{{ x.d }}</p></div></sc-for>
+    </div>
+    <sc-if value="{{ asChart }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <section class="glass" aria-label="{{ cost.title }}" style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: 18px 20px 14px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600">{{ cost.title }}</h2>
+          <p style="margin: 0 0 30px; font-size: 13px; color: #CDD3E6">{{ cost.sub }}</p>
+          <div style="display: flex; gap: 8px">
+            <div aria-hidden="true" style="position: relative; width: 30px; height: 190px; font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; color: #CDD3E6"><sc-for list="{{ cost.ticks }}" as="k" hint-placeholder-count="4"><span style="position: absolute; right: 0; bottom: {{ k.at }}; transform: translateY(50%)">{{ k.n }}</span></sc-for></div>
+            <div tabindex="0" role="group" aria-label="{{ cost.help }}" onKeyDown="{{ cost.keys }}" onMouseLeave="{{ cost.leave }}" onBlur="{{ cost.leave }}" style="position: relative; flex: 1; min-width: 0; height: 190px; border-radius: 4px">
+              <sc-for list="{{ cost.ticks }}" as="k" hint-placeholder-count="4"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: {{ k.at }}; height: 1px; background: var(--line)"></div></sc-for>
+              <div style="position: absolute; inset: 0; display: flex; gap: 2px"><sc-for list="{{ cost.bars }}" as="b" hint-placeholder-count="14"><div onMouseEnter="{{ b.over }}" style="position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center"><div class="bar" style="width: 78%; max-width: 24px; height: {{ b.h }}; border-radius: 4px 4px 0 0; background: {{ b.bg }}; transition: height var(--motion-slow) var(--ease), background-color var(--motion-fast) var(--ease)"></div></div></sc-for></div>
+              <sc-if value="{{ cost.limit }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; bottom: {{ cost.limitAt }}; border-top: 1.5px dashed #CDD3E6"><span style="position: absolute; right: 0; bottom: 3px; font-size: 12px; color: #CDD3E6">{{ cost.limit }}</span></div></sc-if>
+              <sc-if value="{{ cost.tip }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: {{ cost.tipX }}; bottom: {{ cost.tipY }}; transform: translate({{ cost.tipShift }}, -8px); padding: 5px 11px; border-radius: var(--r-small); background: var(--sheet); border: 1px solid var(--line-strong); white-space: nowrap; font-size: 13px; pointer-events: none; z-index: 2"><strong style="font-size: 15px">{{ cost.tip }}</strong><br><span style="color: #CDD3E6">{{ cost.tipDay }}</span></div></sc-if>
+            </div>
+          </div>
+          <div aria-hidden="true" style="position: relative; height: 20px; margin: 6px 0 0 38px; font-size: 12px; color: #CDD3E6"><sc-for list="{{ cost.days }}" as="d" hint-placeholder-count="4"><span style="position: absolute; left: {{ d.at }}; transform: translateX({{ d.shift }}); white-space: nowrap">{{ d.n }}</span></sc-for></div>
+          <p aria-live="polite" style="margin: 0; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{ cost.said }}</p>
+        </section>
+        <section class="glass" aria-label="{{ done.title }}" style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; padding: 18px 20px 14px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+          <h2 style="margin: 0; font-size: 17px; font-weight: 600">{{ done.title }}</h2>
+          <p style="margin: 0 0 30px; font-size: 13px; color: #CDD3E6">{{ done.sub }}</p>
+          <div style="display: flex; gap: 8px">
+            <div aria-hidden="true" style="position: relative; width: 30px; height: 190px; font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; color: #CDD3E6"><sc-for list="{{ done.ticks }}" as="k" hint-placeholder-count="4"><span style="position: absolute; right: 0; bottom: {{ k.at }}; transform: translateY(50%)">{{ k.n }}</span></sc-for></div>
+            <div tabindex="0" role="group" aria-label="{{ done.help }}" onKeyDown="{{ done.keys }}" onMouseLeave="{{ done.leave }}" onBlur="{{ done.leave }}" style="position: relative; flex: 1; min-width: 0; height: 190px; border-radius: 4px">
+              <sc-for list="{{ done.ticks }}" as="k" hint-placeholder-count="4"><div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: {{ k.at }}; height: 1px; background: var(--line)"></div></sc-for>
+              <div style="position: absolute; inset: 0; display: flex; gap: 2px"><sc-for list="{{ done.bars }}" as="b" hint-placeholder-count="14"><div onMouseEnter="{{ b.over }}" style="position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center"><div class="bar" style="width: 78%; max-width: 24px; height: {{ b.h }}; border-radius: 4px 4px 0 0; background: {{ b.bg }}; transition: height var(--motion-slow) var(--ease), background-color var(--motion-fast) var(--ease)"></div></div></sc-for></div>
+              <sc-if value="{{ done.limit }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; bottom: {{ done.limitAt }}; border-top: 1.5px dashed #CDD3E6"><span style="position: absolute; right: 0; bottom: 3px; font-size: 12px; color: #CDD3E6">{{ done.limit }}</span></div></sc-if>
+              <sc-if value="{{ done.tip }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: {{ done.tipX }}; bottom: {{ done.tipY }}; transform: translate({{ done.tipShift }}, -8px); padding: 5px 11px; border-radius: var(--r-small); background: var(--sheet); border: 1px solid var(--line-strong); white-space: nowrap; font-size: 13px; pointer-events: none; z-index: 2"><strong style="font-size: 15px">{{ done.tip }}</strong><br><span style="color: #CDD3E6">{{ done.tipDay }}</span></div></sc-if>
+            </div>
+          </div>
+          <div aria-hidden="true" style="position: relative; height: 20px; margin: 6px 0 0 38px; font-size: 12px; color: #CDD3E6"><sc-for list="{{ done.days }}" as="d" hint-placeholder-count="4"><span style="position: absolute; left: {{ d.at }}; transform: translateX({{ d.shift }}); white-space: nowrap">{{ d.n }}</span></sc-for></div>
+          <p aria-live="polite" style="margin: 0; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">{{ done.said }}</p>
+        </section>
+    </div></sc-if>
+    <sc-if value="{{ asTable }}" hint-placeholder-val="{{ false }}"><section class="glass fade" aria-label="{{ w.perDay }}" style="padding: 18px 22px 10px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+      <h2 style="margin: 0 0 6px; font-size: 17px; font-weight: 600">{{ w.perDay }}</h2>
+      <table class="t" style="width: 100%"><thead><tr><th scope="col" style="width: 40%">{{ w.day }}</th><th scope="col" style="width: 20%; text-align: right">{{ w.cost }}</th><th scope="col" style="width: 20%; text-align: right">{{ w.finished }}</th><th scope="col" style="width: 20%; text-align: right">{{ w.answers }}</th></tr></thead>
+      <tbody><sc-for list="{{ dayRows }}" as="r" hint-placeholder-count="7"><tr><th scope="row">{{ r.d }}</th><td style="text-align: right; font-variant-numeric: tabular-nums">{{ r.c }}</td><td style="text-align: right; font-variant-numeric: tabular-nums">{{ r.n }}</td><td style="text-align: right; font-variant-numeric: tabular-nums">{{ r.a }}</td></tr></sc-for></tbody></table>
+    </section></sc-if>
+    <section class="glass" aria-label="{{ w.perProject }}" style="padding: 18px 22px 10px; border-radius: var(--r-panel); background: var(--glass); backdrop-filter: blur(var(--blur)); border: 1px solid var(--line)">
+      <h2 style="margin: 0 0 6px; font-size: 17px; font-weight: 600">{{ w.perProject }}</h2>
+      <div style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 520px"><thead><tr><th scope="col" style="width: 26%">{{ w.project }}</th><th scope="col" style="width: 38%">{{ w.cost }}</th><th scope="col" style="width: 18%; text-align: right">{{ w.finished }}</th><th scope="col" style="width: 18%; text-align: right">{{ w.each }}</th></tr></thead>
+      <tbody><sc-for list="{{ projects }}" as="r" hint-placeholder-count="4"><tr><th scope="row">{{ r.n }}</th><td><span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: 1; min-width: 0"><span style="display: block; width: {{ r.w }}; height: 10px; border-radius: 0 4px 4px 0; background: #8E86F0; transition: width var(--motion-slow) var(--ease)"></span></span><span style="flex: none; min-width: 60px; text-align: right; font-variant-numeric: tabular-nums">{{ r.c }}</span></span></td><td style="text-align: right; font-variant-numeric: tabular-nums">{{ r.t }}</td><td style="text-align: right; font-variant-numeric: tabular-nums">{{ r.e }}</td></tr></sc-for></tbody></table></div>
+    </section>
+  </main>
+  </div>
+  <sc-if value="{{ f.pal.open }}" hint-placeholder-val="{{ false }}">
+    <div class="fade" onClick="{{ f.pal.outside }}" onKeyDown="{{ f.pal.esc }}" style="position: absolute; inset: 0; z-index: 5; padding: 96px 16px 16px; background: var(--scrim); display: flex; justify-content: center; align-items: flex-start">
+      <div class="rise" role="dialog" aria-modal="true" aria-label="{{ f.palTitle }}" style="width: 100%; max-width: 600px; box-sizing: border-box; padding: 14px; border-radius: var(--r-panel); background: var(--sheet); border: 1px solid var(--line-strong)">
+        <form onSubmit="{{ f.pal.first }}" style="display: flex; gap: 8px">
+          <input ref="{{ f.pal.focus }}" value="{{ f.pal.q }}" onChange="{{ f.pal.type }}" aria-label="{{ f.palTitle }}" placeholder="{{ f.palHint }}" style="flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--field)">
+          <button type="button" onClick="{{ f.pal.close }}" style="min-height: 44px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--r-control); background: var(--fill); font-weight: 600">{{ f.close }}</button>
+        </form>
+        <div style="max-height: 420px; overflow-y: auto; margin-top: 10px">
+          <sc-for list="{{ f.pal.rows }}" as="r" hint-placeholder-count="6">
+            <sc-if value="{{ r.isLink }}" hint-placeholder-val="{{ false }}"><a class="tap" href="{{ r.href }}" onClick="{{ r.run }}" style="width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-control); display: flex; align-items: center; gap: 12px; text-align: left; background: {{ r.bg }}"><span style="flex: 1; min-width: 0; font-weight: 600">{{ r.n }}</span><span style="font-size: 13px; color: #CDD3E6">{{ r.tag }}</span><span style="min-width: 48px; text-align: right; font-size: 13px; color: #CDD3E6">{{ r.key }}</span></a></sc-if>
+            <sc-if value="{{ r.isRun }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ r.run }}" style="width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-control); display: flex; align-items: center; gap: 12px; text-align: left; background: {{ r.bg }}"><span style="flex: 1; min-width: 0; font-weight: 600">{{ r.n }}</span><span style="font-size: 13px; color: #CDD3E6">{{ r.tag }}</span><span style="min-width: 48px; text-align: right; font-size: 13px; color: #CDD3E6">{{ r.key }}</span></button></sc-if>
+          </sc-for>
+          <p aria-live="polite" style="margin: 0; padding: 0 12px; color: #CDD3E6">{{ f.pal.none }}</p>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":980}}'>
+const L = (v, l) => (Array.isArray(v) ? v[l] : v);
+const readLang = () => { try { return localStorage.getItem('dalang-lang') === 'id' ? 1 : 0; } catch (e) { return 0; } };
+const langUi = (c) => ({ lang: c.state.l ? 'id' : 'en', langs: ['EN', 'ID'].map((n, k) => ({ n, full: ['English', 'Bahasa Indonesia'][k], on: c.state.l === k, bg: c.state.l === k ? 'var(--selected)' : 'transparent', pick: () => { try { localStorage.setItem('dalang-lang', n.toLowerCase()); } catch (e) {} c.setState({ l: k }); } })) });
+const words = (W, l) => Object.fromEntries(Object.entries(W).map(([k, v]) => [k, L(v, l)]));
+const readProj = () => { try { return Math.min(11, Math.max(0, Number(localStorage.getItem('dalang-project')) || 0)); } catch (e) { return 0; } };
+const saveProj = (k) => { try { localStorage.setItem('dalang-project', String(k)); } catch (e) {} };
+const PROJ = [
+  [['Online store', 'Toko online'], '#453C9E', '#0C5A47'], [['Personal blog', 'Blog pribadi'], '#0C5A47', '#17508A'], [['Report bot', 'Bot laporan'], '#7E2A48', '#453C9E'],
+  [['Clinic booking', 'Reservasi klinik'], '#17508A', '#453C9E'], [['Company site', 'Situs perusahaan'], '#77450F', '#0C5A47'], [['Inventory', 'Inventaris'], '#2C6328', '#453C9E'],
+  [['Mobile game', 'Game mobile'], '#5E2A80', '#0C5A47'], [['Photo archive', 'Arsip foto'], '#0C5A47', '#453C9E'], [['Expense tracker', 'Pencatat pengeluaran'], '#7E2A48', '#0C5A47'],
+  [['Newsletter', 'Buletin'], '#17508A', '#453C9E'], [['Study notes', 'Catatan belajar'], '#77450F', '#0C5A47'], [['Home dashboard', 'Dasbor rumah'], '#2C6328', '#453C9E']
+];
+const PINNED = [0, 1, 6, 2];
+const TEAM = [
+  { w: 'Bima', p: 0, n: ['Google sign-in', 'Login Google'], done: 3, total: 5, st: 'run' },
+  { w: 'Srikandi', p: 0, n: ['Checkout page', 'Halaman checkout'], done: 5, total: 5, st: 'ask' },
+  { w: 'Arjuna', p: 1, n: ['Dark theme', 'Tema gelap'], done: 2, total: 4, st: 'ask' },
+  { w: 'Gatotkaca', p: 6, n: ['Second level', 'Level kedua'], done: 5, total: 5, st: 'ask' }
+];
+const stateText = (a) => ({ run: [a.done + ' of ' + a.total + ' steps', a.done + ' dari ' + a.total + ' langkah'], ask: ['Needs you', 'Perlu Anda'], pause: ['Paused', 'Dijeda'], stop: ['Stopped', 'Dihentikan'], done: ['Done', 'Selesai'] })[a.st];
+const DOT = { run: '#6FDDB8', ask: '#FAC775', pause: '#A3ABC4', stop: '#F58F8F', done: '#FFFFFF' };
+const FW = {
+  nav: ['Main menu', 'Menu utama'], find: ['Search or run', 'Cari atau jalankan'], inbox: ['Inbox', 'Inbox'], usage: ['Usage', 'Pemakaian'], report: ['Daily report', 'Laporan harian'], projects: ['Projects', 'Proyek'], all: ['All 12 projects', 'Semua 12 proyek'],
+  language: ['Language', 'Bahasa'], today: ['Today', 'Hari ini'], spent: ['$4.15 of $10', '$4.15 dari $10'], needs: [' waiting for you', ' menunggu Anda'], palTitle: ['Search or run a command', 'Cari atau jalankan perintah'], palHint: ['Type a project, screen or action', 'Ketik proyek, layar, atau tindakan'], close: ['Close', 'Tutup']
+};
+/* What every screen shares: the sidebar, the language and the command list. */
+const frame = (c, o) => {
+  const S = c.state, l = S.l, t = (v) => L(v, l), stopped = S.stopped, cur = o.cur;
+  const shut = () => { c.setState({ pal: false, pq: '' }); c.palFocus = false; if (c.palFrom && c.palFrom.focus) c.palFrom.focus(); };
+  const open = (e) => { c.palFrom = e.currentTarget; c.setState({ pal: true, pq: '' }); };
+  const place = (n, href, key) => ({ n, href, key, tag: ['Screen', 'Layar'] });
+  const list = [
+    ...(o.actions || []).map((a) => ({ ...a, tag: ['Action', 'Tindakan'] })),
+    place(['Inbox', 'Inbox'], 'Inbox.dc.html', 'Ctrl I'), place(['Usage', 'Pemakaian'], 'Pemakaian.dc.html', 'Ctrl U'), place(['Daily report', 'Laporan harian'], 'Laporan.dc.html', ''),
+    place(['Rules and schedule', 'Aturan dan jadwal'], 'Aturan.dc.html', ''), place(['Vault', 'Kotak'], 'Kotak.dc.html', ''), place(['Computers', 'Komputer'], 'Komputer.dc.html', ''),
+    ...PROJ.map((p, k) => ({ n: p[0], tag: ['Project', 'Proyek'], key: k < 9 ? 'Ctrl ' + (k + 1) : '', href: o.go ? '' : 'Kerja.dc.html', run: () => (o.go ? o.go(k) : saveProj(k)) }))
+  ];
+  const q = S.pq.trim().toLowerCase(), found = list.filter((x) => !q || [].concat(x.n).some((n) => n.toLowerCase().includes(q)));
+  const rows = found.map((x, k) => ({ ...x, n: t(x.n), tag: t(x.tag), isLink: !!x.href, isRun: !x.href, bg: q && k === 0 ? 'var(--selected)' : 'transparent', run: () => { if (x.run) x.run(); shut(); } }));
+  const shown = PINNED.includes(cur) || cur == null ? PINNED : [...PINNED, cur];
+  return {
+    ...words(FW, l), stopAll: t(stopped ? ['Resume all', 'Lanjutkan semua'] : ['Stop all', 'Stop semua']), stopBg: stopped ? 'var(--go)' : 'var(--danger)', stopLine: stopped ? 'var(--go-line)' : 'var(--danger-line)', stopFg: stopped ? 'var(--go-text)' : 'var(--danger-text)', toggleStop: () => c.setState({ stopped: !stopped }),
+    total: o.total, hasTotal: o.total > 0, showPal: open,
+    list: shown.map((k) => ({ n: t(PROJ[k][0]), on: k === cur, bg: k === cur ? 'var(--selected)' : 'transparent', need: o.need[k] || 0, hasNeed: !!o.need[k], open: () => (o.go ? o.go(k) : saveProj(k)),
+      team: o.team.filter((a) => a.p === k).map((a) => { const v = stopped && a.st === 'run' ? { ...a, st: 'pause' } : a; return { w: a.w, n: t(a.n), s: t(stateText(v)), dot: DOT[v.st], on: a.w === o.sel, line: a.w === o.sel ? 'var(--line-strong)' : 'transparent', open: () => (o.goAgent ? o.goAgent(a) : saveProj(k)) }; }) })),
+    pal: { open: S.pal, q: S.pq, rows, none: found.length ? '' : t(['Nothing matches. Try a project name, or “board”.', 'Tidak ada yang cocok. Coba nama proyek, atau “papan”.']), type: (e) => c.setState({ pq: e.target.value }), close: shut, outside: (e) => { if (e.target === e.currentTarget) shut(); }, esc: (e) => { if (e.key === 'Escape') shut(); },
+      first: (e) => { e.preventDefault(); if (rows[0] && rows[0].isRun) rows[0].run(); }, focus: (el) => { if (el && !c.palFocus) { c.palFocus = true; el.focus({ preventScroll: true }); } } }
+  };
+};
+const DATA = {"0":[[0.6,0.4,1.82,1.51,1.21,1.2,2.43,0.82,0.42,2.01,1.78,1.33,1.94,2.38,0.93,0.76,1.81,2.92,2.35,2.19,1.43,0.53,1.2,2.52,1.99,2.57,3.45,1.36,0.97,0.67,2.06,1.63,1.77,1.85,1.44,0.68,1.2,3.74,3.69,1.65,2.51,2.01,0.78,1.08,3.0,3.66,3.41,2.36,1.49,0.88,0.52,2.78,1.42,2.37,3.0,3.68,0.94,0.58,2.71,1.2],[0,0,0,0,0,1,2,0,0,1,1,1,1,2,0,0,1,1,2,1,1,0,0,2,1,1,2,1,1,0,2,0,1,1,1,0,0,3,1,1,2,1,0,0,3,3,2,1,0,0,0,3,1,2,2,4,0,0,2,1],[2,0,2,1,1,1,2,0,1,3,1,1,1,3,1,1,3,2,4,1,2,0,2,3,2,1,4,2,2,2,3,0,3,2,3,1,1,4,1,1,3,3,0,2,4,5,3,2,0,2,0,5,3,3,2,5,0,1,4,2]],"1":[[0.2,0.36,1.14,0.75,1.05,0.54,1.1,0.39,0.2,1.1,0.99,1.13,1.31,0.29,0.15,0.42,0.59,0.32,1.1,0.72,1.18,0.27,0.38,0.22,1.21,1.44,0.38,0.2,0.11,0.26,0.22,0.51,0.91,1.4,1.08,0.26,0.13,0.22,1.02,0.43,0.36,0.91,0.5,0.2,0.83,0.82,1.06,0.84,0.93,0.51,0.54,1.42,0.78,0.56,0.65,1.59,0.15,0.19,1.53,0.45],[0,0,1,1,1,0,1,0,0,1,1,1,1,0,0,0,0,0,1,0,2,0,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,1,0,0,1,0,0,0,1,0,1,0,0,0,1,0,0,0,2,0,0,1,0],[0,2,2,2,3,0,3,1,0,1,2,2,1,1,2,2,2,2,1,0,3,0,0,1,2,2,0,2,0,0,2,1,1,2,3,2,2,0,1,2,2,1,0,2,0,3,1,2,2,1,0,1,2,2,0,3,1,1,3,1]],"6":[[0.86,0.33,1.28,1.43,1.59,0.8,2.51,0.39,0.39,2.3,1.42,1.76,1.17,1.48,0.67,0.66,2.42,2.71,1.93,1.13,1.18,0.69,0.44,1.22,0.72,1.85,1.18,2.46,0.65,0.47,1.43,2.3,2.89,0.83,1.65,0.91,1.02,1.36,1.31,2.94,1.45,1.21,0.56,0.79,0.92,1.67,1.43,2.13,2.32,0.59,0.38,1.08,2.94,2.48,2.62,2.82,0.86,0.34,1.67,2.1],[0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,1,0,2,0,0,0,0,0,0,2,0,0,0,0,0,0,0,1,1,0,0,0,1,1,1,1,0,0,0,1],[1,2,1,1,0,0,1,0,1,2,2,1,0,0,0,1,2,2,2,0,1,0,0,1,2,1,2,2,2,0,3,1,2,1,2,2,2,0,1,4,1,1,2,0,0,0,0,1,3,1,2,2,3,3,1,3,0,2,1,1]],"2":[[0.13,0.03,0.61,0.46,0.35,0.22,0.51,0.2,0.09,0.46,0.28,0.27,0.37,0.15,0.09,0.13,0.21,0.1,0.69,0.33,0.14,0.15,0.16,0.65,0.41,0.11,0.53,0.18,0.06,0.2,0.71,0.69,0.14,0.15,0.67,0.23,0.09,0.31,0.7,0.37,0.48,0.74,0.22,0.15,0.19,0.3,0.79,0.27,0.38,0.05,0.17,0.82,0.5,0.35,0.37,0.76,0.14,0.13,0.48,0.4],[0,0,2,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,0,1,0,0,0,1,1,0,0,1,0,0,0,2,1,1,1,0,0,0,0,1,0,0,0,0,1,0,0,1,2,0,0,1,1],[1,2,2,2,2,0,2,2,2,0,2,0,2,1,1,2,1,2,2,1,2,0,1,1,2,1,3,1,1,0,1,2,2,1,1,0,2,1,4,3,1,3,1,2,1,2,3,2,0,1,1,1,0,0,1,3,0,0,2,0]]};
+const W = {
+  title: ['Usage', 'Pemakaian'], intro: ['What your agents cost and what they finished.', 'Biaya wayang Anda dan apa saja yang selesai.'], period: ['Period', 'Rentang waktu'], project: ['Project', 'Proyek'], every: ['All projects', 'Semua proyek'], perDay: ['Day by day', 'Per hari'], perProject: ['By project', 'Per proyek'],
+  day: ['Day', 'Hari'], cost: ['Cost', 'Biaya'], finished: ['Tasks finished', 'Tugas selesai'], answers: ['Answers from you', 'Jawaban Anda'], each: ['Cost per task', 'Biaya per tugas']
+};
+const usd = (n) => '$' + n.toFixed(2);
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+const step = (max, whole) => [0.25, 0.5, 1, 2, 4, 5, 10, 20].find((s) => (!whole || s >= 1) && max / s <= 4) || 40;
+class Component extends DCLogic {
+  state = { l: readLang(), pal: false, pq: '', stopped: false, days: 14, p: 'all', table: false, hover: null };
+  date(back) { const d = new Date(2026, 11, 29 - back), m = L([['Oct', 'Nov', 'Dec'], ['Okt', 'Nov', 'Des']], this.state.l)[d.getMonth() - 9]; return d.getDate() + ' ' + m; }
+  daily(kind, from, to) { const ks = this.state.p === 'all' ? Object.keys(DATA) : [this.state.p]; return Array.from({ length: to - from }, (_, k) => sum(ks.map((p) => DATA[p][kind][from + k]))); }
+  chart(id, kind, title, show) {
+    const S = this.state, t = (v) => L(v, S.l), n = S.days, v = this.daily(kind, 60 - n, 60), limit = id === 'cost' && S.p === 'all' ? 10 : 0;
+    const top = Math.max(limit * 1.15, ...v, id === 'cost' ? 0.5 : 2), s = step(top, id !== 'cost'), max = Math.ceil(top / s) * s, h = S.hover && S.hover.id === id && S.hover.k < n ? S.hover.k : -1;
+    const every = n === 30 ? 7 : n === 14 ? 4 : 2, at = (k) => ((k + 0.5) / n) * 100, set = (k) => this.setState({ hover: { id, k } });
+    const day = (k) => (k === n - 1 ? t(['Today', 'Hari ini']) : this.date(n - 1 - k));
+    return {
+      title: t(title), sub: t(['Last ' + n + ' days', n + ' hari terakhir']), help: t(title) + '. ' + t(['Use the left and right arrow keys to read each day.', 'Pakai tombol panah kiri dan kanan untuk membaca tiap hari.']),
+      ticks: Array.from({ length: Math.round(max / s) + 1 }, (_, k) => ({ n: (id === 'cost' ? '$' : '') + (s < 1 ? (k * s).toFixed(2) : k * s), at: ((k * s) / max) * 100 + '%' })),
+      bars: v.map((x, k) => ({ h: (x / max) * 100 + '%', bg: k === h ? '#C4BFF8' : '#8E86F0', over: () => set(k) })), days: v.map((_, k) => k).filter((k) => (n - 1 - k) % every === 0).map((k) => ({ n: day(k), at: at(k) + '%', shift: k === n - 1 ? '-80%' : '-50%' })),
+      limit: limit ? t(['Daily limit $10', 'Batas harian $10']) : '', limitAt: (limit / max) * 100 + '%', tip: h < 0 ? '' : show(v[h]), tipDay: h < 0 ? '' : day(h), tipX: at(h) + '%', tipY: h < 0 ? '0' : (v[h] / max) * 100 + '%', tipShift: h < n * 0.15 ? '-15%' : h > n * 0.85 ? '-85%' : '-50%', said: h < 0 ? '' : day(h) + ': ' + show(v[h]),
+      leave: () => this.setState({ hover: null }), keys: (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; e.preventDefault(); set(h < 0 ? n - 1 : Math.min(n - 1, Math.max(0, h + d))); }
+    };
+  }
+  renderVals() {
+    const S = this.state, t = (v) => L(v, S.l), set = (v) => this.setState(v), n = S.days;
+    const now = [0, 1, 2].map((k) => sum(this.daily(k, 60 - n, 60))), was = [0, 1, 2].map((k) => sum(this.daily(k, 60 - 2 * n, 60 - n)));
+    const each = (c, d) => (d ? c / d : 0);
+    const diff = (a, b) => { const x = b ? Math.round(((a - b) / b) * 100) : 0; return !b || !x ? t(['Same as the ' + n + ' days before', 'Sama dengan ' + n + ' hari sebelumnya']) : t([Math.abs(x) + '% ' + (x > 0 ? 'more' : 'less') + ' than the ' + n + ' days before', Math.abs(x) + '% lebih ' + (x > 0 ? 'banyak' : 'sedikit') + ' dari ' + n + ' hari sebelumnya']); };
+    const rows = Object.keys(DATA).map(Number).filter((k) => S.p === 'all' || k === Number(S.p)).map((k) => ({ k, c: sum(DATA[k][0].slice(-n)), d: sum(DATA[k][1].slice(-n)) })).sort((a, b) => b.c - a.c), big = Math.max(...rows.map((r) => r.c));
+    const [c, d, a] = [0, 1, 2].map((k) => this.daily(k, 60 - n, 60)), tasks = (x) => x + ' ' + t([x === 1 ? 'task' : 'tasks', 'tugas']);
+    return {
+      ...langUi(this), w: words(W, S.l), c1: '#2B3563', c2: '#26305A', f: frame(this, { cur: null, team: TEAM, need: { 0: 3, 1: 1, 6: 1 }, total: 5 }),
+      spans: [7, 14, 30].map((k) => ({ n: k + ' ' + t(['days', 'hari']), on: k === n, bg: k === n ? 'var(--selected)' : 'transparent', pick: () => set({ days: k, hover: null }) })), p: S.p, setP: (e) => set({ p: e.target.value, hover: null }), choices: Object.keys(DATA).map((k) => ({ k, n: t(PROJ[k][0]) })),
+      asTable: S.table, asChart: !S.table, flip: () => set({ table: !S.table, hover: null }), flipText: t(S.table ? ['Show charts', 'Tampilkan grafik'] : ['Show as table', 'Tampilkan tabel']),
+      tiles: [[W.cost, usd(now[0]), diff(now[0], was[0])], [W.finished, String(now[1]), diff(now[1], was[1])], [W.each, now[1] ? usd(each(now[0], now[1])) : '–', diff(each(now[0], now[1]), each(was[0], was[1]))], [W.answers, String(now[2]), diff(now[2], was[2])]].map(([x, v, y]) => ({ n: t(x), v, d: y })),
+      cost: this.chart('cost', 0, ['Cost per day', 'Biaya per hari'], usd), done: this.chart('done', 1, ['Tasks finished per day', 'Tugas selesai per hari'], tasks),
+      dayRows: c.map((x, k) => ({ d: k === n - 1 ? t(['Today', 'Hari ini']) : this.date(n - 1 - k), c: usd(x), n: d[k], a: a[k] })).reverse(),
+      projects: rows.map((r) => ({ n: t(PROJ[r.k][0]), c: usd(r.c), w: (r.c / big) * 100 + '%', t: r.d, e: r.d ? usd(r.c / r.d) : '–' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

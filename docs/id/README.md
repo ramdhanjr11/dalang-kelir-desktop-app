@@ -6,26 +6,42 @@ Aplikasi desktop pribadi untuk bekerja dengan banyak AI agent, cukup dengan bica
 
 Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adalah layar tempat semuanya terlihat.
 
-> **Status: awal pengembangan.** Aplikasinya baru membuka jendela kosong yang sudah diamankan. Fitur di bawah masih rencana dan dibuat [tahap demi tahap](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones).
+> **Status: awal pengembangan.** Proyek, obrolan, Papan, agent, persetujuan, aturan, jadwal, laporan harian, dan cadangan tanpa kunci sudah berjalan di aplikasi. Vault, isu dari GitHub dan GitLab, sync, serta layar kerja baru dengan Inbox dan Pemakaian sedang dibuat [tahap demi tahap](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). Gambarnya menunjukkan rancangan, jadi tampilan aplikasi masih bisa berbeda.
 
-![Papan berisi isu, todo, dan pekerjaan berjalan](../../design/screens/board.png)
+![Layar kerja dengan proyek di kiri, obrolan di tengah, dan Papan di kanan](../../design/screens/workspace.png)
 
 ## Fitur
+
+### Layar kerja
+- Proyek dan agent di kiri, obrolan di tengah, dan pekerjaan di kanan. Panel kanan bisa ditutup supaya layarnya tenang.
+- Jawaban muncul selagi ditulis, lengkap dengan tabel dan kode, dan bisa dihentikan.
+- Lihat apa saja yang dilakukan Dalang untuk satu jawaban dalam satu baris yang bisa dibuka.
+- Setujui, minta perbaikan, atau tolak aksi langsung di obrolan, dengan perintah persisnya.
+- Cari proyek, layar, dan aksi dari satu kolom dengan Ctrl+K.
+
+### Inbox
+- Semua pertanyaan, izin, dan ide dari seluruh proyek dalam satu daftar.
+- Jawab dengan satu klik atau dengan kalimat sendiri.
+
+![Inbox berisi izin, pertanyaan, dan ide dari beberapa proyek](../../design/screens/inbox.png)
 
 ### Satu obrolan per proyek
 - Tiap proyek punya Dalang, obrolan, papan, memori, dan izin sendiri.
 - Tulis bebas, misalnya "checkout error di HP, tambah filter harga", lalu Dalang mengubahnya menjadi kartu.
 - Ganti akun atau model tanpa kehilangan konteks pekerjaan.
-- Sematkan sampai tiga proyek sebagai tab dan cari sisanya. Proyek yang butuh Anda tampil lebih dulu.
+- Proyek yang butuh Anda tampil lebih dulu, dan sisanya bisa dicari.
 
 ### Papan
 - Isu, todo, dan pekerjaan berjalan. Yang menunggu Anda selalu di atas.
 - Isu berasal dari GitHub, GitLab, Anda, atau agent sendiri.
 - Satu tugas bisa menunggu tugas lain selesai.
 
+![Papan berisi isu, todo, dan pekerjaan berjalan](../../design/screens/board.png)
+
 ### Detail agent
 - Langkah, perubahan kode, log, biaya, dan akun yang diizinkan untuk tiap agent.
 - Jeda satu agent, atau hentikan semuanya sekaligus.
+- Buka folder tugas di terminal untuk mengerjakannya sendiri.
 
 ![Detail agent dengan langkah dan perubahan kode](../../design/screens/agent-detail.png)
 
@@ -49,6 +65,12 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 - Keluarkan baris yang tidak perlu, tambahkan pekerjaan Anda sendiri, lalu salin sebagai teks biasa.
 
 ![Laporan harian per proyek](../../design/screens/daily-report.png)
+
+### Pemakaian
+- Biaya dan tugas selesai per hari, di samping batas harian Anda.
+- Bandingkan proyek, atau baca tiap grafik sebagai tabel.
+
+![Pemakaian dengan biaya dan tugas selesai per hari](../../design/screens/usage.png)
 
 ### Beberapa komputer
 - Sync lewat Google Drive Anda sendiri. Data dienkripsi sebelum keluar dari komputer.
@@ -74,7 +96,7 @@ Saat pertama dijalankan, Electron diunduh dulu, jadi butuh waktu lebih lama. Per
 
 ## Mencoba prototipe UI
 
-Klon repo ini, lalu buka [design/ui/Main.dc.html](../../design/ui/Main.dc.html) di browser. Semua layar saling terhubung dan memakai data contoh. Perlu internet untuk memuat React dan font.
+Klon repo ini, lalu buka [design/ui/Kerja.dc.html](../../design/ui/Kerja.dc.html) di browser. Semua layar saling terhubung dan memakai data contoh. Perlu internet untuk memuat React dan font.
 
 ## Dokumentasi
 
@@ -106,3 +128,4 @@ Aturan untuk Claude hanya tersedia dalam bahasa Inggris: [CLAUDE.md](../../CLAUD
 3. Vault: GitHub dulu, lalu GitLab, SSH, dan layanan lain.
 4. Jadwal, isu dari GitHub dan GitLab, dan cadangan terenkripsi.
 5. Sync antar komputer.
+6. Layar kerja baru: obrolan, Inbox, dan pemakaian.

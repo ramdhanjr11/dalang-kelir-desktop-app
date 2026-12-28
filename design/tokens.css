@@ -55,6 +55,9 @@
   --agent: #9fe1cb;
   --agent-text: #141b33;
 
+  /* Bars in a chart */
+  --chart: #8e86f0;
+
   /* Corners */
   --r-panel: 20px;
   --r-card: 16px;
