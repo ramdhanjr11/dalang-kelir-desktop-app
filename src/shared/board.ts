@@ -44,6 +44,8 @@ export interface Board {
   agentLimit: number;
   permissions: Permissions;
   isDalangThinking: boolean;
+  /** Schedules that wait for the user. */
+  waitingSchedules: number;
   /** Unfinished tasks, in the order the user gave them. */
   tasks: Task[];
 }

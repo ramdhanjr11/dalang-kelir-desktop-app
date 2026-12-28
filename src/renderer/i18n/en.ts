@@ -3,6 +3,7 @@ import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
 import { report } from './en-report';
 import { rules } from './en-rules';
+import { schedule } from './en-schedule';
 import { work } from './en-work';
 
 const statuses: Record<TaskStatus, string> = {
@@ -99,6 +100,7 @@ export const en = {
   work,
   report,
   rules,
+  schedule,
   permissions: {
     title: 'Permissions',
     help: 'What agents may do in this project. Every request is logged.',

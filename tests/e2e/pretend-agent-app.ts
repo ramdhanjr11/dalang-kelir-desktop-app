@@ -71,4 +71,16 @@ const pretendProvider: AgentProvider = {
   },
 };
 
+/** Lets the main process believe that it is tomorrow, to test what happens when time passes. */
+function moveClock(): void {
+  const RealDate = Date;
+  const now = () => RealDate.now() + 24 * 60 * 60_000;
+  globalThis.Date = new Proxy(RealDate, {
+    construct: (target, values: ConstructorParameters<typeof Date> | []) =>
+      values.length === 0 ? new target(now()) : new target(...values),
+    get: (target, name) => (name === 'now' ? now : (Reflect.get(target, name) as unknown)),
+  });
+}
+if (process.argv.includes('--pretend-tomorrow')) moveClock();
+
 startApp(pretendProvider);

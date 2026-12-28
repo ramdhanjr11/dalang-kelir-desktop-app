@@ -23,3 +23,9 @@
   flex: none;
   gap: 10px;
 }
+
+.rules {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

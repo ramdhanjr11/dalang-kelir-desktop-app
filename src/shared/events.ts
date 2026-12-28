@@ -6,9 +6,8 @@ import {
   decisionSchema,
   permissionLevelSchema,
 } from './permission';
-import { daySchema } from './report';
-import { rulesSchema } from './rules';
 import { prioritySchema, taskSourceSchema, taskStatusSchema } from './board';
+import { planningEvents } from './planning-events';
 
 const taskId = z.string().min(1);
 
@@ -113,28 +112,7 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     version: z.literal(1),
     payload: z.object({ taskId, stop: agentStopSchema }),
   }),
-  z.object({
-    type: z.literal('rules.set'),
-    version: z.literal(1),
-    payload: z.object({ rules: rulesSchema }),
-  }),
-  z.object({
-    type: z.literal('report.work_added'),
-    version: z.literal(1),
-    /** Something the user did without the app. */
-    payload: z.object({ workId: z.string().min(1), day: daySchema, text: z.string().min(1) }),
-  }),
-  z.object({
-    type: z.literal('report.line_left_out'),
-    version: z.literal(1),
-    payload: z.object({ day: daySchema, lineId: z.string().min(1) }),
-  }),
-  z.object({
-    type: z.literal('report.restored'),
-    version: z.literal(1),
-    /** Shows every line of the day again. */
-    payload: z.object({ day: daySchema }),
-  }),
+  ...planningEvents,
   z.object({
     type: z.literal('permission.set'),
     version: z.literal(1),

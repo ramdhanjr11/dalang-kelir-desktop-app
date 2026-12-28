@@ -2,6 +2,7 @@ import type { Board, TaskStatus } from '../../../shared/board';
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { useTexts } from '../../i18n/language';
+import { NeedsYouBadge } from '../projects/NeedsYouBadge';
 import styles from './ProjectHeading.module.css';
 
 interface ProjectHeadingProps {
@@ -48,7 +49,10 @@ export function ProjectHeading({
           </Button>
         )}
         <Button onClick={onOpenPermissions}>{texts.permissions.title}</Button>
-        <Button onClick={onOpenRules}>{texts.rules.title}</Button>
+        <Button className={styles['rules']} onClick={onOpenRules}>
+          {texts.rules.title}
+          <NeedsYouBadge count={board.waitingSchedules} />
+        </Button>
         <Button variant="primary" onClick={onAddTask}>
           {texts.board.addTask}
         </Button>

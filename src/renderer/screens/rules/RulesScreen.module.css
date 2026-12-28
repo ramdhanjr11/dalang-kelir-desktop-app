@@ -9,6 +9,13 @@
   align-self: flex-start;
 }
 
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
 .title {
   margin: 0;
   font-size: 34px;

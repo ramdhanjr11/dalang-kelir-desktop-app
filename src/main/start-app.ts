@@ -12,6 +12,8 @@ import { migrations } from './platform/migrations';
 import { restrictWebContents } from './platform/restrict-web-contents';
 import { createMainWindow, loadPage, showMainWindow } from './platform/window';
 
+const CHECK_EVERY = 15_000;
+
 async function start(provider: AgentProvider): Promise<void> {
   await app.whenReady();
   const database = openDatabase(join(app.getPath('userData'), 'dalang-kelir.sqlite'), migrations);
@@ -25,9 +27,12 @@ async function start(provider: AgentProvider): Promise<void> {
     changes: createChanges(worktrees),
     isFolder,
   });
-  const { supervisor } = services;
+  const { supervisor, schedules } = services;
   supervisor.recover();
+  schedules.recover();
+  const clock = setInterval(() => void schedules.check(), CHECK_EVERY);
   app.on('will-quit', () => {
+    clearInterval(clock);
     supervisor.close();
     database.close();
   });

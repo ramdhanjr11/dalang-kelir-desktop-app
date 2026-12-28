@@ -165,3 +165,27 @@ test('hands running work over to another model', async () => {
   await expect(page.getByRole('definition').filter({ hasText: 'Sonnet 5.6' })).toBeVisible();
   await expect(page.getByText(/is on this|has been on this since/)).toBeVisible();
 });
+
+test('asks about a schedule that was missed while the app was closed', async () => {
+  await page.getByRole('button', { name: 'Rules' }).click();
+  await page.getByText('Schedule', { exact: true }).click();
+  await page.getByText('Repeat', { exact: true }).click();
+  await page.getByLabel('Task to add every time').fill('Slow check');
+  await page.getByLabel('Days').selectOption('Every day');
+  // An hour ago, so it comes due tomorrow.
+  const due = new Date(Date.now() - 60 * 60_000);
+  await page.getByLabel('Time', { exact: true }).fill(due.toTimeString().slice(0, 5));
+  await page.getByRole('button', { name: 'Add to schedule' }).click();
+  await expect(page.getByText(/^Every day at/)).toBeVisible();
+  await running.close();
+
+  running = await launchApp(dataFolder, PRETEND_AGENT_APP, '--pretend-tomorrow');
+  page = running.page;
+  await page.getByRole('button', { name: /^Rules/ }).click();
+  await page.getByText('Schedule', { exact: true }).click();
+  await expect(page.getByText(/^The time passed while/)).toBeVisible();
+  await page.getByRole('button', { name: 'Start Slow check now' }).click();
+  await expect(page.getByText(/^The time passed while/)).toHaveCount(0);
+  await page.getByRole('button', { name: /^Back to/ }).click();
+  await expect(page.getByText('1 of 3', { exact: true })).toBeVisible();
+});
