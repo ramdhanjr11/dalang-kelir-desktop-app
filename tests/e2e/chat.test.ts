@@ -1,0 +1,64 @@
+import { expect, test, type Page } from '@playwright/test';
+import {
+  addProject,
+  createDataFolder,
+  createRepository,
+  launchApp,
+  PRETEND_AGENT_APP,
+  removeDataFolder,
+  type RunningApp,
+} from './launch-app';
+
+let running: RunningApp;
+let page: Page;
+let dataFolder: string;
+
+test.beforeEach(async () => {
+  dataFolder = await createDataFolder();
+  running = await launchApp(dataFolder, PRETEND_AGENT_APP);
+  page = running.page;
+  await addProject(running, await createRepository(dataFolder));
+  await page.getByText('Chat', { exact: true }).click();
+});
+
+test.afterEach(async () => {
+  await running.close();
+  await removeDataFolder(dataFolder);
+});
+
+const cardsIn = (column: string) =>
+  page.getByRole('region', { name: column }).getByRole('heading', { level: 3 });
+
+async function say(text: string) {
+  await page.getByLabel('Message to Dalang').fill(text);
+  await page.keyboard.press('Enter');
+}
+
+test('turns a message into cards, starts the work and reports back', async () => {
+  await say('checkout error on mobile, add price filter');
+  await expect(page.getByRole('log').getByText('I made the cards.')).toBeVisible();
+  await expect(page.getByRole('log').getByText('An agent is done.')).toBeVisible();
+  await page.getByText('Board', { exact: true }).click();
+  await expect(cardsIn('Issues')).toHaveText(['checkout error on mobile']);
+  await expect(page.getByText('1 done, 1 to go, nothing waiting for you')).toBeVisible();
+});
+
+test('keeps the chat after a restart', async () => {
+  await say('Slow work');
+  await expect(page.getByRole('log').getByText('I made the cards.')).toBeVisible();
+  await running.close();
+  running = await launchApp(dataFolder, PRETEND_AGENT_APP);
+  page = running.page;
+  await page.getByText('Chat', { exact: true }).click();
+  await expect(page.getByRole('log').getByText('Slow work')).toBeVisible();
+  await expect(page.getByRole('log').getByText('I made the cards.')).toBeVisible();
+});
+
+test('answers a decision from the chat', async () => {
+  await page.getByRole('button', { name: 'Permissions' }).click();
+  await page.getByLabel('Run commands').selectOption('Ask me every time');
+  await page.getByRole('button', { name: 'Close' }).click();
+  await say('Command please');
+  await page.getByRole('button', { name: 'Approve command' }).click();
+  await expect(page.getByRole('log').getByText('An agent is done.')).toBeVisible();
+});

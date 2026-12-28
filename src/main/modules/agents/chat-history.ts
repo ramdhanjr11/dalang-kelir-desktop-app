@@ -1,0 +1,66 @@
+import type { ChatMessage } from '../../../shared/chat';
+import type { AppEvent } from '../../../shared/events';
+
+const SHOWN = 300;
+const REMEMBERED = 30;
+
+interface Conversation {
+  messages: ChatMessage[];
+  sessionId?: string | undefined;
+}
+
+/** What was said in the chat of every project, and which session Dalang goes on with. */
+export class ChatHistory {
+  readonly #projects = new Map<string, Conversation>();
+
+  read(projectId: string): ChatMessage[] {
+    return this.#of(projectId).messages;
+  }
+
+  findSession(projectId: string): string | undefined {
+    return this.#of(projectId).sessionId;
+  }
+
+  /** The end of the conversation as text, for a Dalang that does not remember it. */
+  summarize(projectId: string): string {
+    return this.#of(projectId)
+      .messages.flatMap((message) =>
+        message.from === 'app'
+          ? []
+          : [`${message.from === 'you' ? 'User' : 'You'}: ${message.text}`],
+      )
+      .slice(-REMEMBERED)
+      .join('\n\n');
+  }
+
+  readonly apply = ({ type, projectId, id, createdAt, payload }: AppEvent): void => {
+    switch (type) {
+      case 'chat.you_said':
+        this.#add(projectId, { id, createdAt, from: 'you', text: payload.text });
+        break;
+      case 'chat.dalang_said':
+        this.#add(projectId, { id, createdAt, from: 'dalang', text: payload.text });
+        break;
+      case 'chat.session_started':
+        this.#of(projectId).sessionId = payload.sessionId;
+        break;
+      case 'chat.failed':
+        if (payload.failure === 'history_missing') this.#of(projectId).sessionId = undefined;
+        else this.#add(projectId, { id, createdAt, from: 'app', ...payload });
+        break;
+      default:
+        break;
+    }
+  };
+
+  #of(projectId: string): Conversation {
+    const found = this.#projects.get(projectId) ?? { messages: [] };
+    this.#projects.set(projectId, found);
+    return found;
+  }
+
+  #add(projectId: string, message: ChatMessage): void {
+    const conversation = this.#of(projectId);
+    conversation.messages = [...conversation.messages, message].slice(-SHOWN);
+  }
+}

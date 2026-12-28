@@ -1,7 +1,8 @@
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { _electron, type ElectronApplication, type Page } from '@playwright/test';
+import { runGit } from '../../src/main/platform/git';
 
 export interface RunningApp {
   app: ElectronApplication;
@@ -18,6 +19,19 @@ export const removeDataFolder = async (path: string): Promise<void> => {
 
 /** The same app, but its agents are pretend ones that cost nothing. */
 export const PRETEND_AGENT_APP = 'out/main/pretend-agent-app.js';
+
+/** A project folder with one commit, as agents need it. */
+export async function createRepository(parent: string): Promise<string> {
+  const folder = join(parent, 'project');
+  await mkdir(folder);
+  await writeFile(join(folder, 'readme.txt'), 'Hello');
+  await runGit(folder, 'init', '--quiet');
+  await runGit(folder, 'config', 'user.name', 'Test');
+  await runGit(folder, 'config', 'user.email', 'test@example.com');
+  await runGit(folder, 'add', '--all');
+  await runGit(folder, 'commit', '--quiet', '--message', 'First');
+  return folder;
+}
 
 /** Starts the built app with its own data folder, away from the data of the real app. */
 export async function launchApp(dataFolder: string, entry = '.'): Promise<RunningApp> {

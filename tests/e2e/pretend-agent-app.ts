@@ -3,6 +3,25 @@ import { join } from 'node:path';
 import type { AgentProvider, SessionOptions } from '../../src/main/modules/agents';
 import { startApp } from '../../src/main/start-app';
 
+/** Makes a card of every part of a message, and starts the todos. */
+async function lead({ appTools, onEvent }: SessionOptions, message: string) {
+  const useTool = (name: string, input: Record<string, unknown>) =>
+    appTools.find((tool) => tool.name === name)?.run(input);
+
+  if (message.startsWith('[App]')) {
+    onEvent({ type: 'said', text: 'An agent is done.' });
+  } else {
+    for (const title of message.split(', ')) {
+      const kind = title.includes('error') ? 'issue' : 'todo';
+      const card = { title, description: '', kind, priority: 'medium' };
+      const id = await useTool('add_task', card);
+      if (kind === 'todo') await useTool('start_task', { task_id: id });
+    }
+    onEvent({ type: 'said', text: 'I made the cards.' });
+  }
+  onEvent({ type: 'turn_ended', costUsd: 0.01 });
+}
+
 async function work({ folder, appTools, onEvent }: SessionOptions, message: string) {
   const useTool = (name: string, input: Record<string, unknown>) =>
     appTools.find((tool) => tool.name === name)?.run(input);
@@ -32,7 +51,11 @@ const pretendProvider: AgentProvider = {
     };
     onEvent({ type: 'started', sessionId: options.resume ?? options.folder });
     return {
-      send: (message) => setTimeout(() => void work({ ...options, onEvent }, message), 50),
+      send: (message) => {
+        const isDalang = options.appTools.some(({ name }) => name === 'add_task');
+        const answer = isDalang ? lead : work;
+        setTimeout(() => void answer({ ...options, onEvent }, message), 50);
+      },
       stop: () => {
         isStopped = true;
         return Promise.resolve();

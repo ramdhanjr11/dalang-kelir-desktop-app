@@ -31,6 +31,20 @@ export const id: Texts = {
     folderMissing: 'Pilih folder tempat Dalang bekerja.',
     create: 'Buat Dalang',
   },
+  chat: {
+    name: 'Obrolan',
+    view: 'Tampilan',
+    empty:
+      'Ceritakan ke Dalang apa yang ingin Anda selesaikan. Pesan Anda dijadikan kartu, lalu dikerjakan wayang.',
+    you: 'Anda',
+    dalang: 'Dalang',
+    thinking: 'Dalang sedang berpikir…',
+    message: 'Pesan untuk Dalang',
+    placeholder: 'Misalnya: checkout error di HP, tambah filter harga',
+    keys: 'Enter mengirim. Shift+Enter membuat baris baru.',
+    missing: 'Tulis pesannya dulu.',
+    send: 'Kirim',
+  },
   permissions: {
     title: 'Izin',
     help: 'Apa yang boleh dilakukan wayang di proyek ini. Setiap permintaan dicatat.',
@@ -43,6 +57,7 @@ export const id: Texts = {
     neverAutomatic: 'Perintah dan penghapusan selalu butuh jawaban Anda.',
   },
   board: {
+    name: 'Papan',
     statuses: {
       issue: 'Isu',
       todo: 'Todo',

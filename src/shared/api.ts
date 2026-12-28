@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
 import { actionKindSchema, permissionLevelSchema } from './permission';
+import type { Chat } from './chat';
 import type { RequestName } from './request-names';
 
 const projectRef = z.object({ projectId: z.string().min(1) });
@@ -31,6 +32,8 @@ export const requestSchemas = {
     message: z.string().trim().max(5_000).optional(),
   }),
   setPermission: projectRef.extend({ action: actionKindSchema, level: permissionLevelSchema }),
+  getChat: projectRef,
+  sendMessage: projectRef.extend({ text: z.string().trim().min(1).max(20_000) }),
 } satisfies Record<RequestName, z.ZodType>;
 
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
@@ -50,6 +53,8 @@ interface Responses {
   stopAll: null;
   decideAction: null;
   setPermission: null;
+  getChat: Chat;
+  sendMessage: null;
 }
 export type Response<Name extends RequestName> = Responses[Name];
 

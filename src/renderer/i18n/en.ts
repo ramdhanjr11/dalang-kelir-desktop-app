@@ -66,6 +66,20 @@ export const en = {
     folderMissing: 'Choose the folder Dalang should work in.',
     create: 'Create Dalang',
   },
+  chat: {
+    name: 'Chat',
+    view: 'View',
+    empty:
+      'Tell Dalang what you want to get done. It turns your message into cards and puts agents to work.',
+    you: 'You',
+    dalang: 'Dalang',
+    thinking: 'Dalang is thinking…',
+    message: 'Message to Dalang',
+    placeholder: 'For example: checkout error on mobile, add a price filter',
+    keys: 'Enter sends. Shift+Enter starts a new line.',
+    missing: 'Write a message first.',
+    send: 'Send',
+  },
   permissions: {
     title: 'Permissions',
     help: 'What agents may do in this project. Every request is logged.',
@@ -74,6 +88,7 @@ export const en = {
     neverAutomatic: 'Commands and deleting always need your answer.',
   },
   board: {
+    name: 'Board',
     statuses,
     priorities,
     summary: (count: { done: number; left: number; waiting: number }) =>

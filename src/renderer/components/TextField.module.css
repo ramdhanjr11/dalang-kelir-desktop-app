@@ -30,3 +30,16 @@
 .error:empty {
   display: none;
 }
+
+.long {
+  max-height: 220px;
+  padding-block: 10px;
+  field-sizing: content;
+  resize: none;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-soft);
+  font-weight: 400;
+}
