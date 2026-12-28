@@ -1,14 +1,55 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/jetbrains-mono';
 @import '../../../design/tokens.css';
+
+:root {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--bg);
+    --glass-strong: var(--bg);
+    --blur: 0px;
+  }
+}
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
-main {
-  display: grid;
-  min-height: 100vh;
-  place-items: center;
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+code {
+  font-family: 'JetBrains Mono Variable', monospace;
+}
+
+::placeholder {
+  color: var(--text-soft);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

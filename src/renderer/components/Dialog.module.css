@@ -1,0 +1,29 @@
+.dialog {
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  max-width: 560px;
+  max-height: calc(100vh - 80px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--sheet);
+  color: inherit;
+}
+
+.dialog::backdrop {
+  background: var(--scrim);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+}
