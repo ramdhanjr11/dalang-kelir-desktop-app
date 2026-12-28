@@ -1,6 +1,7 @@
 import type { AgentFailure, AgentStop } from '../../shared/agent';
 import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
+import { backup } from './en-backup';
 import { report } from './en-report';
 import { rules } from './en-rules';
 import { schedule } from './en-schedule';
@@ -30,6 +31,8 @@ const refusals: Record<RefusalReason, string> = {
   daily_limit: 'The daily limit of this project is reached. Raise it in Rules, or go on tomorrow.',
   no_repository:
     'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
+  wrong_password: 'The password is wrong, or the file is damaged.',
+  not_a_backup: 'This file is not a backup that this version can read.',
   failed: 'That did not work and nothing was changed. Try again.',
 };
 
@@ -101,6 +104,7 @@ export const en = {
   report,
   rules,
   schedule,
+  backup,
   permissions: {
     title: 'Permissions',
     help: 'What agents may do in this project. Every request is logged.',

@@ -1,4 +1,5 @@
 import type { Texts } from './en';
+import { backup } from './id-backup';
 import { report } from './id-report';
 import { rules } from './id-rules';
 import { schedule } from './id-schedule';
@@ -18,6 +19,8 @@ export const id: Texts = {
     daily_limit: 'Batas harian proyek ini tercapai. Naikkan di Aturan, atau lanjutkan besok.',
     no_repository:
       'Wayang butuh repositori Git dengan minimal satu commit di folder proyek. Buat dulu, lalu coba lagi.',
+    wrong_password: 'Kata sandinya salah, atau filenya rusak.',
+    not_a_backup: 'File ini bukan cadangan yang bisa dibaca versi ini.',
     failed: 'Tidak berhasil, dan tidak ada yang berubah. Coba lagi.',
   },
   tryAgain: 'Coba lagi',
@@ -65,6 +68,7 @@ export const id: Texts = {
   report,
   rules,
   schedule,
+  backup,
   permissions: {
     title: 'Izin',
     help: 'Apa yang boleh dilakukan wayang di proyek ini. Setiap permintaan dicatat.',

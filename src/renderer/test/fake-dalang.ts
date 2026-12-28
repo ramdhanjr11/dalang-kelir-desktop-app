@@ -40,6 +40,15 @@ export function createBoard(tasks: Task[] = []): Board {
   };
 }
 
+function createBackupRequests() {
+  return {
+    exportBackup: vi.fn<DalangApi['exportBackup']>(() => succeed('dalang-backup.dalang')),
+    chooseBackup: vi.fn<DalangApi['chooseBackup']>(() => succeed('dalang-backup.dalang')),
+    openBackup: vi.fn<DalangApi['openBackup']>(() => fail()),
+    importBackup: vi.fn<DalangApi['importBackup']>(() => succeed(null)),
+  };
+}
+
 function createRequests(board: Board) {
   const running = board.tasks.filter(({ status }) => status === 'running').length;
   return {
@@ -86,6 +95,7 @@ export function installFakeDalang(board: Board = createBoard()) {
   const listeners = new Set<() => void>();
   const fake = {
     ...createRequests(board),
+    ...createBackupRequests(),
     onChange: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

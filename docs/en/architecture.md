@@ -35,10 +35,12 @@ src/
       board/          cards, status, dependencies
       agents/         Dalang, agents, supervisor
       vault/          accounts, permissions, keys, broker
-      rules/          models, spending limits, schedules
+      rules/          models, spending limits
+      schedules/      when tasks start
       issues/         issues from GitHub and GitLab
       reports/        daily report
-      sync/           computers, sync, export
+      backups/        encrypted export and import
+      sync/           computers, sync
   preload/            narrow IPC bridge
   renderer/
     app/              shell and navigation

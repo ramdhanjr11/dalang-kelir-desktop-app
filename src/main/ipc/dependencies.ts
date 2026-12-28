@@ -1,4 +1,6 @@
 import type { Dalang, Supervisor, WorkService } from '../modules/agents';
+import type { Backups } from '../modules/backups';
+import type { BackupFiles } from '../platform/backup-files';
 import type { BoardService } from '../modules/board';
 import type { Broker, PermissionService } from '../modules/vault';
 import type { ProjectService } from '../modules/projects';
@@ -18,6 +20,8 @@ export interface Dependencies {
   spending: Spending;
   reports: ReportsService;
   schedules: Schedules;
+  backups: Backups;
+  backupFiles: BackupFiles;
   chooseFolder: () => Promise<string | null>;
   copyText: (text: string) => Promise<void>;
 }
