@@ -1,0 +1,61 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 300px;
+  padding: 10px 16px 16px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.issue {
+  stroke: var(--issues);
+}
+
+.todo {
+  stroke: var(--todo);
+}
+
+.running {
+  stroke: var(--go-solid);
+}
+
+.count,
+.empty {
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.empty {
+  margin: 4px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
