@@ -1,0 +1,44 @@
+.log {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 16px;
+  overflow: auto;
+  border-radius: var(--r-control);
+  background: var(--code);
+  font-size: 14px;
+  animation: fade-in var(--motion) var(--ease);
+}
+
+.hint {
+  color: var(--text-soft);
+}
+
+/* The browser skips entries that are out of view, so a long log stays smooth. */
+.entry {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+  contain-intrinsic-size: auto 34px;
+  content-visibility: auto;
+  overflow-wrap: anywhere;
+}
+
+.entry time {
+  color: var(--text-soft);
+}
+
+.entry p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.entry code {
+  color: var(--text-soft);
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.entry .title {
+  font-weight: 600;
+}

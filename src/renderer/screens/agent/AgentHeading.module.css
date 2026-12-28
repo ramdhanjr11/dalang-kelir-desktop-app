@@ -1,0 +1,40 @@
+.back {
+  align-self: flex-start;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border-radius: 36px 36px var(--r-panel) var(--r-panel);
+  background: var(--agent);
+  color: var(--agent-text);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.words {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  margin: 4px 0 0;
+}

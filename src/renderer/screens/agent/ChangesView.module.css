@@ -1,0 +1,55 @@
+.empty {
+  flex: 1;
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.files {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 104px;
+  padding: 3px;
+  overflow-y: auto;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--ease),
+    border-color var(--motion-fast) var(--ease);
+}
+
+.file code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file:hover {
+  background: var(--fill);
+}
+
+.file[aria-pressed='true'] {
+  border-color: var(--text);
+  background: var(--selected);
+}
+
+.added {
+  color: var(--go-text);
+}
+
+.removed {
+  color: var(--danger-text);
+}

@@ -15,6 +15,7 @@ export function defineAppTool<Shape extends ZodRawShape>(definition: Definition<
 }
 
 export interface TaskReports {
+  plan: (steps: string[]) => void;
   progress: (done: number, total: number) => void;
   problem: (title: string, description: string) => void;
   finish: (summary: string) => void;
@@ -23,6 +24,15 @@ export interface TaskReports {
 /** What an agent can tell the app about its task. */
 export function createTaskTools(reports: TaskReports): AppTool[] {
   return [
+    defineAppTool({
+      name: 'plan_steps',
+      description: 'Tell the user the steps of your plan, in order. Call it again if they change.',
+      input: { steps: z.array(z.string().trim().min(1).max(120)).min(1).max(50) },
+      run: ({ steps }) => {
+        reports.plan(steps);
+        return 'Noted.';
+      },
+    }),
     defineAppTool({
       name: 'report_progress',
       description: 'Report how many steps of your plan are done. Call it after every step.',

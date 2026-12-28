@@ -13,9 +13,19 @@ import { TaskDetails } from './TaskDetails';
 
 type OpenDialog = 'add' | 'permissions' | { taskId: string };
 
-export function ReadyBoard({ board }: { board: Board }) {
+export interface BoardNavigation {
+  view: 'chat' | 'board';
+  onView: (view: 'chat' | 'board') => void;
+  onOpenWork: (taskId: string) => void;
+}
+
+export function ReadyBoard({
+  board,
+  view,
+  onView,
+  onOpenWork,
+}: { board: Board } & BoardNavigation) {
   const texts = useTexts();
-  const [view, setView] = useState<'chat' | 'board'>('board');
   const [open, setOpen] = useState<OpenDialog>();
   const { id: projectId } = board.project;
   const close = () => {
@@ -48,7 +58,7 @@ export function ReadyBoard({ board }: { board: Board }) {
         <Segmented
           label={texts.chat.view}
           value={view}
-          onChange={setView}
+          onChange={onView}
           options={[
             { value: 'chat', text: texts.chat.name },
             { value: 'board', text: texts.board.name },
@@ -67,7 +77,16 @@ export function ReadyBoard({ board }: { board: Board }) {
       )}
       {open === 'add' && <AddTaskDialog projectId={projectId} onClose={close} />}
       {open === 'permissions' && <PermissionsDialog board={board} onClose={close} />}
-      {openTask && <TaskDetails board={board} task={openTask} onClose={close} />}
+      {openTask && (
+        <TaskDetails
+          board={board}
+          task={openTask}
+          onClose={close}
+          onOpenWork={() => {
+            onOpenWork(openTask.id);
+          }}
+        />
+      )}
     </>
   );
 }

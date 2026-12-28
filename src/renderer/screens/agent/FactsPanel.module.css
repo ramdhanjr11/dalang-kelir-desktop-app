@@ -1,0 +1,25 @@
+.panel {
+  padding: 20px 24px;
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 10px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.facts dt {
+  color: var(--text-soft);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

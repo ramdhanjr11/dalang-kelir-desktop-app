@@ -1,6 +1,7 @@
 import type { AgentFailure, AgentStop } from '../../shared/agent';
 import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
+import { work } from './en-work';
 
 const statuses: Record<TaskStatus, string> = {
   issue: 'Issues',
@@ -80,6 +81,7 @@ export const en = {
     missing: 'Write a message first.',
     send: 'Send',
   },
+  work,
   permissions: {
     title: 'Permissions',
     help: 'What agents may do in this project. Every request is logged.',

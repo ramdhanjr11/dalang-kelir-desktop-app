@@ -3,6 +3,7 @@ import { prioritySchema, taskStatusSchema, type Board, type Project } from './bo
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat } from './chat';
 import type { RequestName } from './request-names';
+import type { ChangedFile, FileChange, Work } from './work';
 
 const projectRef = z.object({ projectId: z.string().min(1) });
 const taskRef = projectRef.extend({ taskId: z.string().min(1) });
@@ -34,6 +35,9 @@ export const requestSchemas = {
   setPermission: projectRef.extend({ action: actionKindSchema, level: permissionLevelSchema }),
   getChat: projectRef,
   sendMessage: projectRef.extend({ text: z.string().trim().min(1).max(20_000) }),
+  getWork: taskRef,
+  listChanges: taskRef,
+  readChange: taskRef.extend({ path: z.string().min(1) }),
 } satisfies Record<RequestName, z.ZodType>;
 
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
@@ -55,6 +59,9 @@ interface Responses {
   setPermission: null;
   getChat: Chat;
   sendMessage: null;
+  getWork: Work;
+  listChanges: ChangedFile[];
+  readChange: FileChange;
 }
 export type Response<Name extends RequestName> = Responses[Name];
 

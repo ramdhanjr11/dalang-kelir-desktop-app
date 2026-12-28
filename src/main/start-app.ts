@@ -2,7 +2,14 @@ import { join } from 'node:path';
 import { app, dialog } from 'electron';
 import { createHandlers } from './ipc/create-handlers';
 import { announceChanges, handleRequests } from './ipc/handle-requests';
-import { createWorkspaces, Dalang, Supervisor, type AgentProvider } from './modules/agents';
+import {
+  createChanges,
+  createWorkService,
+  createWorkspaces,
+  Dalang,
+  Supervisor,
+  type AgentProvider,
+} from './modules/agents';
 import { createBoardService } from './modules/board';
 import { createProjectService } from './modules/projects';
 import { Broker, createPermissionService } from './modules/vault';
@@ -21,12 +28,14 @@ async function start(provider: AgentProvider): Promise<void> {
   const projects = createProjectService({ bus, isFolder });
   const board = createBoardService(bus);
   // Next to the data folder and not inside it, because agents may never read that one.
-  const workspaces = createWorkspaces(`${app.getPath('userData')}-worktrees`);
+  const worktrees = `${app.getPath('userData')}-worktrees`;
+  const workspaces = createWorkspaces(worktrees);
   const permissions = createPermissionService(bus);
   const broker = new Broker({ bus, board, permissions });
   const supervisor = new Supervisor({ bus, board, broker, projects, provider, workspaces });
   supervisor.recover();
   const dalang = new Dalang({ bus, board, projects, provider, supervisor });
+  const work = createWorkService({ bus, board, projects, changes: createChanges(worktrees) });
   app.on('will-quit', () => {
     supervisor.close();
     database.close();
@@ -41,6 +50,7 @@ async function start(provider: AgentProvider): Promise<void> {
       board,
       supervisor,
       dalang,
+      work,
       broker,
       permissions,
       chooseFolder: () => chooseFolder(window),

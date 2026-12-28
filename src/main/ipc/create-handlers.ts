@@ -1,4 +1,4 @@
-import { AGENT_LIMIT, type Dalang, type Supervisor } from '../modules/agents';
+import { AGENT_LIMIT, type Dalang, type Supervisor, type WorkService } from '../modules/agents';
 import type { BoardService } from '../modules/board';
 import type { Broker, PermissionService } from '../modules/vault';
 import type { ProjectService } from '../modules/projects';
@@ -9,6 +9,7 @@ interface Dependencies {
   board: BoardService;
   supervisor: Supervisor;
   dalang: Dalang;
+  work: WorkService;
   broker: Broker;
   permissions: PermissionService;
   chooseFolder: () => Promise<string | null>;
@@ -61,11 +62,22 @@ function createPermissionHandlers({
   };
 }
 
+function createWorkHandlers({
+  work,
+}: Dependencies): Pick<Handlers, 'getWork' | 'listChanges' | 'readChange'> {
+  return {
+    getWork: (ref) => work.read(ref),
+    listChanges: (ref) => work.listChanges(ref),
+    readChange: ({ path, ...ref }) => work.readChange(ref, path),
+  };
+}
+
 export function createHandlers(dependencies: Dependencies): Handlers {
   const { projects, board, dalang, permissions, chooseFolder } = dependencies;
   return {
     ...createAgentHandlers(dependencies),
     ...createPermissionHandlers(dependencies),
+    ...createWorkHandlers(dependencies),
     listProjects: () => projects.list(),
     chooseFolder,
     addProject: (input) => projects.add(input),

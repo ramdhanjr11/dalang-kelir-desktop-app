@@ -3,7 +3,8 @@ import { Refusal } from '../../refusal';
 import type { TaskRef } from '../board';
 import type { ProjectService } from '../projects';
 import { pickName } from './agent-names';
-import { AgentRun, recordStop, type RunDependencies } from './agent-run';
+import { AgentRun, type RunDependencies } from './agent-run';
+import { recordStop } from './record-stop';
 import { SessionHistory } from './session-history';
 
 // Becomes a rule per project in issue #16.

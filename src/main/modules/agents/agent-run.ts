@@ -8,6 +8,7 @@ import { createActionTools } from './action-tools';
 import type { AgentEvent, AgentProvider, AgentSession } from './agent-provider';
 import { checkFileTool, fileTools } from './file-policy';
 import { continueMessage, writeFirstMessage, writeInstructions } from './instructions';
+import { recordStop } from './record-stop';
 import { createTaskTools } from './task-tools';
 import { branchOf, type Workspaces } from './workspaces.adapter';
 
@@ -29,25 +30,6 @@ interface Assignment {
   /** The session to go on with. */
   resume?: string | undefined;
   onOver: () => void;
-}
-
-const nextStatus = {
-  finished: 'done',
-  paused: 'todo',
-  interrupted: 'todo',
-  asked: 'needs_you',
-  failed: 'needs_you',
-} as const;
-
-/** Saves how an agent stopped and puts its task in the column that fits. */
-export function recordStop(
-  { bus, board }: Pick<RunDependencies, 'bus' | 'board'>,
-  ref: TaskRef,
-  stop: AgentStop,
-): void {
-  const { projectId, taskId } = ref;
-  bus.record({ type: 'agent.stopped', version: 1, projectId, payload: { taskId, stop } });
-  board.move(ref, nextStatus[stop.reason]);
 }
 
 /** One agent working on one task, from its start until it stops for any reason. */
@@ -87,6 +69,10 @@ export class AgentRun {
       if (this.#isOver) return;
       board.move(ref, 'running');
       this.#record({ type: 'agent.assigned', payload: { taskId: ref.taskId, agent } });
+      this.#record({
+        type: 'agent.model_chosen',
+        payload: { taskId: ref.taskId, model: MODEL },
+      });
       this.#session = provider.open({
         folder: this.#folder,
         instructions: writeInstructions(agent, project),
@@ -192,6 +178,9 @@ export class AgentRun {
   #createTools() {
     const { projectId, taskId } = this.#assignment.ref;
     return createTaskTools({
+      plan: (steps) => {
+        this.#record({ type: 'agent.planned', payload: { taskId, steps } });
+      },
       progress: (done, total) => {
         this.#record({ type: 'agent.progressed', payload: { taskId, done, total } });
       },

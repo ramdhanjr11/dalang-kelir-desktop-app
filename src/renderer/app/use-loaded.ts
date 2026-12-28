@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { Result } from '../../shared/api';
 
 export type Loaded<Value> =
@@ -10,21 +10,39 @@ export type Loaded<Value> =
  */
 export function useLoaded<Value>(load: () => Promise<Result<Value>>) {
   const [state, setState] = useState<Loaded<Value>>({ status: 'loading' });
-  const latest = useRef(0);
-
-  const refresh = useCallback(async () => {
-    latest.current += 1;
-    const request = latest.current;
-    const result = await load();
-    // An older answer may arrive after a newer one.
-    if (request !== latest.current) return;
-    setState(result.ok ? { status: 'ready', value: result.value } : { status: 'error' });
-  }, [load]);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    void refresh();
-    return window.dalang.onChange(() => void refresh());
-  }, [refresh]);
+    let isCurrent = true;
+    let isLoading = false;
+    let isOutdated = false;
 
+    // One request at a time: many quick changes lead to one more request, not to many.
+    const refresh = async () => {
+      if (isLoading) {
+        isOutdated = true;
+        return;
+      }
+      isLoading = true;
+      const result = await load();
+      isLoading = false;
+      if (!isCurrent) return;
+      setState(result.ok ? { status: 'ready', value: result.value } : { status: 'error' });
+      if (!isOutdated) return;
+      isOutdated = false;
+      await refresh();
+    };
+
+    void refresh();
+    const stopListening = window.dalang.onChange(() => void refresh());
+    return () => {
+      isCurrent = false;
+      stopListening();
+    };
+  }, [load, attempt]);
+
+  const refresh = useCallback(() => {
+    setAttempt((count) => count + 1);
+  }, []);
   return { state, refresh };
 }

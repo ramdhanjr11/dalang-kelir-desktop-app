@@ -26,8 +26,14 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
   const useTool = (name: string, input: Record<string, unknown>) =>
     appTools.find((tool) => tool.name === name)?.run(input);
 
+  await useTool('plan_steps', { steps: ['Read the code', 'Change it', 'Test it'] });
   await useTool('report_progress', { done: 1, total: 3 });
-  if (message.includes('Slow')) return;
+  if (message.includes('Slow')) {
+    writeFileSync(join(folder, 'large.txt'), 'A line of a large file\n'.repeat(4_000));
+    writeFileSync(join(folder, 'readme.txt'), 'Hello again');
+    onEvent({ type: 'used_tool', tool: 'Write', detail: 'readme.txt' });
+    return;
+  }
   if (message.includes('Question')) {
     onEvent({ type: 'said', text: 'Which colour do you want?' });
   } else if (message.includes('Command')) {

@@ -1,0 +1,42 @@
+import type { Texts } from './en';
+
+export const work: Texts['work'] = {
+  open: 'Lihat pekerjaannya',
+  back: (project) => `Kembali ke ${project}`,
+  statuses: {
+    running: (agent, time) => `Dikerjakan ${agent} sejak ${time}`,
+    idle: (agent) => `${agent} sedang tidak mengerjakan ini`,
+  },
+  steps: 'Langkah',
+  noSteps: 'Wayang belum menyusun langkahnya.',
+  step: { done: 'Selesai', current: 'Sedang dikerjakan', next: 'Berikutnya' },
+  details: 'Rincian',
+  branch: 'Cabang',
+  model: 'Model',
+  cost: 'Perkiraan biaya',
+  unknown: 'Belum diketahui',
+  changes: 'Perubahan',
+  log: 'Log',
+  noChanges: 'Belum ada file yang berubah.',
+  notText: 'File ini tidak punya teks untuk ditampilkan.',
+  files: 'File yang berubah',
+  changesIn: (path) => `Perubahan di ${path}`,
+  lineCount: (added, removed) =>
+    `${String(added)} baris ditambah, ${String(removed)} baris dihapus`,
+  cutChange: 'Hanya bagian awal yang ditampilkan, karena perubahan ini sangat besar.',
+  cutLog: 'Hanya bagian terbaru dari log yang ditampilkan.',
+  noLog: 'Belum ada yang terjadi.',
+  startedWork: (agent) => `${agent} mulai bekerja`,
+  asked: 'Minta izin',
+  decisions: {
+    approved: 'Anda setujui',
+    denied: 'Anda tolak',
+    automatic: 'Diizinkan oleh aturan izin',
+    blocked: 'Ditolak oleh aturan izin',
+    cancelled: 'Ditarik, karena wayang berhenti',
+  },
+  resultOk: 'Hasil',
+  resultFailed: 'Ini tidak berhasil',
+  changeDirection: 'Ingin mengubah arah pekerjaan ini?',
+  talkToDalang: 'Bicara dengan Dalang',
+};

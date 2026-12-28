@@ -1,47 +1,23 @@
-import type { Task } from '../../../shared/board';
 import { Button } from '../../components/Button';
 import { PrioritySelect } from '../../components/PrioritySelect';
 import { useTexts } from '../../i18n/language';
 import styles from './TaskActions.module.css';
+import { useMainAction } from './use-main-action';
 import { useTaskRequest, type TaskControlProps } from './use-task-request';
-
-/** An agent that asked something goes on through the answer form. */
-const canStart = ({ status, stop }: Task) =>
-  status === 'todo' || (status === 'needs_you' && stop?.reason === 'failed');
 
 interface TaskActionsProps extends TaskControlProps {
   /** Another task must be done first. */
   isBlocked: boolean;
+  onOpenWork: () => void;
 }
 
-export function TaskActions({ isBlocked, ...props }: TaskActionsProps) {
+export function TaskActions({ isBlocked, onOpenWork, ...props }: TaskActionsProps) {
   const { projectId, task, onClose } = props;
   const texts = useTexts();
   const send = useTaskRequest(props);
+  const action = useMainAction(props);
   const ref = { projectId, taskId: task.id };
-  const startText = task.stop?.reason === 'failed' ? texts.board.tryAgain : texts.board.goOn;
-
-  const main = () => {
-    if (task.status === 'issue') {
-      return {
-        text: texts.board.moveToTodo,
-        run: () =>
-          send(window.dalang.approveIssue(ref), ({ board }) => board.movedToTodo(task.title)),
-      };
-    }
-    if (task.status === 'running') {
-      return {
-        text: texts.board.pause,
-        run: () => send(window.dalang.pauseTask(ref), ({ board }) => board.paused(task.title)),
-      };
-    }
-    if (!canStart(task) || isBlocked) return undefined;
-    return {
-      text: task.stop ? startText : texts.board.start,
-      run: () => send(window.dalang.startTask(ref), ({ board }) => board.started(task.title)),
-    };
-  };
-  const action = main();
+  const canRun = action && !(isBlocked && task.status !== 'issue');
 
   return (
     <>
@@ -50,11 +26,12 @@ export function TaskActions({ isBlocked, ...props }: TaskActionsProps) {
         onChange={(priority) => void send(window.dalang.setPriority({ ...ref, priority }))}
       />
       <div className={styles['actions']}>
-        {action && (
+        {canRun && (
           <Button variant="primary" onClick={() => void action.run()}>
             {action.text}
           </Button>
         )}
+        {task.agent && <Button onClick={onOpenWork}>{texts.work.open}</Button>}
         <Button onClick={() => void send(window.dalang.reorderTask({ ...ref, direction: 'up' }))}>
           {texts.board.moveUp}
         </Button>
