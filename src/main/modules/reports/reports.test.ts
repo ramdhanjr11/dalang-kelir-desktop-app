@@ -64,3 +64,45 @@ it('leaves lines out of one day until they are restored', () => {
   setup.reports.restore(MONDAY);
   expect(linesOf(MONDAY)).toEqual(['todo: Later']);
 });
+
+const explanationOf = (day: string) => setup.reports.read(day).groups[0]?.lines[0]?.explanation;
+
+it('explains work in progress by its steps and finished work by its result', async () => {
+  const ref = setup.addTask('Sign-in', { description: 'Let people sign in.' });
+  expect(explanationOf(MONDAY)).toEqual({ kind: 'text', lines: ['Let people sign in.'] });
+  await setup.supervisor.start(ref);
+  const session = setup.provider.sessions.at(-1);
+  await session?.useAppTool('plan_steps', { steps: ['Read the code', 'Add the button'] });
+  await session?.useAppTool('report_progress', { done: 1, total: 2 });
+  const progress = { kind: 'progress', finished: 'Read the code', current: 'Add the button' };
+  expect(explanationOf(MONDAY)).toEqual(progress);
+
+  vi.setSystemTime(new Date(2026, 0, 6, 9));
+  const lines = { did: 'Added a Google button.', result: 'People can sign in. Tests pass.' };
+  await expect(
+    session?.useAppTool('finish_task', { ...lines, summary: 'Done', did: 'a'.repeat(81) }),
+  ).rejects.toThrow();
+  await session?.useAppTool('finish_task', { ...lines, summary: 'Done' });
+  session?.emit({ type: 'turn_ended', costUsd: 1 });
+  await vi.waitFor(() => {
+    expect(setup.board.get(ref).status).toBe('done');
+  });
+  expect(explanationOf(TUESDAY)).toEqual({ kind: 'text', lines: [lines.did, lines.result] });
+  expect(explanationOf(MONDAY)).toEqual(progress);
+});
+
+it('explains what waiting work waits for', async () => {
+  const ref = setup.addTask('Colours');
+  await setup.supervisor.start(ref);
+  const session = setup.provider.sessions.at(-1);
+  session?.emit({ type: 'said', text: 'Blue or green?' });
+  session?.emit({ type: 'turn_ended', costUsd: 1 });
+  await vi.waitFor(() => {
+    expect(explanationOf(MONDAY)).toEqual({ kind: 'text', lines: ['Blue or green?'] });
+  });
+  await setup.supervisor.start(ref, 'Blue');
+  setup.provider.sessions.at(-1)?.emit({ type: 'failed', reason: 'usage_limit', detail: '' });
+  await vi.waitFor(() => {
+    expect(explanationOf(MONDAY)).toEqual({ kind: 'failure', failure: 'usage_limit' });
+  });
+});

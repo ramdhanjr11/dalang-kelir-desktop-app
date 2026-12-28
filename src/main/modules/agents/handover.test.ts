@@ -72,7 +72,11 @@ it('hands over only work that has begun and is not done', async () => {
   const fresh = setup.addTask('New');
   await expect(setup.supervisor.handOver(fresh, SONNET)).rejects.toThrow('not_allowed');
   const { ref, session } = await startWork();
-  await session.useAppTool('finish_task', { summary: 'Done' });
+  await session.useAppTool('finish_task', {
+    summary: 'Done',
+    did: 'Changed the page.',
+    result: 'It works as asked.',
+  });
   session.emit({ type: 'turn_ended', costUsd: 1 });
   await vi.waitFor(() => {
     expect(setup.board.get(ref).status).toBe('done');

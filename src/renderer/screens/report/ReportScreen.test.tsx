@@ -18,8 +18,22 @@ const report: Report = {
       projectId: project.id,
       name: project.name,
       lines: [
-        { id: '1', status: 'done', text: 'New checkout page' },
-        { id: '2', status: 'running', text: 'Google sign-in', steps: { done: 3, total: 5 } },
+        {
+          id: '1',
+          status: 'done',
+          text: 'New checkout page',
+          explanation: {
+            kind: 'text',
+            lines: ['Built the page for paying.', 'Paying by card works.'],
+          },
+        },
+        {
+          id: '2',
+          status: 'running',
+          text: 'Google sign-in',
+          steps: { done: 3, total: 5 },
+          explanation: { kind: 'progress', finished: 'Read the code', current: 'Add the button' },
+        },
       ],
     },
     { projectId: 'other', lines: [{ id: '3', status: 'done', text: 'Paid the bills' }] },
@@ -38,10 +52,10 @@ async function openReport(change: Partial<Report> = {}) {
 }
 
 it('writes the report as plain text in the chosen language', () => {
-  expect(writeReport(report, id.report, 'id')).toBe(
+  expect(writeReport(report, id, 'id')).toBe(
     [
       'Laporan harian, Senin, 28 Desember 2026',
-      'Online store\n- Selesai: New checkout page\n- Berjalan: Google sign-in, 3 dari 5 langkah',
+      'Online store\n- Selesai: New checkout page\n  Built the page for paying.\n  Paying by card works.\n- Berjalan: Google sign-in, 3 dari 5 langkah\n  Sudah: Read the code\n  Sekarang: Add the button',
       'Pekerjaan lain\n- Selesai: Paid the bills',
     ].join('\n\n'),
   );

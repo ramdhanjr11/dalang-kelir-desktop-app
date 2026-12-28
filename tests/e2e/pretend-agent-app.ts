@@ -40,10 +40,19 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
     const command = 'git branch made-by-command';
     const text = String(await useTool('run_command', { command, reason: 'To mark this point.' }));
     if (text.startsWith('Not allowed')) onEvent({ type: 'said', text: 'I may not do this.' });
-    else await useTool('finish_task', { summary: text });
+    else
+      await useTool('finish_task', {
+        summary: text,
+        did: 'Changed the page.',
+        result: 'It works as asked.',
+      });
   } else {
     writeFileSync(join(folder, 'result.txt'), message);
-    await useTool('finish_task', { summary: 'Done as asked.' });
+    await useTool('finish_task', {
+      summary: 'Done as asked.',
+      did: 'Changed the page.',
+      result: 'It works as asked.',
+    });
   }
   onEvent({ type: 'turn_ended', costUsd: 0.01 });
 }

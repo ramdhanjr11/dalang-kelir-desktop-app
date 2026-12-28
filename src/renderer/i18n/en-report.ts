@@ -5,6 +5,8 @@ export const report = {
   help: 'The main work from every project, taken from what the app saved. It is never sent by itself.',
   statuses: { done: 'Done', running: 'In progress', needs_you: 'Needs you', todo: 'Next' },
   steps: (done: number, total: number) => `${String(done)} of ${String(total)} steps`,
+  finishedSteps: (steps: string) => `Finished: ${steps}`,
+  currentStep: (step: string) => `Now: ${step}`,
   otherWork: 'Other work',
   empty: 'Nothing was saved on this day.',
   previousDay: 'Previous day',

@@ -113,3 +113,4 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 
 - Pekerjaan sendiri bisa ditambah dan baris bisa dikeluarkan, per hari. Keduanya tersimpan.
 - Tugas yang dikerjakan lalu dijeda dihitung berjalan pada hari itu.
+- Setiap tugas dijelaskan dalam maksimal dua baris. Wayang menulisnya saat selesai: apa yang dikerjakan dan apa hasilnya. Pekerjaan yang belum selesai menampilkan langkahnya, dan yang menunggu menampilkan apa yang ditunggu.

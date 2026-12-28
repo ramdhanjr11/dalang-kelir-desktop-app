@@ -28,11 +28,22 @@
 .line {
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: start;
   gap: 16px;
   min-height: 44px;
+  padding: 6px 0;
   overflow-wrap: anywhere;
   animation: appear var(--motion) var(--ease);
+}
+
+.line > :not(button) {
+  padding-top: 10px;
+}
+
+.explanation {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+  font-size: 14px;
 }
 
 .status {

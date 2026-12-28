@@ -1,10 +1,11 @@
 import type { Report } from '../../../shared/report';
 import { useTexts } from '../../i18n/language';
 import styles from './ReportGroups.module.css';
-import { describeLine } from './write-report';
+import { describeLine, explainLine } from './write-report';
 
 export function ReportGroups({ report: { day, groups } }: { report: Report }) {
-  const texts = useTexts().report;
+  const allTexts = useTexts();
+  const texts = allTexts.report;
   if (groups.length === 0) return <p className={styles['empty']}>{texts.empty}</p>;
   return (
     <div className={styles['groups']}>
@@ -17,7 +18,14 @@ export function ReportGroups({ report: { day, groups } }: { report: Report }) {
                 <span className={styles['status']} data-status={line.status}>
                   {texts.statuses[line.status]}
                 </span>
-                <span>{describeLine(line, texts)}</span>
+                <div>
+                  {describeLine(line, texts)}
+                  {explainLine(line, allTexts).map((text) => (
+                    <p key={text} className={styles['explanation']}>
+                      {text}
+                    </p>
+                  ))}
+                </div>
                 <button
                   type="button"
                   className={styles['leaveOut']}

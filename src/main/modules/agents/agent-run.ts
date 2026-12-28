@@ -199,8 +199,9 @@ export class AgentRun {
           source: { kind: 'local', by: this.agent },
         });
       },
-      finish: (summary) => {
+      finish: ({ summary, did, result }) => {
         this.#summary = summary;
+        this.#record({ type: 'agent.reported', payload: { taskId, did, result } });
       },
     });
   }

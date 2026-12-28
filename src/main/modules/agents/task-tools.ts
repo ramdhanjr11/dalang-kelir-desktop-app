@@ -1,4 +1,5 @@
 import { z, type ZodRawShape } from 'zod';
+import { REPORT_LINE } from '../../../shared/report';
 import type { AppTool } from './agent-provider';
 
 interface Definition<Shape extends ZodRawShape> {
@@ -18,7 +19,29 @@ export interface TaskReports {
   plan: (steps: string[]) => void;
   progress: (done: number, total: number) => void;
   problem: (title: string, description: string) => void;
-  finish: (summary: string) => void;
+  finish: (end: { summary: string; did: string; result: string }) => void;
+}
+
+const reportLine = z.string().trim().min(1).max(REPORT_LINE);
+
+function createFinishTool({ finish }: TaskReports): AppTool {
+  return defineAppTool({
+    name: 'finish_task',
+    description: 'Say that the whole task is done. Call it once, at the very end.',
+    input: {
+      summary: z.string().trim().min(1).max(5_000),
+      did: reportLine.describe(
+        'For the daily report: what you did, for someone who knows nothing about code.',
+      ),
+      result: reportLine.describe(
+        'For the daily report: what works or is better now, and what was checked.',
+      ),
+    },
+    run: (end) => {
+      finish(end);
+      return 'Saved. Stop now.';
+    },
+  });
 }
 
 /** What an agent can tell the app about its task. */
@@ -51,14 +74,6 @@ export function createTaskTools(reports: TaskReports): AppTool[] {
         return 'Added to Issues. Go on with your own task.';
       },
     }),
-    defineAppTool({
-      name: 'finish_task',
-      description: 'Say that the whole task is done. Call it once, at the very end.',
-      input: { summary: z.string().trim().min(1).max(5_000) },
-      run: ({ summary }) => {
-        reports.finish(summary);
-        return 'Saved. Stop now.';
-      },
-    }),
+    createFinishTool(reports),
   ];
 }

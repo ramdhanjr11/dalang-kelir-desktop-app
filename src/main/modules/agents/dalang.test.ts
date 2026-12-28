@@ -63,7 +63,11 @@ it('starts an agent on a todo and hears how it went', async () => {
   dalang.emit({ type: 'turn_ended', costUsd: 0.1 });
 
   const agent = sessionAt(1);
-  await agent.useAppTool('finish_task', { summary: 'The filter works' });
+  await agent.useAppTool('finish_task', {
+    summary: 'The filter works',
+    did: 'Changed the page.',
+    result: 'It works as asked.',
+  });
   agent.emit({ type: 'turn_ended', costUsd: 0.1 });
   await vi.waitFor(() => {
     expect(dalang.received.at(-1)).toContain('The filter works');

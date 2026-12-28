@@ -14,7 +14,8 @@ import styles from './ReportScreen.module.css';
 import { writeReport } from './write-report';
 
 export function ReportScreen({ projects }: { projects: ProjectSummary[] }) {
-  const texts = useTexts().report;
+  const allTexts = useTexts();
+  const texts = allTexts.report;
   const { language } = useLanguage();
   const showNote = useNote();
   const [day, setDay] = useState(() => dayOf(new Date()));
@@ -24,7 +25,7 @@ export function ReportScreen({ projects }: { projects: ProjectSummary[] }) {
   const report = state.value;
 
   const copy = async () => {
-    const result = await window.dalang.copyText({ text: writeReport(report, texts, language) });
+    const result = await window.dalang.copyText({ text: writeReport(report, allTexts, language) });
     showNote((all) => (result.ok ? all.report.copied : all.refusals[result.reason]));
   };
   return (
