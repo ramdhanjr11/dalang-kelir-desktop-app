@@ -26,6 +26,7 @@ export const requestNames = [
   'leaveOutOfReport',
   'restoreReport',
   'copyText',
+  'openLink',
   'exportBackup',
   'chooseBackup',
   'openBackup',

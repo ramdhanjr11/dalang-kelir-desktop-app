@@ -53,6 +53,7 @@ export const requestSchemas = {
   leaveOutOfReport: projectRef.extend({ day: daySchema, lineId: z.string().min(1) }),
   restoreReport: reportRef,
   copyText: z.object({ text: z.string().min(1).max(200_000) }),
+  openLink: z.object({ url: z.url({ protocol: /^https?$/ }).max(2_000) }),
   exportBackup: z.object({ password: z.string().min(SHORTEST_PASSWORD).max(200) }),
   chooseBackup: z.undefined(),
   openBackup: z.object({ password: z.string().min(1).max(200) }),
@@ -102,6 +103,7 @@ interface Responses {
   leaveOutOfReport: null;
   restoreReport: null;
   copyText: null;
+  openLink: null;
   /** The name of the file, or null when the user changes their mind. */
   exportBackup: string | null;
   chooseBackup: string | null;

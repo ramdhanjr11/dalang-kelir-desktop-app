@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { app, clipboard, dialog } from 'electron';
+import { app, clipboard, dialog, shell } from 'electron';
 import { createHandlers } from './ipc/create-handlers';
 import { announceChanges, handleRequests } from './ipc/handle-requests';
 import { createServices } from './create-services';
@@ -47,6 +47,7 @@ async function start(provider: AgentProvider): Promise<void> {
       chooseFolder: () => chooseFolder(window),
       backupFiles: createBackupFiles(window),
       copyText: (text) => clipboard.writeText(text),
+      openLink: (url) => shell.openExternal(url),
     }),
   );
   announceChanges(window, bus);

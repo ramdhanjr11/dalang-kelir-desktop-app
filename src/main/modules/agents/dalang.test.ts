@@ -19,7 +19,10 @@ const say = (text: string) => {
 };
 const read = () => setup.dalang.read(setup.projectId);
 const textsOf = () =>
-  read().messages.map((message) => ('text' in message ? message.text : message.failure));
+  read().messages.map((message) => {
+    if ('text' in message) return message.text;
+    return 'failure' in message ? message.failure : message.steps.length;
+  });
 
 const card = (title: string, kind: 'issue' | 'todo') => ({
   title,
@@ -107,8 +110,27 @@ it('keeps the chat and the session after a restart', () => {
   expect(sessionAt(0).received).toEqual(['Go on']);
 });
 
+it('keeps what Dalang did, as one entry until it says something', () => {
+  say('How is it going?');
+  const dalang = sessionAt(0);
+  dalang.emit({ type: 'used_tool', tool: 'read_board', detail: '' });
+  dalang.emit({ type: 'used_tool', tool: 'Read', detail: 'cart.ts' });
+  dalang.emit({ type: 'said', text: 'Fine' });
+  dalang.emit({ type: 'used_tool', tool: 'Grep', detail: 'price' });
+  setup = createAgentSetup(setup.database);
+  expect(textsOf()).toEqual(['How is it going?', 2, 'Fine', 1]);
+  expect(read().messages[1]).toMatchObject({
+    from: 'work',
+    steps: [
+      { tool: 'read_board', detail: '' },
+      { tool: 'Read', detail: 'cart.ts' },
+    ],
+  });
+});
+
 it('tells a new session what was said when the old one is gone', async () => {
   say('Call me Ram');
+  sessionAt(0).emit({ type: 'used_tool', tool: 'read_board', detail: '' });
   sessionAt(0).emit({ type: 'said', text: 'Sure' });
   setup = createAgentSetup(setup.database);
   setup.provider.canResume = false;
@@ -118,7 +140,7 @@ it('tells a new session what was said when the old one is gone', async () => {
   });
   expect(sessionAt(1).options.resume).toBeUndefined();
   expect(sessionAt(1).received[0]).toMatch(
-    /User: Call me Ram[\s\S]*You: Sure[\s\S]*What is my name\?$/,
+    /User: Call me Ram\n\nYou: Sure\n[\s\S]*What is my name\?$/,
   );
   expect(textsOf()).not.toContain('history_missing');
 });

@@ -11,6 +11,7 @@ beforeEach(() => {
     chooseFolder: () => Promise.resolve(null),
     backupFiles: { save: () => Promise.resolve(null), open: () => Promise.resolve(null) },
     copyText: () => Promise.resolve(),
+    openLink: () => Promise.resolve(),
   });
 });
 
@@ -46,6 +47,16 @@ it('refuses content that does not fit the request, without details', async () =>
   });
   expect(log).toHaveBeenCalledOnce();
 });
+
+it.each(['file:///C:/Windows/notepad.exe', 'javascript:alert(1)', 'ms-settings:', 'readme.md'])(
+  'does not open %s, because it is not a web page',
+  async (url) => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(await answerRequest(handlers, 'openLink', { url })).toMatchObject({ ok: false });
+    const page = { url: 'https://example.com/a' };
+    expect(await answerRequest(handlers, 'openLink', page)).toMatchObject({ ok: true });
+  },
+);
 
 it('never makes commands automatic, whatever the UI asks', async () => {
   const added = await answerRequest(handlers, 'addProject', { name: 'Shop', folder: 'C:/a' });

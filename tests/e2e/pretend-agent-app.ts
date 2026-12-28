@@ -3,6 +3,19 @@ import { join } from 'node:path';
 import type { AgentProvider, SessionOptions } from '../../src/main/modules/agents';
 import { startApp } from '../../src/main/start-app';
 
+const table = [
+  'One agent is **working**. See [the guide](https://example.com/guide).',
+  '',
+  '| Agent | Task | Status |',
+  '|---|---|---|',
+  '| Bima | Google sign-in | 3 of 5 steps |',
+  '| Srikandi | Checkout page | Needs you |',
+  '',
+  '```sh',
+  'npm test -- --run',
+  '```',
+].join('\n');
+
 /** Makes a card of every part of a message, and starts the todos. */
 async function lead({ appTools, onEvent }: SessionOptions, message: string) {
   const useTool = (name: string, input: Record<string, unknown>) =>
@@ -10,6 +23,9 @@ async function lead({ appTools, onEvent }: SessionOptions, message: string) {
 
   if (message.startsWith('[App]')) {
     onEvent({ type: 'said', text: 'An agent is done.' });
+  } else if (message === 'Table') {
+    onEvent({ type: 'used_tool', tool: 'read_board', detail: '' });
+    onEvent({ type: 'said', text: table });
   } else {
     for (const title of message.split(', ')) {
       const kind = title.includes('error') ? 'issue' : 'todo';

@@ -90,6 +90,7 @@ it('runs a tool of the app with checked content', { timeout: 30_000 }, async () 
   });
   expect(runTool).toHaveBeenCalledExactlyOnceWith({ title: 'Price filter' });
   expect(server.requests.at(-1)).toContain('Card added');
+  expect(events).toContainEqual({ type: 'used_tool', tool: 'add_card', detail: 'Price filter' });
 });
 
 it('says when nobody is signed in', { timeout: 30_000 }, async () => {

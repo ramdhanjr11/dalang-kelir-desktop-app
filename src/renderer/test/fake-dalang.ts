@@ -40,6 +40,16 @@ export function createBoard(tasks: Task[] = []): Board {
   };
 }
 
+function createChatRequests() {
+  return {
+    handOverChat: vi.fn<DalangApi['handOverChat']>(() => succeed(null)),
+    copyText: vi.fn<DalangApi['copyText']>(() => succeed(null)),
+    openLink: vi.fn<DalangApi['openLink']>(() => succeed(null)),
+    getChat: vi.fn<DalangApi['getChat']>(() => succeed({ messages: [], isThinking: false })),
+    sendMessage: vi.fn<DalangApi['sendMessage']>(() => succeed(null)),
+  };
+}
+
 function createBackupRequests() {
   return {
     exportBackup: vi.fn<DalangApi['exportBackup']>(() => succeed('dalang-backup.dalang')),
@@ -67,7 +77,6 @@ function createRequests(board: Board) {
     decideAction: vi.fn<DalangApi['decideAction']>(() => succeed(null)),
     setPermission: vi.fn<DalangApi['setPermission']>(() => succeed(null)),
     handOverTask: vi.fn<DalangApi['handOverTask']>(() => succeed(null)),
-    handOverChat: vi.fn<DalangApi['handOverChat']>(() => succeed(null)),
     getSchedules: vi.fn<DalangApi['getSchedules']>(() => succeed([])),
     addSchedule: vi.fn<DalangApi['addSchedule']>(() => succeed(null)),
     removeSchedule: vi.fn<DalangApi['removeSchedule']>(() => succeed(null)),
@@ -77,13 +86,10 @@ function createRequests(board: Board) {
     addReportWork: vi.fn<DalangApi['addReportWork']>(() => succeed(null)),
     leaveOutOfReport: vi.fn<DalangApi['leaveOutOfReport']>(() => succeed(null)),
     restoreReport: vi.fn<DalangApi['restoreReport']>(() => succeed(null)),
-    copyText: vi.fn<DalangApi['copyText']>(() => succeed(null)),
     getRules: vi.fn<DalangApi['getRules']>(() =>
       succeed({ rules: defaultRules, spentTodayUsd: 1.2 }),
     ),
     setRules: vi.fn<DalangApi['setRules']>(() => succeed(null)),
-    getChat: vi.fn<DalangApi['getChat']>(() => succeed({ messages: [], isThinking: false })),
-    sendMessage: vi.fn<DalangApi['sendMessage']>(() => succeed(null)),
     getWork: vi.fn<DalangApi['getWork']>(() => fail()),
     listChanges: vi.fn<DalangApi['listChanges']>(() => succeed([])),
     readChange: vi.fn<DalangApi['readChange']>(() => succeed({ lines: [], isCut: false })),
@@ -95,6 +101,7 @@ export function installFakeDalang(board: Board = createBoard()) {
   const listeners = new Set<() => void>();
   const fake = {
     ...createRequests(board),
+    ...createChatRequests(),
     ...createBackupRequests(),
     onChange: (listener: () => void) => {
       listeners.add(listener);

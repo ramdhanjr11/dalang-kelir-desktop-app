@@ -2,6 +2,7 @@ import type { AgentFailure, AgentStop } from '../../shared/agent';
 import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
 import { backup } from './en-backup';
+import { chat } from './en-chat';
 import { report } from './en-report';
 import { rules } from './en-rules';
 import { schedule } from './en-schedule';
@@ -86,20 +87,7 @@ export const en = {
     pin: (name: string) => `Keep ${name} as a tab`,
     unpin: (name: string) => `Remove ${name} from the tabs`,
   },
-  chat: {
-    name: 'Chat',
-    view: 'View',
-    empty:
-      'Tell Dalang what you want to get done. It turns your message into cards and puts agents to work.',
-    you: 'You',
-    dalang: 'Dalang',
-    thinking: 'Dalang is thinking…',
-    message: 'Message to Dalang',
-    placeholder: 'For example: checkout error on mobile, add a price filter',
-    keys: 'Enter sends. Shift+Enter starts a new line.',
-    missing: 'Write a message first.',
-    send: 'Send',
-  },
+  chat,
   work,
   report,
   rules,

@@ -25,8 +25,65 @@ async function openChat(shown: Chat = chat) {
 
 it('shows who said what, and problems in plain words', async () => {
   const { log } = await openChat();
-  expect(log.getByText('Bima is on it.').parentElement?.textContent).toBe('Dalang: Bima is on it.');
+  const whole = screen.getByRole('log', { name: 'Chat' }).textContent;
+  expect(whole).toMatch(/^You: Add a price filterDalangBima is on it\./);
   expect(log.queryByText(/^The usage limit of this Claude account/)).not.toBeNull();
+});
+
+it('shows an answer with its formatting, without HTML or images', async () => {
+  const text = [
+    '**Bold** <img src="https://a.test/1.png"> ![a cat](https://a.test/2.png)',
+    '',
+    '| Agent | Task |',
+    '|---|---|',
+    '| Bima | Filter |',
+    '',
+    '```',
+    'npm test',
+    '```',
+  ].join('\n');
+  const messages: Chat['messages'] = [{ id: '1', createdAt: '', from: 'dalang', text }];
+  const { log } = await openChat({ messages, isThinking: false });
+  expect(log.getByText('Bold').tagName).toBe('STRONG');
+  expect(log.getAllByRole('row')).toHaveLength(2);
+  expect(log.getByText('npm test').tagName).toBe('CODE');
+  expect(log.queryByRole('img')).toBeNull();
+  expect(log.queryByText(/a cat/)).not.toBeNull();
+});
+
+it('opens a link outside the app and shows where it goes', async () => {
+  const text = '[Read this](https://example.com/a) or [not this](javascript:alert(1))';
+  const messages: Chat['messages'] = [{ id: '1', createdAt: '', from: 'dalang', text }];
+  const { dalang, log } = await openChat({ messages, isThinking: false });
+  await userEvent.click(log.getByText('not this'));
+  expect(dalang.openLink).not.toHaveBeenCalled();
+  const link = log.getByRole('link', { name: 'Read this' });
+  expect(link.title).toBe('https://example.com/a');
+  await userEvent.click(link);
+  expect(dalang.openLink).toHaveBeenCalledExactlyOnceWith({ url: 'https://example.com/a' });
+});
+
+it('copies an answer as it was written', async () => {
+  const { dalang, log } = await openChat();
+  await userEvent.click(log.getByRole('button', { name: 'Copy answer' }));
+  expect(dalang.copyText).toHaveBeenCalledExactlyOnceWith({ text: 'Bima is on it.' });
+  expect(await log.findByText('Copied')).not.toBeNull();
+});
+
+it('folds what Dalang did into one line', async () => {
+  const steps = [
+    { tool: 'read_board', detail: '' },
+    { tool: 'Read', detail: 'cart.ts' },
+    { tool: 'Read', detail: 'price.ts' },
+  ];
+  const messages: Chat['messages'] = [{ id: '1', createdAt: '', from: 'work', steps }];
+  const { log } = await openChat({ messages, isThinking: false });
+  const line = log.getByText('3 steps: Read the board, Read a file');
+  const details = line.closest('details');
+  expect(details?.open).toBe(false);
+  await userEvent.click(line);
+  expect(details?.open).toBe(true);
+  expect(within(log.getByRole('list')).queryByText('price.ts')).not.toBeNull();
 });
 
 it('explains what to do in an empty chat', async () => {
