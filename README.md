@@ -70,7 +70,7 @@ npm install
 npm run dev
 ```
 
-The first start downloads Electron, so it takes longer. The other commands are in [How to test](docs/en/testing.md).
+The first start downloads Electron, so it takes longer. The app window runs directly on your computer. The checks run in [Docker](https://www.docker.com/products/docker-desktop/) with `npm run docker:check`. The other commands are in [How to test](docs/en/testing.md).
 
 ## Try the UI prototypes
 

@@ -1,0 +1,17 @@
+.git
+node_modules
+out
+dist
+coverage
+test-results
+playwright-report
+*.log
+*.tsbuildinfo
+.env
+.env.*
+*.pem
+*.key
+*.dalang
+*.sqlite*
+.claude/settings.local.json
+CLAUDE.local.md

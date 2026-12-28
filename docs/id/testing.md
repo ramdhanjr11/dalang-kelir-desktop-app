@@ -4,12 +4,14 @@
 
 | Perintah | Memeriksa |
 |---|---|
-| `npm run check` | Format, lint, tipe, serta tes unit dan integrasi |
+| `npm run docker:check` | Format, lint, tipe, serta tes unit dan integrasi, di Docker |
+| `npm run docker:build` | Apakah aplikasi bisa di-build di lingkungan bersih. Hasilnya tidak disimpan |
+| `npm run check` | Sama dengan `docker:check`, langsung di komputer Anda |
 | `npm run test` | Tes unit dan integrasi |
 | `npm run test:e2e` | Alur utama di aplikasi yang berjalan |
 | `npm run format` | Tidak memeriksa, tetapi merapikan format |
 
-`npm run check` wajib lolos sebelum PR dibuka. Repo ini tidak memakai CI, jadi jalankan di komputer Anda dan tulis hasilnya di PR. `test:e2e` membuka jendela sungguhan. Jalankan saat mengubah jendela, pelindungnya, atau alur utama.
+`npm run docker:check` wajib lolos sebelum PR dibuka. Repo ini tidak memakai CI, jadi jalankan di komputer Anda, dengan Docker Desktop terbuka, dan tulis hasilnya di PR. `test:e2e` membuka jendela sungguhan, jadi berjalan di Windows dan bukan di Docker. Jalankan saat mengubah jendela, pelindungnya, atau alur utama.
 
 ## Jenis tes
 
