@@ -1,41 +1,24 @@
-import type { TaskStatus } from '../../../shared/board';
 import { dayOf } from '../../../shared/day';
 import type { AppEvent } from '../../../shared/events';
 import type { ReportLine } from '../../../shared/report';
+import { describeTask, type Change, type TrackedTask } from './describe-task';
 
-interface Change {
-  day: string;
-  status?: TaskStatus;
-  steps?: { done: number; total: number };
-}
-
-interface TrackedTask {
-  id: string;
-  title: string;
-  changes: Change[];
-}
-
-/** The line of a task as it was at the end of a day, if it belongs in the report of that day. */
-function describe({ id, title, changes }: TrackedTask, day: string): ReportLine | undefined {
-  const past = changes.filter((change) => change.day <= day);
-  const status = past.findLast((change) => change.status)?.status;
-  const steps = past.findLast((change) => change.steps)?.steps;
-  const line = { id, text: title, ...(steps && { steps }) };
-  switch (status) {
-    case 'done':
-      // Only on the day it was finished.
-      return past.at(-1)?.day === day ? { id, text: title, status } : undefined;
-    case 'todo': {
-      const wasWorkedOn = past.some(
-        (change) => change.day === day && (change.status === 'running' || change.steps),
-      );
-      return { ...line, status: wasWorkedOn ? 'running' : 'todo' };
-    }
-    case 'running':
-    case 'needs_you':
-      return { ...line, status };
+/** What an event says about its task, if the report needs it. */
+function readChange({ type, payload }: AppEvent): Omit<Change, 'day'> | undefined {
+  switch (type) {
+    case 'task.moved':
+      return { status: payload.to };
+    case 'agent.planned':
+      return { plan: payload.steps };
+    case 'agent.progressed':
+      return { steps: { done: payload.done, total: payload.total } };
+    case 'agent.reported':
+      return { result: [payload.did, payload.result] };
+    case 'agent.stopped':
+      return { words: payload.stop.detail, failure: payload.stop.failure };
+    case 'action.requested':
+      return { words: payload.action.reason };
     default:
-      // An issue is not planned work yet.
       return undefined;
   }
 }
@@ -46,32 +29,26 @@ export class TaskDays {
 
   list(projectId: string, day: string): ReportLine[] {
     const tasks = this.#projects.get(projectId)?.values() ?? [];
-    return [...tasks].flatMap((task) => describe(task, day) ?? []);
+    return [...tasks].flatMap((task) => describeTask(task, day) ?? []);
   }
 
-  readonly apply = ({ type, projectId, createdAt, payload }: AppEvent): void => {
+  readonly apply = (event: AppEvent): void => {
+    const { type, projectId, createdAt, payload } = event;
     const day = dayOf(createdAt);
-    switch (type) {
-      case 'task.added': {
-        const tasks = this.#projects.get(projectId) ?? new Map<string, TrackedTask>();
-        const { taskId: id, title, status } = payload;
-        this.#projects.set(projectId, tasks.set(id, { id, title, changes: [{ day, status }] }));
-        break;
-      }
-      case 'task.moved':
-        this.#add(projectId, payload.taskId, { day, status: payload.to });
-        break;
-      case 'agent.progressed': {
-        const { done, total } = payload;
-        this.#add(projectId, payload.taskId, { day, steps: { done, total } });
-        break;
-      }
-      default:
-        break;
+    if (type === 'task.added') {
+      const { taskId: id, title, description, status } = payload;
+      const tasks = this.#projects.get(projectId) ?? new Map<string, TrackedTask>();
+      this.#projects.set(
+        projectId,
+        tasks.set(id, { id, title, description, changes: [{ day, status }] }),
+      );
+      return;
     }
+    const change = readChange(event);
+    if (!change || !('taskId' in payload) || !payload.taskId) return;
+    this.#projects
+      .get(projectId)
+      ?.get(payload.taskId)
+      ?.changes.push({ day, ...change });
   };
-
-  #add(projectId: string, taskId: string, change: Change): void {
-    this.#projects.get(projectId)?.get(taskId)?.changes.push(change);
-  }
 }

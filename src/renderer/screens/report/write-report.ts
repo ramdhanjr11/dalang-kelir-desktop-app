@@ -15,12 +15,35 @@ export function describeLine({ text, steps }: ReportLine, texts: Texts['report']
   return steps ? `${text}, ${texts.steps(steps.done, steps.total)}` : text;
 }
 
+/** What was done or is going on, in at most two lines. */
+export function explainLine({ explanation }: ReportLine, texts: Texts): string[] {
+  switch (explanation?.kind) {
+    case 'text':
+      return explanation.lines;
+    case 'failure':
+      return [texts.board.failures[explanation.failure]];
+    case 'progress': {
+      const { finished, current } = explanation;
+      return [
+        ...(finished ? [texts.report.finishedSteps(finished)] : []),
+        ...(current ? [texts.report.currentStep(current)] : []),
+      ];
+    }
+    default:
+      return [];
+  }
+}
+
 /** The report as plain text, to paste anywhere. */
-export function writeReport(report: Report, texts: Texts['report'], language: Language): string {
+export function writeReport(report: Report, all: Texts, language: Language): string {
+  const texts = all.report;
   const groups = report.groups.map(({ name, lines }) =>
     [
       name ?? texts.otherWork,
-      ...lines.map((line) => `- ${texts.statuses[line.status]}: ${describeLine(line, texts)}`),
+      ...lines.flatMap((line) => [
+        `- ${texts.statuses[line.status]}: ${describeLine(line, texts)}`,
+        ...explainLine(line, all).map((text) => `  ${text}`),
+      ]),
     ].join('\n'),
   );
   return [`${texts.title}, ${formatDay(report.day, language)}`, ...groups].join('\n\n');

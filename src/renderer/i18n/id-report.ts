@@ -6,6 +6,8 @@ export const report: Texts['report'] = {
   help: 'Pekerjaan utama dari semua proyek, diambil dari data yang tersimpan. Tidak pernah dikirim sendiri.',
   statuses: { done: 'Selesai', running: 'Berjalan', needs_you: 'Perlu Anda', todo: 'Berikutnya' },
   steps: (done, total) => `${String(done)} dari ${String(total)} langkah`,
+  finishedSteps: (steps) => `Sudah: ${steps}`,
+  currentStep: (step) => `Sekarang: ${step}`,
   otherWork: 'Pekerjaan lain',
   empty: 'Tidak ada yang tersimpan pada hari ini.',
   previousDay: 'Hari sebelumnya',

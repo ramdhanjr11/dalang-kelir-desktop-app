@@ -113,3 +113,4 @@ A project runs on one computer. A source computer that comes back online must re
 
 - Own work can be added and lines can be left out, for one day at a time. Both are saved.
 - A task that was worked on and then paused counts as in progress on that day.
+- Every task is explained in at most two lines. An agent writes them when it finishes: what it did and what the result is. Unfinished work shows its steps, and waiting work shows what it waits for.

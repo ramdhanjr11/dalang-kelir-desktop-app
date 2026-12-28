@@ -61,7 +61,11 @@ it('finishes a task, saves the work and shows the progress', async () => {
   const { ref, session } = await startTask('Sign-in');
   await session.useAppTool('report_progress', { done: 2, total: 5 });
   expect(setup.board.get(ref).steps).toEqual({ done: 2, total: 5 });
-  await session.useAppTool('finish_task', { summary: 'Sign-in works' });
+  await session.useAppTool('finish_task', {
+    summary: 'Sign-in works',
+    did: 'Changed the page.',
+    result: 'It works as asked.',
+  });
   session.emit({ type: 'turn_ended', costUsd: 0.1 });
   await vi.waitFor(() => {
     expect(setup.board.get(ref).status).toBe('done');

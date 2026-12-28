@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { AgentFailure } from './agent';
 
 export const daySchema = z.iso.date();
 
@@ -9,11 +10,21 @@ export const OTHER_WORK = 'other';
 export const reportStatuses = ['done', 'running', 'needs_you', 'todo'] as const;
 export type ReportStatus = (typeof reportStatuses)[number];
 
+/** How long one of the two lines of an explanation may be. */
+export const REPORT_LINE = 80;
+
+/** At most two lines. The app adds its own words in the language in use. */
+export type Explanation =
+  | { kind: 'text'; lines: string[] }
+  | { kind: 'progress'; finished?: string; current?: string }
+  | { kind: 'failure'; failure: AgentFailure };
+
 export interface ReportLine {
   id: string;
   status: ReportStatus;
   text: string;
   steps?: { done: number; total: number };
+  explanation?: Explanation;
 }
 
 export interface ReportGroup {

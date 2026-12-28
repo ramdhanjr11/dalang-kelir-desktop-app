@@ -102,6 +102,12 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     payload: z.object({ taskId, done: z.int().nonnegative(), total: z.int().positive() }),
   }),
   z.object({
+    type: z.literal('agent.reported'),
+    version: z.literal(1),
+    /** For the daily report: what was done and what the result is. */
+    payload: z.object({ taskId, did: z.string().min(1), result: z.string().min(1) }),
+  }),
+  z.object({
     type: z.literal('agent.cost'),
     version: z.literal(1),
     /** The total since the agent was last started. */
