@@ -21,6 +21,10 @@
   margin: 0;
 }
 
+.question p:empty {
+  display: none;
+}
+
 .answers {
   display: flex;
   flex-wrap: wrap;

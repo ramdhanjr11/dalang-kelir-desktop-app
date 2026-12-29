@@ -52,7 +52,11 @@ it('offers to create a missing repository', async () => {
   await userEvent.type(screen.getByRole('textbox', { name: 'Project name' }), 'Store');
   await userEvent.click(screen.getByRole('button', { name: 'Choose folder' }));
   await create();
+  const waiting = Promise.withResolvers<never>();
+  dalang.addProject.mockReturnValueOnce(waiting.promise);
   await userEvent.click(await screen.findByRole('button', { name: 'Create it and go on' }));
+  expect(screen.getByText(/A large folder can take some minutes/)).toBeTruthy();
+  expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Creating…' }).disabled).toBe(true);
   expect(dalang.addProject).toHaveBeenLastCalledWith({
     name: 'Store',
     folder: 'C:/store',

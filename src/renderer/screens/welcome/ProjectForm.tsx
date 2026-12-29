@@ -68,7 +68,7 @@ export function ProjectForm({ onCreated }: ProjectFormProps) {
         }}
       />
       {isAsking ? (
-        <RepositoryQuestion onAnswer={(answer) => void create(answer)} />
+        <RepositoryQuestion onAnswer={create} />
       ) : (
         <Button type="submit" variant="primary">
           {texts.project.create}

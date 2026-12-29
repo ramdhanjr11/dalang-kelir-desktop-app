@@ -14,6 +14,8 @@ export const project = {
   repositoryHelp:
     'The first version gets all files, apart from secret ones and node_modules. Nothing leaves this computer.',
   createRepository: 'Create it and go on',
+  creatingRepository: 'Creating…',
+  creatingHelp: 'Git saves every file now. A large folder can take some minutes.',
   noRepositoryNow: 'Go on without',
   all: (count: number) => `All ${String(count)}`,
   list: 'Projects',

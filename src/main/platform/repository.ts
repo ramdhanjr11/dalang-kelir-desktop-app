@@ -1,7 +1,10 @@
 import { existsSync } from 'node:fs';
+import { rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { secretNames } from '../../shared/secret-files';
 import { Refusal } from '../refusal';
 import { runGit } from './git';
+import { shareRunning } from './share-running';
 
 export interface Repositories {
   /** Whether agents could work here. Refuses if Git itself is missing. */
@@ -43,6 +46,31 @@ const leftOut = [...secretNames, 'node_modules']
   .flatMap((name) => [name, `${name}/**`])
   .map((name) => `:(exclude,glob,icase)**/${name}`);
 
+/** Says that the app was making the first version here, so what blocks Git is its own. */
+const UNFINISHED = 'dalang-kelir-unfinished';
+
+/** Saves every file. After a failure, also one of the computer, it can simply run again. */
+async function saveFirstVersion(folder: string): Promise<void> {
+  const place = await runGit(folder, 'rev-parse', '--absolute-git-dir');
+  const [mark, lock] = [join(place, UNFINISHED), join(place, 'index.lock')];
+  if (existsSync(mark)) await rm(lock, { force: true });
+  // Another program is using Git here right now.
+  const isLocked = existsSync(lock);
+  await writeFile(mark, '');
+  try {
+    await runGit(folder, 'add', '--all', '--', '.', ...leftOut);
+    const message = ['--message', 'First version'];
+    await runGit(folder, 'commit', '--quiet', '--allow-empty', '--no-gpg-sign', ...message);
+  } catch (error) {
+    if (!isLocked) await rm(lock, { force: true }).catch(() => undefined);
+    await rm(mark, { force: true });
+    throw error;
+  }
+  await rm(mark);
+}
+
+const share = shareRunning<unknown>();
+
 export const repositories: Repositories = {
   exists: async (folder) => {
     await checkGit(folder);
@@ -54,8 +82,6 @@ export const repositories: Repositories = {
     if (!(await doesWork(runGit(folder, 'rev-parse', '--git-dir')))) {
       await runGit(folder, 'init', '--quiet');
     }
-    await runGit(folder, 'add', '--all', '--', '.', ...leftOut);
-    const message = ['--message', 'First version'];
-    await runGit(folder, 'commit', '--quiet', '--allow-empty', '--no-gpg-sign', ...message);
+    await share(folder, () => saveFirstVersion(folder));
   },
 };
