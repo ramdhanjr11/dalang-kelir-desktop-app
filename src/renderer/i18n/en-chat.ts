@@ -17,7 +17,7 @@ export const chat = {
   account: 'Change account',
   accountTitle: 'Go on with another account',
   accountHelp:
-    'First sign in to the other Claude account in the official Claude Code. Then go on here. Dalang gets a new session with a summary of this conversation.',
+    'First sign in to the other Claude account. Then go on here. Dalang gets a new session with a summary of this conversation.',
   accountGo: 'Go on with this conversation',
   context: (percent: number) => `${String(percent)}% context used`,
   files: {

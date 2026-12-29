@@ -90,6 +90,7 @@ export const requestSchemas = {
   listChanges: taskRef,
   readChange: taskRef.extend({ path: z.string().min(1) }),
   openTerminal: taskRef,
+  signInToClaude: z.undefined(),
 } satisfies Record<RequestName, z.ZodType>;
 
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
@@ -178,6 +179,8 @@ interface Responses {
   listChanges: ChangedFile[];
   readChange: FileChange;
   openTerminal: null;
+  /** Answers once the window of the sign-in is closed. */
+  signInToClaude: null;
 }
 export type Response<Name extends RequestName> = Responses[Name];
 

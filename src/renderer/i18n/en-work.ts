@@ -44,7 +44,7 @@ export const work = {
     open: 'Change model or account',
     help: 'The agent stops, and a new session goes on with a summary of the goal, your decisions, the changed files and what is left. The files and the log stay.',
     account:
-      'To use another Claude account, first sign in to it with the official Claude Code. Dalang Kelir never changes the account by itself.',
+      'To use another Claude account, first sign in to it. Dalang Kelir never changes the account by itself.',
     model: 'Go on with',
     start: 'Hand over',
   },

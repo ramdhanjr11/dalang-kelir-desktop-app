@@ -4,10 +4,12 @@ import { answerRequest, type Handlers } from './answer-request';
 import { createHandlers } from './create-handlers';
 
 let handlers: Handlers;
+let setup: ReturnType<typeof createAgentSetup>;
 
 beforeEach(() => {
+  setup = createAgentSetup();
   handlers = createHandlers({
-    ...createAgentSetup(),
+    ...setup,
     chooseFolder: () => Promise.resolve(null),
     chooseKeyFile: () => Promise.resolve(null),
     backupFiles: { save: () => Promise.resolve(null), open: () => Promise.resolve(null) },
@@ -68,4 +70,12 @@ it('never makes commands automatic, whatever the UI asks', async () => {
     ok: false,
     reason: 'not_allowed',
   });
+});
+
+it('only calls the sign-in of Claude done when Claude Code says so', async () => {
+  setup.provider.signedIn = false;
+  const answer = await answerRequest(handlers, 'signInToClaude', undefined);
+  expect(answer).toEqual({ ok: false, reason: 'sign_in_stopped' });
+  setup.provider.signedIn = true;
+  expect(await answerRequest(handlers, 'signInToClaude', undefined)).toMatchObject({ ok: true });
 });

@@ -74,6 +74,7 @@ export const requestNames = [
   'listChanges',
   'readChange',
   'openTerminal',
+  'signInToClaude',
 ] as const;
 export type RequestName = (typeof requestNames)[number];
 

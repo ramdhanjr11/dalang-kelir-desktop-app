@@ -1,5 +1,6 @@
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
+import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { ModelSelect } from '../../components/ModelSelect';
 import { useTexts } from '../../i18n/language';
 import styles from './AgentRow.module.css';
@@ -28,6 +29,7 @@ export function DalangRow({ projectId, model, onChange }: DalangRowProps) {
       </div>
       <ModelSelect label={texts.modelOf(texts.dalang)} value={model} onChange={onChange} />
       <p className={panelStyles['soft']}>{texts.newSessionHelp}</p>
+      <ClaudeSignIn />
       <Button className={styles['add']} onClick={() => void startNewSession()}>
         {texts.newSession}
       </Button>

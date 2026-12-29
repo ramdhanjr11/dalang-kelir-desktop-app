@@ -20,6 +20,7 @@ import { APP_SERVER, APP_TOOL_PREFIX } from './app-tool-names';
 import { createContent } from './create-content';
 import { MessageQueue } from './message-queue';
 import { readSignIn } from './read-sign-in';
+import { openSignIn } from './sign-in';
 import { translateMessage } from './translate-message';
 
 const CONTEXT_LIMIT_MS = 2_000;
@@ -157,5 +158,6 @@ export function createClaudeProvider(settings: ClaudeSettings = {}): AgentProvid
   return {
     open: (options) => openSession(options, settings),
     isSignedIn: () => readSignIn(settings.engine, settings.environment),
+    openSignIn: () => openSignIn(settings.engine, settings.environment),
   };
 }

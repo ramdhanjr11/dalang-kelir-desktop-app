@@ -2,6 +2,7 @@ import type { TaskItem } from '../../../shared/inbox';
 import { useHeldAnswer } from '../../app/use-held-answer';
 import { useUnsent } from '../../app/use-unsent';
 import { Button } from '../../components/Button';
+import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { useTexts } from '../../i18n/language';
 import { AnswerFields } from '../board/AnswerFields';
 import styles from './InboxDetail.module.css';
@@ -30,6 +31,7 @@ export function QuestionAnswer({ item }: { item: TaskItem }) {
     <>
       {stop?.failure && <p className={styles['reason']}>{board.failures[stop.failure]}</p>}
       {stop?.detail && <p className={styles['text']}>{stop.detail}</p>}
+      {stop?.failure === 'signed_out' && <ClaudeSignIn />}
       {stop?.reason === 'failed' ? (
         <Button
           variant="primary"

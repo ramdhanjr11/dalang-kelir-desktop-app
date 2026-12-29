@@ -1,18 +1,11 @@
 import { execFile } from 'node:child_process';
-import { createRequire } from 'node:module';
 import { promisify } from 'node:util';
 import { z } from 'zod';
 import { createAgentEnvironment } from '../../../platform/agent-environment';
+import { findPackage } from './find-engine';
 
 const execute = promisify(execFile);
 const statusSchema = z.object({ loggedIn: z.boolean() });
-
-/** During development, the Agent SDK brings Claude Code as a package. */
-function findPackage(): string {
-  const name = process.platform === 'win32' ? 'claude.exe' : 'claude';
-  const engine = `claude-agent-sdk-${process.platform}-${process.arch}`;
-  return createRequire(import.meta.url).resolve(`@anthropic-ai/${engine}/${name}`);
-}
 
 /** Without a sign-in, Claude Code answers too, but calls it a failure. */
 const readFailure = (error: unknown): string =>

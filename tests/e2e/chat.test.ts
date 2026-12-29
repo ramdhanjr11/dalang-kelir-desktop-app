@@ -147,3 +147,9 @@ test('attaches files, refuses secret ones and shows the names after a restart', 
   page = running.page;
   await expect(page.getByRole('log').getByText('phone.png')).toBeVisible();
 });
+
+test('offers the sign-in of Claude when it is missing', async () => {
+  await say('Signed out');
+  await page.getByRole('log').getByRole('button', { name: 'Sign in to Claude' }).click();
+  await expect(page.getByText('Claude is signed in. You can go on.')).toBeVisible();
+});

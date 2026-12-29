@@ -1,5 +1,6 @@
 import type { Texts } from './en';
 import { backup } from './id-backup';
+import { claude } from './id-claude';
 import { chat } from './id-chat';
 import { computers } from './id-computers';
 import { move } from './id-move';
@@ -62,6 +63,7 @@ export const id: Texts = {
   rules,
   schedule,
   backup,
+  claude,
   permissions: {
     title: 'Izin',
     help: 'Apa yang boleh dilakukan wayang di proyek ini. Setiap permintaan dicatat.',
@@ -133,7 +135,7 @@ export const id: Texts = {
     moveUp: 'Naikkan',
     moveDown: 'Turunkan',
     failures: {
-      signed_out: 'Claude belum login. Login lewat Claude Code resmi, lalu coba lagi.',
+      signed_out: 'Claude belum login di komputer ini. Login di sini, lalu coba lagi.',
       usage_limit: 'Batas pemakaian akun Claude ini habis. Coba lagi setelah batasnya diperbarui.',
       over_budget:
         'Wayang mencapai batas biayanya. Kalau dilanjutkan, ia boleh memakai sebanyak itu lagi.',

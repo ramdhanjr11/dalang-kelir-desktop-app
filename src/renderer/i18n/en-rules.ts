@@ -8,7 +8,7 @@ export const rules = {
   newSession: 'Start a new session',
   newSessionReady:
     'Your next message starts a new session. Dalang still gets the conversation so far.',
-  newSessionHelp: 'Do this after you signed in to another Claude account in Claude Code.',
+  newSessionHelp: 'For another Claude account, sign in to it first. Then start a new session.',
   modelOf: (name: string) => `Model of ${name}`,
   roleOf: (name: string) => `What ${name} works on`,
   roleExample: 'For example: pages and design',

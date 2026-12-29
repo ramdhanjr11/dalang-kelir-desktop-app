@@ -49,7 +49,9 @@ export class FakeSession implements AgentSession {
 export class FakeAgentProvider implements AgentProvider {
   readonly sessions: FakeSession[] = [];
   canResume = true;
-  readonly isSignedIn = () => Promise.resolve(true);
+  signedIn = true;
+  readonly isSignedIn = () => Promise.resolve(this.signedIn);
+  readonly openSignIn = () => Promise.resolve();
 
   readonly open = (options: SessionOptions): FakeSession => {
     const session = new FakeSession(options);

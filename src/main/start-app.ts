@@ -118,6 +118,7 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
     window,
     createHandlers({
       ...services,
+      provider,
       services: online.services,
       chooseFolder: () => chooseFolder(window),
       chooseKeyFile: () => chooseFile(window),

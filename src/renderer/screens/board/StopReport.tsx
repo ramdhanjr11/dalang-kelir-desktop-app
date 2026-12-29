@@ -1,4 +1,5 @@
 import type { AgentStop } from '../../../shared/agent';
+import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { useTexts } from '../../i18n/language';
 import styles from './StopReport.module.css';
 
@@ -11,6 +12,7 @@ export function StopReport({ stop }: { stop: AgentStop }) {
         {stop.failure ? texts.failures[stop.failure] : texts.stops[stop.reason]}
       </p>
       {stop.detail && <p className={styles['detail']}>{stop.detail}</p>}
+      {stop.failure === 'signed_out' && <ClaudeSignIn />}
     </div>
   );
 }
