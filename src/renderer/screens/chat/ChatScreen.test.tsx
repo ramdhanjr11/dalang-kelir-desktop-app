@@ -116,6 +116,39 @@ it('gives the message back when sending failed', async () => {
   expect(screen.queryByText(/^That did not work/)).not.toBeNull();
 });
 
+it('shows an answer while it is written, until the finished one is there', async () => {
+  const { dalang, log } = await openChat({ ...chat, isThinking: true });
+  const write = (projectId: string, after: string, text: string) => {
+    act(() => {
+      dalang.announceDraft({ projectId, after, text });
+    });
+  };
+  write('other', '3', 'Of another project');
+  write('store', '2', 'Too old');
+  expect(log.queryByText('Dalang is thinking…')).not.toBeNull();
+  write('store', '3', 'The **filter**');
+  expect(log.getByText('filter').tagName).toBe('STRONG');
+  expect(log.queryByText('Dalang is thinking…')).toBeNull();
+
+  const finished = { id: '4', createdAt: '', from: 'dalang', text: 'The filter works.' } as const;
+  const messages = [...chat.messages, finished];
+  dalang.getChat.mockResolvedValue({ ok: true, value: { messages, isThinking: false } });
+  act(() => {
+    dalang.announceChange();
+  });
+  expect(await log.findByText('The filter works.')).not.toBeNull();
+  expect(log.queryByText('filter')).toBeNull();
+});
+
+it('stops an answer and says so', async () => {
+  const stopped = { id: '4', createdAt: '', from: 'dalang', text: 'The fil', isStopped: true };
+  const messages = [...chat.messages, stopped as Chat['messages'][number]];
+  const { dalang, log } = await openChat({ messages, isThinking: true });
+  await userEvent.click(screen.getByRole('button', { name: 'Stop' }));
+  expect(dalang.stopAnswer).toHaveBeenCalledExactlyOnceWith({ projectId: 'store' });
+  expect(log.queryByText('You stopped this answer.')).not.toBeNull();
+});
+
 it('shows that Dalang is thinking', async () => {
   const { dalang, log } = await openChat();
   dalang.getChat.mockResolvedValue({ ok: true, value: { ...chat, isThinking: true } });

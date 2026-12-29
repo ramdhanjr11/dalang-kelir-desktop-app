@@ -154,6 +154,50 @@ it('shows a failure and works again with the next message', () => {
   expect(sessionAt(-1).received).toEqual(['Again']);
 });
 
+it('tells what is being written without storing it', () => {
+  const drafts: (string | undefined)[] = [];
+  setup.dalang.onDraft(({ text }) => drafts.push(text));
+  say('Hello');
+  const dalang = sessionAt(0);
+  dalang.emit({ type: 'draft_started' });
+  dalang.emit({ type: 'drafted', text: 'Lost' });
+  dalang.emit({ type: 'draft_started' });
+  dalang.emit({ type: 'drafted', text: 'Good ' });
+  dalang.emit({ type: 'drafted', text: 'morning' });
+  expect(drafts).toEqual(['Lost', 'Good ', 'Good morning']);
+  expect(textsOf()).toEqual(['Hello']);
+});
+
+it('stops an answer, keeps what was written and goes on in the same session', () => {
+  say('Hello');
+  say('And then?');
+  const dalang = sessionAt(0);
+  dalang.emit({ type: 'drafted', text: 'Good mor' });
+  setup.dalang.interrupt(setup.projectId);
+  setup.dalang.interrupt(setup.projectId);
+  expect(dalang.isInterrupted).toBe(true);
+  dalang.emit({ type: 'failed', reason: 'stopped_unexpectedly', detail: 'Interrupted' });
+  dalang.emit({ type: 'turn_ended', costUsd: 0.4 });
+  expect(read().messages.at(-1)).toMatchObject({ text: 'Good mor', isStopped: true });
+  expect(textsOf()).toEqual(['Hello', 'And then?', 'Good mor']);
+  expect(setup.spending.read(setup.projectId)).toBe(0.4);
+  expect(dalang.received).toEqual(['Hello', 'And then?']);
+  expect(setup.provider.sessions).toHaveLength(1);
+});
+
+it('ends the session when it does not react to a stop', async () => {
+  vi.useFakeTimers();
+  say('Hello');
+  setup.dalang.interrupt(setup.projectId);
+  expect(read().isThinking).toBe(true);
+  await vi.advanceTimersByTimeAsync(5_000);
+  vi.useRealTimers();
+  expect(sessionAt(0).isStopped).toBe(true);
+  expect(read().isThinking).toBe(false);
+  say('Again');
+  expect(sessionAt(-1).options.resume).toBe('session-1');
+});
+
 it('stops thinking with Stop all', async () => {
   say('Hello');
   await setup.dalang.stopAll();

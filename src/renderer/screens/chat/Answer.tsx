@@ -5,7 +5,12 @@ import styles from './Messages.module.css';
 
 const SHOW_COPIED_MS = 2_000;
 
-export function Answer({ text }: { text: string }) {
+interface AnswerProps {
+  text: string;
+  isStopped?: true;
+}
+
+export function Answer({ text, isStopped }: AnswerProps) {
   const texts = useTexts();
   const [note, setNote] = useState<string>();
 
@@ -27,7 +32,8 @@ export function Answer({ text }: { text: string }) {
   return (
     <div className={styles['answer']}>
       <Markdown text={text} />
-      <div className={styles['tools']}>
+      {isStopped && <p className={styles['stopped']}>{texts.chat.stopped}</p>}
+      <div className={styles['tools']} hidden={!text}>
         <button
           type="button"
           aria-label={texts.chat.copy}

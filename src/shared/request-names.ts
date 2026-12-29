@@ -35,6 +35,7 @@ export const requestNames = [
   'setRules',
   'getChat',
   'sendMessage',
+  'stopAnswer',
   'getWork',
   'listChanges',
   'readChange',
@@ -42,3 +43,4 @@ export const requestNames = [
 export type RequestName = (typeof requestNames)[number];
 
 export const CHANGED_CHANNEL = 'changed';
+export const DRAFT_CHANNEL = 'draft';

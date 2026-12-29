@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { app, clipboard, dialog, shell } from 'electron';
 import { createHandlers } from './ipc/create-handlers';
-import { announceChanges, handleRequests } from './ipc/handle-requests';
+import { announceChanges, announceDrafts, handleRequests } from './ipc/handle-requests';
 import { createServices } from './create-services';
 import { createChanges, createWorkspaces, type AgentProvider } from './modules/agents';
 import { createBackupFiles } from './platform/backup-files';
@@ -51,6 +51,7 @@ async function start(provider: AgentProvider): Promise<void> {
     }),
   );
   announceChanges(window, bus);
+  announceDrafts(window, services.dalang);
   await loadPage(window);
 }
 

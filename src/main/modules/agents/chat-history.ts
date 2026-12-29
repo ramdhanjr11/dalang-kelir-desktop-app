@@ -39,6 +39,11 @@ export class ChatHistory {
       case 'chat.dalang_said':
         this.#add(projectId, { id, createdAt, from: 'dalang', text: payload.text });
         break;
+      case 'chat.you_stopped': {
+        const { text } = payload;
+        this.#add(projectId, { id, createdAt, from: 'dalang', text, isStopped: true });
+        break;
+      }
       case 'chat.dalang_did':
         this.#addStep(projectId, { id, createdAt }, payload);
         break;

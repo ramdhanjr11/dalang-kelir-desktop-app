@@ -8,10 +8,17 @@ import { checkFileTool } from './file-policy';
 import { writeDalangInstructions } from './instructions';
 
 const readingTools = ['Read', 'Glob', 'Grep'];
+const INTERRUPT_LIMIT_MS = 5_000;
+
+interface DalangSessionOptions extends DalangDependencies {
+  history: ChatHistory;
+  project: Project;
+  onDraft: (text: string) => void;
+}
 
 /** Dalang in one project. Messages wait their turn, so every answer belongs to one message. */
 export class DalangSession {
-  readonly #dependencies: DalangDependencies;
+  readonly #dependencies: DalangSessionOptions;
   readonly #history: ChatHistory;
   readonly #project: Project;
   readonly #waiting: string[] = [];
@@ -20,11 +27,13 @@ export class DalangSession {
   #model = '';
   #current: string | undefined;
   #isResuming = false;
+  #draft = '';
+  #interruptLimit: NodeJS.Timeout | undefined;
 
-  constructor(dependencies: DalangDependencies, history: ChatHistory, project: Project) {
-    this.#dependencies = dependencies;
-    this.#history = history;
-    this.#project = project;
+  constructor(options: DalangSessionOptions) {
+    this.#dependencies = options;
+    this.#history = options.history;
+    this.#project = options.project;
   }
 
   get isThinking(): boolean {
@@ -49,7 +58,22 @@ export class DalangSession {
     this.#next();
   }
 
+  /** Ends only the current answer. What was written until now stays in the chat. */
+  interrupt(): void {
+    if (!this.isThinking || this.#interruptLimit) return;
+    this.#record({ type: 'chat.you_stopped', payload: { text: this.#draft } });
+    this.#draft = '';
+    if (!this.#session) {
+      this.#current = undefined;
+      this.#next();
+      return;
+    }
+    this.#interruptLimit = setTimeout(() => void this.stop(), INTERRUPT_LIMIT_MS);
+    this.#session.interrupt();
+  }
+
   async stop(): Promise<void> {
+    this.#endInterrupt();
     const session = this.#session;
     const wasThinking = this.isThinking;
     this.#session = undefined;
@@ -57,6 +81,11 @@ export class DalangSession {
     this.#waiting.length = 0;
     await session?.stop();
     if (wasThinking) this.#record({ type: 'chat.turn_ended', payload: { costUsd: 0 } });
+  }
+
+  #endInterrupt(): void {
+    clearTimeout(this.#interruptLimit);
+    this.#interruptLimit = undefined;
   }
 
   /** For a new session that has no earlier one to go on with. */
@@ -99,6 +128,7 @@ export class DalangSession {
       instructions: writeDalangInstructions(this.#project),
       model,
       ...(resume && { resume }),
+      hasDrafts: true,
       builtInTools: readingTools,
       appTools: createDalangTools({
         projectId,
@@ -118,6 +148,8 @@ export class DalangSession {
   }
 
   readonly #handle = (event: AgentEvent): void => {
+    // A stopped answer may still say something, or call its own end a failure.
+    if (this.#interruptLimit && event.type !== 'turn_ended') return;
     switch (event.type) {
       case 'started':
         this.#isResuming = false;
@@ -126,10 +158,19 @@ export class DalangSession {
           payload: { sessionId: event.sessionId },
         });
         break;
+      case 'draft_started':
+        this.#draft = '';
+        break;
+      case 'drafted':
+        this.#draft += event.text;
+        this.#dependencies.onDraft(this.#draft);
+        break;
       case 'said':
+        this.#draft = '';
         this.#record({ type: 'chat.dalang_said', payload: { text: event.text } });
         break;
       case 'turn_ended':
+        this.#endInterrupt();
         this.#current = undefined;
         this.#record({ type: 'chat.turn_ended', payload: { costUsd: event.costUsd } });
         this.#next();
@@ -151,6 +192,7 @@ export class DalangSession {
     const lost = this.#current;
     this.#session = undefined;
     this.#current = undefined;
+    this.#draft = '';
     void session?.stop();
     if (this.#isResuming && reason === 'stopped_unexpectedly') {
       // The old session is gone, but the log still knows what was said.

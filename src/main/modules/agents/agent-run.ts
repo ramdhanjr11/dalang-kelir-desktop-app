@@ -116,6 +116,7 @@ export class AgentRun {
   }
 
   readonly #handle = (event: AgentEvent): void => {
+    if (event.type === 'draft_started' || event.type === 'drafted') return;
     const { taskId } = this.#assignment.ref;
     switch (event.type) {
       case 'started':

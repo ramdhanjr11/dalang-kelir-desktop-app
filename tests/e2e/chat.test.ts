@@ -73,6 +73,17 @@ test('shows a formatted answer and opens links in the normal browser', async () 
   expect(running.app.windows()).toHaveLength(1);
 });
 
+test('shows an answer while it is written and stops it', async () => {
+  await say('Long');
+  const log = page.getByRole('log');
+  await expect(log.getByText('Word 5.', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Stop', exact: true }).click();
+  await expect(log.getByText('You stopped this answer.')).toBeVisible();
+  await expect(log.getByText('Word 5.', { exact: false })).toBeVisible();
+  await say('Table');
+  await expect(log.getByRole('row')).toHaveCount(3);
+});
+
 test('answers a decision from the chat', async () => {
   await page.getByRole('button', { name: 'Permissions' }).click();
   await page.getByLabel('Run commands').selectOption('Ask me every time');

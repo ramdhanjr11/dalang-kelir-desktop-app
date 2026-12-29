@@ -2,7 +2,9 @@ import { createServer, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
 export type Reply =
-  { text: string } | { tool: string; input: Record<string, unknown> } | { status: number };
+  | { text: string; isEndless?: true }
+  | { tool: string; input: Record<string, unknown> }
+  | { status: number };
 
 function writeStream(response: ServerResponse, reply: Exclude<Reply, { status: number }>): void {
   const isText = 'text' in reply;
@@ -36,9 +38,13 @@ function writeStream(response: ServerResponse, reply: Exclude<Reply, { status: n
     { type: 'message_stop' },
   ];
   response.writeHead(200, { 'content-type': 'text/event-stream' });
-  response.end(
-    events.map((event) => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(''),
+  // An endless answer stays open after its first words.
+  const isEndless = isText && reply.isEndless;
+  const sent = isEndless ? events.slice(0, 3) : events;
+  response.write(
+    sent.map((event) => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(''),
   );
+  if (!isEndless) response.end();
 }
 
 export interface PretendServer {

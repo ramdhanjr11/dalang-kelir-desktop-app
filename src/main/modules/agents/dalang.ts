@@ -1,4 +1,4 @@
-import type { Chat } from '../../../shared/chat';
+import type { Chat, Draft } from '../../../shared/chat';
 import type { AppEvent, NewEvent } from '../../../shared/events';
 import type { EventBus } from '../../platform/event-bus';
 import type { BoardService } from '../board';
@@ -29,6 +29,7 @@ export class Dalang {
   readonly #sessions = new Map<string, DalangSession>();
   readonly #history = new ChatHistory();
   readonly #dependencies: DalangDependencies;
+  #tellDraft: (draft: Draft) => void = () => undefined;
 
   constructor(dependencies: DalangDependencies) {
     this.#dependencies = dependencies;
@@ -48,9 +49,27 @@ export class Dalang {
     if (this.#isOverLimit(projectId)) throw new Refusal('daily_limit');
     const session =
       this.#sessions.get(projectId) ??
-      new DalangSession(this.#dependencies, this.#history, project);
+      new DalangSession({
+        ...this.#dependencies,
+        history: this.#history,
+        project,
+        onDraft: (text) => {
+          const after = this.#history.read(projectId).at(-1)?.id;
+          this.#tellDraft({ projectId, after, text });
+        },
+      });
     this.#sessions.set(projectId, session);
     session.sayFromUser(text);
+  }
+
+  /** Tells what Dalang is writing. None of it is stored before it is finished. */
+  onDraft(listener: (draft: Draft) => void): void {
+    this.#tellDraft = listener;
+  }
+
+  /** Stops the current answer. The conversation and waiting messages stay. */
+  interrupt(projectId: string): void {
+    this.#sessions.get(projectId)?.interrupt();
   }
 
   /** The next message opens a new session that gets the conversation so far. */

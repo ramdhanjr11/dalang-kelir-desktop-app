@@ -1,6 +1,7 @@
 import { vi } from 'vitest';
 import type { DalangApi, Result } from '../../shared/api';
 import type { Board, Task } from '../../shared/board';
+import type { Draft } from '../../shared/chat';
 import type { ProjectSummary } from '../../shared/project';
 import { defaultRules } from '../../shared/rules';
 
@@ -46,6 +47,7 @@ function createChatRequests() {
     copyText: vi.fn<DalangApi['copyText']>(() => succeed(null)),
     openLink: vi.fn<DalangApi['openLink']>(() => succeed(null)),
     getChat: vi.fn<DalangApi['getChat']>(() => succeed({ messages: [], isThinking: false })),
+    stopAnswer: vi.fn<DalangApi['stopAnswer']>(() => succeed(null)),
     sendMessage: vi.fn<DalangApi['sendMessage']>(() => succeed(null)),
   };
 }
@@ -99,6 +101,7 @@ function createRequests(board: Board) {
 /** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
 export function installFakeDalang(board: Board = createBoard()) {
   const listeners = new Set<() => void>();
+  let tellDraft: (draft: Draft) => void = () => undefined;
   const fake = {
     ...createRequests(board),
     ...createChatRequests(),
@@ -107,10 +110,17 @@ export function installFakeDalang(board: Board = createBoard()) {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
+    onDraft: (listener: (draft: Draft) => void) => {
+      tellDraft = listener;
+      return () => undefined;
+    },
   } satisfies DalangApi;
   window.dalang = fake;
   return {
     ...fake,
+    announceDraft: (draft: Draft) => {
+      tellDraft(draft);
+    },
     announceChange: () => {
       listeners.forEach((listener) => {
         listener();

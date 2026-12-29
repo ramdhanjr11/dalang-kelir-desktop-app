@@ -13,6 +13,8 @@ export const chat: Texts['chat'] = {
   keys: 'Enter mengirim. Shift+Enter membuat baris baru.',
   missing: 'Tulis pesannya dulu.',
   send: 'Kirim',
+  stop: 'Stop',
+  stopped: 'Anda menghentikan jawaban ini.',
   copy: 'Salin jawaban',
   copied: 'Tersalin',
   steps: (count) => `${String(count)} langkah`,

@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron';
-import { CHANGED_CHANNEL, requestNames } from '../shared/request-names';
+import { CHANGED_CHANNEL, DRAFT_CHANNEL, requestNames } from '../shared/request-names';
 
 const requests = Object.fromEntries(
   requestNames.map((name) => [
@@ -8,15 +8,19 @@ const requests = Object.fromEntries(
   ]),
 );
 
+/** The page never gets the event itself, because that leads back to ipcRenderer. */
+const listenTo = (channel: string) => (listener: (content: unknown) => void) => {
+  const handle = (_event: unknown, content: unknown) => {
+    listener(content);
+  };
+  ipcRenderer.on(channel, handle);
+  return () => {
+    ipcRenderer.off(channel, handle);
+  };
+};
+
 contextBridge.exposeInMainWorld('dalang', {
   ...requests,
-  onChange: (listener: () => void) => {
-    const handle = () => {
-      listener();
-    };
-    ipcRenderer.on(CHANGED_CHANNEL, handle);
-    return () => {
-      ipcRenderer.off(CHANGED_CHANNEL, handle);
-    };
-  },
+  onChange: listenTo(CHANGED_CHANNEL),
+  onDraft: listenTo(DRAFT_CHANNEL),
 });
