@@ -25,6 +25,13 @@ const CONTEXT_LIMIT_MS = 2_000;
 
 type Environment = Record<string, string>;
 
+interface ClaudeSettings {
+  /** Extra variables for Claude Code. Tests use them to point it at a pretend server. */
+  environment?: Environment;
+  /** Where Claude Code is. Without it, the Agent SDK finds its own. */
+  engine?: string | undefined;
+}
+
 /** A tool may wait for the user, so Claude Code must not give up on it. One week. */
 const patience = { MCP_TOOL_TIMEOUT: String(7 * 24 * 60 * 60_000) };
 
@@ -64,7 +71,8 @@ function guardTools(checkTool: SessionOptions['checkTool']): Options {
   };
 }
 
-function createSdkOptions(options: SessionOptions, environment: Environment): Options {
+function createSdkOptions(options: SessionOptions, settings: ClaudeSettings): Options {
+  const { environment, engine } = settings;
   const { folder, instructions, model, resume, budgetUsd } = options;
   const { builtInTools, appTools, checkTool, isChat = false } = options;
   return {
@@ -72,6 +80,7 @@ function createSdkOptions(options: SessionOptions, environment: Environment): Op
     cwd: folder,
     model,
     includePartialMessages: isChat,
+    ...(engine && { pathToClaudeCodeExecutable: engine }),
     ...(resume && { resume }),
     ...(budgetUsd !== undefined && { maxBudgetUsd: budgetUsd }),
     env: { ...createAgentEnvironment(process.env), ...patience, ...environment },
@@ -111,9 +120,9 @@ async function reportAll(stream: Query, options: SessionOptions, isStopped: () =
   }
 }
 
-function openSession(options: SessionOptions, environment: Environment): AgentSession {
+function openSession(options: SessionOptions, settings: ClaudeSettings): AgentSession {
   const messages = new MessageQueue<SDKUserMessage>();
-  const stream = query({ prompt: messages, options: createSdkOptions(options, environment) });
+  const stream = query({ prompt: messages, options: createSdkOptions(options, settings) });
   let isStopped = false;
   const finished = reportAll(stream, options, () => isStopped);
   return {
@@ -141,9 +150,8 @@ function openSession(options: SessionOptions, environment: Environment): AgentSe
 
 /**
  * Runs Claude through the official Agent SDK. Each session is a Claude Code process of its own,
- * and signing in happens there. The app never sees the sign-in. Tests use `environment` to
- * point it at a pretend server.
+ * and signing in happens there. The app never sees the sign-in.
  */
-export function createClaudeProvider(environment: Environment = {}): AgentProvider {
-  return { open: (options) => openSession(options, environment) };
+export function createClaudeProvider(settings: ClaudeSettings = {}): AgentProvider {
+  return { open: (options) => openSession(options, settings) };
 }

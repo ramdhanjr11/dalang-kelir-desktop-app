@@ -26,6 +26,7 @@ Tidak ada saat ini.
 | Layar kerja tiga bagian, dengan satu Inbox untuk semua proyek. Menggantikan susunan satu kolom | 2026-12-29 |
 | `react-markdown` dan `remark-gfm` menampilkan jawaban di obrolan | 2026-12-29 |
 | [0004](0004-master-password.md): kunci yang disimpan dikunci dengan kata sandi utama | 2026-12-29 |
+| `electron-builder` membuat installer Windows. Paket ini tidak ikut di dalam aplikasi | 2026-12-29 |
 
 ## Cara mengambil keputusan
 

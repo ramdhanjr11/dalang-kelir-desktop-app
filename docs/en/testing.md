@@ -9,6 +9,7 @@
 | `npm run check` | The same as `docker:check`, directly on your computer |
 | `npm run test` | Unit and integration tests |
 | `npm run test:e2e` | Main flows in the running app |
+| `npm run build:installer` | That the Windows installer can be made. It is placed in `dist/` |
 | `npm run format` | Nothing. It fixes the format |
 
 `npm run docker:check` must pass before a pull request is opened. This repository has no CI, so run it on your computer, with Docker Desktop open, and write the result in the pull request. `test:e2e` opens real windows, so it runs on Windows and not in Docker. Run it when you change the window, its protections or a main flow.

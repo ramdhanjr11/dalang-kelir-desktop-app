@@ -94,6 +94,16 @@ npm run dev
 
 Saat pertama dijalankan, Electron diunduh dulu, jadi butuh waktu lebih lama. Perintah lainnya ada di [Cara menguji](testing.md).
 
+### Pasang di Windows
+
+```sh
+npm run build:installer
+```
+
+Buka `dist/Dalang-Kelir-Setup-<versi>.exe`. Aplikasi terpasang untuk akun Windows Anda saja, tanpa hak administrator, dan butuh sekitar satu menit. Versi yang lebih baru dipasang dengan cara yang sama. Data Anda tetap ada, juga saat aplikasinya dihapus.
+
+Installer ini tidak bertanda tangan digital, jadi Windows bisa memperingatkan soal penerbit yang tidak dikenal. Buka hanya yang Anda buat sendiri. Aplikasi yang terpasang dan `npm run dev` memakai data yang sama dan tidak bisa dibuka bersamaan.
+
 ## Mencoba prototipe UI
 
 Klon repo ini, lalu buka [design/ui/Kerja.dc.html](../../design/ui/Kerja.dc.html) di browser. Semua layar saling terhubung dan memakai data contoh. Perlu internet untuk memuat React dan font.

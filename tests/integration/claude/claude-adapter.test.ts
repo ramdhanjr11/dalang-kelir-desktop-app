@@ -31,11 +31,13 @@ afterEach(async () => {
 async function open(replies: Reply[], change: Partial<SessionOptions> = {}): Promise<AgentSession> {
   server = await startPretendServer(replies);
   const provider = createClaudeProvider({
-    ANTHROPIC_BASE_URL: server.url,
-    ANTHROPIC_API_KEY: 'pretend',
-    CLAUDE_CONFIG_DIR: join(folder, 'config'),
-    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
-    CLAUDE_CODE_MAX_RETRIES: '0',
+    environment: {
+      ANTHROPIC_BASE_URL: server.url,
+      ANTHROPIC_API_KEY: 'pretend',
+      CLAUDE_CONFIG_DIR: join(folder, 'config'),
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1',
+      CLAUDE_CODE_MAX_RETRIES: '0',
+    },
   });
   session = provider.open({
     folder,
