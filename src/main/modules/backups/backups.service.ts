@@ -12,7 +12,7 @@ import { Refusal } from '../../refusal';
 import type { ProjectService } from '../projects';
 import type { RulesService } from '../rules';
 import type { Schedules } from '../schedules';
-import type { PermissionService } from '../vault';
+import type { AccountCopies, PermissionService } from '../vault';
 import { compareSettings, findMissing } from './compare-settings';
 
 interface BackupDependencies {
@@ -20,6 +20,7 @@ interface BackupDependencies {
   rules: RulesService;
   permissions: PermissionService;
   schedules: Schedules;
+  copies: AccountCopies;
   isFolder: (path: string) => boolean;
   /** The name of this computer. */
   computer: string;
@@ -35,7 +36,7 @@ function parseBackup(text: string): Backup {
   }
 }
 
-/** Copies the settings of all projects to an encrypted file and back. It never holds a key. */
+/** Copies the settings of all projects to an encrypted file and back. Keys only if the user wants that. */
 export class Backups {
   readonly #dependencies: BackupDependencies;
   #file: string | undefined;
@@ -45,13 +46,14 @@ export class Backups {
     this.#dependencies = dependencies;
   }
 
-  write(password: string): Promise<string> {
-    const { projects, computer } = this.#dependencies;
+  async write(password: string, hasKeys = false): Promise<string> {
+    const { projects, computer, copies } = this.#dependencies;
     const backup: Backup = {
       version: 1,
       createdAt: new Date().toISOString(),
       computer,
       projects: projects.list().map((project) => ({ ...project, ...this.#read(project.id) })),
+      ...(hasKeys && { accounts: await copies.read() }),
     };
     return encryptText(JSON.stringify(backup), password);
   }
@@ -67,17 +69,27 @@ export class Backups {
     if (this.#file === undefined) throw new Refusal('not_found');
     const backup = parseBackup(await decryptText(this.#file, password));
     this.#opened = backup;
-    const { createdAt, computer, projects } = backup;
-    return { createdAt, computer, projects: projects.map((saved) => this.#describe(saved)) };
+    const { createdAt, computer, projects, accounts = [] } = backup;
+    return {
+      createdAt,
+      computer,
+      projects: projects.map((saved) => this.#describe(saved)),
+      accounts: accounts.map((saved) => {
+        const { id, service, name, login } = saved;
+        return { id, service, name, login, state: this.#dependencies.copies.describe(saved) };
+      }),
+    };
   }
 
   /** New projects without a folder on this computer are left out. */
-  import({ mode, folders }: ImportChoice): void {
+  async import({ mode, folders, hasKeys }: ImportChoice): Promise<void> {
     if (!this.#opened) throw new Refusal('not_found');
-    const { projects, isFolder } = this.#dependencies;
+    const { projects, isFolder, copies } = this.#dependencies;
     // Checked first, so a wrong folder changes nothing at all.
     if (!Object.values(folders).every(isFolder)) throw new Refusal('folder_missing');
-    for (const saved of this.#opened.projects) {
+    const opened = this.#opened;
+    if (hasKeys) await copies.write(opened.accounts ?? [], mode === 'replace');
+    for (const saved of opened.projects) {
       const existing = this.#find(saved);
       if (existing) {
         if (mode === 'replace') this.#replace(existing.id, saved);

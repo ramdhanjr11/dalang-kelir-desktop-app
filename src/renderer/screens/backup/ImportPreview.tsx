@@ -6,6 +6,7 @@ import { Segmented } from '../../components/Segmented';
 import { useLanguage, useTexts } from '../../i18n/language';
 import styles from '../../components/Form.module.css';
 import { formatMoment } from '../schedule/describe-plan';
+import { ImportAccounts } from './ImportAccounts';
 import { ImportProject } from './ImportProject';
 
 interface ImportPreviewProps {
@@ -22,10 +23,14 @@ export function ImportPreview({ preview, onDone }: ImportPreviewProps) {
   const [mode, setMode] = useState<ImportChoice['mode']>('add');
   const [folders, setFolders] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
+  const [hasKeys, setHasKeys] = useState(false);
 
-  const changesSomething = preview.projects.some(({ id, isNew, hasFolder, changes }) =>
+  const changesProjects = preview.projects.some(({ id, isNew, hasFolder, changes }) =>
     isNew ? hasFolder || folders[id] : mode === 'replace' && changes.length > 0,
   );
+  const changesKeys =
+    hasKeys && preview.accounts.some(({ state }) => mode === 'replace' || state !== 'has_key');
+  const changesSomething = changesProjects || changesKeys;
   // What changes comes first, so it cannot be missed.
   const matters = ({ isNew, changes }: BackupProject) => Number(isNew || changes.length > 0);
   const projects = preview.projects.toSorted((a, b) => matters(b) - matters(a));
@@ -35,7 +40,7 @@ export function ImportPreview({ preview, onDone }: ImportPreviewProps) {
     if (result.ok && result.value) setFolders({ ...folders, [id]: result.value });
   };
   const confirm = async () => {
-    const result = await window.dalang.importBackup({ mode, folders });
+    const result = await window.dalang.importBackup({ mode, folders, hasKeys });
     if (!result.ok) {
       setError(texts.refusals[result.reason]);
       return;
@@ -65,6 +70,12 @@ export function ImportPreview({ preview, onDone }: ImportPreviewProps) {
           onChooseFolder={() => void chooseFolder(project.id)}
         />
       ))}
+      <ImportAccounts
+        accounts={preview.accounts}
+        mode={mode}
+        hasKeys={hasKeys}
+        onChange={setHasKeys}
+      />
       <p aria-live="polite">{error || (changesSomething ? '' : backup.nothing)}</p>
       <div className={styles['actions']}>
         <Button onClick={onDone}>{texts.close}</Button>

@@ -52,6 +52,11 @@ export class Accounts {
     return this.#list.read().map((account) => ({ ...account, hasKey: keys.has(account.id) }));
   }
 
+  /** Whether it was disconnected, here or on another computer. */
+  isGone(accountId: string): boolean {
+    return this.#list.listGone().includes(accountId);
+  }
+
   /** The accounts that agents of this project may use. */
   listFor(projectId: string): Account[] {
     return this.list().filter(({ id }) => this.#list.findAccess(projectId, id));

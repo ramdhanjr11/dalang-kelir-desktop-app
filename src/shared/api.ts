@@ -65,7 +65,7 @@ export const requestSchemas = {
   restoreReport: reportRef,
   copyText: z.object({ text: z.string().min(1).max(200_000) }),
   openLink: z.object({ url: z.url({ protocol: /^https?$/ }).max(2_000) }),
-  exportBackup: z.object({ password: newPasswordSchema }),
+  exportBackup: z.object({ password: newPasswordSchema, hasKeys: z.boolean() }),
   chooseBackup: z.undefined(),
   openBackup: z.object({ password: passwordSchema }),
   importBackup: importSchema,

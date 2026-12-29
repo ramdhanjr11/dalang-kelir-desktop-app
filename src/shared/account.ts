@@ -104,7 +104,7 @@ export const serviceAddressSchema = z
 const accountRef = z.object({ accountId: z.string().min(1) });
 const accessRef = accountRef.extend({ projectId: z.string().min(1) });
 /** Without spaces or line breaks, because it becomes a part of a request. */
-const tokenSchema = z
+export const tokenSchema = z
   .string()
   .trim()
   .regex(/^[\x21-\x7e]{1,500}$/);

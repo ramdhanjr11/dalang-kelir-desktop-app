@@ -23,6 +23,7 @@ const preview: BackupPreview = {
     },
     { id: 'blog', name: 'Blog', folder: 'D:/blog', isNew: true, hasFolder: false, changes: [] },
   ],
+  accounts: [{ id: 'one', service: 'github', name: 'Work', login: 'me', state: 'has_key' }],
 };
 const press = (name: string) => userEvent.click(screen.getByRole('button', { name }));
 
@@ -57,7 +58,7 @@ it('exports only with a long password that was typed twice', async () => {
   expect(dalang.exportBackup).not.toHaveBeenCalled();
   await userEvent.type(screen.getByLabelText('Password again'), PASSWORD);
   await press('Save encrypted backup');
-  expect(dalang.exportBackup).toHaveBeenCalledWith({ password: PASSWORD });
+  expect(dalang.exportBackup).toHaveBeenCalledWith({ password: PASSWORD, hasKeys: false });
   await screen.findByText('Encrypted backup saved as dalang-backup.dalang.');
 });
 
@@ -78,7 +79,7 @@ it('adds a new project once it has a folder', async () => {
   await press('Choose a folder for Blog');
   await press('Import');
   const folders = { blog: 'C:/store' };
-  expect(dalang.importBackup).toHaveBeenCalledWith({ mode: 'add', folders });
+  expect(dalang.importBackup).toHaveBeenCalledWith({ mode: 'add', folders, hasKeys: false });
   await screen.findByText('Backup imported.');
 });
 
@@ -90,5 +91,32 @@ it('shows every setting that is replaced', async () => {
   ).not.toBeNull();
   expect(screen.queryByText('Repeating schedules: 2 added, 1 removed')).not.toBeNull();
   await press('Import and replace');
-  expect(dalang.importBackup).toHaveBeenCalledWith({ mode: 'replace', folders: {} });
+  expect(dalang.importBackup).toHaveBeenCalledWith({
+    mode: 'replace',
+    folders: {},
+    hasKeys: false,
+  });
+});
+
+it('says what happens to a key before it does', async () => {
+  const dalang = await openPreview();
+  expect(screen.queryByText(/^Work \(GitHub, me\)/)).toBeNull();
+  await userEvent.click(screen.getByRole('radio', { name: 'Include' }));
+  expect(screen.queryByText('Work (GitHub, me): has a key here, which stays')).not.toBeNull();
+  expect(screen.queryByText('Nothing would change.')).not.toBeNull();
+  await userEvent.click(screen.getByRole('radio', { name: 'Also replace settings' }));
+  expect(screen.queryByText('Work (GitHub, me): its key here is replaced')).not.toBeNull();
+  await press('Import and replace');
+  const choice = { mode: 'replace', folders: {}, hasKeys: true };
+  expect(dalang.importBackup).toHaveBeenCalledWith(choice);
+});
+
+it('includes keys in an export only when it is chosen', async () => {
+  const dalang = await openBackup();
+  await userEvent.click(screen.getByRole('radio', { name: 'Include' }));
+  expect(screen.queryByText(/^Anyone with this file and its password/)).not.toBeNull();
+  await userEvent.type(screen.getByLabelText('Password'), PASSWORD);
+  await userEvent.type(screen.getByLabelText('Password again'), PASSWORD);
+  await press('Save encrypted backup');
+  expect(dalang.exportBackup).toHaveBeenCalledWith({ password: PASSWORD, hasKeys: true });
 });

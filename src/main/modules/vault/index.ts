@@ -1,4 +1,5 @@
 export { Broker, type ActionResult, type Answer, type PreparedAction } from './broker';
+export { AccountCopies } from './account-copies';
 export { Accounts } from './accounts';
 export type { CodeHost, HostIssue, ServiceAccess } from './code-host';
 export { findServiceUrl, type OtherService, type ServiceCall } from './other-service.adapter';

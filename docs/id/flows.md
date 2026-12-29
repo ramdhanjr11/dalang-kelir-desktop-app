@@ -143,9 +143,11 @@ Satu proyek berjalan di satu komputer. Setelah ada komputer lain yang tersambung
 ## 8. Cadangan terenkripsi
 
 1. Pengguna memilih kata sandi minimal 12 karakter dan tempat menyimpan filenya.
-2. File berisi nama, folder, aturan, izin, dan jadwal berulang tiap proyek. Papan, obrolan, kunci, dan login tidak pernah ikut.
-3. Saat impor, aplikasi menampilkan yang akan berubah sebelum ada yang berubah.
-4. Impor menambah proyek baru. Jika dipilih, impor juga mengganti pengaturan proyek yang sudah ada. Proyek tidak pernah dihapus.
+2. File berisi nama, folder, aturan, izin, dan jadwal berulang tiap proyek. Papan, obrolan, server, kunci SSH, dan login Claude tidak pernah ikut.
+3. Akun dan kunci API-nya tidak ikut, kecuali pengguna mengikutkannya. Untuk itu Kotak harus terbuka.
+4. Saat impor, aplikasi menampilkan yang akan berubah sebelum ada yang berubah, juga untuk tiap akun.
+5. Impor menambah proyek baru. Jika dipilih, impor juga mengganti pengaturan proyek yang sudah ada. Proyek tidak pernah dihapus.
+6. Kunci hanya diimpor kalau pengguna memilihnya. Akun baru ditambahkan, dan akun yang belum punya kunci di sini mendapatkannya. Kunci yang sudah ada hanya diganti bersama pengaturannya. Akun baru belum boleh dipakai proyek mana pun sampai pengguna mengizinkannya.
 
 - Kunci dibuat dari kata sandi dengan scrypt. Isinya dienkripsi dengan AES-256-GCM, sehingga file yang diubah akan ditolak.
 - Proyek yang foldernya tidak ada di komputer ini tidak ikut sampai pengguna memilih folder lain.
