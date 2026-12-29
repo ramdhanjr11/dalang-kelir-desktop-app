@@ -35,7 +35,7 @@ export const work: Texts['work'] = {
     open: 'Ganti model atau akun',
     help: 'Wayang berhenti, lalu sesi baru melanjutkan dengan ringkasan tujuan, keputusan Anda, file yang berubah, dan sisa pekerjaan. File dan log tetap ada.',
     account:
-      'Untuk memakai akun Claude lain, masuk dulu ke akun itu lewat Claude Code resmi. Dalang Kelir tidak pernah mengganti akun sendiri.',
+      'Untuk memakai akun Claude lain, login dulu ke akun itu. Dalang Kelir tidak pernah mengganti akun sendiri.',
     model: 'Lanjutkan dengan',
     start: 'Serahkan',
   },

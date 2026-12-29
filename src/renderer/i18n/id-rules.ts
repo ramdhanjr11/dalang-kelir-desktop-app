@@ -9,7 +9,7 @@ export const rules: Texts['rules'] = {
   newSession: 'Mulai sesi baru',
   newSessionReady:
     'Pesan Anda berikutnya memulai sesi baru. Dalang tetap mendapat percakapan sejauh ini.',
-  newSessionHelp: 'Lakukan ini setelah Anda masuk ke akun Claude lain di Claude Code.',
+  newSessionHelp: 'Untuk akun Claude lain, login dulu ke akun itu. Setelah itu mulai sesi baru.',
   modelOf: (name) => `Model ${name}`,
   roleOf: (name) => `Yang dikerjakan ${name}`,
   roleExample: 'Misalnya: halaman dan desain',

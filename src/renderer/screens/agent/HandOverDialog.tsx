@@ -3,6 +3,7 @@ import type { RefusalReason } from '../../../shared/api';
 import { defaultRules } from '../../../shared/rules';
 import type { Work } from '../../../shared/work';
 import { Button } from '../../components/Button';
+import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { Dialog } from '../../components/Dialog';
 import { ModelSelect } from '../../components/ModelSelect';
 import { useTexts } from '../../i18n/language';
@@ -34,6 +35,7 @@ export function HandOverDialog({ projectId, work, onClose }: HandOverDialogProps
         <p>{handOver.help}</p>
         <ModelSelect label={handOver.model} value={model} onChange={setModel} />
         <p>{handOver.account}</p>
+        <ClaudeSignIn />
         <p aria-live="polite">{refusal && texts.refusals[refusal]}</p>
         <div className={styles['actions']}>
           <Button onClick={onClose}>{texts.close}</Button>
