@@ -10,14 +10,16 @@ import { Composer } from './Composer';
 import { Messages } from './Messages';
 import { useDraft } from './use-draft';
 import { useOlder } from './use-older';
+import type { ChatActions } from './use-slash';
 
 interface ChatScreenProps {
   project: Project;
   /** Missing if the agents run here. */
   elsewhere?: Elsewhere | undefined;
+  actions: ChatActions;
 }
 
-export function ChatScreen({ project, elsewhere }: ChatScreenProps) {
+export function ChatScreen({ project, elsewhere, actions }: ChatScreenProps) {
   const { id: projectId } = project;
   const texts = useTexts().computers;
   const { limit, showOlder } = useOlder();
@@ -38,6 +40,7 @@ export function ChatScreen({ project, elsewhere }: ChatScreenProps) {
           projectId={projectId}
           isThinking={state.value.isThinking}
           contextPercent={state.value.contextPercent}
+          actions={actions}
         />
       )}
     </GlassPanel>

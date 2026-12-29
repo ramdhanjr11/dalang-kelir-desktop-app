@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { useLoaded } from '../../app/use-loaded';
 import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
@@ -10,13 +10,16 @@ import styles from './Composer.module.css';
 interface ChatOptionsProps {
   projectId: string;
   contextPercent: number | undefined;
+  /** True while the user changes the account. */
+  isSwitching: boolean;
+  onSwitch: (isSwitching: boolean) => void;
 }
 
 /** Which model and account answer, and how much Dalang still remembers. */
-export function ChatOptions({ projectId, contextPercent }: ChatOptionsProps) {
+export function ChatOptions(props: ChatOptionsProps) {
+  const { projectId, contextPercent, isSwitching, onSwitch } = props;
   const texts = useTexts();
   const report = useReport();
-  const [isSwitching, setIsSwitching] = useState(false);
   const load = useCallback(() => window.dalang.getRules({ projectId }), [projectId]);
   const { state } = useLoaded(load);
   const rules = state.status === 'ready' ? state.value.rules : undefined;
@@ -39,7 +42,7 @@ export function ChatOptions({ projectId, contextPercent }: ChatOptionsProps) {
       )}
       <Button
         onClick={() => {
-          setIsSwitching(true);
+          onSwitch(true);
         }}
       >
         {texts.chat.account}
@@ -51,7 +54,7 @@ export function ChatOptions({ projectId, contextPercent }: ChatOptionsProps) {
         <AccountDialog
           projectId={projectId}
           onClose={() => {
-            setIsSwitching(false);
+            onSwitch(false);
           }}
         />
       )}

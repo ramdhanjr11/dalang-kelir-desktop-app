@@ -86,6 +86,7 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 | **KindTag** | What an item in the Inbox is. Amber when an agent waits for it |
 | **DayChart** | A bar for every day, with an optional limit line. One stop for Tab, then the arrow keys, Home and End |
 | **SearchDialog** | Ctrl+K: every project, screen and action, found by name. Focus stays in the field while the arrow keys choose |
+| **OptionList** | A list whose items are chosen with the arrow keys while the focus stays in the field. Used by Search and by the commands that `/` opens in the chat. `useOptions` handles the keys |
 | **Keys** | A shortcut next to its action. All shortcuts are given out in `shortcuts.ts` |
 | **StatusNote** | One message at the bottom right, above the message field of the chat, with an icon and colour for done, problem or needs you. Show it with `useReport` or `useNote`. Only done goes away by itself, after 6 seconds. At most three are stacked |
 | **SidePanel** | The work next to the chat: Board, Agent, Changes. Keeps its width while it moves in or out, and has no focus while hidden |

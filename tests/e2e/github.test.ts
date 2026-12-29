@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { runGit } from '../../src/main/platform/git';
 import {
+  closeNotes,
   addProject,
   addTask,
   createDataFolder,
@@ -39,6 +40,7 @@ test('opens a pull request with an account that the project may use', async () =
     await page.getByRole('button', { name: 'Connect an account' }).click();
     await page.getByLabel('Token').fill(KEY);
     await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await closeNotes(page);
     await page.getByRole('button', { name: 'Allow GitHub in this project' }).click();
     await expect(page.getByText('Only the repository me/store')).toBeVisible();
 
