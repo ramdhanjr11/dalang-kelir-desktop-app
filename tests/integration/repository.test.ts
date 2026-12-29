@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -40,6 +40,19 @@ it('says when Git has no name, before anything is made', { timeout: 20_000 }, as
   writeFileSync(join(root, 'settings'), '[user]\n\tuseConfigOnly = true\n');
   await expect(repositories.create(folder)).rejects.toThrow('no_git_name');
   expect(await repositories.exists(folder)).toBe(false);
+});
+
+it('goes on after the computer stopped halfway', { timeout: 20_000 }, async () => {
+  await runGit(folder, 'init', '--quiet');
+  const inGit = (name: string) => join(folder, '.git', name);
+  writeFileSync(inGit('index.lock'), '');
+  // Someone else could be using Git here, so only a lock of the app itself is removed.
+  await expect(repositories.create(folder)).rejects.toThrow('index.lock');
+  expect(existsSync(inGit('index.lock'))).toBe(true);
+  writeFileSync(inGit('dalang-kelir-unfinished'), '');
+  await Promise.all([repositories.create(folder), repositories.create(folder)]);
+  expect(await repositories.exists(folder)).toBe(true);
+  expect(existsSync(inGit('dalang-kelir-unfinished'))).toBe(false);
 });
 
 it('tells a missing Git and a missing folder apart from a missing repository', async () => {

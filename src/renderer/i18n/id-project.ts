@@ -15,6 +15,8 @@ export const project: Texts['project'] = {
   repositoryHelp:
     'Versi pertama berisi semua file, kecuali file rahasia dan node_modules. Tidak ada yang keluar dari komputer ini.',
   createRepository: 'Buat dan lanjutkan',
+  creatingRepository: 'Sedang dibuat…',
+  creatingHelp: 'Git sedang menyimpan semua file. Folder besar bisa butuh beberapa menit.',
   noRepositoryNow: 'Lanjut tanpa itu',
   all: (count) => `Semua ${String(count)}`,
   list: 'Proyek',
