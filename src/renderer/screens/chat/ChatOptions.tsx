@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useLoaded } from '../../app/use-loaded';
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { ModelSelect } from '../../components/ModelSelect';
 import { useTexts } from '../../i18n/language';
@@ -15,7 +15,7 @@ interface ChatOptionsProps {
 /** Which model and account answer, and how much Dalang still remembers. */
 export function ChatOptions({ projectId, contextPercent }: ChatOptionsProps) {
   const texts = useTexts();
-  const showNote = useNote();
+  const report = useReport();
   const [isSwitching, setIsSwitching] = useState(false);
   const load = useCallback(() => window.dalang.getRules({ projectId }), [projectId]);
   const { state } = useLoaded(load);
@@ -24,7 +24,7 @@ export function ChatOptions({ projectId, contextPercent }: ChatOptionsProps) {
   const chooseModel = async (dalangModel: string) => {
     if (!rules) return;
     const result = await window.dalang.setRules({ projectId, rules: { ...rules, dalangModel } });
-    if (!result.ok) showNote(({ refusals }) => refusals[result.reason]);
+    report(result);
   };
 
   return (

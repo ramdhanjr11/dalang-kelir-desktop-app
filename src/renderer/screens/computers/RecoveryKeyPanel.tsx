@@ -1,4 +1,4 @@
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { GlassPanel } from '../../components/GlassPanel';
 import { useTexts } from '../../i18n/language';
@@ -7,10 +7,10 @@ import { LeaveButton } from './LeaveButton';
 
 export function RecoveryKeyPanel() {
   const texts = useTexts().computers;
-  const showNote = useNote();
+  const report = useReport();
   const copy = async () => {
     const result = await window.dalang.copyRecoveryKey();
-    showNote((next) => (result.ok ? next.computers.copied : next.refusals[result.reason]));
+    report(result, (next) => next.computers.copied);
   };
   return (
     <GlassPanel className={styles['panel']}>

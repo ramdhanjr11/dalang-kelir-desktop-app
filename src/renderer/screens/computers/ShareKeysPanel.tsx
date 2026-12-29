@@ -1,4 +1,4 @@
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { GlassPanel } from '../../components/GlassPanel';
 import { Segmented } from '../../components/Segmented';
 import { useTexts } from '../../i18n/language';
@@ -6,10 +6,10 @@ import styles from './ComputersScreen.module.css';
 
 export function ShareKeysPanel({ isOn }: { isOn: boolean }) {
   const texts = useTexts().computers;
-  const showNote = useNote();
+  const report = useReport();
   const change = async (value: 'off' | 'on') => {
     const result = await window.dalang.shareKeys({ isOn: value === 'on' });
-    if (!result.ok) showNote(({ refusals }) => refusals[result.reason]);
+    report(result);
   };
   return (
     <GlassPanel className={styles['panel']}>

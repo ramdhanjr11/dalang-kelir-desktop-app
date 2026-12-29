@@ -1,13 +1,75 @@
+import { useEffect, useEffectEvent, useState } from 'react';
+import type { NoteKind } from '../app/use-note';
+import { useTexts } from '../i18n/language';
+import { useLeaveSoftly } from '../motion/leave-softly';
+import { Button } from './Button';
+import { joinClasses } from './join-classes';
 import styles from './StatusNote.module.css';
 
-/** Keep it on the page while empty, so screen readers announce each change. */
-export function StatusNote({ text }: { text: string }) {
+/** Long enough to read, short enough not to cover something for long. */
+const STAYS_MS = 6_000;
+
+const icons: Record<NoteKind, string> = {
+  done: 'M3.5 8.5 6.5 11.5 12.5 4.5',
+  problem: 'M8 3.5v5.5M8 12v.5',
+  ask: 'M5.8 6a2.2 2.2 0 1 1 3.3 1.9C8.3 8.4 8 8.8 8 9.6M8 12v.5',
+};
+
+interface StatusNoteProps {
+  kind: NoteKind;
+  text: string;
+  onOpen?: (() => void) | undefined;
+  onClose: () => void;
+}
+
+/** One message in the corner. It waits as long as the mouse or the focus is on it. */
+export function StatusNote({ kind, text, onOpen, onClose }: StatusNoteProps) {
+  const texts = useTexts();
+  const ref = useLeaveSoftly();
+  const [isHeld, setIsHeld] = useState(false);
+  const close = useEffectEvent(onClose);
+  const isPassing = kind === 'done' && !isHeld;
+  useEffect(() => {
+    if (!isPassing) return;
+    const timer = setTimeout(() => {
+      close();
+    }, STAYS_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [isPassing]);
+  const hold = () => {
+    setIsHeld(true);
+  };
+  const letGo = () => {
+    setIsHeld(false);
+  };
   return (
-    <p className={styles['note']} aria-live="polite">
-      {/* A new key plays the entrance again for every new message. */}
-      <span key={text} className={styles['text']}>
-        {text}
-      </span>
-    </p>
+    <section
+      ref={ref}
+      className={joinClasses(styles['note'], styles[kind])}
+      onMouseEnter={hold}
+      onMouseLeave={letGo}
+      onFocus={hold}
+      onBlur={letGo}
+    >
+      <svg viewBox="0 0 16 16" className={styles['icon']} aria-hidden="true">
+        <path d={icons[kind]} />
+      </svg>
+      <div className={styles['content']}>
+        <p role={kind === 'problem' ? 'alert' : undefined}>{text}</p>
+        {onOpen && <Button onClick={onOpen}>{texts.note.open}</Button>}
+      </div>
+      <button
+        type="button"
+        className={styles['close']}
+        aria-label={texts.note.close}
+        onClick={onClose}
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m4 4 8 8M12 4l-8 8" />
+        </svg>
+      </button>
+    </section>
   );
 }

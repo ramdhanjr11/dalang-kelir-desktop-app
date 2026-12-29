@@ -87,7 +87,7 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **DayChart** | Satu batang untuk tiap hari, dengan garis batas kalau ada. Sekali Tab, lalu tombol panah, Home, dan End |
 | **SearchDialog** | Ctrl+K: semua proyek, layar, dan tindakan, dicari dari namanya. Fokus tetap di kolom saat tombol panah memilih |
 | **Keys** | Pintasan di samping tindakannya. Semua pintasan ditentukan di `shortcuts.ts` |
-| **StatusNote** | Hasil aksi dalam satu kalimat, dengan `aria-live="polite"`. Melayang di atas selama 10 detik dan tidak menghalangi klik |
+| **StatusNote** | Satu pesan di kanan bawah, di atas kolom pesan chat, dengan ikon dan warna untuk selesai, masalah, atau butuh Anda. Tampilkan dengan `useReport` atau `useNote`. Hanya yang selesai hilang sendiri, setelah 6 detik. Paling banyak tiga ditumpuk |
 | **SidePanel** | Pekerjaan di samping obrolan: Papan, Wayang, Perubahan. Lebarnya tetap saat bergerak masuk atau keluar, dan tidak bisa difokus saat tersembunyi |
 | **Markdown** | Teks AI beserta formatnya. HTML tetap teks, gambar tidak dimuat, dan tautan menunjukkan alamatnya lalu terbuka di browser biasa |
 

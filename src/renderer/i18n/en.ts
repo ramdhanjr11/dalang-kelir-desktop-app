@@ -65,6 +65,11 @@ export const en = {
     help: 'Nothing was lost, and agents keep working. If it comes back, open Dalang Kelir again.',
     recovered: 'The window had stopped and was opened again. Agents kept working.',
   },
+  note: {
+    open: 'Open task',
+    close: 'Close this note',
+    needsYou: (agent: string, title: string) => `${agent} needs you: ${title}`,
+  },
   dialog: {
     lose: 'Discard what you typed?',
     keep: 'Keep writing',

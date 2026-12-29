@@ -12,7 +12,7 @@ import { SharedNav, sharedScreens } from './SharedNav';
 import styles from './Sidebar.module.css';
 import { useCommands } from './use-commands';
 import type { Navigation } from './use-navigation';
-import { useNote } from './use-note';
+import { useReport } from './use-note';
 
 interface SidebarProps {
   projects: ProjectSummary[];
@@ -27,7 +27,7 @@ interface SidebarProps {
 export function Sidebar(props: SidebarProps) {
   const { projects, current, onOpen, navigation, onStopAll } = props;
   const { backup, board } = useTexts();
-  const showNote = useNote();
+  const report = useReport();
   const [isBackupOpen, setIsBackupOpen] = useState(false);
   const isAnyoneWorking = projects.some(
     ({ running, needsYou, isDalangThinking }) => running + needsYou > 0 || isDalangThinking,
@@ -36,7 +36,7 @@ export function Sidebar(props: SidebarProps) {
   const stopAll = async () => {
     onStopAll();
     const result = await window.dalang.stopAll();
-    showNote((all) => (result.ok ? all.board.stoppedAll : all.refusals[result.reason]));
+    report(result, (all) => all.board.stoppedAll);
   };
   const openBackup = () => {
     setIsBackupOpen(true);

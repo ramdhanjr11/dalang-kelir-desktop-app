@@ -1,60 +1,38 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ErrorBoundary } from '../components/ErrorBoundary';
-import { StatusNote } from '../components/StatusNote';
-import { useTexts } from '../i18n/language';
-import { RECOVERED } from '../../shared/request-names';
 import { ClosingDialog } from './ClosingDialog';
 import styles from './App.module.css';
+import { Notes } from './Notes';
 import { ProjectBackground } from './ProjectBackground';
 import { Screens } from './Screens';
 import { Sidebar } from './Sidebar';
 import { HeldAnswerContext, useHolding } from './use-held-answer';
 import { useNavigation } from './use-navigation';
-import { NoteContext, type Note } from './use-note';
+import { NoteContext } from './use-note';
+import { useNotes } from './use-notes';
 import { useProjects } from './use-projects';
 import { UnsentContext, type Unsent } from './use-unsent';
-
-/** Long enough to read two sentences without hurry. */
-const NOTE_STAYS_MS = 10_000;
-
-/** Said once after the page had crashed. */
-function readFirstNote(): Note | undefined {
-  if (location.hash !== `#${RECOVERED}`) return undefined;
-  history.replaceState(null, '', location.pathname);
-  return ({ broken }) => broken.recovered;
-}
+import { useWaitingNotes } from './use-waiting-notes';
 
 export function App() {
-  const texts = useTexts();
-  const [note, setNote] = useState<Note | undefined>(readFirstNote);
+  const { notes, show, close, closeTask } = useNotes();
   const [unsent] = useState(() => new Map<string, Unsent>());
   const navigation = useNavigation();
   const state = useProjects();
   const { projects, current } = state;
-  const answers = useHolding((next) => {
-    setNote(() => next);
+  const answers = useHolding(show);
+  useWaitingNotes({
+    projects: state.status === 'ready' ? projects : undefined,
+    show,
+    closeTask,
+    isInSight: navigation.isInSight,
   });
-  useEffect(() => {
-    if (!note) return;
-    const timer = setTimeout(() => {
-      setNote(undefined);
-    }, NOTE_STAYS_MS);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [note]);
   const open = (projectId: string, taskId?: string) => {
-    setNote(undefined);
     navigation.openProject(taskId);
     state.open(projectId);
   };
   return (
-    <NoteContext
-      value={(next) => {
-        // A function given to a state setter would be called, so it is wrapped once.
-        setNote(() => next);
-      }}
-    >
+    <NoteContext value={show}>
       <div className={styles['app']}>
         <ProjectBackground
           index={Math.max(
@@ -79,7 +57,7 @@ export function App() {
           </UnsentContext>
         </main>
         <ClosingDialog />
-        <StatusNote text={note?.(texts) ?? ''} />
+        <Notes notes={notes} onClose={close} onOpen={open} />
       </div>
     </NoteContext>
   );

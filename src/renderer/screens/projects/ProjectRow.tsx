@@ -1,5 +1,5 @@
 import type { ProjectSummary } from '../../../shared/project';
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { useTexts } from '../../i18n/language';
 import styles from './ProjectPicker.module.css';
 
@@ -10,7 +10,7 @@ interface ProjectRowProps {
 
 export function ProjectRow({ project, onOpen }: ProjectRowProps) {
   const texts = useTexts().project;
-  const showNote = useNote();
+  const report = useReport();
   const { id, name, isPinned, needsYou, running, left } = project;
 
   const describe = () => {
@@ -20,7 +20,7 @@ export function ProjectRow({ project, onOpen }: ProjectRowProps) {
   };
   const togglePin = async () => {
     const result = await window.dalang.pinProject({ projectId: id, isPinned: !isPinned });
-    if (!result.ok) showNote(({ refusals }) => refusals[result.reason]);
+    report(result);
   };
 
   return (

@@ -1,6 +1,6 @@
 import { createContext, use, useEffect, useRef, useState } from 'react';
 import type { Result } from '../../shared/api';
-import type { Note } from './use-note';
+import { reportWith, type Note, type ShowNote } from './use-note';
 
 /** Long enough to notice a mistake, short enough that an agent does not wait for nothing. */
 const HOLD_MS = 8_000;
@@ -17,7 +17,8 @@ interface HeldAnswer {
  * Keeps an answer back for a moment, so it can still be undone. A new answer sends the one
  * before it. An answer that is still held when the app closes was never given.
  */
-export function useHolding(showNote: (note: Note) => void) {
+export function useHolding(showNote: ShowNote) {
+  const report = reportWith(showNote);
   const [held, setHeld] = useState<HeldAnswer>();
   /** Answered items, also while the main process still has to hear about it. */
   const [hidden, setHidden] = useState<readonly string[]>([]);
@@ -35,12 +36,8 @@ export function useHolding(showNote: (note: Note) => void) {
   const send = async (answer: HeldAnswer) => {
     setHeld((current) => (current === answer ? undefined : current));
     const result = await answer.send();
-    if (result.ok) {
-      showNote(answer.note);
-      return;
-    }
-    show(answer.itemId);
-    showNote(({ refusals }) => refusals[result.reason]);
+    if (!result.ok) show(answer.itemId);
+    report(result, answer.note);
   };
   return {
     held,

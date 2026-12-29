@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ProjectSummary } from '../../../shared/project';
 import { OTHER_WORK } from '../../../shared/report';
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { Select } from '../../components/Select';
 import { TextField } from '../../components/TextField';
@@ -15,14 +15,14 @@ interface OwnWorkFormProps {
 
 export function OwnWorkForm({ projects, day }: OwnWorkFormProps) {
   const texts = useTexts().report;
-  const showNote = useNote();
+  const report = useReport();
   const [text, setText] = useState('');
   const [projectId, setProjectId] = useState(OTHER_WORK);
 
   const add = async () => {
     const result = await window.dalang.addReportWork({ projectId, day, text });
     if (result.ok) setText('');
-    else showNote(({ refusals }) => refusals[result.reason]);
+    else report(result);
   };
   return (
     <form

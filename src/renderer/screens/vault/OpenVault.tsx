@@ -1,14 +1,14 @@
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { useTexts } from '../../i18n/language';
 import styles from './VaultScreen.module.css';
 
 export function OpenVault() {
   const texts = useTexts().vault;
-  const showNote = useNote();
+  const report = useReport();
   const lock = async () => {
     const result = await window.dalang.lockVault();
-    showNote((next) => (result.ok ? next.vault.nowLocked : next.refusals[result.reason]));
+    report(result, (next) => next.vault.nowLocked);
   };
   return (
     <div className={styles['row']}>

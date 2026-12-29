@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import type { Project } from '../../../shared/board';
 import type { Rules } from '../../../shared/rules';
 import { useLoaded } from '../../app/use-loaded';
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { LoadMessage } from '../../components/LoadMessage';
 import { Segmented } from '../../components/Segmented';
@@ -20,7 +20,7 @@ interface RulesScreenProps {
 
 export function RulesScreen({ project, onLeave }: RulesScreenProps) {
   const texts = useTexts();
-  const showNote = useNote();
+  const report = useReport();
   const [view, setView] = useState<'rules' | 'schedule'>('rules');
   const projectId = project.id;
   const load = useCallback(() => window.dalang.getRules({ projectId }), [projectId]);
@@ -30,7 +30,7 @@ export function RulesScreen({ project, onLeave }: RulesScreenProps) {
 
   const change = (part: Partial<Rules>) => {
     void window.dalang.setRules({ projectId, rules: { ...rules, ...part } }).then((result) => {
-      if (!result.ok) showNote(({ refusals }) => refusals[result.reason]);
+      report(result);
     });
   };
   return (

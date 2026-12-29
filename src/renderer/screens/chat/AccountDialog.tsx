@@ -1,4 +1,4 @@
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { Dialog } from '../../components/Dialog';
@@ -13,12 +13,10 @@ interface AccountDialogProps {
 /** Signing in stays in Claude Code. Here only the conversation moves to a new session. */
 export function AccountDialog({ projectId, onClose }: AccountDialogProps) {
   const texts = useTexts().chat;
-  const showNote = useNote();
+  const report = useReport();
   const goOn = async () => {
     const result = await window.dalang.handOverChat({ projectId });
-    showNote(({ refusals, rules }) =>
-      result.ok ? rules.newSessionReady : refusals[result.reason],
-    );
+    report(result, ({ rules }) => rules.newSessionReady);
     onClose();
   };
   return (
