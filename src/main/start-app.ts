@@ -6,7 +6,7 @@ import { createServices } from './create-services';
 import { createChanges, createWorkspaces, type AgentProvider } from './modules/agents';
 import type { Schedules } from './modules/schedules';
 import { createDrive, createGoogle, type Google, type OpenDrive, type Sync } from './modules/sync';
-import { createGitHub, type GitHub } from './modules/vault';
+import { createGitHub, type GitHub, type KeyStore } from './modules/vault';
 import { createBackupFiles } from './platform/backup-files';
 import { openDatabase } from './platform/database';
 import { createEventBus } from './platform/event-bus';
@@ -41,7 +41,15 @@ function createOnline(): Online {
   };
 }
 
-function checkRegularly({ schedules, sync }: { schedules: Schedules; sync: Sync }): void {
+interface Regular {
+  schedules: Schedules;
+  sync: Sync;
+  keys: KeyStore;
+}
+
+function checkRegularly({ schedules, sync, keys }: Regular): void {
+  // Nothing can be synced before the Vault is unlocked, so that is when to start.
+  keys.onChange(() => void sync.check());
   const clocks = [
     setInterval(() => void schedules.check(), CHECK_EVERY),
     setInterval(() => void sync.check(), SYNC_EVERY),

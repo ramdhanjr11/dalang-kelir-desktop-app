@@ -142,7 +142,7 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 3. Hanya aplikasi yang membuka kunci, tepat sebelum dipakai. Wayang dan jendela aplikasi tidak pernah menerimanya.
 4. Pengguna bisa mengunci Kotak kapan saja. Kotak juga terkunci saat aplikasi ditutup.
 
-- Tanpa kata sandi, satu-satunya jalan adalah mulai dari awal. Semua kunci yang disimpan dihapus, dan akun disambungkan lagi.
+- Tanpa kata sandi, satu-satunya jalan adalah mulai dari awal. Semua kunci yang disimpan dihapus. Akun dan izinnya tetap ada, dan masing-masing perlu diberi kunci lagi.
 - File yang tidak bisa dibaca tetap disimpan sampai pengguna memilih mulai dari awal.
 
 ### Menyambungkan akun
@@ -170,7 +170,9 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 2. Peristiwa itu ditambahkan ke catatannya sendiri, lalu semua tampilan disusun ulang sesuai urutan kejadiannya.
 3. Setelah itu aplikasi mengunggah peristiwa barunya sendiri. Komputer hanya menulis catatannya sendiri. Satu-satunya pengecualian adalah saat kunci diganti: satu komputer mengenkripsi ulang semua catatan.
 
-- Proyek, obrolan, Papan, aturan, izin, jadwal, laporan, dan nama akun ikut disinkronkan. Kode, kunci, dan login tidak ikut.
+- Proyek, obrolan, Papan, aturan, izin, jadwal, laporan, dan nama akun ikut disinkronkan. Kode dan login tidak ikut.
+- API key akun tetap di komputer tempat kunci itu ditambahkan, sampai pengguna menyalakan berbagi di kedua komputer. Kunci hanya ditambahkan di tempat yang belum punya, jadi kunci yang diganti harus diganti di setiap komputer.
+- Memutuskan akun menghapus kuncinya di semua komputer yang tersambung.
 - Wayang sebuah proyek hanya berjalan di komputer tempat proyek itu ditambahkan. Komputer lain mengikuti, dan bisa menambah, mengurutkan, serta menyetujui tugas. Bicara dengan Dalang, memulai wayang, dan menjawab pertanyaannya dilakukan di komputer itu.
 - Kalau prioritas, aturan, atau izin yang sama diubah di dua komputer sebelum keduanya saling tahu, perubahan yang lebih akhir dipakai. Pengguna melihat catatannya sampai diperiksa.
 - Tugas yang sudah berlanjut tidak dipindah balik oleh perubahan yang lebih lama.

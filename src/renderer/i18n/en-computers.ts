@@ -53,6 +53,13 @@ export const computers = {
     'Save it in your password manager. It connects a new computer, and nobody can restore it. Whoever has it and can open your Google Drive can read everything.',
   copy: 'Copy recovery key',
   copied: 'Recovery key copied. Paste it in your password manager.',
+  shareKeys: 'API keys of accounts',
+  shareKeysHelp:
+    'Share the keys from the Vault with your other computers, encrypted. Switch it on there too. Claude sign-ins and SSH keys always stay where they are.',
+  shareOff: 'Only here',
+  shareOn: 'Share',
+  shareKeysWarning:
+    'A computer that you remove keeps the keys it already has. Replace them at the service if it was lost.',
   leave: 'Disconnect this computer',
   leaveTitle: 'Disconnect this computer?',
   leaveHelp:

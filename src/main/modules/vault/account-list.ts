@@ -1,14 +1,19 @@
 import type { Access, Account } from '../../../shared/account';
 import type { AppEvent } from '../../../shared/events';
 
-type StoredAccount = Omit<Account, 'access'> & { access: Map<string, Access> };
+/** The log does not know about keys. */
+type KnownAccount = Omit<Account, 'hasKey'>;
+type StoredAccount = Omit<KnownAccount, 'access'> & { access: Map<string, Access> };
 
 /** Which accounts there are and which projects may use them, built from the event log. */
 export class AccountList {
   readonly #accounts = new Map<string, StoredAccount>();
+  /** Disconnected ones. Such an id never comes back. */
+  readonly #gone = new Set<string>();
 
   reset(): void {
     this.#accounts.clear();
+    this.#gone.clear();
   }
 
   readonly apply = ({ type, projectId, payload }: AppEvent): void => {
@@ -17,6 +22,7 @@ export class AccountList {
       this.#accounts.set(id, { id, ...account, access: new Map() });
     } else if (type === 'account.disconnected') {
       this.#accounts.delete(payload.accountId);
+      this.#gone.add(payload.accountId);
     } else if (type === 'account.allowed') {
       const { accountId, repository, levels } = payload;
       this.#accounts.get(accountId)?.access.set(projectId, { projectId, repository, levels });
@@ -31,14 +37,18 @@ export class AccountList {
     }
   };
 
-  read(): Account[] {
+  read(): KnownAccount[] {
     return [...this.#accounts.values()].map((account) => ({
       ...account,
       access: [...account.access.values()],
     }));
   }
 
-  find(accountId: string): Account | undefined {
+  listGone(): string[] {
+    return [...this.#gone];
+  }
+
+  find(accountId: string): KnownAccount | undefined {
     return this.read().find(({ id }) => id === accountId);
   }
 

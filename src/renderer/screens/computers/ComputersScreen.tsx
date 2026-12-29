@@ -11,6 +11,7 @@ import { KeyForm } from './KeyForm';
 import { LeaveButton } from './LeaveButton';
 import { RecoveryKeyPanel } from './RecoveryKeyPanel';
 import { SetUpPanel } from './SetUpPanel';
+import { ShareKeysPanel } from './ShareKeysPanel';
 import { SignedOutPanel } from './SignedOutPanel';
 import { StatePanel } from './StatePanel';
 
@@ -48,7 +49,10 @@ function SyncPanel({ sync, onOpenVault }: { sync: SyncState; onOpenVault: () => 
           {status === 'outdated' && <StatePanel title={texts.outdated} help={texts.outdatedHelp} />}
           <ComputerList computers={computers} syncedAt={sync.syncedAt} onSync={check} />
         </div>
-        <RecoveryKeyPanel />
+        <div className={styles['screen']}>
+          <RecoveryKeyPanel />
+          <ShareKeysPanel isOn={sync.sharesKeys === true} />
+        </div>
       </div>
     );
   }

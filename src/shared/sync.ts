@@ -28,6 +28,8 @@ export interface SyncState {
   computers: Computer[];
   /** When this computer last had everything. */
   syncedAt?: string | undefined;
+  /** Whether this computer shares the keys of accounts. */
+  sharesKeys?: boolean;
 }
 
 /** Something that was changed on two computers at once. */
@@ -52,6 +54,7 @@ export const syncRequests = {
   cancelSignIn: z.undefined(),
   enterNewKey: recoveryKey,
   copyRecoveryKey: z.undefined(),
+  shareKeys: z.object({ isOn: z.boolean() }),
   getConflicts: z.undefined(),
   hideConflicts: z.undefined(),
   removeComputer: z.object({ computerId: z.string().min(1) }),

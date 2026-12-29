@@ -25,6 +25,7 @@ export function createSyncHandlers({
     },
     enterNewKey: ({ recoveryKey }) => sync.enterNewKey(recoveryKey).then(done),
     copyRecoveryKey: () => sync.writeRecoveryKey().then(copyText).then(done),
+    shareKeys: ({ isOn }) => sync.shareKeys(isOn).then(done),
     getConflicts: () =>
       sync.notes.listConflicts().map(({ projectId, taskId, about, usedFrom }) => ({
         about,

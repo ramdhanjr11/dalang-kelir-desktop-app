@@ -151,6 +151,7 @@ interface Responses {
   cancelSignIn: null;
   enterNewKey: null;
   copyRecoveryKey: null;
+  shareKeys: null;
   getConflicts: Conflict[];
   hideConflicts: null;
   removeComputer: null;
@@ -188,6 +189,7 @@ export type RefusalReason =
   | 'no_github_repository'
   | 'not_a_backup'
   | 'other_computer'
+  | 'key_missing'
   | 'google_offline'
   | 'google_signed_out'
   | 'google_refused'
