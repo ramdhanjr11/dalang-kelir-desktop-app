@@ -15,7 +15,15 @@ flowchart LR
   D --> G["Dalang picks an agent"]
 ```
 
-An issue is not worked on until it becomes a todo. The user can let Dalang move issues itself in Rules.
+An issue is not worked on until it becomes a todo. The user can let Dalang move issues itself in Rules, but only local ones.
+
+### Issues from other services
+
+1. The user chooses Get issues on the Board. The app reads the 50 newest open issues with every account of the project that may read them.
+2. Each issue becomes a card with its number and repository, only once, also when two computers get it. Changes at the service do not reach the card later.
+3. Only the user can approve it, because anyone may have written it. Hidden characters and keys are taken out before the card is shown.
+4. An agent gets the text as information, apart from what the app says. It cannot give permission.
+5. Commenting on or closing the original issue is an action with its own permission. It starts with Ask, and with Deny in projects that were connected before it existed.
 
 ## 2. Task status
 

@@ -38,6 +38,7 @@ export const inbox = {
     delete: 'Delete a file',
     read_issues: 'Read issues on GitHub',
     create_issue: 'Create an issue on GitHub',
+    change_issue: 'Change an issue on GitHub',
     open_pull_request: 'Open a pull request',
   },
   details: 'Details',

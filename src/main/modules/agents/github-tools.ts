@@ -2,6 +2,7 @@ import { z } from 'zod';
 import type { PreparedAction } from '../vault';
 import type { AppTool } from './agent-provider';
 import {
+  prepareChangeIssue,
   prepareCreateIssue,
   prepareOpenPullRequest,
   prepareReadIssues,
@@ -34,6 +35,24 @@ const text = {
     .transform((body) => body.replaceAll('\r\n', '\n')),
 };
 
+function createPullRequestTool({ request, ...options }: GitHubToolOptions): AppTool {
+  return defineAppTool({
+    name: 'open_pull_request',
+    description:
+      'Open a pull request on GitHub for the branch of your task. Call push_work first. Only when the task asks for it.',
+    input: {
+      ...text,
+      base: z
+        .string()
+        .regex(/^[\w./-]{1,200}$/)
+        .describe('The branch that the work should go into, such as main.'),
+      account,
+      reason,
+    },
+    run: async (input) => request(prepareOpenPullRequest(options, input)),
+  });
+}
+
 /** What an agent may ask for on GitHub. It never gets the key. */
 export function createGitHubTools({ request, ...options }: GitHubToolOptions): AppTool[] {
   return [
@@ -52,19 +71,18 @@ export function createGitHubTools({ request, ...options }: GitHubToolOptions): A
       run: async (input) => request(prepareCreateIssue(options, input)),
     }),
     defineAppTool({
-      name: 'open_pull_request',
+      name: 'change_issue',
       description:
-        'Open a pull request on GitHub for the branch of your task. Call push_work first. Only when the task asks for it.',
+        'Comment on an issue on GitHub, and close it if you want. Only when the task asks for it.',
       input: {
-        ...text,
-        base: z
-          .string()
-          .regex(/^[\w./-]{1,200}$/)
-          .describe('The branch that the work should go into, such as main.'),
+        number: z.int().positive(),
+        comment: text.body.pipe(z.string().min(1)),
+        close: z.boolean().default(false),
         account,
         reason,
       },
-      run: async (input) => request(prepareOpenPullRequest(options, input)),
+      run: async (input) => request(prepareChangeIssue(options, input)),
     }),
+    createPullRequestTool({ request, ...options }),
   ];
 }

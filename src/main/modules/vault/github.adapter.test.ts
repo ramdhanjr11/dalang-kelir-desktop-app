@@ -56,3 +56,14 @@ it('says nothing about the request when GitHub cannot be reached', async () => {
     new GitHubError(0, 'GitHub could not be reached.'),
   );
 });
+
+it('comments on an issue and closes it', async () => {
+  const { fetch, github } = setUp({ html_url: 'https://github.com/me/store/issues/7#c' });
+  await github.commentIssue(access, 7, 'Fixed.');
+  const { github: second, fetch: other } = setUp({});
+  await second.closeIssue(access, 7);
+  const issue = 'https://api.github.com/repos/me/store/issues/7';
+  expect(fetch.mock.calls[0]?.[0]).toBe(`${issue}/comments`);
+  expect(other.mock.calls[0]?.[0]).toBe(issue);
+  expect(other.mock.calls[0]?.[1]).toMatchObject({ method: 'PATCH', body: '{"state":"closed"}' });
+});

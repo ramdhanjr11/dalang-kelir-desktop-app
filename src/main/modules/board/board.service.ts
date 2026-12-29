@@ -18,6 +18,8 @@ export interface BoardService {
   read: (projectId: string) => { doneCount: number; tasks: Task[] };
   /** Returns the id of the new task. */
   add: (projectId: string, task: NewTask) => string;
+  /** Adds a task that has a fixed id, unless it was ever there. */
+  addOnce: (projectId: string, taskId: string, task: NewTask) => boolean;
   get: (ref: TaskRef) => Task;
   /** Refuses a move that is not allowed now. Returns the current status. */
   checkMove: (ref: TaskRef, to: TaskStatus) => TaskStatus;
@@ -34,18 +36,26 @@ function checkMove(state: BoardState, ref: TaskRef, to: TaskStatus): TaskStatus 
   return status;
 }
 
+const createRecorder = (bus: EventBus) => (projectId: string, taskId: string, task: NewTask) => {
+  bus.record({ type: 'task.added', version: 1, projectId, payload: { taskId, ...task } });
+  return taskId;
+};
+
 export function createBoardService(bus: EventBus): BoardService {
   const state = new BoardState();
   bus.follow(state);
+  const record = createRecorder(bus);
 
   return {
     read: (projectId) => state.read(projectId),
     add: (projectId, task) => {
       if (task.waitsFor) state.get({ projectId, taskId: task.waitsFor });
-      const taskId = randomUUID();
-      const payload = { taskId, ...task };
-      bus.record({ type: 'task.added', version: 1, projectId, payload });
-      return taskId;
+      return record(projectId, randomUUID(), task);
+    },
+    addOnce: (projectId, taskId, task) => {
+      if (state.find({ projectId, taskId })) return false;
+      record(projectId, taskId, task);
+      return true;
     },
     get: (ref) => state.get(ref),
     checkMove: (ref, to) => checkMove(state, ref, to),

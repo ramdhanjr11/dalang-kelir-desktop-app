@@ -36,6 +36,7 @@ export const requestSchemas = {
     priority: prioritySchema,
   }),
   approveIssue: taskRef,
+  importIssues: projectRef,
   setPriority: taskRef.extend({ priority: prioritySchema }),
   reorderTask: taskRef.extend({ direction: z.enum(['up', 'down']) }),
   /** The message is what the user answers to an agent that asked something. */
@@ -108,6 +109,7 @@ interface Responses {
   getBoard: Board;
   addTask: null;
   approveIssue: null;
+  importIssues: { added: number };
   setPriority: null;
   reorderTask: null;
   startTask: null;

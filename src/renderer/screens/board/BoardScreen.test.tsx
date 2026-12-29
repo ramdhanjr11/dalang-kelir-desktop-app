@@ -173,3 +173,15 @@ it('pauses one agent or all of them', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Stop all agents' }));
   expect(dalang.stopAll).toHaveBeenCalledOnce();
 });
+
+it('gets issues from GitHub and says how many are new', async () => {
+  const dalang = installFakeDalang(board);
+  await renderApp();
+  const get = screen.getByRole('button', { name: 'Get issues from GitHub' });
+  dalang.importIssues.mockResolvedValueOnce({ ok: false, reason: 'no_issue_account' });
+  await userEvent.click(get);
+  await screen.findByText(/^No account in this project may read issues/);
+  await userEvent.click(get);
+  await screen.findByText('2 new issues on the Board.');
+  expect(screen.queryByText(/^No account in this project/)).toBeNull();
+});

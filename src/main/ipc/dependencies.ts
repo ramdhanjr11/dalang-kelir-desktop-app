@@ -4,6 +4,7 @@ import type { BackupFiles } from '../platform/backup-files';
 import type { BoardService } from '../modules/board';
 import type { Accounts, Broker, KeyStore, PermissionService } from '../modules/vault';
 import type { InboxService } from '../modules/inbox';
+import type { Issues } from '../modules/issues';
 import type { Moves } from '../modules/moves';
 import type { ProjectService } from '../modules/projects';
 import type { ReportsService, UsageService } from '../modules/reports';
@@ -31,6 +32,7 @@ export interface Dependencies {
   backups: Backups;
   sync: Sync;
   moves: Moves;
+  issues: Issues;
   bus: EventBus;
   backupFiles: BackupFiles;
   chooseFolder: () => Promise<string | null>;

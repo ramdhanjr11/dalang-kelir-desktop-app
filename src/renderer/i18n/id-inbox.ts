@@ -28,6 +28,7 @@ export const inbox: Texts['inbox'] = {
     delete: 'Hapus file',
     read_issues: 'Baca isu di GitHub',
     create_issue: 'Buat isu di GitHub',
+    change_issue: 'Ubah isu di GitHub',
     open_pull_request: 'Buka pull request',
   },
   details: 'Keterangan',

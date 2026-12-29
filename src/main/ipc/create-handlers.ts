@@ -3,6 +3,7 @@ import type { ActiveTask } from '../../shared/project';
 import type { Handlers } from './answer-request';
 import { createBackupHandlers } from './create-backup-handlers';
 import { createMoveHandlers } from './create-move-handlers';
+import { createTaskHandlers } from './create-task-handlers';
 import { createSyncHandlers } from './create-sync-handlers';
 import { createVaultHandlers } from './create-vault-handlers';
 import { createPlanningHandlers } from './create-planning-handlers';
@@ -150,31 +151,6 @@ function createWorkHandlers({
     readChange: ({ path, ...ref }) => work.readChange(ref, path),
     openTerminal: async (ref) => {
       await openTerminal(await supervisor.prepareFolder(ref));
-      return null;
-    },
-  };
-}
-
-function createTaskHandlers({
-  projects,
-  board,
-}: Dependencies): Pick<Handlers, 'addTask' | 'approveIssue' | 'setPriority' | 'reorderTask'> {
-  return {
-    addTask: ({ projectId, ...task }) => {
-      projects.get(projectId);
-      board.add(projectId, { ...task, source: { kind: 'local', by: 'you' } });
-      return null;
-    },
-    approveIssue: (ref) => {
-      board.move(ref, 'todo');
-      return null;
-    },
-    setPriority: ({ priority, ...ref }) => {
-      board.setPriority(ref, priority);
-      return null;
-    },
-    reorderTask: ({ direction, ...ref }) => {
-      board.reorder(ref, direction);
       return null;
     },
   };

@@ -20,6 +20,8 @@ export type RefusalReason =
   | 'not_a_backup'
   | 'other_computer'
   | 'key_missing'
+  | 'no_issue_account'
+  | 'issues_refused'
   | 'sync_first'
   | 'push_failed'
   | 'fetch_failed'

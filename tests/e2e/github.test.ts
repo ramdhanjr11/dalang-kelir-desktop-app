@@ -43,12 +43,17 @@ test('opens a pull request with an account that the project may use', async () =
     await expect(page.getByText('Only the repository me/store')).toBeVisible();
 
     await page.getByRole('button', { name: 'Online store' }).click();
+    await page.getByRole('button', { name: 'Get issues from GitHub' }).first().click();
+    await expect(page.getByText('1 new issue on the Board.')).toBeVisible();
+    await openCard(page, 'Broken link');
+    await expect(page.getByText('GitHub #7 in me/store')).toBeVisible();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
     await addTask(page, 'Pull request', 'Todo');
     await openCard(page, 'Pull request');
     await page.getByRole('button', { name: 'Start', exact: true }).click();
     await expect(page.getByText('Let Bima open this pull request?').first()).toBeVisible();
     await page.getByRole('button', { name: 'Approve pull request' }).first().click();
-    await expect(page.getByText('1 done, 0 to go, nothing waiting for you')).toBeVisible();
+    await expect(page.getByText('1 done, 1 to go, nothing waiting for you')).toBeVisible();
     await running.close();
     const saved = await readAll(data);
     expect(saved).toContain('Pull request opened: https://github.com/me/store/pull/2');

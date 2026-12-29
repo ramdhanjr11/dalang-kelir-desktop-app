@@ -12,6 +12,7 @@ import {
 import { Backups } from './modules/backups';
 import { createBoardService } from './modules/board';
 import { createInboxService } from './modules/inbox';
+import { Issues } from './modules/issues';
 import { Moves } from './modules/moves';
 import { createProjectService } from './modules/projects';
 import { createReportsService, createUsageService } from './modules/reports';
@@ -53,7 +54,8 @@ export function createServices(outside: Outside) {
   const { bus, provider, workspaces, changes, isFolder, github } = outside;
   const board = createBoardService(bus);
   const permissions = createPermissionService(bus);
-  const { keys, accounts, sync, projects } = createAccess(outside);
+  const access = createAccess(outside);
+  const { accounts, sync, projects } = access;
   const rules = createRulesService(bus);
   const spending = new Spending(bus);
   const broker = new Broker({ bus, board, permissions, accounts });
@@ -69,10 +71,8 @@ export function createServices(outside: Outside) {
   const saved = { projects, rules, permissions, schedules };
   const backups = new Backups({ ...saved, isFolder, computer: hostname() });
   return {
-    keys,
-    accounts,
+    ...access,
     board,
-    projects,
     permissions,
     rules,
     spending,
@@ -85,7 +85,7 @@ export function createServices(outside: Outside) {
     inbox,
     schedules,
     backups,
-    sync,
+    issues: new Issues({ board, projects, accounts, github }),
     moves: new Moves({ ...outside, projects, supervisor, dalang, accounts, sync }),
   };
 }

@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import type { RefusalReason } from '../../../shared/api';
 import type { Board, Task } from '../../../shared/board';
+import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
-import { sourceText } from '../../components/source-text';
+import { findIssuePage, hostNames, sourceText } from '../../components/source-text';
 import { useTexts } from '../../i18n/language';
 import { AnswerForm } from './AnswerForm';
 import { findBlocker } from './find-blocker';
@@ -37,7 +38,14 @@ export function TaskDetails({ board, task, onClose, onOpenWork }: TaskDetailsPro
       {task.description && <p className={styles['text']}>{task.description}</p>}
       <dl className={styles['facts']}>
         <dt>{texts.board.source}</dt>
-        <dd>{describeSource()}</dd>
+        <dd className={styles['source']}>
+          {describeSource()}
+          {source.kind === 'github' && (
+            <Button onClick={() => void window.dalang.openLink({ url: findIssuePage(source) })}>
+              {texts.board.openIssue(hostNames[source.kind])}
+            </Button>
+          )}
+        </dd>
         <dt>{texts.board.assignedTo}</dt>
         <dd>{task.agent ?? texts.board.noAgent}</dd>
       </dl>

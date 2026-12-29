@@ -74,6 +74,7 @@ export const vault: Texts['vault'] = {
   actions: {
     read_issues: 'Baca isu',
     create_issue: 'Buat isu',
+    change_issue: 'Komentari dan tutup isu',
     open_pull_request: 'Buka pull request',
   },
   levels: { deny: 'Tolak', ask: 'Tanya', auto: 'Otomatis' },

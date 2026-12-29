@@ -1,6 +1,7 @@
 import { rm, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { runGit } from '../../platform/git';
+import { invisible } from '../../platform/invisible';
 import { removeSecrets } from '../../platform/remove-secrets';
 import { runCommand } from '../../platform/run-command';
 import type { PreparedAction } from '../vault';
@@ -8,11 +9,6 @@ import { isAllowedPath } from './file-policy';
 
 /** Something is wrong with the request itself. The agent reads why. */
 export class InvalidAction extends Error {}
-
-// These could make a command look different from what it does.
-export const invisible =
-  // eslint-disable-next-line no-control-regex
-  /[\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]/;
 
 export function prepareCommand(folder: string, command: string, reason: string): PreparedAction {
   if (invisible.test(command)) {

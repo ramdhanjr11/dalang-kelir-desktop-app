@@ -24,6 +24,8 @@ export const refusals: Record<RefusalReason, string> = {
   wrong_password: 'The password is wrong, or the file is damaged.',
   other_computer: 'The agents of this project run on another computer. Do this there.',
   key_missing: 'The key of this account is not on this computer. Add it in the Vault.',
+  no_issue_account: 'No account in this project may read issues. Allow one in the Vault.',
+  issues_refused: 'GitHub refused. Check that the token may read the issues of this repository.',
   sync_first:
     'Another computer may have gone on with this project. Unlock the Vault, then let Computers sync first.',
   push_failed:
