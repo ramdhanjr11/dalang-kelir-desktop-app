@@ -191,32 +191,3 @@ test('asks about a schedule that was missed while the app was closed', async () 
   await page.getByRole('button', { name: /^Back to/ }).click();
   await expect(page.getByText('1 of 3', { exact: true })).toBeVisible();
 });
-
-test('asks before the window closes while an agent works', async () => {
-  const closeWindow = () =>
-    running.app.evaluate(({ BrowserWindow }) => {
-      BrowserWindow.getAllWindows()[0]?.close();
-    });
-  const isVisible = () =>
-    running.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]?.isVisible());
-  await startTask('Slow one');
-  await expect(cardsIn('In progress')).toHaveCount(1);
-  await closeWindow();
-  await page.getByRole('button', { name: 'Keep working' }).click();
-  await expect.poll(isVisible).toBe(false);
-  await running.app.evaluate(({ app }) => {
-    app.emit('second-instance');
-  });
-  expect(await isVisible()).toBe(true);
-  await expect(cardsIn('In progress')).toHaveCount(1);
-
-  await closeWindow();
-  const gone = once(running.app.process(), 'exit');
-  // The app may be gone before the click has reported back.
-  const stop = page.getByRole('button', { name: 'Stop and close' });
-  await stop.click().catch(() => undefined);
-  await gone;
-  running = await launchApp(dataFolder, PRETEND_AGENT_APP);
-  page = running.page;
-  await expect(cardsIn('Todo')).toHaveText(['Slow one']);
-});

@@ -74,6 +74,7 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 | **Checkbox** | 22 px, and the whole row is clickable |
 | **Dialog** | Solid `--sheet` over `--scrim`. Esc and a click beside it close it. With typed text, a click does nothing and Esc or Cancel ask first, focus moves in when it opens and returns when it closes |
 | **CloseButton** | Closes the dialog it is in, with that same question. Use it for Cancel and Close |
+| **ErrorBoundary** | Takes the place of a part that failed, with Try again. The rest of the app stays |
 | **ConfirmDelete** | Dialog that says what is lost before something is deleted for good. The red button names the action |
 | **DecisionBanner** | Amber, above the content. Shows the action, target, effect and exact command |
 | **TaskCard** | Title, priority and source. While running, also the steps and the agent's name |

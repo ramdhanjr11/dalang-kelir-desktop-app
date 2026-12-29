@@ -79,6 +79,9 @@ export const requestNames = [
 ] as const;
 export type RequestName = (typeof requestNames)[number];
 
+/** In the address of the page after it crashed. */
+export const RECOVERED = 'recovered';
+
 export const CHANGED_CHANNEL = 'changed';
 export const DRAFT_CHANNEL = 'draft';
 export const CLOSING_CHANNEL = 'closing';

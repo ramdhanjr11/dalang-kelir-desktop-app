@@ -74,6 +74,7 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **Checkbox** | 22 px, seluruh baris bisa diklik |
 | **Dialog** | `--sheet` solid di atas `--scrim`. Esc dan klik di sebelahnya menutup. Kalau ada teks yang diketik, klik tidak berpengaruh dan Esc atau Batal bertanya dulu, fokus masuk saat dibuka dan kembali saat ditutup |
 | **CloseButton** | Menutup dialog tempatnya berada, dengan pertanyaan yang sama. Pakai untuk Batal dan Tutup |
+| **ErrorBoundary** | Menggantikan bagian yang gagal, dengan Coba lagi. Bagian lain tetap berjalan |
 | **ConfirmDelete** | Dialog yang menyebutkan apa yang hilang sebelum sesuatu dihapus permanen. Tombol merahnya menyebut tindakannya |
 | **DecisionBanner** | Kuning, di atas isi. Berisi aksi, tujuan, dampak, dan perintah persisnya |
 | **TaskCard** | Judul, prioritas, dan sumber. Saat berjalan ditambah langkah dan nama wayang |
