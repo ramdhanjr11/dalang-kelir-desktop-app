@@ -1,5 +1,10 @@
 # Dalang Kelir Desktop App
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+  <img src="docs/images/logo-light.png" alt="Dalang Kelir logo" width="430">
+</picture>
+
 [Bahasa Indonesia](docs/id/README.md)
 
 A personal desktop app for getting work done with many AI agents while talking to just one. You brief **Dalang**, the orchestrator. Dalang splits the work, hands it to other agents, and comes back when it needs your decision.

@@ -3,7 +3,7 @@ import type { Chat, ChatMessage } from '../../../shared/chat';
 import { useFollowEnd } from '../../app/use-follow-end';
 import { Button } from '../../components/Button';
 import { Markdown } from '../../components/Markdown';
-import { Gunungan } from '../../components/Gunungan';
+import { Logo } from '../../components/Logo';
 import { useTexts } from '../../i18n/language';
 import { Message } from './Message';
 import { isNearTop, leaveTop } from './use-older';
@@ -15,7 +15,7 @@ const isOfDalang = (message?: ChatMessage) =>
 function DalangName() {
   return (
     <p className={styles['name']}>
-      <Gunungan />
+      <Logo />
       {useTexts().chat.dalang}
     </p>
   );
