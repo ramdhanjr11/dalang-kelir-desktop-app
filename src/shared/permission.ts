@@ -5,7 +5,12 @@ export const actionKindSchema = z.enum(['push', 'command', 'delete']);
 export type ActionKind = z.infer<typeof actionKindSchema>;
 
 /** What an agent can ask for with an account. Every project has its own permissions for it. */
-export const accountActionSchema = z.enum(['read_issues', 'create_issue', 'open_pull_request']);
+export const accountActionSchema = z.enum([
+  'read_issues',
+  'create_issue',
+  'change_issue',
+  'open_pull_request',
+]);
 export type AccountAction = z.infer<typeof accountActionSchema>;
 
 export const permissionLevelSchema = z.enum(['deny', 'ask', 'auto']);

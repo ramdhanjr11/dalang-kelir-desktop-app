@@ -15,7 +15,15 @@ flowchart LR
   D --> G["Dalang memilih wayang"]
 ```
 
-Isu tidak dikerjakan sebelum menjadi todo. Pengguna bisa mengizinkan Dalang memindahkannya sendiri lewat Rules.
+Isu tidak dikerjakan sebelum menjadi todo. Pengguna bisa mengizinkan Dalang memindahkannya sendiri lewat Aturan, tetapi hanya untuk isu lokal.
+
+### Isu dari layanan lain
+
+1. Pengguna memilih Ambil isu di Papan. Aplikasi membaca 50 isu terbuka terbaru dengan setiap akun proyek yang boleh membacanya.
+2. Tiap isu menjadi kartu dengan nomor dan repositorinya, hanya sekali, juga saat dua komputer mengambilnya. Perubahan di layanan itu tidak masuk lagi ke kartunya.
+3. Hanya pengguna yang bisa menyetujuinya, karena siapa pun bisa menulis isu. Karakter tersembunyi dan kunci dibuang sebelum kartunya tampil.
+4. Wayang menerima teksnya sebagai informasi, terpisah dari pesan aplikasi. Teks itu tidak bisa memberi izin.
+5. Mengomentari atau menutup isu aslinya adalah tindakan dengan izin sendiri. Awalnya Tanya, dan Tolak di proyek yang tersambung sebelum izin ini ada.
 
 ## 2. Status tugas
 

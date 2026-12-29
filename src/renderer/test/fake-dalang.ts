@@ -88,6 +88,7 @@ function createSyncRequests() {
     enterNewKey: vi.fn<DalangApi['enterNewKey']>(() => succeed(null)),
     copyRecoveryKey: vi.fn<DalangApi['copyRecoveryKey']>(() => succeed(null)),
     shareKeys: vi.fn<DalangApi['shareKeys']>(() => succeed(null)),
+    importIssues: vi.fn<DalangApi['importIssues']>(() => succeed({ added: 2 })),
     checkRelease: vi.fn<DalangApi['checkRelease']>(() => succeed({ unsent: 0, hasOwnWork: false })),
     releaseProject: vi.fn<DalangApi['releaseProject']>(() => succeed(null)),
     checkTake: vi.fn<DalangApi['checkTake']>(() => succeed({ isSignedIn: true, missingKeys: [] })),

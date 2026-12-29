@@ -23,6 +23,8 @@ export const refusals: Texts['refusals'] = {
   wrong_password: 'Kata sandinya salah, atau filenya rusak.',
   other_computer: 'Wayang di proyek ini berjalan di komputer lain. Lakukan ini di sana.',
   key_missing: 'Kunci akun ini tidak ada di komputer ini. Tambahkan di Kotak.',
+  no_issue_account: 'Belum ada akun di proyek ini yang boleh membaca isu. Izinkan satu di Kotak.',
+  issues_refused: 'GitHub menolak. Periksa apakah tokennya boleh membaca isu repositori ini.',
   sync_first:
     'Komputer lain mungkin sudah melanjutkan proyek ini. Buka Kotak, lalu tunggu Komputer selesai sinkron dulu.',
   push_failed:

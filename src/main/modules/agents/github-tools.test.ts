@@ -96,3 +96,14 @@ it('asks which account when a project has two', async () => {
   await use('read_issues', { account: 'Home' });
   expect(setup.github.listIssues.mock.calls[0]?.[0].key).toBe('key-of-you');
 });
+
+it('comments on an issue and closes it only after the user approved exactly that', async () => {
+  const answer = use('change_issue', { number: 7, comment: 'Fixed.', close: true });
+  const shown = await waitForQuestion();
+  expect(shown.command).toBe('Comment on issue 7, then close it\n\nFixed.');
+  expect(setup.github.commentIssue).not.toHaveBeenCalled();
+  setup.github.closeIssue.mockRejectedValueOnce(new Error('no'));
+  setup.broker.decide(ref, { actionId: shown.id, isApproved: true });
+  expect(await answer).toContain('Closing it did not work');
+  expect(setup.github.commentIssue.mock.calls[0]?.slice(1)).toEqual([7, 'Fixed.']);
+});

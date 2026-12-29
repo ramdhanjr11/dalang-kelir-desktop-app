@@ -58,6 +58,8 @@ export class BoardState {
     switch (type) {
       case 'task.added': {
         const { taskId, waitsFor, ...rest } = payload;
+        // Two computers can get the same issue before they know of each other.
+        if (this.find({ projectId, taskId })) break;
         const position = (this.tasksOf(projectId).at(-1)?.position ?? 0) + 1;
         const task = { ...rest, id: taskId, position, ...(waitsFor && { waitsFor }) };
         const tasks = this.#projects.get(projectId) ?? new Map<string, PlacedTask>();

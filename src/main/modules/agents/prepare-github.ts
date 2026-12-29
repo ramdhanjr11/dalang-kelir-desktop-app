@@ -1,9 +1,10 @@
 import type { AccountAction } from '../../../shared/permission';
+import { invisible } from '../../platform/invisible';
 import { removeSecrets } from '../../platform/remove-secrets';
 import { Refusal } from '../../refusal';
 import { GitHubError, type Accounts, type GitHub, type GitHubAccess } from '../vault';
 import type { PreparedAction } from '../vault';
-import { InvalidAction, invisible } from './prepare-actions';
+import { InvalidAction } from './prepare-actions';
 
 export interface GitHubOptions {
   projectId: string;
@@ -125,6 +126,36 @@ export function prepareCreateIssue(
     run: async (access) => {
       const address = await options.github.createIssue(access, { title, body });
       return { result: `Issue created: ${address}`, text: `Created: ${address}` };
+    },
+  });
+}
+
+interface IssueChange {
+  number: number;
+  comment: string;
+  close: boolean;
+}
+
+export function prepareChangeIssue(
+  options: GitHubOptions,
+  { number, comment, close, ...input }: Input & IssueChange,
+): PreparedAction {
+  const issue = `issue ${String(number)}`;
+  return prepare(options, {
+    ...input,
+    kind: 'change_issue',
+    shown: `${close ? `Comment on ${issue}, then close it` : `Comment on ${issue}`}\n\n${comment}`,
+    run: async (access) => {
+      const address = await options.github.commentIssue(access, number, comment);
+      const result = `Commented: ${address}`;
+      if (!close) return { result, text: result };
+      try {
+        await options.github.closeIssue(access, number);
+        return { result: `${result}, closed`, text: `${result}. The issue is closed.` };
+      } catch {
+        // Said apart, so the agent does not comment a second time.
+        return { result: `${result}, not closed`, text: `${result}. Closing it did not work.` };
+      }
     },
   });
 }

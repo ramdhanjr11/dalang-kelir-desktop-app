@@ -5,6 +5,8 @@ import { accountActionSchema, permissionLevelSchema } from './permission';
 export const accountLevelsSchema = z.object({
   read_issues: permissionLevelSchema,
   create_issue: permissionLevelSchema,
+  /** Projects from before this action was there have no level for it. */
+  change_issue: permissionLevelSchema.default('deny'),
   open_pull_request: permissionLevelSchema,
 });
 export type AccountLevels = z.infer<typeof accountLevelsSchema>;
@@ -13,6 +15,7 @@ export type AccountLevels = z.infer<typeof accountLevelsSchema>;
 export const firstLevels: AccountLevels = {
   read_issues: 'auto',
   create_issue: 'ask',
+  change_issue: 'ask',
   open_pull_request: 'ask',
 };
 

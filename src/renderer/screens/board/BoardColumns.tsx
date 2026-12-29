@@ -7,6 +7,7 @@ import { hostNames } from '../../components/source-text';
 import { useTexts } from '../../i18n/language';
 import { BoardColumn } from './BoardColumn';
 import styles from './BoardColumns.module.css';
+import { GetIssues } from './GetIssues';
 import { findBlocker } from './find-blocker';
 
 type SourceFilter = 'all' | TaskSource['kind'];
@@ -52,6 +53,7 @@ export function BoardColumns({ board, onOpen, isNarrow = false }: BoardColumnsPr
           { value: 'local', text: texts.local },
         ]}
       />
+      <GetIssues projectId={board.project.id} />
     </BoardColumn>
   );
   const todoColumn = (

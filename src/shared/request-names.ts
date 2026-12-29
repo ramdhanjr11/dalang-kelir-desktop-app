@@ -7,6 +7,7 @@ export const requestNames = [
   'getBoard',
   'addTask',
   'approveIssue',
+  'importIssues',
   'setPriority',
   'reorderTask',
   'startTask',

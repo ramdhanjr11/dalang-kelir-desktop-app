@@ -71,6 +71,7 @@ export const vault = {
   actions: {
     read_issues: 'Read issues',
     create_issue: 'Create issues',
+    change_issue: 'Comment on and close issues',
     open_pull_request: 'Open pull requests',
   },
   levels: { deny: 'Deny', ask: 'Ask', auto: 'Auto' },

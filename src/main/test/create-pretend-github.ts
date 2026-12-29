@@ -16,6 +16,10 @@ export const createPretendGitHub = () => ({
   createIssue: vi.fn<GitHub['createIssue']>(({ repository }) =>
     Promise.resolve(`https://github.com/${repository}/issues/8`),
   ),
+  commentIssue: vi.fn<GitHub['commentIssue']>(({ repository }, number) =>
+    Promise.resolve(`https://github.com/${repository}/issues/${String(number)}#comment`),
+  ),
+  closeIssue: vi.fn<GitHub['closeIssue']>(() => Promise.resolve()),
   openPullRequest: vi.fn<GitHub['openPullRequest']>(({ repository }) =>
     Promise.resolve(`https://github.com/${repository}/pull/9`),
   ),

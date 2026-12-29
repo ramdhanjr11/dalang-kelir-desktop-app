@@ -136,6 +136,15 @@ export const en = {
     noIssuesFromSource: 'No issues from this source. Choose All to see the others.',
     noTodos: 'Nothing to do yet. An issue moves here once you approve it.',
     noRunning: 'No agents are running. They start with the tasks in Todo.',
+    getIssues: 'Get issues from GitHub',
+    gettingIssues: 'Getting issues…',
+    gotIssues: (count: number) => {
+      if (count === 0) return 'There are no new issues.';
+      return count === 1
+        ? '1 new issue on the Board.'
+        : `${String(count)} new issues on the Board.`;
+    },
+    openIssue: (host: string) => `Open on ${host}`,
     addTask: 'Add a task',
     taskTitle: 'Title',
     taskTitleMissing: 'Give the task a title first.',

@@ -151,9 +151,12 @@ const pretendGitHub: GitHub = {
     key === 'pretend-token'
       ? Promise.resolve('octo-example')
       : Promise.reject(new GitHubError(401, 'Bad credentials')),
-  listIssues: () => Promise.resolve([]),
+  listIssues: () =>
+    Promise.resolve([{ number: 7, title: 'Broken link', body: 'On the first page.' }]),
   readIssue: (_access, number) => Promise.resolve({ number, title: '', body: '' }),
   createIssue: ({ repository }) => Promise.resolve(`https://github.com/${repository}/issues/1`),
+  commentIssue: ({ repository }) => Promise.resolve(`https://github.com/${repository}/issues/7`),
+  closeIssue: () => Promise.resolve(),
   openPullRequest: ({ repository }) => Promise.resolve(`https://github.com/${repository}/pull/2`),
 };
 

@@ -20,6 +20,8 @@
 
 .text {
   overflow-wrap: anywhere;
+  /* The user approves what an agent will read, so the lines stay as they are. */
+  white-space: pre-wrap;
 }
 
 .error {
@@ -29,4 +31,15 @@
 
 .error:empty {
   display: none;
+}
+
+.source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.facts dt {
+  align-self: center;
 }
