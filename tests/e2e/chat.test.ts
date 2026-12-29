@@ -181,20 +181,40 @@ test('runs a command that starts with a slash', async () => {
   await expect(page.getByRole('dialog').getByLabel('Title')).toHaveValue('Price filter');
 });
 
-test('shows a note right above the message field', async () => {
-  await page.getByLabel('Message to Dalang').fill('Slow one');
+test('shows notes in the corner, never over the chat', async () => {
+  const field = page.getByLabel('Message to Dalang');
+  await field.fill('Slow one');
   await page.keyboard.press('Enter');
   await page.getByRole('button', { name: 'Stop all agents' }).click();
   const note = page
     .getByText('All agents are paused. Their progress is kept.')
     .locator('xpath=ancestor::section');
-  // The chat moves a little while the message is sent.
+  // It stays as long as the mouse is on it.
+  await note.hover();
+  const measure = async () => {
+    const [box, chat] = [await note.boundingBox(), await page.getByRole('log').boundingBox()];
+    const form = await field.locator('xpath=ancestor::form').boundingBox();
+    const [width, height] = await page.evaluate(() => [innerWidth, innerHeight] as const);
+    if (!box || !chat || !form) throw new Error('Something is not in sight.');
+    const [right, bottom] = [width - box.x - box.width, height - box.y - box.height];
+    return {
+      right,
+      bottom,
+      overChat: chat.x + chat.width - box.x,
+      aboveForm: form.y - box.y - box.height,
+    };
+  };
   await expect(async () => {
-    const box = await note.boundingBox();
-    const field = await page.getByLabel('Message to Dalang').boundingBox();
-    if (!box || !field) throw new Error('Something is not in sight.');
-    expect(Math.abs(box.x + box.width - field.x - field.width)).toBeLessThan(20);
-    expect(field.y - box.y - box.height).toBeGreaterThan(0);
-    expect(field.y - box.y - box.height).toBeLessThan(100);
-  }).toPass({ timeout: 5_000 });
+    const { right, bottom, overChat } = await measure();
+    expect(right).toBeLessThan(40);
+    expect(bottom).toBeLessThan(40);
+    expect(overChat).toBeLessThanOrEqual(0);
+  }).toPass({ timeout: 3_000 });
+  // Without the panel, the message field is in the corner. The note may not cover its buttons.
+  await page.getByRole('button', { name: 'Hide the side panel' }).press('Enter');
+  await expect(async () => {
+    const { right, aboveForm } = await measure();
+    expect(right).toBeLessThan(40);
+    expect(aboveForm).toBeGreaterThan(0);
+  }).toPass({ timeout: 3_000 });
 });

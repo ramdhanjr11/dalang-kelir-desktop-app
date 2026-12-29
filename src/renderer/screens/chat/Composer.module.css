@@ -1,6 +1,6 @@
-/* Notes stay above it. */
+/* Notes stay above it when it reaches the corner. */
 .composer {
-  anchor-name: --composer;
+  anchor-name: var(--in-corner, none);
 }
 
 .box {
