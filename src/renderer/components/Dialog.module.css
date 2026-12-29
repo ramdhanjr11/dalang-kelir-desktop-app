@@ -36,3 +36,22 @@
   inset: 0;
   background: var(--scrim);
 }
+
+/* Stays in sight at the bottom of a long dialog. */
+.question {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-top: 1px solid var(--line);
+  background: var(--sheet);
+  animation: appear var(--motion) var(--ease);
+}
+
+.question p {
+  flex: 1 1 200px;
+  margin: 0;
+}

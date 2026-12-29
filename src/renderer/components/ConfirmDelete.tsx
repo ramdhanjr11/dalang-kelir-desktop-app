@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import type { RefusalReason, Result } from '../../shared/api';
 import { Button } from './Button';
+import { CloseButton } from './CloseButton';
 import { Dialog } from './Dialog';
 import form from './Form.module.css';
 import { useTexts } from '../i18n/language';
@@ -30,7 +31,7 @@ export function ConfirmDelete(props: ConfirmDeleteProps) {
         {children}
         {refusal && <p role="alert">{refusals[refusal]}</p>}
         <div className={form['actions']}>
-          <Button onClick={onClose}>{close}</Button>
+          <CloseButton>{close}</CloseButton>
           <Button variant="danger" onClick={() => void confirm()}>
             {confirmText}
           </Button>

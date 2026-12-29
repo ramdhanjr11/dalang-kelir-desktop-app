@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button } from '../../components/Button';
+import { CloseButton } from '../../components/CloseButton';
 import { Dialog } from '../../components/Dialog';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
@@ -32,7 +33,7 @@ export function DenyDialog({ onDeny, onClose }: DenyDialogProps) {
           }}
         />
         <div className={styles['actions']}>
-          <Button onClick={onClose}>{texts.cancel}</Button>
+          <CloseButton>{texts.cancel}</CloseButton>
           <Button type="submit" variant="danger">
             {texts.board.deny}
           </Button>

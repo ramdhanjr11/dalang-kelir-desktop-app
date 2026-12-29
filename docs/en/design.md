@@ -72,7 +72,8 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 | **FolderField** | Shows the chosen folder. It can only be picked, never typed |
 | **NewPasswordForm** | For a password that cannot be recovered. It is typed twice, and the text below says where to keep it |
 | **Checkbox** | 22 px, and the whole row is clickable |
-| **Dialog** | Solid `--sheet` over `--scrim`. Esc closes it, focus moves in when it opens and returns when it closes |
+| **Dialog** | Solid `--sheet` over `--scrim`. Esc and a click beside it close it. With typed text, a click does nothing and Esc or Cancel ask first, focus moves in when it opens and returns when it closes |
+| **CloseButton** | Closes the dialog it is in, with that same question. Use it for Cancel and Close |
 | **ConfirmDelete** | Dialog that says what is lost before something is deleted for good. The red button names the action |
 | **DecisionBanner** | Amber, above the content. Shows the action, target, effect and exact command |
 | **TaskCard** | Title, priority and source. While running, also the steps and the agent's name |
