@@ -94,6 +94,16 @@ npm run dev
 
 The first start downloads Electron, so it takes longer. The app window runs directly on your computer. The checks run in [Docker](https://www.docker.com/products/docker-desktop/) with `npm run docker:check`. The other commands are in [How to test](docs/en/testing.md).
 
+### Install it on Windows
+
+```sh
+npm run build:installer
+```
+
+Open `dist/Dalang-Kelir-Setup-<version>.exe`. It installs for your Windows account only, without administrator rights, and takes about a minute. Install a newer version the same way. Your data stays, also when you remove the app.
+
+The installer is not signed, so Windows may warn about an unknown publisher. Only open one that you built yourself. The installed app and `npm run dev` use the same data and cannot be open at the same time.
+
 ## Try the UI prototypes
 
 Clone this repository, then open [design/ui/Kerja.dc.html](design/ui/Kerja.dc.html) in your browser. The screens link to each other and use sample data. An internet connection is needed for React and the fonts.
