@@ -71,16 +71,18 @@ test('opens the page again after it crashed, and the agent goes on', async () =>
   await expect(cardsIn('In progress')).toHaveCount(1);
   // The page object of a crashed page is of no use any more, so the window itself is asked.
   const read = () =>
-    running.app.evaluate(({ BrowserWindow }) => {
-      const contents = BrowserWindow.getAllWindows()[0]?.webContents;
-      const isGone = !contents || contents.isCrashed() || contents.isLoading();
-      return isGone
-        ? ''
-        : (contents.executeJavaScript('document.body.innerText') as Promise<string>);
-    });
+    running.app
+      .evaluate(({ BrowserWindow }) => {
+        const contents = BrowserWindow.getAllWindows()[0]?.webContents;
+        const isGone = !contents || contents.isCrashed() || contents.isLoading();
+        if (isGone) return '';
+        return contents.executeJavaScript('document.body.innerText') as Promise<string>;
+      })
+      // The page can also go away while it is being read.
+      .catch(() => '');
   await running.app.evaluate(({ BrowserWindow }) => {
     BrowserWindow.getAllWindows()[0]?.webContents.forcefullyCrashRenderer();
   });
   await expect.poll(read).toContain('opened again. Agents kept working.');
-  expect(await read()).toContain('Stop all agents');
+  await expect.poll(read).toContain('Stop all agents');
 });

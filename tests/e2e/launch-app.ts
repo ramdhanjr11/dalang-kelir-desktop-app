@@ -81,3 +81,10 @@ export async function addTask(page: Page, title: string, column: 'Issues' | 'Tod
   await dialog.getByRole('button', { name: 'Add a task' }).click();
   await page.getByRole('region', { name: column }).getByRole('button', { name: title }).waitFor();
 }
+
+/** A note can cover a button for some seconds. */
+export async function closeNotes(page: Page) {
+  const button = page.getByRole('button', { name: 'Close this note' });
+  await button.first().waitFor();
+  for (let left = await button.count(); left > 0; left -= 1) await button.first().click();
+}

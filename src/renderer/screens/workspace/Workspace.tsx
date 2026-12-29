@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { Board, Task } from '../../../shared/board';
 import type { Navigation } from '../../app/use-navigation';
 import { joinClasses } from '../../components/join-classes';
-import { AddTaskDialog } from '../board/AddTaskDialog';
+import { AddTaskDialog, type TaskDraft } from '../board/AddTaskDialog';
 import { BoardColumns } from '../board/BoardColumns';
 import { PendingDecision } from '../board/PendingDecision';
 import { PermissionsDialog } from '../board/PermissionsDialog';
@@ -12,7 +12,7 @@ import { SidePanel } from './SidePanel';
 import styles from './Workspace.module.css';
 import { WorkspaceHeading } from './WorkspaceHeading';
 
-type OpenDialog = 'add' | 'permissions' | { taskId: string };
+type OpenDialog = 'permissions' | { draft: TaskDraft | undefined } | { taskId: string };
 
 interface WorkspaceProps {
   board: Board;
@@ -27,14 +27,16 @@ export function Workspace({ board, navigation }: WorkspaceProps) {
   const close = () => {
     setOpen(undefined);
   };
-  const addTask = () => {
-    setOpen('add');
+  const addTask = (draft?: TaskDraft) => {
+    setOpen({ draft });
   };
   const openTask = ({ id }: Task) => {
     setOpen({ taskId: id });
   };
   const shown =
-    typeof open === 'object' ? board.tasks.find(({ id }) => id === open.taskId) : undefined;
+    typeof open === 'object' && 'taskId' in open
+      ? board.tasks.find(({ id }) => id === open.taskId)
+      : undefined;
   const asking = board.tasks.find((task) => task.pendingAction);
   const isWide = isBoard || !navigation.isPanelOpen;
 
@@ -44,7 +46,9 @@ export function Workspace({ board, navigation }: WorkspaceProps) {
         <WorkspaceHeading
           board={board}
           navigation={navigation}
-          onAddTask={addTask}
+          onAddTask={() => {
+            addTask();
+          }}
           onOpenPermissions={() => {
             setOpen('permissions');
           }}
@@ -63,18 +67,26 @@ export function Workspace({ board, navigation }: WorkspaceProps) {
             <BoardColumns board={board} onOpen={openTask} />
           </div>
         ) : (
-          <ChatScreen project={board.project} elsewhere={board.elsewhere} />
+          <ChatScreen
+            project={board.project}
+            elsewhere={board.elsewhere}
+            actions={{ goTo: navigation.goTo, addTask }}
+          />
         )}
       </div>
       {!isBoard && (
         <SidePanel
           board={board}
           navigation={navigation}
-          onAddTask={addTask}
+          onAddTask={() => {
+            addTask();
+          }}
           onOpenTask={openTask}
         />
       )}
-      {open === 'add' && <AddTaskDialog projectId={projectId} onClose={close} />}
+      {typeof open === 'object' && 'draft' in open && (
+        <AddTaskDialog projectId={projectId} draft={open.draft} onClose={close} />
+      )}
       {open === 'permissions' && <PermissionsDialog board={board} onClose={close} />}
       {shown && (
         <TaskDetails

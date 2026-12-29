@@ -1,59 +1,69 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useUnsent } from '../../app/use-unsent';
 import { Button } from '../../components/Button';
-import { TextArea } from '../../components/TextArea';
 import { useTexts } from '../../i18n/language';
 import { AttachButton } from './AttachButton';
 import { ChatOptions } from './ChatOptions';
 import styles from './Composer.module.css';
+import { MessageField } from './MessageField';
+import { readSlash, type SlashCommand } from './slash-commands';
 import { Suggestions } from './Suggestions';
 import { UnsentFiles } from './UnsentFiles';
 import { useAttach } from './use-attach';
+import { useSend } from './use-send';
+import { useSlash, type ChatActions } from './use-slash';
 
 interface ComposerProps {
   projectId: string;
   isThinking: boolean;
   contextPercent: number | undefined;
+  actions: ChatActions;
 }
 
-export function Composer({ projectId, isThinking, contextPercent }: ComposerProps) {
+export function Composer(props: ComposerProps) {
+  const { projectId, isThinking, contextPercent, actions } = props;
   const texts = useTexts();
   const unsent = useUnsent(projectId);
-  const { text, files, change, read } = unsent;
-  const [error, setError] = useState<string>();
+  const { text, files, change } = unsent;
+  const { error, setError, send, stop } = useSend(projectId, unsent);
+  const [isSwitching, setIsSwitching] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
   const attach = useAttach(unsent, setError);
   const choose = (chosen: File[]) => {
     setError(undefined);
     void attach(chosen);
   };
 
-  const send = async (message: string) => {
-    if (!message.trim()) {
-      setError(texts.chat.missing);
-      return;
-    }
-    // Cleared at once, so the next message can be typed. It comes back if sending fails.
-    change({ text: '', files: [] });
-    const result = await window.dalang.sendMessage({ projectId, text: message, files });
-    if (result.ok) return;
-    const newer = read();
-    change({
-      text: newer.text || message,
-      files: newer.files.length > 0 ? newer.files : files,
-    });
-    setError(texts.refusals[result.reason]);
+  const runSlash = useSlash({
+    projectId,
+    actions,
+    chooseModel: () => {
+      const select = form.current?.querySelector('select');
+      select?.focus();
+      select?.showPicker();
+    },
+    changeAccount: () => {
+      setIsSwitching(true);
+    },
+  });
+  const run = (command: SlashCommand) => {
+    change({ text: '' });
+    runSlash(command);
   };
-  const stop = async () => {
-    const result = await window.dalang.stopAnswer({ projectId });
-    if (!result.ok) setError(texts.refusals[result.reason]);
+
+  const submit = (message: string) => {
+    const command = readSlash(message);
+    if (command) run(command);
+    else void send(message);
   };
 
   return (
     <form
+      ref={form}
       className={styles['composer']}
       onSubmit={(event) => {
         event.preventDefault();
-        void send(text);
+        submit(text);
       }}
     >
       {!text && files.length === 0 && !isThinking && (
@@ -66,35 +76,27 @@ export function Composer({ projectId, isThinking, contextPercent }: ComposerProp
             change({ files: next });
           }}
         />
-        <TextArea
-          isBare
-          label={texts.chat.message}
-          hint={texts.chat.keys}
+        <MessageField
+          text={text}
           error={error}
-          placeholder={texts.chat.placeholder}
-          value={text}
-          maxLength={20_000}
-          onChange={(event) => {
-            change({ text: event.target.value });
+          onChange={(next) => {
+            change({ text: next });
             setError(undefined);
           }}
-          onPaste={(event) => {
-            const { files: pasted, types } = event.clipboardData;
-            // Word and Excel add a picture of what was copied. The text is what is meant.
-            if (pasted.length === 0 || types.includes('text/plain')) return;
-            event.preventDefault();
-            choose([...pasted]);
+          onAttach={choose}
+          onSend={() => {
+            submit(text);
           }}
-          onKeyDown={(event) => {
-            // Enter also confirms a word in some keyboards, such as Japanese ones.
-            if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return;
-            event.preventDefault();
-            void send(text);
-          }}
+          onCommand={run}
         />
         <div className={styles['row']}>
           <AttachButton onChoose={choose} />
-          <ChatOptions projectId={projectId} contextPercent={contextPercent} />
+          <ChatOptions
+            projectId={projectId}
+            contextPercent={contextPercent}
+            isSwitching={isSwitching}
+            onSwitch={setIsSwitching}
+          />
           {isThinking ? (
             <Button key="stop" variant="danger" onClick={() => void stop()}>
               {texts.chat.stop}

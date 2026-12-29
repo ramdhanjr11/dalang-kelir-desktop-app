@@ -10,17 +10,24 @@ import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 import styles from '../../components/Form.module.css';
 
+/** What is already known about a new card. */
+export interface TaskDraft {
+  status: 'issue' | 'todo';
+  title: string;
+}
+
 interface AddTaskDialogProps {
   projectId: string;
+  draft?: TaskDraft | undefined;
   onClose: () => void;
 }
 
-export function AddTaskDialog({ projectId, onClose }: AddTaskDialogProps) {
+export function AddTaskDialog({ projectId, draft, onClose }: AddTaskDialogProps) {
   const texts = useTexts();
   const showNote = useNote();
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState(draft?.title ?? '');
   const [description, setDescription] = useState('');
-  const [status, setStatus] = useState<'issue' | 'todo'>('todo');
+  const [status, setStatus] = useState(draft?.status ?? 'todo');
   const [priority, setPriority] = useState<Priority>('medium');
   const [error, setError] = useState('');
 

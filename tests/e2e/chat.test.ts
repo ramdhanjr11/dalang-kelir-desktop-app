@@ -168,6 +168,19 @@ test('loads earlier messages above without moving what is being read', async () 
   await expect(log.getByText('Line 60', { exact: true })).not.toBeInViewport();
 });
 
+test('runs a command that starts with a slash', async () => {
+  const field = page.getByLabel('Message to Dalang');
+  await field.fill('/');
+  await expect(page.getByRole('listbox', { name: 'Commands' })).toBeInViewport({ ratio: 1 });
+  await field.pressSequentially('mo');
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel('Model of Dalang')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await field.fill('/task Price filter');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog').getByLabel('Title')).toHaveValue('Price filter');
+});
+
 test('shows a note right above the message field', async () => {
   await page.getByLabel('Message to Dalang').fill('Slow one');
   await page.keyboard.press('Enter');

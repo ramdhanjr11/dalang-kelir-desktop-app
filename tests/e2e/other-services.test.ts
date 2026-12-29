@@ -2,6 +2,7 @@ import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { runGit } from '../../src/main/platform/git';
 import {
+  closeNotes,
   addProject,
   createDataFolder,
   createRepository,
@@ -32,6 +33,7 @@ test('connects an own GitLab, a server and another service', async () => {
     await dialog.getByLabel('Address').fill('https://git.example.com/');
     await dialog.locator('[type=password]').fill('pretend-token');
     await press('Connect');
+    await closeNotes(page);
     await press('Allow GitLab in this project');
     await expect(page.getByText('Only the repository team/web/store')).toBeVisible();
 
@@ -42,6 +44,7 @@ test('connects an own GitLab, a server and another service', async () => {
     await dialog.getByText('ID and secret', { exact: true }).click();
     await dialog.locator('[type=password]').fill('id:pretend');
     await press('Connect');
+    await closeNotes(page);
     await press('Allow Unity in this project');
     await expect(page.getByText('Only requests to https://services.example.com')).toBeVisible();
     await expect(page.getByRole('radiogroup', { name: 'Send changes, Unity' })).toBeVisible();
