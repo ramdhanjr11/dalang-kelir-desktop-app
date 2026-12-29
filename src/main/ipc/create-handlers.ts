@@ -8,6 +8,7 @@ import { createEditHandlers } from './create-edit-handlers';
 import { createMoveHandlers } from './create-move-handlers';
 import { createTaskHandlers } from './create-task-handlers';
 import { createSyncHandlers } from './create-sync-handlers';
+import { createTerminalHandlers } from './create-terminal-handlers';
 import { createVaultHandlers } from './create-vault-handlers';
 import { createPlanningHandlers } from './create-planning-handlers';
 import { createWorkHandlers } from './create-work-handlers';
@@ -65,21 +66,6 @@ function createChatHandlers({
     },
     openLink: async ({ url }) => {
       await openLink(url);
-      return null;
-    },
-  };
-}
-
-function createChatTerminalHandlers({
-  dalang,
-}: Dependencies): Pick<Handlers, 'openChatTerminal' | 'closeChatTerminal'> {
-  return {
-    openChatTerminal: async ({ projectId }) => {
-      await dalang.openTerminal(projectId);
-      return null;
-    },
-    closeChatTerminal: async ({ projectId }) => {
-      await dalang.closeTerminal(projectId);
       return null;
     },
   };
@@ -182,7 +168,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
   return {
     ...createAgentHandlers(dependencies),
     ...createChatHandlers(dependencies),
-    ...createChatTerminalHandlers(dependencies),
+    ...createTerminalHandlers(dependencies),
     ...createPermissionHandlers(dependencies),
     ...createWorkHandlers(dependencies),
     ...createProjectHandlers(dependencies),

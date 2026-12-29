@@ -25,11 +25,11 @@ export const chat: Texts['chat'] = {
   accountGo: 'Lanjutkan obrolan ini',
   terminal: {
     open: 'Buka di Claude Code',
-    isOpen:
-      'Obrolan ini sekarang berlanjut di Claude Code. Yang dibicarakan di sana juga muncul di sini, dan biayanya dihitung bersama jawaban berikutnya di aplikasi ini.',
-    takeBack: 'Ambil kembali',
-    place: 'Saat saya memilih proyek di komputer ini, lanjutkan di',
-    places: { app: 'Aplikasi ini', terminal: 'Claude Code' },
+    name: 'Claude Code',
+    cost: 'Yang dibicarakan di sini juga muncul di obrolan. Biayanya dihitung bersama jawaban berikutnya di sana.',
+    takeBack: 'Kembali ke obrolan',
+    place: 'Buka proyek di komputer ini lewat',
+    places: { app: 'Obrolan', terminal: 'Claude Code' },
   },
   context: (percent) => `Konteks terpakai ${String(percent)}%`,
   files: {

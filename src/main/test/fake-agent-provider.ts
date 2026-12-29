@@ -8,6 +8,7 @@ import type {
   TerminalOptions,
   ToolAnswer,
 } from '../modules/agents/agent-provider';
+import type { TerminalSize } from '../../shared/terminal';
 
 /** One pretend agent. A test decides what it says and does. */
 export class FakeSession implements AgentSession {
@@ -57,8 +58,18 @@ export class FakeSession implements AgentSession {
 export class FakeTerminal implements AgentTerminal {
   readonly #end = Promise.withResolvers<undefined>();
   readonly closed = this.#end.promise;
+  readonly typed: string[] = [];
+  size?: TerminalSize;
 
   constructor(readonly options: TerminalOptions) {}
+
+  readonly write = (text: string): void => {
+    this.typed.push(text);
+  };
+
+  readonly resize = (size: TerminalSize): void => {
+    this.size = size;
+  };
 
   readonly close = (): void => {
     this.#end.resolve(undefined);

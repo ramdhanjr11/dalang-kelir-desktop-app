@@ -1,5 +1,6 @@
 import type { AgentStop } from '../../../../shared/agent';
 import type { Project } from '../../../../shared/board';
+import type { TerminalOutput, TerminalScreen, TerminalSize } from '../../../../shared/terminal';
 import { Refusal } from '../../../refusal';
 import type { AgentEvent, AgentTerminal, TerminalOptions } from '../agent-provider';
 import { writeStopReport, writeTerminalInstructions } from '../instructions';
@@ -7,11 +8,13 @@ import type { ChatHistory } from './chat-history';
 import type { ChatRecord, DalangDependencies } from './dalang';
 import { checkReading, readingTools } from './reading';
 import { createDalangTools } from './dalang-tools';
+import { ScreenText } from './screen-text';
 
 interface TerminalDependencies extends DalangDependencies {
   history: ChatHistory;
   /** A terminal was opened or closed. */
   onChange: () => void;
+  onOutput: (output: TerminalOutput) => void;
 }
 
 interface Place {
@@ -19,6 +22,8 @@ interface Place {
   started: Set<string>;
   /** What Dalang hears with the next message, because nobody can speak in between. */
   news: string[];
+  screen: ScreenText;
+  size?: TerminalSize;
   /** Missing while it opens. */
   terminal?: AgentTerminal;
 }
@@ -44,10 +49,10 @@ export class ChatTerminals {
     return [...this.#places.keys()];
   }
 
-  /** Waits until the session in the app has ended, then resolves once the window is there. */
+  /** Waits until the session in the app has ended, then resolves once Claude Code runs. */
   async open(project: Project, ended: Promise<void>): Promise<void> {
     if (this.isOpen(project.id)) return;
-    const place: Place = { started: new Set(), news: [] };
+    const place: Place = { started: new Set(), news: [], screen: new ScreenText() };
     this.#places.set(project.id, place);
     this.#dependencies.onChange();
     try {
@@ -55,6 +60,7 @@ export class ChatTerminals {
       const options = await this.#prepare(project, place);
       const terminal = await this.#dependencies.provider.openTerminal(options);
       place.terminal = terminal;
+      if (place.size) terminal.resize(place.size);
       void terminal.closed.then(() => {
         this.#forget(project.id, place);
       });
@@ -64,6 +70,21 @@ export class ChatTerminals {
       this.#forget(project.id, place);
       throw error;
     }
+  }
+
+  /** What is on the screen now. Empty if no terminal is open. */
+  read(projectId: string): TerminalScreen {
+    return this.#places.get(projectId)?.screen.read() ?? { text: '', end: 0 };
+  }
+
+  type(projectId: string, text: string): void {
+    this.#places.get(projectId)?.terminal?.write(text);
+  }
+
+  resize(projectId: string, size: TerminalSize): void {
+    const place = this.#places.get(projectId);
+    if (place) place.size = size;
+    place?.terminal?.resize(size);
   }
 
   /** Ends Claude Code there. Everything that was said until now is kept. */
@@ -120,6 +141,9 @@ export class ChatTerminals {
       }),
       checkTool: (request) => Promise.resolve(checkReading(folder, request)),
       onAsked: (asked) => this.#hear(projectId, place, asked),
+      onOutput: (text) => {
+        this.#dependencies.onOutput({ projectId, text, end: place.screen.add(text) });
+      },
       onEvent: (event) => {
         this.#follow(projectId, event);
       },

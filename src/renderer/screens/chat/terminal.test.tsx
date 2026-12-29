@@ -1,8 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, expect, it } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { App } from '../../app/App';
 import { createSummary, installFakeDalang } from '../../test/fake-dalang';
+
+/** The screen itself needs a real window. `tests/e2e/terminal.test.ts` covers it. */
+vi.mock('./open-screen', () => ({ openScreen: () => () => undefined }));
 
 afterEach(() => {
   localStorage.clear();
@@ -25,9 +28,9 @@ it('lets only one place write, and takes the conversation back', async () => {
   const value = { messages: [], isThinking: false, isInTerminal: true };
   dalang.getChat.mockResolvedValue({ ok: true, value });
   render(<App />);
-  await screen.findByText(/^This conversation goes on in Claude Code now/);
+  await screen.findByRole('heading', { name: 'Claude Code' });
   expect(field()).toBeNull();
-  await userEvent.click(screen.getByRole('button', { name: 'Take it back' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Back to the chat' }));
   expect(dalang.closeChatTerminal).toHaveBeenCalledExactlyOnceWith({ projectId: 'store' });
 });
 

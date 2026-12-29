@@ -29,6 +29,7 @@ Tidak ada saat ini.
 | `electron-builder` membuat installer Windows. Paket ini tidak ikut di dalam aplikasi | 2026-12-29 |
 | [0005](0005-sync-sign-in.md): login Google di aplikasi, dan kunci pemulihan untuk komputer baru | 2026-12-29 |
 | Hasil kerja masuk ke proyek hanya saat pengguna menekan Tambahkan ke proyek | 2026-12-29 |
+| [0006](0006-claude-code-in-the-chat.md): Claude Code di tempat obrolan, dengan alat Dalang. Menambah `node-pty`, `@xterm/xterm`, dan `@xterm/addon-fit` | 2026-12-29 |
 
 ## Cara mengambil keputusan
 

@@ -17,6 +17,16 @@ flowchart LR
 
 Isu tidak dikerjakan sebelum menjadi todo. Pengguna bisa mengizinkan Dalang memindahkannya sendiri lewat Aturan, tetapi hanya untuk isu lokal.
 
+### Di Claude Code sebagai ganti obrolan
+
+1. Pengguna memilih Buka di Claude Code, atau mengetik `/terminal`. Jawaban yang masih ditulis berhenti, dan Claude Code terbuka di tempat obrolan dengan percakapan yang sama. Kalau belum ada, ia memulai yang baru.
+2. Saat pertama kali di sebuah folder, Claude Code bertanya apakah folder itu dipercaya. Hanya pengguna yang menjawabnya.
+3. Alat, instruksi, dan batas Dalang di sana sama. Setiap pesan dan setiap alat melewati aplikasi dulu. Saat wayang berhenti, Dalang mengetahuinya bersama pesan pengguna berikutnya.
+4. Pesan, langkah, dan jawaban langsung tersimpan di obrolan. Obrolannya sendiri tidak bisa dipakai sampai pengguna kembali ke sana.
+5. Kembali ke obrolan mengakhiri Claude Code, dan percakapan berlanjut di obrolan. Hentikan semua melakukan hal yang sama.
+
+Di bawah terminal, tiap komputer bisa memilih agar proyek langsung terbuka di Claude Code. Biaya percakapan di sana dihitung bersama jawaban berikutnya di obrolan. Lihat [keputusan 0006](decisions/0006-claude-code-in-the-chat.md).
+
 ### Isu dari layanan lain
 
 1. Pengguna memilih Ambil isu di Papan. Aplikasi membaca 50 isu terbuka terbaru dengan setiap akun proyek yang boleh membacanya.

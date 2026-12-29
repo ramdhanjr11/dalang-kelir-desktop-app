@@ -54,7 +54,7 @@ Layar kerja punya tiga bagian:
 | Bagian | Isi |
 |---|---|
 | Kiri | Pencarian, Inbox, Pemakaian, Laporan harian, Kotak, dan proyek beserta wayangnya |
-| Tengah | Obrolan dengan Dalang, atau layar yang dibuka |
+| Tengah | Obrolan dengan Dalang, Claude Code sebagai gantinya, atau layar yang dibuka |
 | Kanan | Pekerjaan: Papan, Wayang, dan Perubahan |
 
 - Bagian kanan bisa ditutup. Obrolan saja selalu cukup untuk melanjutkan.

@@ -24,11 +24,11 @@ export const chat = {
   accountGo: 'Go on with this conversation',
   terminal: {
     open: 'Open in Claude Code',
-    isOpen:
-      'This conversation goes on in Claude Code now. What is said there appears here too, and its cost is counted with the next answer in this app.',
-    takeBack: 'Take it back',
-    place: 'When I choose a project on this computer, go on in',
-    places: { app: 'This app', terminal: 'Claude Code' },
+    name: 'Claude Code',
+    cost: 'What is said here also appears in the chat. Its cost is counted with the next answer there.',
+    takeBack: 'Back to the chat',
+    place: 'Open projects on this computer in',
+    places: { app: 'Chat', terminal: 'Claude Code' },
   },
   context: (percent: number) => `${String(percent)}% context used`,
   files: {

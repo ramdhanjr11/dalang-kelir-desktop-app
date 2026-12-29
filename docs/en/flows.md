@@ -17,6 +17,16 @@ flowchart LR
 
 An issue is not worked on until it becomes a todo. The user can let Dalang move issues itself in Rules, but only local ones.
 
+### In Claude Code instead of the chat
+
+1. The user chooses Open in Claude Code, or types `/terminal`. An answer that is still being written ends, and Claude Code opens in the place of the chat with the same conversation. Without one, it starts a new one.
+2. The first time in a folder, Claude Code asks whether to trust it. Only the user answers that.
+3. Dalang has the same tools, instructions and limits there. Every message and every tool goes through the app first. When an agent stops, Dalang hears it with the next message of the user.
+4. Messages, steps and answers are saved in the chat at once. The chat itself cannot be used until the user goes back to it.
+5. Back to the chat ends Claude Code, and the conversation goes on in the chat. Stop all does the same.
+
+Below the terminal, each computer can choose that projects open in Claude Code right away. The cost of talking there is counted with the next answer in the chat. See [decision 0006](decisions/0006-claude-code-in-the-chat.md).
+
 ### Issues from other services
 
 1. The user chooses Get issues on the Board. The app reads the 50 newest open issues with every account of the project that may read them.

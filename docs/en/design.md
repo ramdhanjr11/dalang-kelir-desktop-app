@@ -54,7 +54,7 @@ The workspace has three parts:
 | Part | Holds |
 |---|---|
 | Left | Search, Inbox, Usage, Daily report, Vault, and the projects with their agents |
-| Middle | The chat with Dalang, or the open screen |
+| Middle | The chat with Dalang, Claude Code in its place, or the open screen |
 | Right | The work: Board, Agent and Changes |
 
 - The right part can be hidden. The chat is always enough to go on.

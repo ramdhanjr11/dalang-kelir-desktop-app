@@ -19,7 +19,7 @@ export const refusals: Record<RefusalReason, string> = {
   no_terminal: 'No terminal could be opened. Check that PowerShell works on this computer.',
   no_claude: 'Claude Code is missing from this app. Install Dalang Kelir again.',
   signed_out: 'Claude is signed out. Choose “Change account” and sign in there, then try again.',
-  in_terminal: 'This conversation is open in Claude Code. Take it back first.',
+  in_terminal: 'This conversation is open in Claude Code. Go back to the chat first.',
   vault_locked: 'The Vault is locked. Unlock it first.',
   account_name_taken: 'Another account already has that name. Choose a different one.',
   other_account: 'This token belongs to another account. Connect that one separately.',

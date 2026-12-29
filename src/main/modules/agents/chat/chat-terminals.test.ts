@@ -120,3 +120,29 @@ it('opens nothing without a sign-in, and closes what opened too late', async () 
   await provider.terminals[0]?.closed;
   expect(read().isInTerminal).toBe(false);
 });
+
+it('keeps what is on the screen for a page that opens later', async () => {
+  const { dalang, projectId } = setup;
+  const outputs: unknown[] = [];
+  dalang.onOutput((output) => outputs.push(output));
+  const opening = dalang.openTerminal(projectId);
+  dalang.terminals.resize(projectId, { columns: 90, rows: 20 });
+  await opening;
+  const terminal = setup.provider.terminals[0];
+  expect(terminal?.size).toEqual({ columns: 90, rows: 20 });
+  terminal?.options.onOutput('Hello ');
+  terminal?.options.onOutput('you');
+  expect(outputs).toEqual([
+    { projectId, text: 'Hello ', end: 6 },
+    { projectId, text: 'you', end: 9 },
+  ]);
+  expect(dalang.terminals.read(projectId)).toEqual({ text: 'Hello you', end: 9 });
+  dalang.terminals.type(projectId, 'Hi');
+  expect(terminal?.typed).toEqual(['Hi']);
+
+  terminal?.options.onOutput('x'.repeat(500_000));
+  expect(dalang.terminals.read(projectId)).toMatchObject({ end: 500_009 });
+  expect(dalang.terminals.read(projectId).text).toHaveLength(400_000);
+  await dalang.closeTerminal(projectId);
+  expect(dalang.terminals.read(projectId)).toEqual({ text: '', end: 0 });
+});

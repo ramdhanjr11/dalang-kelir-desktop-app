@@ -1,4 +1,5 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { rmSync } from 'node:fs';
+import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { TerminalOptions } from '../agent-provider';
@@ -24,6 +25,8 @@ function createSettings(url: string): object {
   };
   return {
     permissions: { deny: hiddenFiles },
+    // Uses the colours that the page gives its terminal, so it looks like the rest of the app.
+    theme: 'dark-ansi',
     hooks: Object.fromEntries(hookNames.map((name) => [name, [{ hooks: [hook] }]])),
   };
 }
@@ -39,20 +42,27 @@ export async function writeTerminalFiles(instructions: string, url: string) {
   ]);
   return {
     folder,
-    remove: () => rm(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }),
+    /** At once, because the app may be closing. Claude Code has read them when it started. */
+    remove: () => {
+      try {
+        rmSync(folder, { recursive: true, force: true });
+      } catch {
+        // Windows clears its folder for temporary files.
+      }
+    },
   };
 }
 
-/** `place` is how the command line names the folder of the files. */
-export function listArguments(options: TerminalOptions, place: string): string[] {
+/** `folder` is where the files are. */
+export function listArguments(options: TerminalOptions, folder: string): string[] {
   const { model, resume, builtInTools } = options;
   return [
     ...(resume ? ['--resume', resume] : []),
     ...['--model', model],
-    ...['--append-system-prompt-file', `${place}/${files.instructions}`],
-    ...['--mcp-config', `${place}/${files.tools}`, '--strict-mcp-config'],
+    ...['--append-system-prompt-file', join(folder, files.instructions)],
+    ...['--mcp-config', join(folder, files.tools), '--strict-mcp-config'],
     // Settings of the computer or the project could allow actions behind the app's back.
-    ...['--settings', `${place}/${files.settings}`, '--setting-sources', ''],
+    ...['--settings', join(folder, files.settings), '--setting-sources', ''],
     ...['--tools', builtInTools.join(',')],
     ...['--allowedTools', `mcp__${APP_SERVER}`],
     ...['--permission-mode', 'default'],

@@ -1,5 +1,6 @@
 import type { ZodRawShape } from 'zod';
 import type { AgentFailure } from '../../../shared/agent';
+import type { TerminalSize } from '../../../shared/terminal';
 import type { MessageFile } from '../../../shared/message-file';
 
 export type AgentEvent =
@@ -74,12 +75,17 @@ export interface TerminalOptions extends Pick<
   onAsked: (asked: { sessionId: string; text: string }) => { news?: string; refusal?: string };
   /** Only what the agent said and which tools it used. */
   onEvent: (event: AgentEvent) => void;
+  /** What the program shows, with the codes for colours and places of a terminal. */
+  onOutput: (text: string) => void;
 }
 
-/** An agent in a window of its own, where the user talks to it. */
+/** An agent in a terminal, where the user talks to it. */
 export interface AgentTerminal {
-  /** Resolves once the window is gone, no matter who closed it. */
+  /** Resolves once the program has ended, no matter who ended it. */
   closed: Promise<void>;
+  /** What the user types. */
+  write: (text: string) => void;
+  resize: (size: TerminalSize) => void;
   close: () => void;
 }
 

@@ -1,4 +1,5 @@
 import type { Chat, Draft } from '../../../../shared/chat';
+import type { TerminalOutput } from '../../../../shared/terminal';
 import type { AppEvent, NewEvent } from '../../../../shared/events';
 import type { MessageFile } from '../../../../shared/message-file';
 import type { EventBus } from '../../../platform/event-bus';
@@ -35,6 +36,7 @@ export class Dalang {
   readonly #terminals: ChatTerminals;
   #tellDraft: (draft: Draft) => void = () => undefined;
   #tellChange: () => void = () => undefined;
+  #tellOutput: (output: TerminalOutput) => void = () => undefined;
 
   constructor(dependencies: DalangDependencies) {
     this.#dependencies = dependencies;
@@ -43,6 +45,9 @@ export class Dalang {
       history: this.#history,
       onChange: () => {
         this.#tellChange();
+      },
+      onOutput: (output) => {
+        this.#tellOutput(output);
       },
     });
     dependencies.bus.follow(this.#history);
@@ -92,6 +97,11 @@ export class Dalang {
     await this.#terminals.open(project, this.#stopSession(projectId));
   }
 
+  /** The open terminals, to read, type and resize. */
+  get terminals(): Pick<ChatTerminals, 'read' | 'type' | 'resize'> {
+    return this.#terminals;
+  }
+
   /** Goes on in the app again. */
   closeTerminal(projectId: string): Promise<void> {
     return this.#terminals.close(projectId);
@@ -100,6 +110,11 @@ export class Dalang {
   /** Tells when a terminal was opened or closed, which is not stored. */
   onChange(listener: () => void): void {
     this.#tellChange = listener;
+  }
+
+  /** Tells what a terminal shows. */
+  onOutput(listener: (output: TerminalOutput) => void): void {
+    this.#tellOutput = listener;
   }
 
   #checkCanTalk(projectId: string): void {

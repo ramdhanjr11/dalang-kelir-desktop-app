@@ -2,7 +2,12 @@ import { join } from 'node:path';
 import { app, clipboard, dialog, net, shell, type BrowserWindow } from 'electron';
 import { OPEN_CHANNEL } from '../shared/request-names';
 import { createHandlers } from './ipc/create-handlers';
-import { announceChanges, announceDrafts, handleRequests } from './ipc/handle-requests';
+import {
+  announceChanges,
+  announceDrafts,
+  announceTerminals,
+  handleRequests,
+} from './ipc/handle-requests';
 import { createServices } from './create-services';
 import {
   createBranches,
@@ -171,6 +176,7 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
   );
   announceChanges(window, services);
   announceDrafts(window, services.dalang);
+  announceTerminals(window, services.dalang);
   recoverPage(window, () => loadPageAgain(window));
   await loadPage(window);
 }

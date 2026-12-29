@@ -38,7 +38,7 @@ src/
         runs/         pengerjaan tugas, batas, serah terima
         tools/        yang boleh diminta wayang, dan cara memeriksanya
         git/          salinan kerja, branch, perubahan
-        claude/       adapter untuk Claude
+        claude/       adapter untuk Claude, juga di terminal
       vault/          akun, izin, kunci, broker
       rules/          model, batas biaya
       schedules/      kapan tugas dimulai

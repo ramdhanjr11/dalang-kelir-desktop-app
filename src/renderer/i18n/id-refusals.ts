@@ -18,7 +18,7 @@ export const refusals: Texts['refusals'] = {
   no_terminal: 'Terminal tidak bisa dibuka. Pastikan PowerShell berjalan di komputer ini.',
   no_claude: 'Claude Code tidak ada di aplikasi ini. Pasang ulang Dalang Kelir.',
   signed_out: 'Claude sedang keluar. Pilih “Ganti akun” dan masuk di sana, lalu coba lagi.',
-  in_terminal: 'Obrolan ini sedang terbuka di Claude Code. Ambil kembali dulu.',
+  in_terminal: 'Obrolan ini sedang terbuka di Claude Code. Kembali ke obrolan dulu.',
   vault_locked: 'Kotak terkunci. Buka dulu.',
   account_name_taken: 'Nama itu sudah dipakai akun lain. Pilih nama lain.',
   other_account: 'Token ini milik akun lain. Sambungkan akun itu secara terpisah.',

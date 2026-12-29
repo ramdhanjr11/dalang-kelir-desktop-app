@@ -16,6 +16,7 @@ export function createAnnouncements() {
       tellDraft = listener;
       return () => undefined;
     },
+    onTerminal: () => () => undefined,
     onOpen: (listener: (target: NoticeTarget) => void) => {
       openNotice = listener;
       return () => undefined;

@@ -69,6 +69,7 @@ const options = (): TerminalOptions => ({
     ),
   onAsked,
   onEvent: (event) => events.push(event),
+  onOutput: () => undefined,
 });
 
 const environment = (url: string) => ({
@@ -92,7 +93,7 @@ async function talk(replies: Reply[], key = door.key): Promise<string[]> {
   });
   running.child.stdin?.end();
   await running.catch(() => undefined);
-  await files.remove();
+  files.remove();
   return server.requests;
 }
 

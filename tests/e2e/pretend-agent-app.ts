@@ -5,6 +5,7 @@ import { ServiceError, type CodeHost } from '../../src/main/modules/vault';
 import type { ShowNotice } from '../../src/main/modules/notices';
 import { startApp } from '../../src/main/start-app';
 import { createPretendGoogle } from './pretend-google';
+import { openPretendTerminal } from './pretend-terminal';
 
 const table = [
   'One agent is **working**. See [the guide](https://example.com/guide).',
@@ -123,20 +124,7 @@ const pretendProvider: AgentProvider = {
   isSignedIn: () => Promise.resolve(true),
   openSignIn: () => Promise.resolve(),
   hasSession: () => Promise.resolve(true),
-  /** A window without a window: it hears one message and answers it. */
-  openTerminal: ({ onAsked, onEvent, resume = 'terminal' }) => {
-    const { promise: closed, resolve: close } = Promise.withResolvers<undefined>();
-    setTimeout(() => {
-      onAsked({ sessionId: resume, text: 'Hello from the terminal' });
-      onEvent({ type: 'said', text: 'Hello to the terminal' });
-    }, 50);
-    return Promise.resolve({
-      closed,
-      close: () => {
-        close(undefined);
-      },
-    });
-  },
+  openTerminal: openPretendTerminal,
   open: (options) => {
     let isStopped = false;
     const onEvent: SessionOptions['onEvent'] = (event) => {

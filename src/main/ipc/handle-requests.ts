@@ -1,6 +1,11 @@
 import { ipcMain, type BrowserWindow, type IpcMainInvokeEvent } from 'electron';
 import type { Draft } from '../../shared/chat';
-import { CHANGED_CHANNEL, DRAFT_CHANNEL, requestNames } from '../../shared/request-names';
+import {
+  CHANGED_CHANNEL,
+  DRAFT_CHANNEL,
+  requestNames,
+  TERMINAL_CHANNEL,
+} from '../../shared/request-names';
 import type { Dalang } from '../modules/agents';
 import type { Sync } from '../modules/sync';
 import type { KeyStore } from '../modules/vault';
@@ -40,6 +45,12 @@ export function announceChanges(
   keys.onChange(announce);
   sync.onChange(announce);
   dalang.onChange(announce);
+}
+
+export function announceTerminals(window: BrowserWindow, dalang: Dalang): void {
+  dalang.onOutput((output) => {
+    if (!window.isDestroyed()) window.webContents.send(TERMINAL_CHANNEL, output);
+  });
 }
 
 const SEND_DRAFT_EVERY = 50;

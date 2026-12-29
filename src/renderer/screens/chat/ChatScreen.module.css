@@ -25,13 +25,3 @@
   flex: 1 1 240px;
   margin: 0;
 }
-
-.place {
-  display: flex;
-  flex: 1 1 100%;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  color: var(--text-soft);
-  font-size: var(--font-support);
-}

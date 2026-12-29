@@ -8,7 +8,7 @@ import styles from './ChatScreen.module.css';
 import { MoveButton } from '../computers/MoveButton';
 import { Composer } from './Composer';
 import { Messages } from './Messages';
-import { TerminalNote } from './TerminalNote';
+import { TerminalView } from './TerminalView';
 import { useDraft } from './use-draft';
 import { useOlder } from './use-older';
 import type { ChatActions } from './use-slash';
@@ -29,17 +29,16 @@ export function ChatScreen({ project, elsewhere, actions }: ChatScreenProps) {
   const draft = useDraft(projectId, state.status === 'ready' ? state.value : undefined);
   if (state.status !== 'ready') return <LoadMessage status={state.status} onRetry={refresh} />;
   const { isThinking, isInTerminal, contextPercent } = state.value;
+  if (isInTerminal) return <TerminalView projectId={projectId} />;
   return (
     <GlassPanel className={styles['chat']}>
       <Messages chat={state.value} draft={draft} onOlder={showOlder} />
-      {isInTerminal && <TerminalNote projectId={projectId} />}
-      {elsewhere && (
+      {elsewhere ? (
         <div className={styles['elsewhere']}>
           <p>{elsewhere.isReleased ? texts.runsNowhere : texts.runsOn(elsewhere.computer)}</p>
           <MoveButton project={project} elsewhere={elsewhere} />
         </div>
-      )}
-      {!isInTerminal && !elsewhere && (
+      ) : (
         <Composer
           projectId={projectId}
           isThinking={isThinking}
