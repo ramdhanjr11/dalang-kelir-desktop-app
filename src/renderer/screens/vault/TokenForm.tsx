@@ -1,13 +1,20 @@
 import { useState, type ReactNode, type SyntheticEvent } from 'react';
+import type { Service } from '../../../shared/account';
 import type { Result } from '../../../shared/api';
 import { Button } from '../../components/Button';
 import form from '../../components/Form.module.css';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 
-const NEW_TOKEN = 'https://github.com/settings/personal-access-tokens/new';
+/** Another service has its own way to make a key. */
+function findTokenPage(service: Service, address: string): string | undefined {
+  if (service === 'github') return 'https://github.com/settings/personal-access-tokens/new';
+  return service === 'gitlab' ? `${address}/-/user_settings/personal_access_tokens` : undefined;
+}
 
 interface TokenFormProps {
+  service: Service;
+  address: string;
   submitText: string;
   onSubmit: (token: string) => Promise<Result<null>>;
   onClose: () => void;
@@ -17,7 +24,9 @@ interface TokenFormProps {
 }
 
 /** The token goes straight to the Vault and is not kept here. */
-export function TokenForm({ submitText, onSubmit, onClose, check, children }: TokenFormProps) {
+export function TokenForm(props: TokenFormProps) {
+  const { service, address, submitText, onSubmit, onClose, check, children } = props;
+  const page = findTokenPage(service, address);
   const { vault, close, refusals } = useTexts();
   const [token, setToken] = useState('');
   const [error, setError] = useState('');
@@ -49,11 +58,13 @@ export function TokenForm({ submitText, onSubmit, onClose, check, children }: To
           setError('');
         }}
       />
-      <p>{vault.tokenHelp}</p>
+      <p>{vault.tokenHelps[service]}</p>
       <div className={form['actions']}>
-        <Button onClick={() => void window.dalang.openLink({ url: NEW_TOKEN })}>
-          {vault.makeToken}
-        </Button>
+        {page && (
+          <Button onClick={() => void window.dalang.openLink({ url: page })}>
+            {vault.makeToken}
+          </Button>
+        )}
         <Button onClick={onClose}>{close}</Button>
         <Button type="submit" variant="primary" disabled={isBusy}>
           {isBusy ? vault.connecting : submitText}

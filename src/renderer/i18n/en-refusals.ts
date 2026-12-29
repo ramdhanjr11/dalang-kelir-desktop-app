@@ -15,17 +15,18 @@ export const refusals: Record<RefusalReason, string> = {
   vault_locked: 'The Vault is locked. Unlock it first.',
   account_name_taken: 'Another account already has that name. Choose a different one.',
   other_account: 'This token belongs to another account. Connect that one separately.',
-  key_refused: 'GitHub did not accept this token. Check that you copied all of it.',
-  no_connection: 'GitHub could not be reached. Check the internet connection and try again.',
-  no_github_repository:
-    'The folder of this project has no repository on GitHub. Add one as the remote “origin” first.',
+  key_refused: 'The service did not accept this token. Check that you copied all of it.',
+  no_connection: 'The service could not be reached. Check the internet connection and try again.',
+  no_repository_there:
+    'The folder of this project has no repository at this service. Add one as the remote “origin” first.',
   no_encryption:
     'This computer cannot encrypt keys right now, so nothing was saved. Restart it and try again.',
   wrong_password: 'The password is wrong, or the file is damaged.',
   other_computer: 'The agents of this project run on another computer. Do this there.',
   key_missing: 'The key of this account is not on this computer. Add it in the Vault.',
   no_issue_account: 'No account in this project may read issues. Allow one in the Vault.',
-  issues_refused: 'GitHub refused. Check that the token may read the issues of this repository.',
+  issues_refused:
+    'The service refused. Check that the token may read the issues of this repository.',
   sync_first:
     'Another computer may have gone on with this project. Unlock the Vault, then let Computers sync first.',
   push_failed:

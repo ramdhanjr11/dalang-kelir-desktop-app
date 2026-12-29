@@ -1,7 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AgentProvider, SessionOptions } from '../../src/main/modules/agents';
-import { GitHubError, type GitHub } from '../../src/main/modules/vault';
+import { ServiceError, type CodeHost } from '../../src/main/modules/vault';
 import { startApp } from '../../src/main/start-app';
 import { createPretendGoogle } from './pretend-google';
 
@@ -146,11 +146,11 @@ function moveClock(): void {
 if (process.argv.includes('--pretend-tomorrow')) moveClock();
 
 /** Accepts one key and never uses the internet. */
-const pretendGitHub: GitHub = {
-  readLogin: (key) =>
+const pretendHost: CodeHost = {
+  readLogin: ({ key }) =>
     key === 'pretend-token'
       ? Promise.resolve('octo-example')
-      : Promise.reject(new GitHubError(401, 'Bad credentials')),
+      : Promise.reject(new ServiceError(401, 'Bad credentials')),
   listIssues: () =>
     Promise.resolve([{ number: 7, title: 'Broken link', body: 'On the first page.' }]),
   readIssue: (_access, number) => Promise.resolve({ number, title: '', body: '' }),
@@ -160,4 +160,9 @@ const pretendGitHub: GitHub = {
   openPullRequest: ({ repository }) => Promise.resolve(`https://github.com/${repository}/pull/2`),
 };
 
-startApp(pretendProvider, { github: pretendGitHub, ...createPretendGoogle() });
+const services = {
+  github: pretendHost,
+  gitlab: pretendHost,
+  other: { call: () => Promise.resolve({ isOk: true, status: 200, text: '{}' }) },
+};
+startApp(pretendProvider, { services, ...createPretendGoogle() });

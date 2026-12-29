@@ -1,4 +1,4 @@
-import type { Access, Account } from '../../../shared/account';
+import { defaultAddresses, type Access, type Account } from '../../../shared/account';
 import type { AppEvent } from '../../../shared/events';
 
 /** The log does not know about keys. */
@@ -18,8 +18,13 @@ export class AccountList {
 
   readonly apply = ({ type, projectId, payload }: AppEvent): void => {
     if (type === 'account.connected') {
-      const { accountId: id, ...account } = payload;
-      this.#accounts.set(id, { id, ...account, access: new Map() });
+      const {
+        accountId: id,
+        address = defaultAddresses.github,
+        scheme = 'bearer',
+        ...rest
+      } = payload;
+      this.#accounts.set(id, { id, address, scheme, ...rest, access: new Map() });
     } else if (type === 'account.disconnected') {
       this.#accounts.delete(payload.accountId);
       this.#gone.add(payload.accountId);

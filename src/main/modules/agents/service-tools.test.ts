@@ -84,7 +84,7 @@ it('refuses without an account in this project, and content with a key in it', a
   const body = `token ghp_${'a'.repeat(30)}`;
   await expect(use('create_issue', { title: 'A', body })).rejects.toThrow('holds a key');
   setup.accounts.removeAccess({ projectId: ref.projectId, accountId });
-  await expect(use('read_issues', {})).rejects.toThrow('No GitHub account');
+  await expect(use('read_issues', {})).rejects.toThrow('No account');
   expect(setup.board.get(ref).pendingAction).toBeUndefined();
 });
 

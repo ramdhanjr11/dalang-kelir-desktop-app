@@ -14,17 +14,17 @@ export const refusals: Texts['refusals'] = {
   vault_locked: 'Kotak terkunci. Buka dulu.',
   account_name_taken: 'Nama itu sudah dipakai akun lain. Pilih nama lain.',
   other_account: 'Token ini milik akun lain. Sambungkan akun itu secara terpisah.',
-  key_refused: 'GitHub tidak menerima token ini. Periksa apakah sudah tersalin seluruhnya.',
-  no_connection: 'GitHub tidak bisa dihubungi. Periksa koneksi internet lalu coba lagi.',
-  no_github_repository:
-    'Folder proyek ini belum punya repositori di GitHub. Tambahkan dulu sebagai remote “origin”.',
+  key_refused: 'Layanannya tidak menerima token ini. Periksa apakah sudah tersalin seluruhnya.',
+  no_connection: 'Layanannya tidak bisa dihubungi. Periksa koneksi internet lalu coba lagi.',
+  no_repository_there:
+    'Folder proyek ini belum punya repositori di layanan ini. Tambahkan dulu sebagai remote “origin”.',
   no_encryption:
     'Komputer ini sedang tidak bisa mengenkripsi kunci, jadi tidak ada yang disimpan. Nyalakan ulang lalu coba lagi.',
   wrong_password: 'Kata sandinya salah, atau filenya rusak.',
   other_computer: 'Wayang di proyek ini berjalan di komputer lain. Lakukan ini di sana.',
   key_missing: 'Kunci akun ini tidak ada di komputer ini. Tambahkan di Kotak.',
   no_issue_account: 'Belum ada akun di proyek ini yang boleh membaca isu. Izinkan satu di Kotak.',
-  issues_refused: 'GitHub menolak. Periksa apakah tokennya boleh membaca isu repositori ini.',
+  issues_refused: 'Layanannya menolak. Periksa apakah tokennya boleh membaca isu repositori ini.',
   sync_first:
     'Komputer lain mungkin sudah melanjutkan proyek ini. Buka Kotak, lalu tunggu Komputer selesai sinkron dulu.',
   push_failed:

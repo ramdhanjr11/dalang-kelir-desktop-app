@@ -12,8 +12,10 @@ const LONGEST_TEXT = 20_000;
  * The same issue has the same id on every computer, so two of them that get it before they sync
  * still have one card. The id is also the name of a branch, so nothing of the issue is in it.
  */
-export function createIssueId(projectId: string, { kind, repository, number }: HostSource): string {
-  const name = [projectId, kind, repository.toLowerCase(), String(number)].join('\n');
+export function createIssueId(projectId: string, source: HostSource): string {
+  const { kind, repository, number } = source;
+  const place = 'address' in source ? [source.address] : [];
+  const name = [projectId, kind, ...place, repository.toLowerCase(), String(number)].join('\n');
   return createHash('sha256').update(name).digest('hex').slice(0, 32);
 }
 

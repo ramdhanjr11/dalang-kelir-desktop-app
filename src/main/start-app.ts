@@ -11,7 +11,7 @@ import {
 } from './modules/agents';
 import type { Schedules } from './modules/schedules';
 import { createDrive, createGoogle, type Google, type OpenDrive, type Sync } from './modules/sync';
-import { createGitHub, type GitHub, type KeyStore } from './modules/vault';
+import { createServicesOnline, type Services, type KeyStore } from './modules/vault';
 import { createBackupFiles } from './platform/backup-files';
 import { openDatabase } from './platform/database';
 import { createEventBus } from './platform/event-bus';
@@ -30,7 +30,7 @@ const SYNC_EVERY = 30_000;
 
 /** Services on the internet, apart from the AI. A test replaces them. */
 export interface Online {
-  github: GitHub;
+  services: Services;
   google: Google;
   openDrive: OpenDrive;
 }
@@ -40,7 +40,7 @@ const openLink = (url: string) => shell.openExternal(url);
 function createOnline(): Online {
   const fetch = (url: string, options: RequestInit) => net.fetch(url, options);
   return {
-    github: createGitHub(fetch),
+    services: createServicesOnline(fetch),
     google: createGoogle(fetch, openLink),
     openDrive: createDrive(fetch),
   };

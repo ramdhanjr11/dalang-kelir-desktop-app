@@ -36,7 +36,9 @@ export function AccountsPanel({ accounts, projects, isOpen }: AccountsPanelProps
             <Card className={styles['card']}>
               <div>
                 <h3 className={styles['name']}>{account.name}</h3>
-                <p className={styles['soft']}>GitHub, {account.login}</p>
+                <p className={styles['soft']}>
+                  {texts.services[account.service]}, {account.login}
+                </p>
                 <p className={styles['soft']}>{texts.usedBy(findUsers(account, projects))}</p>
                 {!account.hasKey && <p>{texts.noKey}</p>}
               </div>

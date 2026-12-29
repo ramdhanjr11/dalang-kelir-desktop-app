@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { createGitHubTools } from './github-tools';
-import type { GitHubOptions } from './prepare-github';
+import { createServiceTools } from './service-tools';
+import type { ServiceOptions } from './prepare-service';
 import type { PreparedAction } from '../vault';
 import type { AppTool } from './agent-provider';
 import { prepareCommand, prepareDelete, preparePush } from './prepare-actions';
 import { defineAppTool, reason } from './task-tools';
 
-interface ActionToolOptions extends GitHubOptions {
+interface ActionToolOptions extends ServiceOptions {
   folder: string;
   /** Commits what is there, so a push has everything. */
   save: () => Promise<void>;
@@ -40,6 +40,6 @@ export function createActionTools(options: ActionToolOptions): AppTool[] {
         return request(await preparePush(folder, branch, input.reason));
       },
     }),
-    ...createGitHubTools(options),
+    ...createServiceTools(options),
   ];
 }

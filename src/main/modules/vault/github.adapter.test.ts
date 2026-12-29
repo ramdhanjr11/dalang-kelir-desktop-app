@@ -1,8 +1,15 @@
 import { expect, it, vi } from 'vitest';
-import { createGitHub, GitHubError } from './github.adapter';
+import type { ServiceAccess } from './code-host';
+import { createGitHub } from './github.adapter';
+import { ServiceError } from './service-request';
 
 const KEY = 'pretend-key';
-const access = { key: KEY, repository: 'me/store' };
+const access: ServiceAccess = {
+  key: KEY,
+  address: 'https://github.com',
+  repository: 'me/store',
+  scheme: 'bearer',
+};
 
 function setUp(answer: unknown, status = 200) {
   const fetch = vi.fn<Parameters<typeof createGitHub>[0]>(() =>
@@ -13,7 +20,7 @@ function setUp(answer: unknown, status = 200) {
 
 it('sends the key only to GitHub and never follows a redirect', async () => {
   const { fetch, github } = setUp({ login: 'me' });
-  expect(await github.readLogin(KEY)).toBe('me');
+  expect(await github.readLogin(access)).toBe('me');
   const [url, options] = fetch.mock.calls[0] ?? [];
   expect(url).toBe('https://api.github.com/user');
   expect(url).not.toContain(KEY);
@@ -46,14 +53,14 @@ it('opens a pull request in the repository of the project', async () => {
 it('passes on why GitHub refused', async () => {
   const answer = { message: 'Validation Failed', errors: [{ message: 'No commits.' }, {}] };
   const { github } = setUp(answer, 422);
-  const error = new GitHubError(422, 'Validation Failed No commits.');
+  const error = new ServiceError(422, 'Validation Failed No commits.');
   await expect(github.createIssue(access, { title: 'A', body: '' })).rejects.toEqual(error);
 });
 
 it('says nothing about the request when GitHub cannot be reached', async () => {
   const github = createGitHub(() => Promise.reject(new Error(`failed with ${KEY}`)));
-  await expect(github.readLogin(KEY)).rejects.toEqual(
-    new GitHubError(0, 'GitHub could not be reached.'),
+  await expect(github.readLogin(access)).rejects.toEqual(
+    new ServiceError(0, 'The service could not be reached.'),
   );
 });
 

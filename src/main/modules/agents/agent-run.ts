@@ -10,12 +10,12 @@ import { checkFileTool, fileTools } from './file-policy';
 import type { Handover } from './handover';
 import { continueMessage, writeInstructions } from './instructions';
 import { recordStop, type AgentRecord } from './record-stop';
-import type { GitHubOptions } from './prepare-github';
+import type { ServiceOptions } from './prepare-service';
 import { saveWork } from './save-work';
 import { createTaskTools } from './task-tools';
 import { branchOf, type Workspaces } from './workspaces.adapter';
 
-export interface RunDependencies extends Pick<GitHubOptions, 'accounts' | 'github'> {
+export interface RunDependencies extends Pick<ServiceOptions, 'accounts' | 'services'> {
   bus: EventBus;
   board: BoardService;
   broker: Broker;

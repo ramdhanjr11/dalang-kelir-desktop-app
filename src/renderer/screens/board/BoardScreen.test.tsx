@@ -177,7 +177,7 @@ it('pauses one agent or all of them', async () => {
 it('gets issues from GitHub and says how many are new', async () => {
   const dalang = installFakeDalang(board);
   await renderApp();
-  const get = screen.getByRole('button', { name: 'Get issues from GitHub' });
+  const get = screen.getByRole('button', { name: 'Get issues' });
   dalang.importIssues.mockResolvedValueOnce({ ok: false, reason: 'no_issue_account' });
   await userEvent.click(get);
   await screen.findByText(/^No account in this project may read issues/);

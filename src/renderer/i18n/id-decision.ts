@@ -5,10 +5,12 @@ export const decision: typeof english = {
     push: (agent) => `Izinkan ${agent} push hasil kerjanya?`,
     command: (agent) => `Izinkan ${agent} menjalankan perintah ini?`,
     delete: (agent) => `Izinkan ${agent} menghapus file ini?`,
-    read_issues: (agent) => `Izinkan ${agent} membaca isu di GitHub?`,
-    create_issue: (agent) => `Izinkan ${agent} membuat isu ini di GitHub?`,
-    change_issue: (agent) => `Izinkan ${agent} mengubah isu ini di GitHub?`,
+    read_issues: (agent) => `Izinkan ${agent} membaca isu?`,
+    create_issue: (agent) => `Izinkan ${agent} membuat isu ini?`,
+    change_issue: (agent) => `Izinkan ${agent} mengubah isu ini?`,
     open_pull_request: (agent) => `Izinkan ${agent} membuka pull request ini?`,
+    read_service: (agent) => `Izinkan ${agent} membaca dari layanan ini?`,
+    change_service: (agent) => `Izinkan ${agent} mengirim ini ke layanannya?`,
   },
   approvals: {
     push: 'Setujui push',
@@ -18,6 +20,8 @@ export const decision: typeof english = {
     create_issue: 'Setujui isu',
     change_issue: 'Setujui perubahan',
     open_pull_request: 'Setujui pull request',
+    read_service: 'Setujui membaca',
+    change_service: 'Setujui permintaan',
   },
   effects: {
     push: (target) => `Mengirim hasil kerja keluar dari komputer ini, ke ${target}.`,
@@ -29,5 +33,8 @@ export const decision: typeof english = {
     change_issue: (target) => `Semua yang bisa melihat ${target} bisa membaca komentarnya.`,
     open_pull_request: (target) =>
       `Meminta hasil kerja dimasukkan ke ${target}. Belum ada yang digabung.`,
+    read_service: (target) => `Membaca dari ${target}. Seharusnya tidak ada yang berubah di sana.`,
+    change_service: (target) =>
+      `Dikirim ke ${target}. Ini bisa mengubah atau menghapus sesuatu di sana.`,
   },
 };

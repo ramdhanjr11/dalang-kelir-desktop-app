@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { accountLevelsSchema } from './account';
+import { accountLevelsSchema, serviceSchema, signInSchemeSchema } from './account';
 import { accountActionSchema, permissionLevelSchema } from './permission';
 
 const accountId = z.string().min(1);
@@ -14,7 +14,10 @@ export const accountEvents = [
     version: z.literal(1),
     payload: z.object({
       accountId,
-      service: z.literal('github'),
+      service: serviceSchema,
+      /** Missing for GitHub, and for accounts from before there were other services. */
+      address: z.string().optional(),
+      scheme: signInSchemeSchema.optional(),
       name: z.string().min(1),
       login: z.string().min(1),
     }),

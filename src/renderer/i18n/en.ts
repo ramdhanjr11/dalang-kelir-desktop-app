@@ -136,7 +136,7 @@ export const en = {
     noIssuesFromSource: 'No issues from this source. Choose All to see the others.',
     noTodos: 'Nothing to do yet. An issue moves here once you approve it.',
     noRunning: 'No agents are running. They start with the tasks in Todo.',
-    getIssues: 'Get issues from GitHub',
+    getIssues: 'Get issues',
     gettingIssues: 'Getting issues…',
     gotIssues: (count: number) => {
       if (count === 0) return 'There are no new issues.';

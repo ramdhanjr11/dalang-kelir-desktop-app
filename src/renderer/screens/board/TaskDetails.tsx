@@ -40,7 +40,7 @@ export function TaskDetails({ board, task, onClose, onOpenWork }: TaskDetailsPro
         <dt>{texts.board.source}</dt>
         <dd className={styles['source']}>
           {describeSource()}
-          {source.kind === 'github' && (
+          {source.kind !== 'local' && (
             <Button onClick={() => void window.dalang.openLink({ url: findIssuePage(source) })}>
               {texts.board.openIssue(hostNames[source.kind])}
             </Button>
