@@ -8,7 +8,7 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 
 > **Status: awal pengembangan.** Proyek, obrolan, Papan, agent, persetujuan, aturan, jadwal, laporan harian, cadangan terenkripsi, layar kerja dengan Inbox dan Pemakaian, Vault dengan GitHub, GitLab, server lewat SSH, dan layanan lain, isu dari GitHub dan GitLab, sync lewat Google Drive, serta memindahkan proyek ke komputer lain sudah berjalan di aplikasi. Yang lain sedang dibuat [tahap demi tahap](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). Gambarnya menunjukkan rancangan, jadi tampilan aplikasi masih bisa berbeda.
 
-![Layar kerja dengan proyek di kiri, obrolan di tengah, dan Papan di kanan](../../design/screens/workspace.png)
+![Layar kerja dengan proyek di kiri, obrolan di tengah, dan Papan di kanan](../images/workspace.png)
 
 ## Fitur
 
@@ -23,7 +23,7 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 - Semua pertanyaan, izin, dan ide dari seluruh proyek dalam satu daftar.
 - Jawab dengan satu klik atau dengan kalimat sendiri.
 
-![Inbox berisi izin, pertanyaan, dan ide dari beberapa proyek](../../design/screens/inbox.png)
+![Inbox berisi pertanyaan agent dan ide](../images/inbox.png)
 
 ### Satu obrolan per proyek
 - Tiap proyek punya Dalang, obrolan, papan, memori, dan izin sendiri.
@@ -36,14 +36,14 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 - Isu berasal dari GitHub, GitLab, Anda, atau agent sendiri.
 - Satu tugas bisa menunggu tugas lain selesai.
 
-![Papan berisi isu, todo, dan pekerjaan berjalan](../../design/screens/board.png)
+![Papan berisi isu, todo, dan pekerjaan berjalan](../images/board.png)
 
 ### Detail agent
 - Langkah, perubahan kode, log, biaya, dan akun yang diizinkan untuk tiap agent.
 - Jeda satu agent, atau hentikan semuanya sekaligus.
 - Buka folder tugas di terminal untuk mengerjakannya sendiri.
 
-![Detail agent dengan langkah dan perubahan kode](../../design/screens/agent-detail.png)
+![Detail agent dengan langkahnya, di samping obrolan](../images/agent.png)
 
 ### Vault
 - Sambungkan GitHub, GitLab, Bitbucket, Unity, Google, hosting, database, server SSH, dan layanan lain.
@@ -51,27 +51,27 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 - Agent meminta aksi dan tidak pernah melihat kuncinya.
 - Untuk SSH, Anda melihat perintah persisnya sebelum menyetujui. Perintah bebas, hapus, dan sudo tidak pernah berjalan otomatis.
 
-![Vault dengan izin per proyek](../../design/screens/vault.png)
+![Izin satu proyek](../images/permissions.png)
 
 ### Aturan dan jadwal
 - Pilih model dan batas biaya untuk tiap agent.
 - Batasi jumlah agent yang berjalan bersamaan, dan tentukan apa yang boleh dilakukan Dalang sendiri.
 - Jadwalkan tugas sekali, berulang, atau setelah tugas lain.
 
-![Aturan agent, batas, dan keputusan](../../design/screens/rules-schedule.png)
+![Aturan agent, batas, dan keputusan](../images/rules.png)
 
 ### Laporan harian
 - Garis besar pekerjaan semua proyek dalam satu hari: selesai, berjalan, menunggu, dan berikutnya.
 - Minta Dalang menulis teks lengkap per proyek, hanya dari data yang tersimpan. Ubah dulu sebelum dipakai.
 - Keluarkan baris yang tidak perlu, tambahkan pekerjaan Anda sendiri, lalu salin sebagai teks biasa.
 
-![Laporan harian per proyek](../../design/screens/daily-report.png)
+![Laporan harian per proyek](../images/report.png)
 
 ### Pemakaian
 - Biaya dan tugas selesai per hari, di samping batas harian Anda.
 - Bandingkan proyek, atau baca tiap grafik sebagai tabel.
 
-![Pemakaian dengan biaya dan tugas selesai per hari](../../design/screens/usage.png)
+![Pemakaian dengan biaya dan tugas selesai per hari](../images/usage.png)
 
 ### Beberapa komputer
 - Sync lewat Google Drive Anda sendiri. Data dienkripsi sebelum keluar dari komputer.
@@ -80,7 +80,7 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 - Bisa dipakai offline. Perubahan digabungkan nanti, dan Anda melihat apa yang diubah di dua komputer sekaligus.
 - Ekspor cadangan terenkripsi. API key tidak ikut kecuali Anda menyertakannya.
 
-![Komputer, penyimpanan sync, dan cadangan](../../design/screens/computers.png)
+![Menghubungkan komputer lewat Google Drive](../images/computers.png)
 
 ### Di semua layar
 - Bahasa Inggris sebagai bahasa utama, dan bahasa Indonesia satu klik jauhnya.
