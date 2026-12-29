@@ -1,4 +1,5 @@
 import { addProject } from '../modules/projects';
+import type { AppResponses } from '../../shared/app-requests';
 import type { Elsewhere, Task, TaskStatus } from '../../shared/board';
 import type { ActiveTask } from '../../shared/project';
 import type { Handlers } from './answer-request';
@@ -141,9 +142,7 @@ function createProjectHandlers({
 }
 
 /** What is about the app itself and not about a project. */
-function createAppHandlers(
-  dependencies: Dependencies,
-): Pick<Handlers, 'closeApp' | 'setNotices' | 'signInToClaude'> {
+function createAppHandlers(dependencies: Dependencies): Pick<Handlers, keyof AppResponses> {
   return {
     closeApp: (choice) => {
       dependencies.closeApp(choice);
@@ -153,6 +152,7 @@ function createAppHandlers(
       dependencies.setNotices(settings);
       return null;
     },
+    countUnreadable: () => dependencies.bus.countUnreadable(),
     signInToClaude: async () => {
       const { provider } = dependencies;
       await provider.openSignIn();

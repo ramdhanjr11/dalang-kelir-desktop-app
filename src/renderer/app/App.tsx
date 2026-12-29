@@ -12,6 +12,7 @@ import { useNavigation } from './use-navigation';
 import { NoteContext } from './use-note';
 import { useNotes } from './use-notes';
 import { useProjects } from './use-projects';
+import { useUnreadableNote } from './use-unreadable-note';
 import { UnsentContext, type Unsent } from './use-unsent';
 import { useWaitingNotes } from './use-waiting-notes';
 
@@ -22,6 +23,7 @@ export function App() {
   const state = useProjects();
   const { projects, current } = state;
   const answers = useHolding(show);
+  useUnreadableNote(show);
   useWaitingNotes({
     projects: state.status === 'ready' ? projects : undefined,
     show,

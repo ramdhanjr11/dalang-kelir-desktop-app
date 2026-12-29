@@ -30,8 +30,8 @@ export function createSyncHandlers({
       sync.notes.listConflicts().map(({ projectId, taskId, about, usedFrom }) => ({
         about,
         usedFrom,
-        projectName: projects.get(projectId).name,
-        ...(taskId && { taskTitle: board.get({ projectId, taskId }).title }),
+        projectName: projects.listAll().find(({ id }) => id === projectId)?.name ?? '?',
+        ...(taskId && { taskTitle: board.findTitle({ projectId, taskId }) ?? '?' }),
       })),
     hideConflicts: () => {
       bus.record({ type: 'conflict.seen', version: 1, projectId: NO_PROJECT, payload: {} });

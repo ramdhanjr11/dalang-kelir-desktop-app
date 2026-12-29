@@ -1,5 +1,6 @@
 import type { Project } from '../../../shared/board';
 import type { AppEvent } from '../../../shared/events';
+import type { UnreadableEvent } from '../../platform/event-log';
 
 export interface Home {
   computerId: string;
@@ -44,6 +45,12 @@ export class ProjectState {
     if (type !== 'project.pinned') return;
     if (payload.isPinned) this.pinned.add(projectId);
     else this.pinned.delete(projectId);
+  };
+
+  /** Two computers must never both run a project, so somebody has to take it again. */
+  readonly skip = ({ type, projectId, deviceId }: UnreadableEvent): void => {
+    if (type !== 'project.released' && type !== 'project.taken') return;
+    this.homes.set(projectId, { computerId: deviceId, isReleased: true, sent: [] });
   };
 
   #change(projectId: string, change: Partial<Project>): void {

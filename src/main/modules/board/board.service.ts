@@ -30,7 +30,10 @@ export interface BoardService {
   /** Only while no agent works on it or waits for an answer. */
   edit: (ref: TaskRef, words: TaskWords) => void;
   setRemoved: (ref: TaskRef, isRemoved: boolean) => void;
+  /** Also true for a task that is not there. */
   isRemoved: (ref: TaskRef) => boolean;
+  /** Also finds a removed task. */
+  findTitle: (ref: TaskRef) => string | undefined;
   setPriority: (ref: TaskRef, priority: Priority) => void;
   /** Trades places with the task above or below it in the same column. */
   reorder: (ref: TaskRef, direction: 'up' | 'down') => void;
@@ -68,6 +71,7 @@ export function createBoardService(bus: EventBus): BoardService {
       return true;
     },
     get: (ref) => state.get(ref),
+    findTitle: (ref) => state.find(ref)?.title,
     checkMove: (ref, to) => checkMove(state, ref, to),
     move: (ref, to) => {
       const { projectId, taskId } = ref;

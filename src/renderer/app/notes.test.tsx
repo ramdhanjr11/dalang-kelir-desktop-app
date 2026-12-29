@@ -45,6 +45,14 @@ async function stopAll() {
   await wait(0);
 }
 
+it('tells about saved events that could not be read', async () => {
+  dalang.countUnreadable.mockResolvedValue({ ok: true, value: 2 });
+  render(<App />);
+  expect(await screen.findByText(/2 saved entries could not be read/)).toBeTruthy();
+  await wait(20_000);
+  expect(screen.queryByText(/2 saved entries could not be read/)).toBeTruthy();
+});
+
 it('takes a good result away by itself, but not while the mouse is on it', async () => {
   await setWaitingBeforeStart();
   await stopAll();

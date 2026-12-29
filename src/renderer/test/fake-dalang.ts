@@ -93,6 +93,7 @@ function createSyncRequests() {
     cancelSignIn: vi.fn<DalangApi['cancelSignIn']>(() => succeed(null)),
     enterNewKey: vi.fn<DalangApi['enterNewKey']>(() => succeed(null)),
     setNotices: vi.fn<DalangApi['setNotices']>(() => succeed(null)),
+    countUnreadable: vi.fn<DalangApi['countUnreadable']>(() => succeed(0)),
     closeApp: vi.fn<DalangApi['closeApp']>(() => succeed(null)),
     copyRecoveryKey: vi.fn<DalangApi['copyRecoveryKey']>(() => succeed(null)),
     shareKeys: vi.fn<DalangApi['shareKeys']>(() => succeed(null)),

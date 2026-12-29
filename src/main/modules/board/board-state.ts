@@ -55,7 +55,7 @@ export class BoardState {
     const { waitsFor } = this.get({ projectId, taskId });
     if (waitsFor === undefined) return false;
     const blocker = this.find({ projectId, taskId: waitsFor });
-    return !blocker?.isRemoved && blocker?.status !== 'done';
+    return blocker !== undefined && !blocker.isRemoved && blocker.status !== 'done';
   }
 
   /** The task directly above or below in the same column. */
