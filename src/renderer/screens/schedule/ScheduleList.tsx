@@ -1,6 +1,6 @@
 import type { Result } from '../../../shared/api';
 import { doesPass, type Schedule } from '../../../shared/schedule';
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { useLanguage, useTexts } from '../../i18n/language';
 import { describePlan } from './describe-plan';
@@ -14,10 +14,10 @@ interface ScheduleListProps {
 export function ScheduleList({ projectId, schedules }: ScheduleListProps) {
   const texts = useTexts().schedule;
   const { language } = useLanguage();
-  const showNote = useNote();
+  const report = useReport();
   const send = (request: Promise<Result<null>>) => {
     void request.then((result) => {
-      if (!result.ok) showNote(({ refusals }) => refusals[result.reason]);
+      report(result);
     });
   };
   if (schedules.length === 0) return <p>{texts.none}</p>;

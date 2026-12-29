@@ -32,6 +32,11 @@ export const id: Texts = {
     help: 'Tidak ada yang hilang, dan wayang tetap bekerja. Kalau terjadi lagi, buka ulang Dalang Kelir.',
     recovered: 'Jendelanya sempat berhenti lalu dibuka lagi. Wayang tetap bekerja.',
   },
+  note: {
+    open: 'Buka tugas',
+    close: 'Tutup catatan ini',
+    needsYou: (agent, title) => `${agent} butuh Anda: ${title}`,
+  },
   dialog: {
     lose: 'Buang yang sudah Anda ketik?',
     keep: 'Lanjut menulis',

@@ -27,8 +27,12 @@ export function useNavigation() {
     localStorage.setItem(STORAGE_KEY, isOpen ? 'open' : 'closed');
     setIsPanelOpen(isOpen);
   };
+  const { screen, tab, taskId } = place;
+  const isAgentOpen = screen === 'work' || (screen === 'chat' && tab === 'agent' && isPanelOpen);
   return {
     ...place,
+    /** The Inbox shows every task that waits. */
+    isInSight: (id: string) => screen === 'inbox' || (isAgentOpen && id === taskId),
     isPanelOpen,
     setPanel,
     goTo: (screen: Exclude<Screen, 'work'>) => {

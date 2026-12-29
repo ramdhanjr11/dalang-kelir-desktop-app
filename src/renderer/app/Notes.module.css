@@ -1,0 +1,18 @@
+/* Above the message field while the chat is open, so it covers no buttons. Otherwise in the corner. */
+.notes {
+  position: fixed;
+  z-index: 2;
+  right: anchor(--composer right, 28px);
+  bottom: calc(anchor(--composer top, 16px) + 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  width: min(380px, calc(100vw - 56px));
+  pointer-events: none;
+}
+
+.notes > * {
+  max-width: 100%;
+  pointer-events: auto;
+}

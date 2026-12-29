@@ -50,6 +50,7 @@ export function Composer({ projectId, isThinking, contextPercent }: ComposerProp
 
   return (
     <form
+      className={styles['composer']}
       onSubmit={(event) => {
         event.preventDefault();
         void send(text);

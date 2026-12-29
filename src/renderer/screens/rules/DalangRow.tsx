@@ -1,4 +1,4 @@
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { ModelSelect } from '../../components/ModelSelect';
@@ -14,12 +14,10 @@ interface DalangRowProps {
 
 export function DalangRow({ projectId, model, onChange }: DalangRowProps) {
   const texts = useTexts().rules;
-  const showNote = useNote();
+  const report = useReport();
   const startNewSession = async () => {
     const result = await window.dalang.handOverChat({ projectId });
-    showNote(({ refusals, rules }) =>
-      result.ok ? rules.newSessionReady : refusals[result.reason],
-    );
+    report(result, ({ rules }) => rules.newSessionReady);
   };
   return (
     <div className={styles['row']}>

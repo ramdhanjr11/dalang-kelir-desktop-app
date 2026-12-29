@@ -167,3 +167,21 @@ test('loads earlier messages above without moving what is being read', async () 
   await expect(log.getByText('Line 152', { exact: true })).toBeInViewport();
   await expect(log.getByText('Line 60', { exact: true })).not.toBeInViewport();
 });
+
+test('shows a note right above the message field', async () => {
+  await page.getByLabel('Message to Dalang').fill('Slow one');
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Stop all agents' }).click();
+  const note = page
+    .getByText('All agents are paused. Their progress is kept.')
+    .locator('xpath=ancestor::section');
+  // The chat moves a little while the message is sent.
+  await expect(async () => {
+    const box = await note.boundingBox();
+    const field = await page.getByLabel('Message to Dalang').boundingBox();
+    if (!box || !field) throw new Error('Something is not in sight.');
+    expect(Math.abs(box.x + box.width - field.x - field.width)).toBeLessThan(20);
+    expect(field.y - box.y - box.height).toBeGreaterThan(0);
+    expect(field.y - box.y - box.height).toBeLessThan(100);
+  }).toPass({ timeout: 5_000 });
+});

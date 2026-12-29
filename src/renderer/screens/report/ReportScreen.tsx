@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { dayOf } from '../../../shared/day';
 import type { ProjectSummary } from '../../../shared/project';
 import { useLoaded } from '../../app/use-loaded';
-import { useNote } from '../../app/use-note';
+import { useReport } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { GlassPanel } from '../../components/GlassPanel';
 import { LoadMessage } from '../../components/LoadMessage';
@@ -17,7 +17,7 @@ export function ReportScreen({ projects }: { projects: ProjectSummary[] }) {
   const allTexts = useTexts();
   const texts = allTexts.report;
   const { language } = useLanguage();
-  const showNote = useNote();
+  const tell = useReport();
   const [day, setDay] = useState(() => dayOf(new Date()));
   const load = useCallback(() => window.dalang.getReport({ day }), [day]);
   const { state, refresh } = useLoaded(load);
@@ -26,7 +26,7 @@ export function ReportScreen({ projects }: { projects: ProjectSummary[] }) {
 
   const copy = async () => {
     const result = await window.dalang.copyText({ text: writeReport(report, allTexts, language) });
-    showNote((all) => (result.ok ? all.report.copied : all.refusals[result.reason]));
+    tell(result, (all) => all.report.copied);
   };
   return (
     <div className={styles['screen']}>
