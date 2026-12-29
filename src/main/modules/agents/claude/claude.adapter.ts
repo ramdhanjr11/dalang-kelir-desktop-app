@@ -8,6 +8,7 @@ import {
   type Query,
   type SDKUserMessage,
 } from '@anthropic-ai/claude-agent-sdk';
+import { secretNames } from '../../../../shared/secret-files';
 import { createAgentEnvironment } from '../../../platform/agent-environment';
 import type {
   AgentEvent,
@@ -73,6 +74,11 @@ function guardTools(checkTool: SessionOptions['checkTool']): Options {
   };
 }
 
+/** A search opens files that `checkTool` never hears about, so Claude Code must skip these. */
+const anyCase = (name: string) =>
+  name.replace(/[a-z]/g, (letter) => `[${letter}${letter.toUpperCase()}]`);
+const hiddenFiles = secretNames.map((name) => `Read(**/${anyCase(name)})`);
+
 function createSdkOptions(options: SessionOptions, settings: ClaudeSettings): Options {
   const { environment, engine } = settings;
   const { folder, instructions, model, resume, budgetUsd } = options;
@@ -88,6 +94,7 @@ function createSdkOptions(options: SessionOptions, settings: ClaudeSettings): Op
     env: { ...createAgentEnvironment(process.env), ...patience, ...environment },
     systemPrompt: { type: 'preset', preset: 'claude_code', append: instructions },
     tools: [...builtInTools],
+    disallowedTools: hiddenFiles,
     allowedTools: appTools.map(({ name }) => `${APP_TOOL_PREFIX}${name}`),
     mcpServers: {
       [APP_SERVER]: createSdkMcpServer({ name: APP_SERVER, tools: appTools.map(toSdkTool) }),
