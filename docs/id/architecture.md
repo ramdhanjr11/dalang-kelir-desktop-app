@@ -93,7 +93,7 @@ Peristiwa lama tidak diedit. Kunci, token, dan isi file rahasia tidak pernah mas
 
 Kunci ada di file tersendiri, `keys` di folder data. Isinya dienkripsi dengan kata sandi utama, lalu dengan sistem operasi. Lihat [keputusan 0004](decisions/0004-master-password.md).
 
-Peristiwa dari komputer lain hanya ditambahkan, tidak pernah diubah. Kalau tempatnya di antara peristiwa yang lebih awal, setiap tampilan melupakan isinya dan membaca ulang seluruh catatan. Karena itu setiap tampilan butuh `apply` dan `reset`.
+Peristiwa dari komputer lain hanya ditambahkan, tidak pernah diubah. Kalau tempatnya di antara peristiwa yang lebih awal, setiap tampilan melupakan isinya dan membaca ulang seluruh catatan. Karena itu setiap tampilan butuh `apply` dan `reset`. Saat aplikasi dibuka, catatannya dibaca sekali untuk semuanya.
 
 SQLite yang dipakai adalah bawaan Electron (`node:sqlite`), jadi tidak perlu paket tambahan. Dari file yang dilampirkan ke pesan, hanya namanya yang disimpan, bukan isinya. Skema peristiwa ada di `src/shared/events.ts`, dan pembaruan penyimpanan ada di `src/main/platform/migrations.ts`.
 
