@@ -10,6 +10,7 @@ import {
 } from './modules/agents';
 import { Backups } from './modules/backups';
 import { createBoardService } from './modules/board';
+import { createInboxService } from './modules/inbox';
 import { createProjectService } from './modules/projects';
 import { createReportsService } from './modules/reports';
 import { createRulesService, Spending } from './modules/rules';
@@ -40,6 +41,7 @@ export function createServices({ bus, provider, workspaces, changes, isFolder }:
   const handover = new Handover(bus, work);
   const supervisor = new Supervisor({ ...shared, broker, workspaces, handover });
   const schedules = new Schedules({ bus, board, supervisor });
+  const inbox = createInboxService({ bus, board, projects, schedules });
   const dalang = new Dalang({ ...shared, supervisor });
   const computer = hostname();
   const backups = new Backups({ projects, rules, permissions, schedules, isFolder, computer });
@@ -54,6 +56,7 @@ export function createServices({ bus, provider, workspaces, changes, isFolder }:
     dalang,
     work,
     reports,
+    inbox,
     schedules,
     backups,
   };

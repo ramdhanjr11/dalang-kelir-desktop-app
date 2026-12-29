@@ -39,6 +39,7 @@ src/
       schedules/      kapan tugas dimulai
       issues/         isu dari GitHub dan GitLab
       reports/        laporan harian
+      inbox/          yang menunggu Anda di semua proyek
       backups/        ekspor dan impor terenkripsi
       sync/           komputer, sync
   preload/            jembatan IPC yang sempit

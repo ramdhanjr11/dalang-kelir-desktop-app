@@ -20,3 +20,13 @@ export const agentStopSchema = z.object({
   detail: z.string(),
 });
 export type AgentStop = z.infer<typeof agentStopSchema>;
+
+/** One of the answers an agent suggests for its question. */
+export const answerOptionSchema = z.object({
+  label: z.string().trim().min(1).max(120),
+  /** What happens with this answer. */
+  detail: z.string().trim().max(300),
+  /** What the agent would choose. */
+  isBest: z.boolean(),
+});
+export type AnswerOption = z.infer<typeof answerOptionSchema>;

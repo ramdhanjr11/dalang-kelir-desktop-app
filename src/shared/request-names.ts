@@ -21,6 +21,7 @@ export const requestNames = [
   'removeSchedule',
   'approveSchedule',
   'skipSchedule',
+  'getInbox',
   'getReport',
   'addReportWork',
   'leaveOutOfReport',

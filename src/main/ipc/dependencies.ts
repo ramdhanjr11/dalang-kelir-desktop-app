@@ -3,6 +3,7 @@ import type { Backups } from '../modules/backups';
 import type { BackupFiles } from '../platform/backup-files';
 import type { BoardService } from '../modules/board';
 import type { Broker, PermissionService } from '../modules/vault';
+import type { InboxService } from '../modules/inbox';
 import type { ProjectService } from '../modules/projects';
 import type { ReportsService } from '../modules/reports';
 import type { Schedules } from '../modules/schedules';
@@ -19,6 +20,7 @@ export interface Dependencies {
   rules: RulesService;
   spending: Spending;
   reports: ReportsService;
+  inbox: InboxService;
   schedules: Schedules;
   backups: Backups;
   backupFiles: BackupFiles;

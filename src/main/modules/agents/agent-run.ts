@@ -11,6 +11,7 @@ import { checkFileTool, fileTools } from './file-policy';
 import type { Handover } from './handover';
 import { continueMessage, writeInstructions } from './instructions';
 import { recordStop } from './record-stop';
+import { saveWork } from './save-work';
 import { createTaskTools } from './task-tools';
 import { branchOf, type Workspaces } from './workspaces.adapter';
 
@@ -43,6 +44,7 @@ export class AgentRun {
   #hasStarted = false;
   #lastText = '';
   #summary = '';
+  #question = '';
   readonly #abort = new AbortController();
 
   constructor(dependencies: RunDependencies, assignment: Assignment) {
@@ -104,7 +106,14 @@ export class AgentRun {
     if (!this.#session) return;
     this.#dependencies.broker.cancel(this.#assignment.ref);
     await this.#session.stop();
-    const saved = stop.reason === 'finished' ? await this.#saveWork(stop) : stop;
+    const saved =
+      stop.reason === 'finished'
+        ? await saveWork(this.#dependencies, {
+            ref: this.#assignment.ref,
+            folder: this.#folder,
+            stop,
+          })
+        : stop;
     this.#assignment.onOver();
     recordStop(this.#dependencies, this.#assignment.ref, saved);
   }
@@ -152,7 +161,7 @@ export class AgentRun {
     this.#stopLater(
       this.#summary
         ? { reason: 'finished', detail: this.#summary }
-        : { reason: 'asked', detail: this.#lastText },
+        : { reason: 'asked', detail: this.#question || this.#lastText },
     );
   }
 
@@ -167,18 +176,6 @@ export class AgentRun {
     this.stop(stop).catch((error: unknown) => {
       console.error('The end of an agent could not be saved.', error);
     });
-  }
-
-  async #saveWork(stop: AgentStop): Promise<AgentStop> {
-    const { board, workspaces } = this.#dependencies;
-    try {
-      await workspaces.save(this.#folder, board.get(this.#assignment.ref).title);
-      return stop;
-    } catch (error) {
-      const branch = branchOf(this.#assignment.ref.taskId);
-      const detail = `The work could not be committed to ${branch}. ${String(error)}`;
-      return { reason: 'failed', failure: 'stopped_unexpectedly', detail };
-    }
   }
 
   #createTools() {
@@ -198,6 +195,10 @@ export class AgentRun {
           priority: 'medium',
           source: { kind: 'local', by: this.agent },
         });
+      },
+      ask: (question, options) => {
+        this.#question = question;
+        if (options.length > 0) this.#record({ type: 'agent.asked', payload: { taskId, options } });
       },
       finish: ({ summary, did, result }) => {
         this.#summary = summary;

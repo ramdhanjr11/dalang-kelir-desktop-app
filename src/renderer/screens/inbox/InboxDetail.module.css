@@ -1,0 +1,51 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.origin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.title {
+  margin: 10px 0 0;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.text {
+  max-width: 62ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.reason {
+  margin: 0;
+  font-weight: 600;
+}
+
+.soft {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.open {
+  align-self: flex-start;
+}

@@ -129,7 +129,7 @@ function createWorkHandlers({
 }
 
 export function createHandlers(dependencies: Dependencies): Handlers {
-  const { projects, board, dalang, permissions, rules, schedules } = dependencies;
+  const { projects, board, dalang, permissions, rules, schedules, inbox } = dependencies;
   return {
     ...createAgentHandlers(dependencies),
     ...createChatHandlers(dependencies),
@@ -138,6 +138,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
     ...createProjectHandlers(dependencies),
     ...createPlanningHandlers(dependencies),
     ...createBackupHandlers(dependencies),
+    getInbox: () => inbox.read(),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
       agentLimit: rules.read(projectId).agentLimit,

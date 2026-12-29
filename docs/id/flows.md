@@ -68,6 +68,13 @@ sequenceDiagram
 - Perintah dan penghapusan file tidak pernah otomatis. Perintah berjalan dengan hak Anda, jadi baca dulu sebelum menyetujui.
 - Satu pertanyaan per tugas pada satu waktu. Kalau wayangnya berhenti, pertanyaannya ditarik.
 
+### Semua yang menunggu Anda
+
+- Inbox berisi izin, pertanyaan, ide, dan jadwal yang tertahan dari semua proyek.
+- Wayang bisa menyarankan jawaban untuk pertanyaannya. Anda selalu bisa memakai kata-kata sendiri.
+- Jawaban, ide, atau jadwal dikirim setelah 8 detik, atau begitu Anda memberi jawaban berikutnya. Sebelum itu masih bisa diurungkan. Kalau aplikasi ditutup atau semua wayang dihentikan lebih dulu, jawaban itu dianggap belum diberikan.
+- Izin langsung diputuskan dan tidak bisa diurungkan.
+
 ## 4. Ganti model atau akun
 
 1. Pengguna memilih modelnya. Untuk akun lain, ia masuk dulu lewat Claude Code resmi.

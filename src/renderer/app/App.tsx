@@ -5,6 +5,7 @@ import styles from './App.module.css';
 import { ProjectBackground } from './ProjectBackground';
 import { Screens } from './Screens';
 import { Sidebar } from './Sidebar';
+import { HeldAnswerContext, useHolding } from './use-held-answer';
 import { useNavigation } from './use-navigation';
 import { NoteContext, type Note } from './use-note';
 import { useProjects } from './use-projects';
@@ -20,6 +21,9 @@ export function App() {
   const navigation = useNavigation();
   const state = useProjects();
   const { projects, current } = state;
+  const answers = useHolding((next) => {
+    setNote(() => next);
+  });
   useEffect(() => {
     if (!note) return;
     const timer = setTimeout(() => {
@@ -52,15 +56,18 @@ export function App() {
           projects={projects}
           current={current}
           onOpen={open}
-          isReportOpen={navigation.screen === 'report'}
-          onOpenReport={() => {
+          screen={navigation.screen}
+          onGoTo={(screen) => {
             setNote(undefined);
-            navigation.goTo('report');
+            navigation.goTo(screen);
           }}
+          onStopAll={answers.undo}
         />
         <main className={styles['main']}>
           <UnsentContext value={unsent}>
-            <Screens key={current?.id} state={{ ...state, open }} navigation={navigation} />
+            <HeldAnswerContext value={answers}>
+              <Screens key={current?.id} state={{ ...state, open }} navigation={navigation} />
+            </HeldAnswerContext>
           </UnsentContext>
         </main>
         <StatusNote text={note?.(texts) ?? ''} />

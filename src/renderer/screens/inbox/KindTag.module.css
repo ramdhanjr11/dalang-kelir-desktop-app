@@ -1,0 +1,12 @@
+.tag {
+  padding: 1px 9px;
+  border-radius: var(--r-small);
+  background: var(--fill);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.asking {
+  background: var(--ask);
+  color: var(--ask-text);
+}

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { AgentStop } from './agent';
+import type { AgentStop, AnswerOption } from './agent';
 import type { Action, Permissions } from './permission';
 
 export const taskStatusSchema = z.enum(['issue', 'todo', 'running', 'needs_you', 'done']);
@@ -28,6 +28,8 @@ export interface Task {
   steps?: { done: number; total: number };
   /** How the agent stopped, until it is started again. */
   stop?: AgentStop;
+  /** Answers to choose from, when the agent asked something. */
+  options?: AnswerOption[];
   /** The action that waits for the user. */
   pendingAction?: Action;
 }

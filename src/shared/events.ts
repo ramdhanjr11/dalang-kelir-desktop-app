@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { agentFailureSchema, agentStopSchema } from './agent';
+import { agentFailureSchema, agentStopSchema, answerOptionSchema } from './agent';
 import {
   actionKindSchema,
   actionSchema,
@@ -112,6 +112,12 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     version: z.literal(1),
     /** The total since the agent was last started. */
     payload: z.object({ taskId, costUsd: z.number().nonnegative() }),
+  }),
+  z.object({
+    type: z.literal('agent.asked'),
+    version: z.literal(1),
+    /** The answers to choose from. The question itself is saved when the agent stops. */
+    payload: z.object({ taskId, options: z.array(answerOptionSchema).min(1) }),
   }),
   z.object({
     type: z.literal('agent.stopped'),
