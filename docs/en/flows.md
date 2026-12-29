@@ -131,3 +131,13 @@ A project runs on one computer. A source computer that comes back online must re
 
 - The key comes from the password with scrypt. The content is encrypted with AES-256-GCM, so a changed file is refused.
 - A project whose folder is not on this computer is left out until the user chooses another folder.
+
+## 9. Keys in the Vault
+
+1. The user chooses a master password of at least 12 characters. It is never saved.
+2. After each start of the app, the Vault is locked. The user unlocks it once.
+3. Only the app opens a key, right before it is used. Neither an agent nor the window ever gets it.
+4. The user can lock the Vault at any moment. It also locks when the app closes.
+
+- Without the password, the only way on is to start over. This deletes all stored keys, and accounts are connected again.
+- A file that cannot be read is kept until the user chooses to start over.

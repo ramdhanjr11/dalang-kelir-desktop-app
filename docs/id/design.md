@@ -36,7 +36,7 @@ Layar kerja punya tiga bagian:
 
 | Bagian | Isi |
 |---|---|
-| Kiri | Pencarian, Inbox, Pemakaian, Laporan harian, dan proyek beserta wayangnya |
+| Kiri | Pencarian, Inbox, Pemakaian, Laporan harian, Kotak, dan proyek beserta wayangnya |
 | Tengah | Obrolan dengan Dalang, atau layar yang dibuka |
 | Kanan | Pekerjaan: Papan, Wayang, dan Perubahan |
 
@@ -68,6 +68,7 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **PermissionSwitch** | Deny, Ask, Auto. Aksi berisiko hanya punya Deny dan Ask |
 | **Select** | Panah berjarak 14 px dari tepi kanan |
 | **TextField** | Label selalu terlihat. Error di bawahnya menjelaskan cara memperbaiki. Hanya kolom pesan di obrolan yang menyembunyikan labelnya, karena teks contohnya sudah menjelaskan |
+| **NewPasswordForm** | Untuk kata sandi yang tidak bisa dipulihkan. Diketik dua kali, dan teks di bawahnya menjelaskan tempat menyimpannya |
 | **Checkbox** | 22 px, seluruh baris bisa diklik |
 | **Dialog** | `--sheet` solid di atas `--scrim`. Esc menutup, fokus masuk saat dibuka dan kembali saat ditutup |
 | **DecisionBanner** | Kuning, di atas isi. Berisi aksi, tujuan, dampak, dan perintah persisnya |

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { importSchema, SHORTEST_PASSWORD, type BackupPreview } from './backup';
+import { importSchema, type BackupPreview } from './backup';
 import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat, Draft } from './chat';
@@ -10,6 +10,7 @@ import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
 import { planSchema, type Schedule } from './schedule';
 import { periodSchema, type ProjectUsage } from './usage';
+import { newPasswordSchema, passwordSchema, type Vault } from './vault';
 import type { RequestName } from './request-names';
 import type { ChangedFile, FileChange, Work } from './work';
 
@@ -59,10 +60,16 @@ export const requestSchemas = {
   restoreReport: reportRef,
   copyText: z.object({ text: z.string().min(1).max(200_000) }),
   openLink: z.object({ url: z.url({ protocol: /^https?$/ }).max(2_000) }),
-  exportBackup: z.object({ password: z.string().min(SHORTEST_PASSWORD).max(200) }),
+  exportBackup: z.object({ password: newPasswordSchema }),
   chooseBackup: z.undefined(),
-  openBackup: z.object({ password: z.string().min(1).max(200) }),
+  openBackup: z.object({ password: passwordSchema }),
   importBackup: importSchema,
+  getVault: z.undefined(),
+  createVault: z.object({ password: newPasswordSchema }),
+  unlockVault: z.object({ password: passwordSchema }),
+  lockVault: z.undefined(),
+  /** Deletes every key. */
+  startVaultOver: z.undefined(),
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef,
@@ -121,6 +128,11 @@ interface Responses {
   chooseBackup: string | null;
   openBackup: BackupPreview;
   importBackup: null;
+  getVault: Vault;
+  createVault: null;
+  unlockVault: null;
+  lockVault: null;
+  startVaultOver: null;
   getRules: RulesReport;
   setRules: null;
   getChat: Chat;
@@ -145,6 +157,8 @@ export type RefusalReason =
   | 'no_repository'
   | 'no_terminal'
   | 'wrong_password'
+  | 'vault_locked'
+  | 'no_encryption'
   | 'not_a_backup'
   | 'failed';
 

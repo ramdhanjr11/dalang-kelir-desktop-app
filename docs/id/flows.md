@@ -131,3 +131,13 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 
 - Kunci dibuat dari kata sandi dengan scrypt. Isinya dienkripsi dengan AES-256-GCM, sehingga file yang diubah akan ditolak.
 - Proyek yang foldernya tidak ada di komputer ini tidak ikut sampai pengguna memilih folder lain.
+
+## 9. Kunci di Kotak
+
+1. Pengguna memilih kata sandi utama minimal 12 karakter. Kata sandi ini tidak pernah disimpan.
+2. Setiap kali aplikasi dibuka, Kotak terkunci. Pengguna membukanya sekali.
+3. Hanya aplikasi yang membuka kunci, tepat sebelum dipakai. Wayang dan jendela aplikasi tidak pernah menerimanya.
+4. Pengguna bisa mengunci Kotak kapan saja. Kotak juga terkunci saat aplikasi ditutup.
+
+- Tanpa kata sandi, satu-satunya jalan adalah mulai dari awal. Semua kunci yang disimpan dihapus, dan akun disambungkan lagi.
+- File yang tidak bisa dibaca tetap disimpan sampai pengguna memilih mulai dari awal.

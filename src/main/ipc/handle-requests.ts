@@ -2,6 +2,7 @@ import { ipcMain, type BrowserWindow, type IpcMainInvokeEvent } from 'electron';
 import type { Draft } from '../../shared/chat';
 import { CHANGED_CHANNEL, DRAFT_CHANNEL, requestNames } from '../../shared/request-names';
 import type { Dalang } from '../modules/agents';
+import type { KeyStore } from '../modules/vault';
 import type { EventBus } from '../platform/event-bus';
 import { answerRequest, type Handlers } from './answer-request';
 
@@ -19,10 +20,17 @@ export function handleRequests(window: BrowserWindow, handlers: Handlers): void 
   }
 }
 
-export function announceChanges(window: BrowserWindow, bus: EventBus): void {
-  bus.onRecorded(() => {
+interface ChangeSources {
+  bus: EventBus;
+  keys: KeyStore;
+}
+
+export function announceChanges(window: BrowserWindow, { bus, keys }: ChangeSources): void {
+  const announce = () => {
     if (!window.isDestroyed()) window.webContents.send(CHANGED_CHANNEL);
-  });
+  };
+  bus.onRecorded(announce);
+  keys.onChange(announce);
 }
 
 const SEND_DRAFT_EVERY = 50;

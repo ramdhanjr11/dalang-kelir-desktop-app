@@ -15,8 +15,9 @@ import { createProjectService } from './modules/projects';
 import { createReportsService, createUsageService } from './modules/reports';
 import { createRulesService, Spending } from './modules/rules';
 import { Schedules } from './modules/schedules';
-import { Broker, createPermissionService } from './modules/vault';
+import { Broker, createPermissionService, KeyStore } from './modules/vault';
 import type { EventBus } from './platform/event-bus';
+import type { KeyFile } from './platform/key-file';
 
 /** What reaches outside the app, so tests can replace it. */
 export interface Outside {
@@ -25,10 +26,12 @@ export interface Outside {
   workspaces: Workspaces;
   changes: Changes;
   isFolder: (path: string) => boolean;
+  keyFile: KeyFile;
 }
 
 /** Connects the business rules with each other. */
-export function createServices({ bus, provider, workspaces, changes, isFolder }: Outside) {
+export function createServices(outside: Outside) {
+  const { bus, provider, workspaces, changes, isFolder } = outside;
   const board = createBoardService(bus);
   const projects = createProjectService({ bus, isFolder });
   const permissions = createPermissionService(bus);
@@ -47,6 +50,7 @@ export function createServices({ bus, provider, workspaces, changes, isFolder }:
   const computer = hostname();
   const backups = new Backups({ projects, rules, permissions, schedules, isFolder, computer });
   return {
+    keys: new KeyStore(outside.keyFile),
     board,
     projects,
     permissions,

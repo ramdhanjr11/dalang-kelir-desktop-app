@@ -3,7 +3,7 @@ import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
-import styles from './DialogForm.module.css';
+import styles from '../../components/Form.module.css';
 
 interface DenyDialogProps {
   onDeny: (message: string) => void;

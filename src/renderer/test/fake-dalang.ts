@@ -61,6 +61,16 @@ function createBackupRequests() {
   };
 }
 
+function createVaultRequests() {
+  return {
+    getVault: vi.fn<DalangApi['getVault']>(() => succeed({ status: 'empty' })),
+    createVault: vi.fn<DalangApi['createVault']>(() => succeed(null)),
+    unlockVault: vi.fn<DalangApi['unlockVault']>(() => succeed(null)),
+    lockVault: vi.fn<DalangApi['lockVault']>(() => succeed(null)),
+    startVaultOver: vi.fn<DalangApi['startVaultOver']>(() => succeed(null)),
+  };
+}
+
 function createRequests(board: Board) {
   const running = board.tasks.filter(({ status }) => status === 'running').length;
   return {
@@ -109,6 +119,7 @@ export function installFakeDalang(board: Board = createBoard()) {
     ...createRequests(board),
     ...createChatRequests(),
     ...createBackupRequests(),
+    ...createVaultRequests(),
     onChange: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

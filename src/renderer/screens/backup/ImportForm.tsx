@@ -3,12 +3,12 @@ import type { BackupPreview } from '../../../shared/backup';
 import { Button } from '../../components/Button';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
-import styles from '../board/DialogForm.module.css';
+import styles from '../../components/Form.module.css';
 import { ImportPreview } from './ImportPreview';
 
 export function ImportForm({ onDone }: { onDone: () => void }) {
   const texts = useTexts();
-  const { backup } = texts;
+  const { backup, password: passwordTexts } = texts;
   const [file, setFile] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -26,7 +26,7 @@ export function ImportForm({ onDone }: { onDone: () => void }) {
   const look = async (event: SyntheticEvent) => {
     event.preventDefault();
     if (!password) {
-      setError(backup.missing);
+      setError(passwordTexts.missing);
       return;
     }
     setIsBusy(true);
@@ -42,7 +42,7 @@ export function ImportForm({ onDone }: { onDone: () => void }) {
       {file ? (
         <TextField
           key={file}
-          label={backup.password}
+          label={passwordTexts.name}
           type="password"
           autoComplete="off"
           autoFocus
@@ -63,7 +63,7 @@ export function ImportForm({ onDone }: { onDone: () => void }) {
         </Button>
         {file && (
           <Button type="submit" variant="primary" disabled={isBusy}>
-            {isBusy ? backup.working : backup.look}
+            {isBusy ? passwordTexts.working : backup.look}
           </Button>
         )}
       </div>

@@ -2,11 +2,13 @@ import type { Texts } from './en';
 import { backup } from './id-backup';
 import { chat } from './id-chat';
 import { inbox } from './id-inbox';
+import { password } from './id-password';
 import { report } from './id-report';
 import { rules } from './id-rules';
 import { schedule } from './id-schedule';
 import { search } from './id-search';
 import { usage } from './id-usage';
+import { vault } from './id-vault';
 import { work } from './id-work';
 import { workspace } from './id-workspace';
 
@@ -25,6 +27,9 @@ export const id: Texts = {
     no_repository:
       'Wayang butuh repositori Git dengan minimal satu commit di folder proyek. Buat dulu, lalu coba lagi.',
     no_terminal: 'Terminal tidak bisa dibuka. Pastikan PowerShell berjalan di komputer ini.',
+    vault_locked: 'Kotak terkunci. Buka dulu.',
+    no_encryption:
+      'Komputer ini sedang tidak bisa mengenkripsi kunci, jadi tidak ada yang disimpan. Nyalakan ulang lalu coba lagi.',
     wrong_password: 'Kata sandinya salah, atau filenya rusak.',
     not_a_backup: 'File ini bukan cadangan yang bisa dibaca versi ini.',
     failed: 'Tidak berhasil, dan tidak ada yang berubah. Coba lagi.',
@@ -61,6 +66,8 @@ export const id: Texts = {
   workspace,
   inbox,
   usage,
+  password,
+  vault,
   search,
   report,
   rules,

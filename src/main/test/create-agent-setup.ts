@@ -6,6 +6,7 @@ import type { Changes, Workspaces } from '../modules/agents';
 import type { NewTask } from '../modules/board';
 import { openDatabase } from '../platform/database';
 import { migrations } from '../platform/migrations';
+import { createMemoryKeyFile } from './create-memory-key-file';
 import { createMemoryBus } from './create-memory-bus';
 import { FakeAgentProvider } from './fake-agent-provider';
 
@@ -38,6 +39,7 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
     workspaces,
     changes,
     isFolder: () => true,
+    keyFile: createMemoryKeyFile(),
   });
   const { board, projects } = services;
   const [first] = projects.list();

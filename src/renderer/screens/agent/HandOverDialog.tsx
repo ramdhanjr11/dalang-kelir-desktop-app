@@ -6,7 +6,7 @@ import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
 import { ModelSelect } from '../../components/ModelSelect';
 import { useTexts } from '../../i18n/language';
-import styles from '../board/DialogForm.module.css';
+import styles from '../../components/Form.module.css';
 
 interface HandOverDialogProps {
   projectId: string;

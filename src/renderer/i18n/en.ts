@@ -4,11 +4,13 @@ import type { Priority, TaskStatus } from '../../shared/board';
 import { backup } from './en-backup';
 import { chat } from './en-chat';
 import { inbox } from './en-inbox';
+import { password } from './en-password';
 import { report } from './en-report';
 import { rules } from './en-rules';
 import { schedule } from './en-schedule';
 import { search } from './en-search';
 import { usage } from './en-usage';
+import { vault } from './en-vault';
 import { work } from './en-work';
 import { workspace } from './en-workspace';
 
@@ -37,6 +39,9 @@ const refusals: Record<RefusalReason, string> = {
   no_repository:
     'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
   no_terminal: 'No terminal could be opened. Check that PowerShell works on this computer.',
+  vault_locked: 'The Vault is locked. Unlock it first.',
+  no_encryption:
+    'This computer cannot encrypt keys right now, so nothing was saved. Restart it and try again.',
   wrong_password: 'The password is wrong, or the file is damaged.',
   not_a_backup: 'This file is not a backup that this version can read.',
   failed: 'That did not work and nothing was changed. Try again.',
@@ -97,6 +102,8 @@ export const en = {
   workspace,
   inbox,
   usage,
+  password,
+  vault,
   search,
   report,
   rules,

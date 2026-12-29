@@ -25,6 +25,7 @@ Tidak ada saat ini.
 | Tanpa CI. Pemeriksaan dijalankan di komputer sebelum PR | 2026-12-28 |
 | Layar kerja tiga bagian, dengan satu Inbox untuk semua proyek. Menggantikan susunan satu kolom | 2026-12-29 |
 | `react-markdown` dan `remark-gfm` menampilkan jawaban di obrolan | 2026-12-29 |
+| [0004](0004-master-password.md): kunci yang disimpan dikunci dengan kata sandi utama | 2026-12-29 |
 
 ## Cara mengambil keputusan
 
