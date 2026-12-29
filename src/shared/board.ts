@@ -10,7 +10,13 @@ export type Priority = z.infer<typeof prioritySchema>;
 
 export const taskSourceSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('github'), number: z.int().positive(), repository: z.string() }),
-  z.object({ kind: z.literal('gitlab'), number: z.int().positive(), repository: z.string() }),
+  z.object({
+    kind: z.literal('gitlab'),
+    number: z.int().positive(),
+    repository: z.string(),
+    /** Missing for gitlab.com. */
+    address: z.string().optional(),
+  }),
   z.object({ kind: z.literal('local'), by: z.string() }),
 ]);
 export type TaskSource = z.infer<typeof taskSourceSchema>;

@@ -167,6 +167,16 @@ A project runs on one computer. Once another computer is connected, agents only 
 3. A key can be replaced, but only with one of the same account. Permissions stay.
 4. Before an account is disconnected, the app shows which projects lose access. Its key is deleted from this computer. The token itself stays valid until the user deletes it at the service.
 
+| Service | What agents can ask for |
+| --- | --- |
+| GitHub, and GitLab also at an own address | Read, create and change issues, open a pull request or merge request |
+| Another service, such as Unity, Bitbucket or hosting | One request at a time to its address, for reading or for changing |
+
+- Another service gets a name, an `https` address and a token, or an ID with a secret. The app cannot check such a key by itself, so a wrong one is only noticed when it is used.
+- The user sees the method, the whole address and the content of a request before it is sent. The key is never shown.
+- Requests that can change something are never automatic. Reading can be, if the user chooses so.
+- A key is only sent to the address of its own account, and never follows to another one.
+
 ## 10. Connecting computers
 
 1. On the first computer, the user pastes the client secret of the Google app and signs in to Google in the browser. The app makes a random key for the data.

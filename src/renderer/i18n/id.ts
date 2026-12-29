@@ -117,7 +117,7 @@ export const id: Texts = {
     noIssuesFromSource: 'Tidak ada isu dari sumber ini. Pilih Semua untuk melihat yang lain.',
     noTodos: 'Belum ada tugas. Isu pindah ke sini setelah Anda setujui.',
     noRunning: 'Tidak ada wayang berjalan. Mereka mulai dari tugas di Todo.',
-    getIssues: 'Ambil isu dari GitHub',
+    getIssues: 'Ambil isu',
     gettingIssues: 'Mengambil isu…',
     gotIssues: (count) =>
       count === 0 ? 'Tidak ada isu baru.' : `${String(count)} isu baru di Papan.`,

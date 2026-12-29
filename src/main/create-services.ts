@@ -19,7 +19,13 @@ import { createReportsService, createUsageService } from './modules/reports';
 import { createRulesService, Spending } from './modules/rules';
 import { Schedules } from './modules/schedules';
 import { Sync, type Google, type OpenDrive } from './modules/sync';
-import { Accounts, Broker, createPermissionService, KeyStore, type GitHub } from './modules/vault';
+import {
+  Accounts,
+  Broker,
+  createPermissionService,
+  KeyStore,
+  type Services,
+} from './modules/vault';
 import type { EventBus } from './platform/event-bus';
 import type { KeyFile } from './platform/key-file';
 
@@ -32,7 +38,7 @@ export interface Outside {
   branches: Branches;
   isFolder: (path: string) => boolean;
   keyFile: KeyFile;
-  github: GitHub;
+  services: Services;
   google: Google;
   openDrive: OpenDrive;
   /** The address where the project in this folder is, or undefined. */
@@ -41,9 +47,9 @@ export interface Outside {
 
 /** What decides where something may run and with which keys. */
 function createAccess(outside: Outside) {
-  const { bus, isFolder, github, findRemote } = outside;
+  const { bus, isFolder, services, findRemote } = outside;
   const keys = new KeyStore(outside.keyFile);
-  const accounts = new Accounts({ bus, keys, github, findRemote });
+  const accounts = new Accounts({ bus, keys, services, findRemote });
   const sync = new Sync({ ...outside, keys, accounts, name: hostname() });
   const projects = createProjectService({ bus, isFolder, isCurrent: () => sync.isCurrent });
   return { keys, accounts, sync, projects };
@@ -51,7 +57,7 @@ function createAccess(outside: Outside) {
 
 /** Connects the business rules with each other. */
 export function createServices(outside: Outside) {
-  const { bus, provider, workspaces, changes, isFolder, github } = outside;
+  const { bus, provider, workspaces, changes, isFolder, services } = outside;
   const board = createBoardService(bus);
   const permissions = createPermissionService(bus);
   const access = createAccess(outside);
@@ -64,7 +70,8 @@ export function createServices(outside: Outside) {
   const reports = createReportsService(bus, projects);
   const usage = createUsageService({ bus, projects, rules, spending });
   const handover = new Handover(bus, work);
-  const supervisor = new Supervisor({ ...shared, broker, accounts, github, workspaces, handover });
+  const online = { accounts, services };
+  const supervisor = new Supervisor({ ...shared, ...online, broker, workspaces, handover });
   const dalang = new Dalang({ ...shared, supervisor });
   const schedules = new Schedules({ bus, board, projects, supervisor });
   const inbox = createInboxService({ bus, board, projects, schedules });
@@ -85,7 +92,7 @@ export function createServices(outside: Outside) {
     inbox,
     schedules,
     backups,
-    issues: new Issues({ board, projects, accounts, github }),
+    issues: new Issues({ ...online, board, projects }),
     moves: new Moves({ ...outside, projects, supervisor, dalang, accounts, sync }),
   };
 }

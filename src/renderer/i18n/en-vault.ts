@@ -30,16 +30,28 @@ export const vault = {
   startedOver: 'All stored keys are deleted.',
   accounts: 'Connected accounts',
   noAccounts: 'No account yet. Connect one, then choose which projects may use it.',
-  connect: 'Connect GitHub',
+  connect: 'Connect an account',
   usedBy: (projects: string[]) =>
     projects.length > 0 ? `Used by ${projects.join(', ')}` : 'No project may use it yet',
   name: 'Name in Dalang Kelir',
   nameMissing: 'Give the account a name first.',
   token: 'Token',
   tokenMissing: 'Paste a token first.',
-  tokenHelp:
-    'Create a fine-grained token for only the repositories you need, with Issues and Pull requests set to “Read and write”.',
-  makeToken: 'Create a token on GitHub',
+  service: 'Service',
+  services: { github: 'GitHub', gitlab: 'GitLab', other: 'Other' },
+  address: 'Address',
+  addressWrong: 'Give the full address of the service, starting with https://.',
+  scheme: 'How it signs in',
+  schemes: { bearer: 'Token', basic: 'ID and secret' },
+  tokenHelps: {
+    github:
+      'Create a fine-grained token for only the repositories you need, with Issues and Pull requests set to “Read and write”.',
+    gitlab:
+      'Create a token with the scope “api”. GitLab needs it to create issues and merge requests.',
+    other:
+      'Paste the token as the service gives it. With an ID and a secret, write them with a colon in between: id:secret. It is only checked when an agent uses it.',
+  },
+  makeToken: 'Create a token',
   connecting: 'Connecting…',
   connectConfirm: 'Connect',
   connected: (name: string) => `${name} is connected. No project may use it yet.`,
@@ -58,12 +70,13 @@ export const vault = {
       ? `Agents in ${projects.join(', ')} lose access to this account.`
       : 'No project uses this account.',
   disconnectHelp:
-    'Its key is deleted from every connected computer. The token still exists on GitHub until you delete it there.',
+    'Its key is deleted from every connected computer. The token still exists at the service until you delete it there.',
   disconnected: (name: string) => `${name} is disconnected.`,
   access: 'Permissions',
   project: 'Project',
   blocked: 'May not be used in this project',
   only: (repository: string) => `Only the repository ${repository}`,
+  onlyAt: (address: string) => `Only requests to ${address}`,
   allow: 'Allow here',
   allowOf: (name: string) => `Allow ${name} in this project`,
   remove: 'Remove access',
@@ -73,6 +86,8 @@ export const vault = {
     create_issue: 'Create issues',
     change_issue: 'Comment on and close issues',
     open_pull_request: 'Open pull requests',
+    read_service: 'Read data',
+    change_service: 'Send changes',
   },
   levels: { deny: 'Deny', ask: 'Ask', auto: 'Auto' },
   pushHelp:

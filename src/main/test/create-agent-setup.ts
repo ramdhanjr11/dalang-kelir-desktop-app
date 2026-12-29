@@ -9,7 +9,7 @@ import { openDatabase } from '../platform/database';
 import { migrations } from '../platform/migrations';
 import { createMemoryKeyFile } from './create-memory-key-file';
 import { createMemoryBus } from './create-memory-bus';
-import { createPretendGitHub } from './create-pretend-github';
+import { createPretendServices } from './create-pretend-services';
 import { createMemoryFiles, createPretendGoogle } from './create-pretend-google';
 import { FakeAgentProvider } from './fake-agent-provider';
 
@@ -36,6 +36,11 @@ const createPretendBranches = () => ({
   send: vi.fn<Branches['send']>(() => Promise.resolve([])),
   fetch: vi.fn<Branches['fetch']>(() => Promise.resolve()),
 });
+
+const createPretendRemote = () =>
+  vi.fn<(folder: string) => Promise<string | undefined>>(() =>
+    Promise.resolve('https://github.com/me/store.git'),
+  );
 
 interface SetupOptions {
   /** Computers with the same files can be connected to each other. */
@@ -65,7 +70,8 @@ export function createAgentSetup(
     keyFile,
     changes: createPretendChanges(),
     branches: createPretendBranches(),
-    github: createPretendGitHub(),
+    services: createPretendServices(),
+    findRemote: createPretendRemote(),
     google: createPretendGoogle(),
   };
   const services = createServices({
@@ -74,7 +80,6 @@ export function createAgentSetup(
     workspaces,
     isFolder: () => true,
     openDrive: () => files,
-    findRemote: () => Promise.resolve('https://github.com/me/store.git'),
   });
   const projectId = findProject(services, hasProject);
   const addTask = (title: string, change: Partial<NewTask> = {}) => ({
@@ -88,5 +93,5 @@ export function createAgentSetup(
       ...change,
     }),
   });
-  return { ...services, ...pretend, database, bus, saved, projectId, addTask };
+  return { ...services, ...pretend, ...pretend.services, database, bus, saved, projectId, addTask };
 }

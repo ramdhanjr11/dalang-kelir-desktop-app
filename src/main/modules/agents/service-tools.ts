@@ -6,11 +6,11 @@ import {
   prepareCreateIssue,
   prepareOpenPullRequest,
   prepareReadIssues,
-  type GitHubOptions,
-} from './prepare-github';
+} from './prepare-host';
+import { prepareServiceCall, type ServiceOptions } from './prepare-service';
 import { defineAppTool, reason } from './task-tools';
 
-interface GitHubToolOptions extends GitHubOptions {
+interface ServiceToolOptions extends ServiceOptions {
   request: (action: PreparedAction) => Promise<string>;
 }
 
@@ -35,11 +35,11 @@ const text = {
     .transform((body) => body.replaceAll('\r\n', '\n')),
 };
 
-function createPullRequestTool({ request, ...options }: GitHubToolOptions): AppTool {
+function createPullRequestTool({ request, ...options }: ServiceToolOptions): AppTool {
   return defineAppTool({
     name: 'open_pull_request',
     description:
-      'Open a pull request on GitHub for the branch of your task. Call push_work first. Only when the task asks for it.',
+      'Open a pull request on GitHub, or a merge request on GitLab, for the branch of your task. Call push_work first. Only when the task asks for it.',
     input: {
       ...text,
       base: z
@@ -53,27 +53,43 @@ function createPullRequestTool({ request, ...options }: GitHubToolOptions): AppT
   });
 }
 
-/** What an agent may ask for on GitHub. It never gets the key. */
-export function createGitHubTools({ request, ...options }: GitHubToolOptions): AppTool[] {
+function createCallTool({ request, ...options }: ServiceToolOptions): AppTool {
+  return defineAppTool({
+    name: 'call_service',
+    description:
+      'Send one request to another connected service, such as Unity. The key is added for you. Only when the task asks for it.',
+    input: {
+      method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']),
+      path: z.string().trim().min(1).max(1_000).describe('Inside the service, such as /builds.'),
+      body: z.string().max(20_000).optional().describe('As JSON.'),
+      account,
+      reason,
+    },
+    run: async (input) => request(prepareServiceCall(options, input)),
+  });
+}
+
+/** What an agent may ask for at the services of the accounts. It never gets the key. */
+export function createServiceTools({ request, ...options }: ServiceToolOptions): AppTool[] {
   return [
     defineAppTool({
       name: 'read_issues',
       description:
-        'List the open issues of this project on GitHub, or read one of them by its number.',
+        'List the open issues of this project on GitHub or GitLab, or read one of them by its number.',
       input: { number: z.int().positive().optional(), account, reason },
       run: async (input) => request(prepareReadIssues(options, input)),
     }),
     defineAppTool({
       name: 'create_issue',
       description:
-        'Create an issue on GitHub. Only when the task asks for it. For the Board, use report_problem.',
+        'Create an issue on GitHub or GitLab. Only when the task asks for it. For the Board, use report_problem.',
       input: { ...text, account, reason },
       run: async (input) => request(prepareCreateIssue(options, input)),
     }),
     defineAppTool({
       name: 'change_issue',
       description:
-        'Comment on an issue on GitHub, and close it if you want. Only when the task asks for it.',
+        'Comment on an issue on GitHub or GitLab, and close it if you want. Only when the task asks for it.',
       input: {
         number: z.int().positive(),
         comment: text.body.pipe(z.string().min(1)),
@@ -84,5 +100,6 @@ export function createGitHubTools({ request, ...options }: GitHubToolOptions): A
       run: async (input) => request(prepareChangeIssue(options, input)),
     }),
     createPullRequestTool({ request, ...options }),
+    createCallTool({ request, ...options }),
   ];
 }

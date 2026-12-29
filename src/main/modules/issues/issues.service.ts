@@ -1,15 +1,15 @@
-import type { Account } from '../../../shared/account';
+import { defaultAddresses, type Account } from '../../../shared/account';
 import { Refusal } from '../../refusal';
 import type { BoardService } from '../board';
 import type { ProjectService } from '../projects';
-import { GitHubError, type Accounts, type GitHub, type GitHubIssue } from '../vault';
+import { ServiceError, type Accounts, type HostIssue, type Services } from '../vault';
 import { cleanIssue, createIssueId } from './imported-issue';
 
 interface IssueDependencies {
   board: BoardService;
   projects: ProjectService;
   accounts: Accounts;
-  github: GitHub;
+  services: Services;
 }
 
 /** Brings issues from other services to the Board. They stay issues until the user approves. */
@@ -40,7 +40,7 @@ export class Issues {
     let added = 0;
     // The newest comes first at the service and last on the Board, like every other card.
     for (const { number, ...text } of issues.toReversed()) {
-      const source = { kind: account.service, repository, number };
+      const source = describeSource(account, repository, number);
       const isNew = board.addOnce(projectId, createIssueId(projectId, source), {
         ...cleanIssue(text),
         status: 'issue',
@@ -55,18 +55,25 @@ export class Issues {
   async #read(
     projectId: string,
     account: Account,
-  ): Promise<{ repository: string; issues: GitHubIssue[] }> {
-    const { accounts, github } = this.#dependencies;
+  ): Promise<{ repository: string; issues: HostIssue[] }> {
+    const { accounts, services } = this.#dependencies;
     try {
       return await accounts.use(refOf(projectId, account), async (access) => ({
         repository: access.repository,
-        issues: await github.listIssues(access),
+        issues:
+          account.service === 'other' ? [] : await services[account.service].listIssues(access),
       }));
     } catch (error) {
-      if (!(error instanceof GitHubError)) throw error;
+      if (!(error instanceof ServiceError)) throw error;
       throw new Refusal(error.status === 0 ? 'no_connection' : 'issues_refused');
     }
   }
+}
+
+function describeSource({ service, address }: Account, repository: string, number: number) {
+  if (service !== 'gitlab') return { kind: 'github' as const, repository, number };
+  const isOwn = address !== defaultAddresses.gitlab;
+  return { kind: service, repository, number, ...(isOwn && { address }) };
 }
 
 const refOf = (projectId: string, { id: accountId }: Account) => ({ projectId, accountId });

@@ -21,7 +21,16 @@ beforeEach(async () => {
 
 it('connects an account that no project may use yet, and never logs its key', () => {
   expect(setup.accounts.list()).toEqual([
-    { id: accountId, service: 'github', name: 'Work', login: 'me', access: [], hasKey: true },
+    {
+      id: accountId,
+      service: 'github',
+      address: 'https://github.com',
+      scheme: 'bearer',
+      name: 'Work',
+      login: 'me',
+      access: [],
+      hasKey: true,
+    },
   ]);
   expect(JSON.stringify(log)).not.toContain(KEY);
   expect(setup.accounts.listFor(setup.projectId)).toEqual([]);
@@ -42,7 +51,12 @@ it('gives the key only to a project that may use it, for its own repository', as
   await accounts.allow(here(), 'C:/store');
   const read = (project: string) =>
     accounts.use({ projectId: project, accountId }, (access) => Promise.resolve(access));
-  expect(await read(projectId)).toEqual({ key: KEY, repository: 'me/store' });
+  expect(await read(projectId)).toEqual({
+    key: KEY,
+    address: 'https://github.com',
+    scheme: 'bearer',
+    repository: 'me/store',
+  });
   expect(() => read(other)).toThrow('not_allowed');
   expect(accounts.findLevel({ projectId: other, accountId }, 'read_issues')).toBe('deny');
 });

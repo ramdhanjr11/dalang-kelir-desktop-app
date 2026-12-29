@@ -9,10 +9,12 @@ import { installFakeDalang } from '../../test/fake-dalang';
 const account: Account = {
   id: 'one',
   service: 'github',
+  address: 'https://github.com',
+  scheme: 'bearer',
   name: 'Work',
   login: 'me',
   hasKey: true,
-  access: [{ projectId: 'store', repository: 'me/store', levels: firstLevels }],
+  access: [{ projectId: 'store', repository: 'me/store', levels: firstLevels('github') }],
 };
 const press = (name: string) => userEvent.click(screen.getByRole('button', { name }));
 
@@ -28,7 +30,7 @@ async function openVault(accounts: Account[], status: VaultStatus = 'open') {
 
 it('connects an account and explains a refused token', async () => {
   const dalang = await openVault([]);
-  await press('Connect GitHub');
+  await press('Connect an account');
   await press('Connect');
   expect(screen.queryByText('Paste a token first.')).not.toBeNull();
   dalang.connectAccount.mockResolvedValueOnce({ ok: false, reason: 'key_refused' });
@@ -36,7 +38,9 @@ it('connects an account and explains a refused token', async () => {
   await press('Connect');
   expect(await screen.findByText(/did not accept this token/)).not.toBeNull();
   await press('Connect');
-  expect(dalang.connectAccount).toHaveBeenCalledWith({ name: 'GitHub', token: 'pretend-token' });
+  expect(dalang.connectAccount).toHaveBeenCalledWith(
+    expect.objectContaining({ service: 'github', name: 'GitHub', token: 'pretend-token' }),
+  );
   await waitFor(() => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -57,9 +61,9 @@ it('sets Deny, Ask and Auto per action', async () => {
 it('says why an account cannot be allowed', async () => {
   const dalang = await openVault([{ ...account, access: [] }]);
   expect(screen.queryByText('May not be used in this project')).not.toBeNull();
-  dalang.allowAccount.mockResolvedValue({ ok: false, reason: 'no_github_repository' });
+  dalang.allowAccount.mockResolvedValue({ ok: false, reason: 'no_repository_there' });
   await press('Allow Work in this project');
-  expect(await screen.findByText(/has no repository on GitHub/)).not.toBeNull();
+  expect(await screen.findByText(/has no repository at this service/)).not.toBeNull();
 });
 
 it('shows which projects lose access, also while locked', async () => {
@@ -73,4 +77,37 @@ it('shows which projects lose access, also while locked', async () => {
   expect(dalang.disconnectAccount).not.toHaveBeenCalled();
   await press('Disconnect');
   expect(dalang.disconnectAccount).toHaveBeenCalledWith({ accountId: 'one' });
+});
+
+it('connects another service with its address, and offers only what it supports', async () => {
+  const address = 'https://api.example.com';
+  const levels = firstLevels('other');
+  const access = [{ projectId: 'store', repository: address, levels }];
+  const other: Account = { ...account, service: 'other', address, name: 'Unity', access };
+  const dalang = await openVault([other]);
+  const group = within(screen.getByRole('radiogroup', { name: 'Send changes, Unity' }));
+  expect(group.queryByRole('radio', { name: 'Auto' })).toBeNull();
+  expect(screen.queryByRole('radiogroup', { name: 'Create issues, Unity' })).toBeNull();
+
+  await press('Connect an account');
+  await userEvent.click(screen.getByRole('radio', { name: 'Other' }));
+  await userEvent.type(screen.getByLabelText('Name in Dalang Kelir'), 'Host');
+  await userEvent.type(screen.getByLabelText('Address'), 'http://api.example.com');
+  await userEvent.click(screen.getByRole('radio', { name: 'ID and secret' }));
+  await userEvent.type(
+    screen.getByLabelText('Token', { selector: '[type=password]' }),
+    'id:pretend',
+  );
+  await press('Connect');
+  expect(screen.queryByText(/^Give the full address/)).not.toBeNull();
+  await userEvent.clear(screen.getByLabelText('Address'));
+  await userEvent.type(screen.getByLabelText('Address'), address);
+  await press('Connect');
+  expect(dalang.connectAccount).toHaveBeenCalledExactlyOnceWith({
+    service: 'other',
+    name: 'Host',
+    address,
+    scheme: 'basic',
+    token: 'id:pretend',
+  });
 });

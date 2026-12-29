@@ -31,7 +31,7 @@ export const vault: Texts['vault'] = {
   startedOver: 'Semua kunci sudah dihapus.',
   accounts: 'Akun tersambung',
   noAccounts: 'Belum ada akun. Sambungkan satu, lalu pilih proyek yang boleh memakainya.',
-  connect: 'Sambungkan GitHub',
+  connect: 'Sambungkan akun',
   usedBy: (projects) =>
     projects.length > 0
       ? `Dipakai di ${projects.join(', ')}`
@@ -40,9 +40,21 @@ export const vault: Texts['vault'] = {
   nameMissing: 'Beri nama akunnya dulu.',
   token: 'Token',
   tokenMissing: 'Tempel tokennya dulu.',
-  tokenHelp:
-    'Buat fine-grained token hanya untuk repositori yang diperlukan, dengan Issues dan Pull requests diatur ke “Read and write”.',
-  makeToken: 'Buat token di GitHub',
+  service: 'Layanan',
+  services: { github: 'GitHub', gitlab: 'GitLab', other: 'Lainnya' },
+  address: 'Alamat',
+  addressWrong: 'Tulis alamat lengkap layanannya, diawali https://.',
+  scheme: 'Cara masuk',
+  schemes: { bearer: 'Token', basic: 'ID dan rahasia' },
+  tokenHelps: {
+    github:
+      'Buat fine-grained token hanya untuk repositori yang diperlukan, dengan Issues dan Pull requests diatur ke “Read and write”.',
+    gitlab:
+      'Buat token dengan cakupan “api”. GitLab memerlukannya untuk membuat isu dan merge request.',
+    other:
+      'Tempelkan token seperti yang diberikan layanannya. Untuk ID dan rahasia, tulis dengan titik dua di antaranya: id:rahasia. Ini baru diperiksa saat agen memakainya.',
+  },
+  makeToken: 'Buat token',
   connecting: 'Menyambungkan…',
   connectConfirm: 'Sambungkan',
   connected: (name) => `${name} tersambung. Belum boleh dipakai di proyek mana pun.`,
@@ -61,12 +73,13 @@ export const vault: Texts['vault'] = {
       ? `Wayang di ${projects.join(', ')} tidak bisa lagi memakai akun ini.`
       : 'Tidak ada proyek yang memakai akun ini.',
   disconnectHelp:
-    'Kuncinya dihapus dari semua komputer yang tersambung. Tokennya masih ada di GitHub sampai Anda menghapusnya di sana.',
+    'Kuncinya dihapus dari semua komputer yang tersambung. Tokennya masih ada di layanannya sampai Anda menghapusnya di sana.',
   disconnected: (name) => `${name} sudah diputuskan.`,
   access: 'Izin',
   project: 'Proyek',
   blocked: 'Tidak boleh dipakai di proyek ini',
   only: (repository) => `Hanya repositori ${repository}`,
+  onlyAt: (address) => `Hanya permintaan ke ${address}`,
   allow: 'Izinkan di sini',
   allowOf: (name) => `Izinkan ${name} di proyek ini`,
   remove: 'Cabut izin',
@@ -76,6 +89,8 @@ export const vault: Texts['vault'] = {
     create_issue: 'Buat isu',
     change_issue: 'Komentari dan tutup isu',
     open_pull_request: 'Buka pull request',
+    read_service: 'Baca data',
+    change_service: 'Kirim perubahan',
   },
   levels: { deny: 'Tolak', ask: 'Tanya', auto: 'Otomatis' },
   pushHelp:

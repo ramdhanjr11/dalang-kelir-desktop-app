@@ -8,7 +8,7 @@ it.each([
   'git@github.com:me/online-store.git',
   'ssh://git@github.com/me/online-store.git',
 ])('finds the repository in %s', (remote) => {
-  expect(findRepository(remote)).toBe('me/online-store');
+  expect(findRepository(remote, 'https://github.com')).toBe('me/online-store');
 });
 
 it.each([
@@ -20,5 +20,14 @@ it.each([
   'https://github.com/me/store/extra',
   'C:/store',
 ])('refuses %s', (remote) => {
-  expect(findRepository(remote)).toBeUndefined();
+  expect(findRepository(remote, 'https://github.com')).toBeUndefined();
+});
+
+it.each([
+  'https://git.example.com/team/web/store.git',
+  'git@git.example.com:team/web/store.git',
+  'ssh://git@git.example.com:2222/team/web/store.git',
+])('finds a project in groups at a GitLab of the user in %s', (remote) => {
+  expect(findRepository(remote, 'https://git.example.com')).toBe('team/web/store');
+  expect(findRepository(remote, 'https://gitlab.com')).toBeUndefined();
 });

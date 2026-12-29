@@ -17,7 +17,7 @@ export function createVaultHandlers({
     unlockVault: ({ password }) => keys.unlock(password).then(done),
     lockVault: () => keys.lock().then(done),
     startVaultOver: () => accounts.startOver().then(done),
-    connectAccount: ({ name, token }) => accounts.connect(name, token).then(done),
+    connectAccount: ({ name, token, ...at }) => accounts.connect(name, token, at).then(done),
     replaceKey: ({ accountId, token }) => accounts.replaceKey(accountId, token).then(done),
     disconnectAccount: ({ accountId }) => accounts.disconnect(accountId).then(done),
     allowAccount: (ref) => {

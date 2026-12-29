@@ -8,5 +8,8 @@ export function sourceText(source: TaskSource, texts: Texts): string {
   return `${hostNames[source.kind]} #${String(source.number)}`;
 }
 
-export const findIssuePage = ({ repository, number }: { repository: string; number: number }) =>
-  `https://github.com/${repository}/issues/${String(number)}`;
+export function findIssuePage(source: Exclude<TaskSource, { kind: 'local' }>): string {
+  const path = `issues/${String(source.number)}`;
+  if (source.kind === 'github') return `https://github.com/${source.repository}/${path}`;
+  return `${source.address ?? 'https://gitlab.com'}/${source.repository}/-/${path}`;
+}

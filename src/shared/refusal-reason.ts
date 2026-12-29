@@ -16,7 +16,7 @@ export type RefusalReason =
   | 'other_account'
   | 'key_refused'
   | 'no_connection'
-  | 'no_github_repository'
+  | 'no_repository_there'
   | 'not_a_backup'
   | 'other_computer'
   | 'key_missing'

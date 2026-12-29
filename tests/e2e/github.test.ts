@@ -36,14 +36,14 @@ test('opens a pull request with an account that the project may use', async () =
     await page.getByLabel('Password again').fill('a pretend password');
     await page.getByRole('button', { name: 'Create the Vault' }).click();
 
-    await page.getByRole('button', { name: 'Connect GitHub' }).click();
+    await page.getByRole('button', { name: 'Connect an account' }).click();
     await page.getByLabel('Token').fill(KEY);
     await page.getByRole('button', { name: 'Connect', exact: true }).click();
     await page.getByRole('button', { name: 'Allow GitHub in this project' }).click();
     await expect(page.getByText('Only the repository me/store')).toBeVisible();
 
     await page.getByRole('button', { name: 'Online store' }).click();
-    await page.getByRole('button', { name: 'Get issues from GitHub' }).first().click();
+    await page.getByRole('button', { name: 'Get issues' }).first().click();
     await expect(page.getByText('1 new issue on the Board.')).toBeVisible();
     await openCard(page, 'Broken link');
     await expect(page.getByText('GitHub #7 in me/store')).toBeVisible();

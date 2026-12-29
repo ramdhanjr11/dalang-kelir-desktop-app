@@ -1,7 +1,7 @@
 import { beforeEach, expect, it } from 'vitest';
 import { createAgentSetup } from '../../test/create-agent-setup';
 import { createMemoryFiles } from '../../test/create-pretend-google';
-import { GitHubError } from '../vault';
+import { ServiceError } from '../vault';
 
 let setup: ReturnType<typeof createAgentSetup>;
 let accountId: string;
@@ -70,9 +70,9 @@ it('only works with an account that may read issues', async () => {
 });
 
 it('says when GitHub cannot be reached or refuses', async () => {
-  setup.github.listIssues.mockRejectedValueOnce(new GitHubError(0, ''));
+  setup.github.listIssues.mockRejectedValueOnce(new ServiceError(0, ''));
   await expect(getAll()).rejects.toThrow('no_connection');
-  setup.github.listIssues.mockRejectedValueOnce(new GitHubError(404, ''));
+  setup.github.listIssues.mockRejectedValueOnce(new ServiceError(404, ''));
   await expect(getAll()).rejects.toThrow('issues_refused');
 });
 
@@ -120,4 +120,21 @@ it('hands the text of an issue to an agent as information', async () => {
   // The issue could not know the mark, so it cannot end the quote itself.
   expect(message.split(`\n${mark}`)).toHaveLength(3);
   expect(body).not.toContain(mark);
+});
+
+it('gets issues from a GitLab of the user too', async () => {
+  const own = createAgentSetup();
+  await own.keys.create('a pretend password');
+  const address = 'https://git.example.com';
+  await own.accounts.connect('Office', 'key-of-me', { service: 'gitlab', address });
+  own.findRemote.mockResolvedValue('git@git.example.com:team/web/store.git');
+  const [account] = own.accounts.list();
+  await own.accounts.allow({ projectId: own.projectId, accountId: account?.id ?? '' }, 'C:/store');
+  expect(await own.issues.import(own.projectId)).toBe(1);
+  expect(own.board.read(own.projectId).tasks[0]?.source).toEqual({
+    kind: 'gitlab',
+    number: 7,
+    repository: 'team/web/store',
+    address,
+  });
 });

@@ -7,7 +7,7 @@ import { TokenForm } from './TokenForm';
 export function ReplaceKeyDialog({ account, onClose }: { account: Account; onClose: () => void }) {
   const texts = useTexts().vault;
   const showNote = useNote();
-  const { id: accountId, name } = account;
+  const { id: accountId, name, service, address } = account;
   const replace = async (token: string) => {
     const result = await window.dalang.replaceKey({ accountId, token });
     if (result.ok) showNote((next) => next.vault.replaced(name));
@@ -15,7 +15,13 @@ export function ReplaceKeyDialog({ account, onClose }: { account: Account; onClo
   };
   return (
     <Dialog title={texts.replaceOf(name)} onClose={onClose}>
-      <TokenForm submitText={texts.replace} onSubmit={replace} onClose={onClose}>
+      <TokenForm
+        service={service}
+        address={address}
+        submitText={texts.replace}
+        onSubmit={replace}
+        onClose={onClose}
+      >
         <p>{texts.replaceHelp}</p>
       </TokenForm>
     </Dialog>

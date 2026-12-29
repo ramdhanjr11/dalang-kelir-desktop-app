@@ -10,6 +10,8 @@ export const accountActionSchema = z.enum([
   'create_issue',
   'change_issue',
   'open_pull_request',
+  'read_service',
+  'change_service',
 ]);
 export type AccountAction = z.infer<typeof accountActionSchema>;
 

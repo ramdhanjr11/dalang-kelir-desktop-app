@@ -167,6 +167,16 @@ Satu proyek berjalan di satu komputer. Setelah ada komputer lain yang tersambung
 3. Kunci bisa diganti, tetapi hanya dengan milik akun yang sama. Izinnya tetap.
 4. Sebelum akun diputuskan, aplikasi menampilkan proyek yang kehilangan akses. Kuncinya dihapus dari komputer ini. Tokennya sendiri tetap berlaku sampai pengguna menghapusnya di layanan itu.
 
+| Layanan | Yang bisa diminta wayang |
+| --- | --- |
+| GitHub, dan GitLab termasuk di alamat sendiri | Membaca, membuat, dan mengubah isu, membuka pull request atau merge request |
+| Layanan lain, seperti Unity, Bitbucket, atau hosting | Satu permintaan tiap kali ke alamatnya, untuk membaca atau mengubah |
+
+- Layanan lain diberi nama, alamat `https`, dan token, atau ID dengan rahasia. Aplikasi tidak bisa memeriksa kunci seperti itu sendiri, jadi kunci yang salah baru ketahuan saat dipakai.
+- Pengguna melihat metode, alamat lengkap, dan isi permintaan sebelum dikirim. Kuncinya tidak pernah ditampilkan.
+- Permintaan yang bisa mengubah sesuatu tidak pernah otomatis. Membaca bisa, kalau pengguna memilihnya.
+- Kunci hanya dikirim ke alamat akunnya sendiri, dan tidak pernah ikut ke alamat lain.
+
 ## 10. Menyambungkan komputer
 
 1. Di komputer pertama, pengguna menempel client secret dari aplikasi Google lalu login ke Google di browser. Aplikasi membuat kunci acak untuk datanya.
