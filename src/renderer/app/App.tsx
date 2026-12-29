@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 import { StatusNote } from '../components/StatusNote';
 import { useTexts } from '../i18n/language';
+import { RECOVERED } from '../../shared/request-names';
 import { ClosingDialog } from './ClosingDialog';
 import styles from './App.module.css';
 import { ProjectBackground } from './ProjectBackground';
@@ -15,9 +17,16 @@ import { UnsentContext, type Unsent } from './use-unsent';
 /** Long enough to read two sentences without hurry. */
 const NOTE_STAYS_MS = 10_000;
 
+/** Said once after the page had crashed. */
+function readFirstNote(): Note | undefined {
+  if (location.hash !== `#${RECOVERED}`) return undefined;
+  history.replaceState(null, '', location.pathname);
+  return ({ broken }) => broken.recovered;
+}
+
 export function App() {
   const texts = useTexts();
-  const [note, setNote] = useState<Note>();
+  const [note, setNote] = useState<Note | undefined>(readFirstNote);
   const [unsent] = useState(() => new Map<string, Unsent>());
   const navigation = useNavigation();
   const state = useProjects();
@@ -63,7 +72,9 @@ export function App() {
         <main className={styles['main']}>
           <UnsentContext value={unsent}>
             <HeldAnswerContext value={answers}>
-              <Screens key={current?.id} state={{ ...state, open }} navigation={navigation} />
+              <ErrorBoundary key={`${current?.id ?? ''} ${navigation.screen}`}>
+                <Screens key={current?.id} state={{ ...state, open }} navigation={navigation} />
+              </ErrorBoundary>
             </HeldAnswerContext>
           </UnsentContext>
         </main>

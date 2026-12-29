@@ -60,6 +60,11 @@ export const en = {
   loading: 'Loading…',
   loadFailed: 'Your data could not be loaded',
   loadFailedHelp: 'Nothing was changed. Try again, or restart the app if it keeps happening.',
+  broken: {
+    title: 'This part could not be shown',
+    help: 'Nothing was lost, and agents keep working. If it comes back, open Dalang Kelir again.',
+    recovered: 'The window had stopped and was opened again. Agents kept working.',
+  },
   dialog: {
     lose: 'Discard what you typed?',
     keep: 'Keep writing',

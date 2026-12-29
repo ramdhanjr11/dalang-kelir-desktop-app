@@ -27,6 +27,11 @@ export const id: Texts = {
   loadFailed: 'Data Anda tidak bisa dimuat',
   loadFailedHelp:
     'Tidak ada yang berubah. Coba lagi, atau buka ulang aplikasi kalau masih terjadi.',
+  broken: {
+    title: 'Bagian ini tidak bisa ditampilkan',
+    help: 'Tidak ada yang hilang, dan wayang tetap bekerja. Kalau terjadi lagi, buka ulang Dalang Kelir.',
+    recovered: 'Jendelanya sempat berhenti lalu dibuka lagi. Wayang tetap bekerja.',
+  },
   dialog: {
     lose: 'Buang yang sudah Anda ketik?',
     keep: 'Lanjut menulis',

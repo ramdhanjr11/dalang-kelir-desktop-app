@@ -22,9 +22,10 @@ import { findRemote } from './platform/git';
 import { createKeyFile } from './platform/key-file';
 import { migrations } from './platform/migrations';
 import { repositories } from './platform/repository';
+import { recoverPage } from './platform/recover-page';
 import { restrictWebContents } from './platform/restrict-web-contents';
 import { openTerminal } from './platform/terminal';
-import { createMainWindow, loadPage, showMainWindow } from './platform/window';
+import { createMainWindow, loadPage, loadPageAgain, showMainWindow } from './platform/window';
 
 const CHECK_EVERY = 15_000;
 /** Soon enough to follow the work on another computer. */
@@ -134,6 +135,7 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
   );
   announceChanges(window, services);
   announceDrafts(window, services.dalang);
+  recoverPage(window, () => loadPageAgain(window));
   await loadPage(window);
 }
 
