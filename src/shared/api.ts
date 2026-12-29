@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { accountRequests } from './account';
+import { additionRequests, type AdditionResponses } from './addition';
 import { importSchema, type BackupPreview } from './backup';
 import {
   prioritySchema,
@@ -85,6 +86,7 @@ export const requestSchemas = {
   ...syncRequests,
   ...moveRequests,
   ...editRequests,
+  ...additionRequests,
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef.extend({ limit: z.number().int().min(1) }),
@@ -109,7 +111,7 @@ export interface RulesReport {
   spentTodayUsd: number;
 }
 
-interface Responses extends EditResponses {
+interface Responses extends EditResponses, AdditionResponses {
   /** In the order they were added. */
   listProjects: ProjectSummary[];
   /** Null when the user closes the folder window without choosing. */

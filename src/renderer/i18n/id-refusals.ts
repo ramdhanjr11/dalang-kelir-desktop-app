@@ -58,5 +58,9 @@ export const refusals: Texts['refusals'] = {
   still_working: 'Masih ada yang bekerja di proyek ini. Jeda dulu wayangnya.',
   work_elsewhere:
     'Tugas yang belum selesai punya hasil kerja di folder lama, dan folder ini tidak mengenalnya. Pilih folder dengan repositori yang sama, atau selesaikan dulu tugas itu.',
+  work_changed:
+    'Pekerjaannya berubah sejak Anda melihatnya, jadi tidak ada yang ditambahkan. Lihat lagi perubahannya.',
+  project_in_the_way:
+    'Folder proyek Anda punya file yang belum tersimpan di Git dan juga diubah pekerjaan ini, atau penggabungan yang belum selesai. Tidak ada yang diubah. Commit atau simpan dulu perubahan Anda, lalu coba lagi.',
   failed: 'Tidak berhasil, dan tidak ada yang berubah. Coba lagi.',
 };

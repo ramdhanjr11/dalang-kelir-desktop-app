@@ -55,6 +55,19 @@ stateDiagram-v2
 - Penghapusan bisa diurungkan dari catatan yang muncul setelahnya. Tugasnya tetap ada di log, jadi laporan sebelumnya masih menampilkannya, dan isu dari layanan lain tidak masuk dua kali.
 - Tugas yang menunggu tugas terhapus bisa dimulai. Jadwal tugas yang dihapus tidak melakukan apa pun. Jadwal yang seharusnya mulai setelah tugas terhapus bertanya kepada pengguna.
 
+### Memasukkan hasil kerja ke proyek
+
+1. Tugas yang selesai menyimpan hasilnya di branch sendiri. Di perubahannya ada satu langkah berikutnya, Tambahkan ke proyek.
+2. Hanya pengguna yang bisa menekannya. Dalang dan wayang tidak bisa, tetapi Dalang mengingatkan.
+3. Aplikasi menggabungkan keduanya dulu di dalam Git, tanpa menyentuh file. Lalu hasilnya menjadi satu langkah di branch yang terbuka di folder proyek. Tidak ada yang di-push.
+4. Salinan tugasnya dihapus. Branch-nya tetap ada.
+
+- Hanya hasil yang tampil di layar yang ditambahkan. Kalau ada yang melanjutkan di salinannya, itu disimpan dulu dan harus dilihat dulu.
+- Kalau proyek berubah di tempat yang sama, aplikasi menyebut filenya dan tidak mengubah apa pun. Pengguna meminta tugas baru, atau menggabungkan sendiri dengan perintah yang ditampilkan.
+- File pengguna yang belum di-commit tidak pernah ditimpa. Kalau file itu menghalangi, tidak ada yang diubah.
+- Salinan dibiarkan kalau sedang dipakai program, atau punya file rahasia, karena Git tidak menyimpannya.
+- Tugas yang menunggu tugas lain mulai dengan hasil tugas itu, walaupun belum ada di proyek. Perubahannya lalu menampilkan keduanya.
+
 ### Proyek
 
 - Tombol di sebelah nama proyek mengganti namanya, memilih folder lain, atau mengarsipkannya. Nama bisa diganti di semua komputer, sisanya hanya di komputer yang menjalankan proyeknya, dan hanya saat tidak ada yang bekerja di sana.

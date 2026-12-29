@@ -40,6 +40,7 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 
 ### Agent detail
 - Steps, code changes, log, cost and allowed accounts for each agent.
+- Add finished work to your project with one button, after you looked at the changes.
 - Pause one agent, or stop all of them at once.
 - Open the folder of a task in a terminal to take over yourself.
 

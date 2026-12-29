@@ -107,7 +107,7 @@ SQLite is the one built into Electron (`node:sqlite`), so it needs no package. O
 - Agents need Git, a repository with a commit and a name for commits. All three are checked before an agent starts. For a folder without a repository, the app asks first and can create one, without secret files and `node_modules`.
 - Each task gets its own Git worktree and branch, `dalang/<task id>`. The worktrees are in a folder next to the data folder, because agents may never read the data folder.
 - An agent reads and changes files inside its worktree only. Secret files and `.git` are closed, also for searches. Their names are in `src/shared/secret-files.ts`. Anything else goes through the broker.
-- Finished work is committed to the branch of the task. Nothing is pushed.
+- Finished work is committed to the branch of the task. Nothing is pushed. The user adds it to the project, as described in [flows.md](flows.md). This needs Git 2.38 or newer.
 - Git hooks are off for commands of the app, because an agent could have written the hook.
 - Pausing ends the process. The files and the session stay, so the agent can go on later.
 - After a crash, running tasks go back to Todo. They start again only when someone starts them.

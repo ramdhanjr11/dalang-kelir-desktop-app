@@ -41,4 +41,6 @@ export type RefusalReason =
   | 'other_recovery_key'
   | 'still_working'
   | 'work_elsewhere'
+  | 'work_changed'
+  | 'project_in_the_way'
   | 'failed';

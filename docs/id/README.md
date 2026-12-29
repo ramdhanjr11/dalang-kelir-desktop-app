@@ -40,6 +40,7 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 
 ### Detail agent
 - Langkah, perubahan kode, log, biaya, dan akun yang diizinkan untuk tiap agent.
+- Tambahkan hasil kerja ke proyek dengan satu tombol, setelah Anda melihat perubahannya.
 - Jeda satu agent, atau hentikan semuanya sekaligus.
 - Buka folder tugas di terminal untuk mengerjakannya sendiri.
 

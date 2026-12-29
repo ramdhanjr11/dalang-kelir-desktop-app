@@ -28,6 +28,7 @@ Tidak ada saat ini.
 | [0004](0004-master-password.md): kunci yang disimpan dikunci dengan kata sandi utama | 2026-12-29 |
 | `electron-builder` membuat installer Windows. Paket ini tidak ikut di dalam aplikasi | 2026-12-29 |
 | [0005](0005-sync-sign-in.md): login Google di aplikasi, dan kunci pemulihan untuk komputer baru | 2026-12-29 |
+| Hasil kerja masuk ke proyek hanya saat pengguna menekan Tambahkan ke proyek | 2026-12-29 |
 
 ## Cara mengambil keputusan
 

@@ -13,6 +13,7 @@ interface FinishedTasksProps {
 
 function List({ projectId, onOpen }: FinishedTasksProps) {
   const { language } = useLanguage();
+  const { inProject } = useTexts().addition;
   const load = useCallback(() => window.dalang.getFinished({ projectId }), [projectId]);
   const { state, refresh } = useLoaded(load);
   if (state.status !== 'ready') return <LoadMessage status={state.status} onRetry={refresh} />;
@@ -21,7 +22,7 @@ function List({ projectId, onOpen }: FinishedTasksProps) {
   });
   return (
     <ul className={styles['list']}>
-      {state.value.map(({ id, title, agent, finishedAt }) => (
+      {state.value.map(({ id, title, agent, finishedAt, isAdded }) => (
         <li key={id}>
           <button
             type="button"
@@ -32,7 +33,9 @@ function List({ projectId, onOpen }: FinishedTasksProps) {
           >
             <span className={styles['name']}>{title}</span>
             <span className={styles['detail']}>
-              {[agent, format.format(new Date(finishedAt))].filter(Boolean).join(', ')}
+              {[agent, format.format(new Date(finishedAt)), isAdded && inProject]
+                .filter(Boolean)
+                .join(', ')}
             </span>
           </button>
         </li>

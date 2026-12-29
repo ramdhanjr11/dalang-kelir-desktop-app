@@ -7,6 +7,7 @@ import {
   permissionLevelSchema,
 } from './permission';
 import { prioritySchema, taskSourceSchema, taskStatusSchema } from './board';
+import { additionEvents } from './addition';
 import { accountEvents } from './account-events';
 import { chatEvents } from './chat-events';
 import { editEvents } from './edit-events';
@@ -162,6 +163,7 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     }),
   }),
   ...editEvents,
+  ...additionEvents,
   ...chatEvents,
   ...accountEvents,
   ...syncEvents,

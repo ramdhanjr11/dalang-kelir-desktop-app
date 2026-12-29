@@ -1,6 +1,12 @@
 import type { CloseChoice } from '../../shared/closing';
 import type { NoticeSettings } from '../../shared/notice';
-import type { AgentProvider, Dalang, Supervisor, WorkService } from '../modules/agents';
+import type {
+  AgentProvider,
+  Dalang,
+  Supervisor,
+  WorkAdditions,
+  WorkService,
+} from '../modules/agents';
 import type { Backups } from '../modules/backups';
 import type { BackupFiles } from '../platform/backup-files';
 import type { BoardService } from '../modules/board';
@@ -24,6 +30,7 @@ export interface Dependencies {
   dalang: Dalang;
   provider: AgentProvider;
   work: WorkService;
+  workAdditions: WorkAdditions;
   broker: Broker;
   keys: KeyStore;
   accounts: Accounts;

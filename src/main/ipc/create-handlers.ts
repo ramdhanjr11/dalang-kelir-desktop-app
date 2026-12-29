@@ -9,6 +9,7 @@ import { createTaskHandlers } from './create-task-handlers';
 import { createSyncHandlers } from './create-sync-handlers';
 import { createVaultHandlers } from './create-vault-handlers';
 import { createPlanningHandlers } from './create-planning-handlers';
+import { createWorkHandlers } from './create-work-handlers';
 import type { Dependencies } from './dependencies';
 import { Refusal } from '../refusal';
 
@@ -134,27 +135,6 @@ function createProjectHandlers({
     addProject: (input) => addProject({ projects, repositories }, input),
     pinProject: ({ projectId, isPinned }) => {
       projects.pin(projectId, isPinned);
-      return null;
-    },
-  };
-}
-
-function createWorkHandlers({
-  inbox,
-  work,
-  supervisor,
-  openTerminal,
-}: Dependencies): Pick<
-  Handlers,
-  'getInbox' | 'getWork' | 'listChanges' | 'readChange' | 'openTerminal'
-> {
-  return {
-    getInbox: () => inbox.read(),
-    getWork: (ref) => work.read(ref),
-    listChanges: (ref) => work.listChanges(ref),
-    readChange: ({ path, ...ref }) => work.readChange(ref, path),
-    openTerminal: async (ref) => {
-      await openTerminal(await supervisor.prepareFolder(ref));
       return null;
     },
   };

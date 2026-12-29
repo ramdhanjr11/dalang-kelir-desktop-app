@@ -76,6 +76,8 @@ export const requestNames = [
   'getWork',
   'listChanges',
   'readChange',
+  'getAddition',
+  'addToProject',
   'openTerminal',
   'signInToClaude',
   'closeApp',

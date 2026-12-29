@@ -69,16 +69,15 @@ export class AgentRun {
     const { ref, agent, budgetUsd, project, resume, onOver } = this.#assignment;
     const { name, model } = agent;
     try {
-      this.#folder = await workspaces.prepare(project.folder, ref.taskId);
+      const { waitsFor } = board.get(ref);
+      this.#folder = await workspaces.prepare(project.folder, ref.taskId, waitsFor);
       const known = resume ? writeEdit(board.get(ref)) : await handover.write(ref);
       // Someone may have pressed Stop all in the meantime.
       if (this.#isOver) return;
       board.move(ref, 'running');
       this.#record({ type: 'agent.assigned', payload: { taskId: ref.taskId, agent: name } });
-      this.#record({
-        type: 'agent.model_chosen',
-        payload: { taskId: ref.taskId, model },
-      });
+      const chosen = { taskId: ref.taskId, model };
+      this.#record({ type: 'agent.model_chosen', payload: chosen });
       this.#session = provider.open({
         folder: this.#folder,
         instructions: writeInstructions(agent, project),

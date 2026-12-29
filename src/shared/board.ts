@@ -47,6 +47,8 @@ export interface FinishedTask {
   title: string;
   agent?: string | undefined;
   finishedAt: string;
+  /** The user added its work to the project. */
+  isAdded?: boolean | undefined;
 }
 
 export interface Project {
