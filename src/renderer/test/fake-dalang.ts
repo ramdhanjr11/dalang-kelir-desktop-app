@@ -1,4 +1,5 @@
 import { vi } from 'vitest';
+import type { NoticeTarget } from '../../shared/notice';
 import type { DalangApi, Result } from '../../shared/api';
 import type { Board, Task } from '../../shared/board';
 import type { Draft } from '../../shared/chat';
@@ -92,6 +93,7 @@ function createSyncRequests() {
     signInAgain: vi.fn<DalangApi['signInAgain']>(() => succeed(null)),
     cancelSignIn: vi.fn<DalangApi['cancelSignIn']>(() => succeed(null)),
     enterNewKey: vi.fn<DalangApi['enterNewKey']>(() => succeed(null)),
+    setNotices: vi.fn<DalangApi['setNotices']>(() => succeed(null)),
     closeApp: vi.fn<DalangApi['closeApp']>(() => succeed(null)),
     copyRecoveryKey: vi.fn<DalangApi['copyRecoveryKey']>(() => succeed(null)),
     shareKeys: vi.fn<DalangApi['shareKeys']>(() => succeed(null)),
@@ -148,17 +150,13 @@ function createRequests(board: Board) {
   };
 }
 
-/** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
-export function installFakeDalang(board: Board = createBoard()) {
+/** What the main process sends by itself, and how a test makes it do so. */
+function createAnnouncements() {
   const listeners = new Set<() => void>();
   let tellClosing: () => void = () => undefined;
+  let openNotice: (target: NoticeTarget) => void = () => undefined;
   let tellDraft: (draft: Draft) => void = () => undefined;
-  const fake = {
-    ...createRequests(board),
-    ...createChatRequests(),
-    ...createBackupRequests(),
-    ...createVaultRequests(),
-    ...createSyncRequests(),
+  const channels = {
     onChange: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);
@@ -167,24 +165,43 @@ export function installFakeDalang(board: Board = createBoard()) {
       tellDraft = listener;
       return () => undefined;
     },
+    onOpen: (listener: (target: NoticeTarget) => void) => {
+      openNotice = listener;
+      return () => undefined;
+    },
     onClosing: (listener: () => void) => {
       tellClosing = listener;
       return () => undefined;
     },
-  } satisfies DalangApi;
-  window.dalang = fake;
-  return {
-    ...fake,
+  };
+  const announce = {
     announceDraft: (draft: Draft) => {
       tellDraft(draft);
+    },
+    clickNotice: (target: NoticeTarget) => {
+      openNotice(target);
     },
     announceClosing: () => {
       tellClosing();
     },
     announceChange: () => {
-      listeners.forEach((listener) => {
-        listener();
-      });
+      for (const listener of listeners) listener();
     },
   };
+  return { channels, announce };
+}
+
+/** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
+export function installFakeDalang(board: Board = createBoard()) {
+  const { channels, announce } = createAnnouncements();
+  const fake = {
+    ...createRequests(board),
+    ...createChatRequests(),
+    ...createBackupRequests(),
+    ...createVaultRequests(),
+    ...createSyncRequests(),
+    ...channels,
+  } satisfies DalangApi;
+  window.dalang = fake;
+  return { ...fake, ...announce };
 }

@@ -22,6 +22,7 @@ beforeEach(() => {
     copyText: () => Promise.resolve(),
     openTerminal: () => Promise.resolve(),
     closeApp: () => undefined,
+    setNotices: () => undefined,
     openLink: () => Promise.resolve(),
   });
 });

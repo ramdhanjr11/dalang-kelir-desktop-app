@@ -51,4 +51,13 @@ export const inbox = {
   held: (title: string) => `Your answer for “${title}” is sent in a few seconds.`,
   undo: 'Undo',
   openProject: (name: string) => `Open in ${name}`,
+  notices: {
+    open: 'Notifications',
+    title: 'Notifications of Windows',
+    help: 'Only while Dalang Kelir is not in front. They show the name of the task, never a command or a key.',
+    kinds: { waiting: 'An agent needs you', done: 'A task is done', failed: 'An agent failed' },
+    on: 'On',
+    off: 'Off',
+    close: 'Close',
+  },
 };

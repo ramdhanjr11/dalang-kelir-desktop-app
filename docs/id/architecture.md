@@ -40,6 +40,7 @@ src/
       issues/         isu dari GitHub dan GitLab
       reports/        laporan harian
       inbox/          yang menunggu Anda di semua proyek
+      notices/        notifikasi Windows, dari peristiwa dan inbox
       backups/        ekspor dan impor terenkripsi
       sync/           komputer, sync
       moves/          memindahkan proyek ke komputer lain

@@ -1,5 +1,6 @@
 import { join } from 'node:path';
-import { app, clipboard, dialog, net, shell } from 'electron';
+import { app, clipboard, dialog, net, shell, type BrowserWindow } from 'electron';
+import { OPEN_CHANNEL } from '../shared/request-names';
 import { createHandlers } from './ipc/create-handlers';
 import { announceChanges, announceDrafts, handleRequests } from './ipc/handle-requests';
 import { createServices } from './create-services';
@@ -9,6 +10,7 @@ import {
   createWorkspaces,
   type AgentProvider,
 } from './modules/agents';
+import { Notices, type ShowNotice } from './modules/notices';
 import type { Schedules } from './modules/schedules';
 import { createDrive, createGoogle, type Google, type OpenDrive, type Sync } from './modules/sync';
 import { createServicesOnline, type Services, type KeyStore } from './modules/vault';
@@ -24,6 +26,7 @@ import { migrations } from './platform/migrations';
 import { repositories } from './platform/repository';
 import { recoverPage } from './platform/recover-page';
 import { restrictWebContents } from './platform/restrict-web-contents';
+import { createTaskbarCount, nameApp, showNotification } from './platform/notify';
 import { openTerminal } from './platform/terminal';
 import { createMainWindow, loadPage, loadPageAgain, showMainWindow } from './platform/window';
 
@@ -31,11 +34,12 @@ const CHECK_EVERY = 15_000;
 /** Soon enough to follow the work on another computer. */
 const SYNC_EVERY = 30_000;
 
-/** Services on the internet, apart from the AI. A test replaces them. */
+/** What reaches outside the app, apart from the AI. A test replaces it. */
 export interface Online {
   services: Services;
   google: Google;
   openDrive: OpenDrive;
+  showNotice: ShowNotice;
 }
 
 const openLink = (url: string) => shell.openExternal(url);
@@ -46,6 +50,7 @@ function createOnline(): Online {
     services: createServicesOnline(fetch),
     google: createGoogle(fetch, openLink),
     openDrive: createDrive(fetch),
+    showNotice: showNotification,
   };
 }
 
@@ -104,6 +109,29 @@ async function followMoves(services: ReturnType<typeof openServices>): Promise<v
   recover();
 }
 
+/** Tells what happened while the window is not in front. A click opens it. */
+function createNotices(
+  window: BrowserWindow,
+  services: ReturnType<typeof openServices>,
+  showNotice: ShowNotice,
+): Notices {
+  const notices = new Notices({
+    ...services,
+    isInFront: () => !window.isDestroyed() && window.isFocused(),
+    showCount: createTaskbarCount(window),
+    show: (notice) => {
+      showNotice(notice, () => {
+        showMainWindow();
+        window.webContents.send(OPEN_CHANNEL, notice.target);
+      });
+    },
+  });
+  app.on('will-quit', () => {
+    notices.close();
+  });
+  return notices;
+}
+
 async function start(provider: AgentProvider, online: Online): Promise<void> {
   await app.whenReady();
   const services = openServices(provider, online);
@@ -116,7 +144,9 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
   });
 
   restrictWebContents();
+  nameApp();
   const window = createMainWindow();
+  const notices = createNotices(window, services, online.showNotice);
   handleRequests(
     window,
     createHandlers({
@@ -130,6 +160,9 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
       copyText: (text) => clipboard.writeText(text),
       openTerminal,
       closeApp: guardClosing(window, () => supervisor.isWorking),
+      setNotices: (settings) => {
+        notices.set(settings);
+      },
       openLink,
     }),
   );
