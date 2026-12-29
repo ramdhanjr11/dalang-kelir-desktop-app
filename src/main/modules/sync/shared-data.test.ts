@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { NewEvent } from '../../../shared/events';
 import { defaultRules } from '../../../shared/rules';
 import { createMemoryBus } from '../../test/create-memory-bus';
@@ -42,11 +42,16 @@ let desk: TestComputer;
 let laptop: TestComputer;
 
 beforeEach(() => {
-  vi.useRealTimers();
+  // Before the computers, because each of them keeps the clock that it starts with.
+  vi.useFakeTimers();
   drive = createMemoryFiles();
   log = new SharedLog(drive.files, randomBytes(32));
   desk = createComputer('DESK');
   laptop = createComputer('LAPTOP');
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 async function shareTask() {
@@ -70,7 +75,6 @@ it('shows the same on both computers after changes on each of them', async () =>
 });
 
 it('puts what was done offline between the changes of the other computer', async () => {
-  vi.useFakeTimers();
   const ref = await shareTask();
   vi.advanceTimersByTime(1_000);
   laptop.board.setPriority(ref, 'medium');
@@ -99,6 +103,7 @@ it('finds a conflict only when the values differ', async () => {
   expect(laptop.notes.listConflicts()).toEqual([]);
   await desk.sync();
   desk.bus.record(setRules(2));
+  vi.advanceTimersByTime(1_000);
   laptop.bus.record(setRules(3));
   await laptop.sync();
   await desk.sync();
@@ -106,8 +111,8 @@ it('finds a conflict only when the values differ', async () => {
 });
 
 it('does not take a task back that has moved on elsewhere', async () => {
-  vi.useFakeTimers();
   const ref = await shareTask();
+  vi.advanceTimersByTime(1_000);
   desk.board.move(ref, 'todo');
   desk.board.move(ref, 'running');
   vi.advanceTimersByTime(1_000);
