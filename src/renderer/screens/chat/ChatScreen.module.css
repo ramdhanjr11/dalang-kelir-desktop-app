@@ -3,11 +3,9 @@
   flex-direction: column;
   box-sizing: border-box;
   gap: 16px;
-  width: 100%;
-  max-width: 860px;
-  height: calc(100vh - 290px);
-  min-height: 380px;
-  margin: 0 auto;
-  padding: 20px;
+  flex: 1;
+  min-height: 0;
+  /* Lines stay readable when the panel next to it is hidden. */
+  padding: 20px max(20px, calc((100% - 760px) / 2));
   animation: appear var(--motion) var(--ease);
 }

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, expect, it } from 'vitest';
 import type { ProjectSummary } from '../../../shared/project';
 import { App } from '../../app/App';
-import { createSummary, installFakeDalang } from '../../test/fake-dalang';
+import { createBoard, createSummary, installFakeDalang } from '../../test/fake-dalang';
 
 const named = (name: string, change: Partial<ProjectSummary> = {}) =>
   createSummary({ id: name.toLowerCase(), name, ...change });
@@ -28,12 +28,12 @@ async function openApp() {
   const nav = within(await screen.findByRole('navigation', { name: 'Projects' }));
   return { dalang, nav, view };
 }
-const tabNames = () =>
-  [...document.querySelectorAll('nav > button[title]')].map((tab) => tab.getAttribute('title'));
+const shownNames = () =>
+  [...document.querySelectorAll('nav button[title]')].map((button) => button.getAttribute('title'));
 
-it('shows three tabs and says when a hidden project needs you', async () => {
+it('shows three projects and says when a hidden project needs you', async () => {
   const { nav } = await openApp();
-  expect(tabNames()).toEqual(['Store', 'Blog', 'Bot', 'Add a Dalang']);
+  expect(shownNames()).toEqual(['Store', 'Blog', 'Bot']);
   expect(nav.getByRole('button', { name: /^All 6/ }).textContent).toContain('1 waiting for you');
 });
 
@@ -52,11 +52,11 @@ it('puts projects that need you first and finds others by name', async () => {
 const dalangNames = (buttons: HTMLElement[]) =>
   buttons.map(({ textContent }) => textContent).filter(Boolean);
 
-it('opens a project in the last tab and remembers it', async () => {
+it('opens a project in the last place and remembers it', async () => {
   const { dalang, nav, view } = await openApp();
   await userEvent.click(nav.getByRole('button', { name: /^All 6/ }));
   await userEvent.click(screen.getByRole('button', { name: /^Taxes/ }));
-  expect(tabNames()).toEqual(['Store', 'Blog', 'Taxes', 'Add a Dalang']);
+  expect(shownNames()).toEqual(['Store', 'Blog', 'Taxes']);
   expect(dalang.getBoard).toHaveBeenLastCalledWith({ projectId: 'taxes' });
   view.unmount();
   await openApp();
@@ -66,9 +66,9 @@ it('opens a project in the last tab and remembers it', async () => {
 it('pins and unpins', async () => {
   const { dalang, nav } = await openApp();
   await userEvent.click(nav.getByRole('button', { name: /^All 6/ }));
-  await userEvent.click(screen.getByRole('button', { name: 'Keep Taxes as a tab' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Pin Taxes' }));
   expect(dalang.pinProject).toHaveBeenCalledWith({ projectId: 'taxes', isPinned: true });
-  await userEvent.click(screen.getByRole('button', { name: 'Remove Store from the tabs' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Unpin Store' }));
   expect(dalang.pinProject).toHaveBeenLastCalledWith({ projectId: 'store', isPinned: false });
 });
 
@@ -81,4 +81,19 @@ it('opens a new project right away', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Create Dalang' }));
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(screen.getByRole('button', { name: 'Blog' }).getAttribute('aria-current')).toBe('page');
+});
+
+it('shows who works where and opens that agent', async () => {
+  const task = { id: 'gate', title: 'Google sign-in', agent: 'Bima', needsYou: false };
+  const busy = named('Blog', {
+    running: 1,
+    activeTasks: [{ ...task, steps: { done: 3, total: 5 } }],
+  });
+  projects.splice(1, 1, busy);
+  const { dalang, nav } = await openApp();
+  dalang.getBoard.mockResolvedValue({ ok: true, value: { ...createBoard(), project: busy } });
+  await userEvent.click(nav.getByRole('button', { name: /^Bima, 3 of 5 steps/ }));
+  expect(nav.getByRole('button', { name: 'Blog' }).getAttribute('aria-current')).toBe('page');
+  expect(dalang.getWork).toHaveBeenCalledWith({ projectId: 'blog', taskId: 'gate' });
+  expect(screen.getByRole('radio', { name: 'Agent' })).toHaveProperty('checked', true);
 });

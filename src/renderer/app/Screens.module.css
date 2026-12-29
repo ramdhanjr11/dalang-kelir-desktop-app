@@ -1,0 +1,8 @@
+.page {
+  flex: 1;
+  min-height: 0;
+  /* Room for the outline of a focused button at the edge. */
+  margin: -4px;
+  padding: 4px;
+  overflow-y: auto;
+}

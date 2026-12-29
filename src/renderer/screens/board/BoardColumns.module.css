@@ -4,7 +4,29 @@
   gap: 16px;
 }
 
+/* In the panel next to the chat, where the panel itself is the glass. */
+.narrow {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.narrow > section {
+  min-height: 0;
+  padding: 0 6px 6px;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
 /* A travelling card passes over the other columns. */
 .columns > :has([data-gliding]) {
   z-index: 1;
+}
+
+/* Four sources do not fit next to each other in a small window. */
+@media (width <= 1120px) {
+  .columns:not(.narrow) [role='radiogroup'] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }

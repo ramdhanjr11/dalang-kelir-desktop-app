@@ -7,6 +7,7 @@ import {
   createDataFolder,
   createRepository,
   launchApp,
+  openCard,
   PRETEND_AGENT_APP,
   removeDataFolder,
   type RunningApp,
@@ -35,7 +36,7 @@ const cardsIn = (column: string) =>
 
 async function startTask(title: string) {
   await addTask(page, title, 'Todo');
-  await page.getByRole('button', { name: title }).click();
+  await openCard(page, title);
   await page.getByRole('button', { name: 'Start' }).click();
 }
 
@@ -50,7 +51,7 @@ test('finishes a task on its own branch', async () => {
 test('asks, waits for the answer and goes on', async () => {
   await startTask('Question first');
   await expect(page.getByText('Waiting for your answer')).toBeVisible();
-  await page.getByRole('button', { name: 'Question first' }).click();
+  await openCard(page, 'Question first');
   await expect(page.getByText('Which colour do you want?')).toBeVisible();
   await page.getByLabel('Your answer').fill('Blue');
   await page.getByRole('button', { name: 'Send answer' }).click();
@@ -75,7 +76,7 @@ test('runs a command only after a yes', async () => {
 test('refuses a command without a permission and logs it', async () => {
   await startTask('Command please');
   await expect(page.getByText('Waiting for your answer')).toBeVisible();
-  await page.getByRole('button', { name: 'Command please' }).click();
+  await openCard(page, 'Command please');
   await page.getByRole('button', { name: 'See the work' }).click();
   await page.getByText('Log', { exact: true }).click();
   const log = page.getByRole('log', { name: 'Log' });
@@ -104,14 +105,14 @@ test('brings a task back to Todo after a crash', async () => {
   running = await launchApp(dataFolder, PRETEND_AGENT_APP);
   page = running.page;
   await expect(cardsIn('Todo')).toHaveText(['Slow one']);
-  await page.getByRole('button', { name: 'Slow one' }).click();
+  await openCard(page, 'Slow one');
   await page.getByRole('button', { name: 'Go on' }).click();
   await expect(cardsIn('In progress')).toHaveCount(1);
 });
 
 test('shows the work of an agent and scrolls through a large change', async () => {
   await startTask('Slow work');
-  await page.getByRole('button', { name: 'Slow work' }).click();
+  await openCard(page, 'Slow work');
   await page.getByRole('button', { name: 'See the work' }).click();
   await expect(page.getByRole('listitem')).toHaveCount(3);
   const change = page.getByRole('region', { name: 'Changes in large.txt' });
@@ -157,7 +158,7 @@ test('keeps the rules of a project after a restart and follows them', async () =
 
 test('hands running work over to another model', async () => {
   await startTask('Slow page');
-  await page.getByRole('button', { name: 'Slow page' }).click();
+  await openCard(page, 'Slow page');
   await page.getByRole('button', { name: 'See the work' }).click();
   await page.getByRole('button', { name: 'Change model or account' }).click();
   await page.getByLabel('Go on with').selectOption('Sonnet 5.6');

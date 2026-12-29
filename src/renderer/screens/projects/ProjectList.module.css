@@ -1,0 +1,102 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  margin: 0;
+  padding: 4px 12px 6px;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+}
+
+.open,
+.agent,
+.add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion) var(--ease);
+}
+
+.open {
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.open:hover,
+.agent:hover,
+.add:hover {
+  background: var(--fill);
+}
+
+.open[aria-current] {
+  background: var(--selected);
+}
+
+.name,
+.task {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent {
+  align-items: flex-start;
+  gap: 10px;
+  padding-block: 6px;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.4;
+  animation: appear var(--motion) var(--ease);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--go-solid);
+  transition: background-color var(--motion) var(--ease);
+}
+
+.asking {
+  background: var(--attention);
+}
+
+.words {
+  min-width: 0;
+}
+
+.who {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.task {
+  display: block;
+}
+
+.add {
+  color: var(--text-soft);
+}
+
+.help {
+  margin: 0;
+}

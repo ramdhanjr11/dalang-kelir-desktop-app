@@ -1,4 +1,5 @@
-import type { TaskStatus } from '../../shared/board';
+import type { Task, TaskStatus } from '../../shared/board';
+import type { ActiveTask } from '../../shared/project';
 import type { Handlers } from './answer-request';
 import { createBackupHandlers } from './create-backup-handlers';
 import { createPlanningHandlers } from './create-planning-handlers';
@@ -77,6 +78,14 @@ function createPermissionHandlers({
   };
 }
 
+function findActive(tasks: Task[]): ActiveTask[] {
+  return tasks.flatMap(({ id, title, steps, agent, status }) => {
+    const needsYou = status === 'needs_you';
+    if (!agent || !(needsYou || status === 'running')) return [];
+    return [{ id, title, agent, needsYou, ...(steps && { steps }) }];
+  });
+}
+
 function createProjectHandlers({
   projects,
   board,
@@ -97,6 +106,7 @@ function createProjectHandlers({
           running: count('running'),
           left: count('issue', 'todo'),
           isDalangThinking: dalang.read(project.id).isThinking,
+          activeTasks: findActive(tasks),
         };
       }),
     chooseFolder,

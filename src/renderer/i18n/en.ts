@@ -7,6 +7,7 @@ import { report } from './en-report';
 import { rules } from './en-rules';
 import { schedule } from './en-schedule';
 import { work } from './en-work';
+import { workspace } from './en-workspace';
 
 const statuses: Record<TaskStatus, string> = {
   issue: 'Issues',
@@ -84,11 +85,12 @@ export const en = {
     running: (count: number) => `${String(count)} ${count === 1 ? 'agent' : 'agents'} running`,
     left: (count: number) => `${String(count)} to go`,
     nothing: 'Nothing to do',
-    pin: (name: string) => `Keep ${name} as a tab`,
-    unpin: (name: string) => `Remove ${name} from the tabs`,
+    pin: (name: string) => `Pin ${name}`,
+    unpin: (name: string) => `Unpin ${name}`,
   },
   chat,
   work,
+  workspace,
   report,
   rules,
   schedule,

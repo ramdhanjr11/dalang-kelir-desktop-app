@@ -5,6 +5,7 @@ import { report } from './id-report';
 import { rules } from './id-rules';
 import { schedule } from './id-schedule';
 import { work } from './id-work';
+import { workspace } from './id-workspace';
 
 export const id: Texts = {
   language: 'Bahasa',
@@ -48,11 +49,12 @@ export const id: Texts = {
     running: (count) => `${String(count)} wayang berjalan`,
     left: (count) => `${String(count)} tersisa`,
     nothing: 'Tidak ada tugas',
-    pin: (name) => `Sematkan ${name} sebagai tab`,
-    unpin: (name) => `Lepas ${name} dari tab`,
+    pin: (name) => `Sematkan ${name}`,
+    unpin: (name) => `Lepas sematan ${name}`,
   },
   chat,
   work,
+  workspace,
   report,
   rules,
   schedule,

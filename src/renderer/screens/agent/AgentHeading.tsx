@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import type { Work } from '../../../shared/work';
-import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { useLanguage, useTexts } from '../../i18n/language';
 import { AnswerForm } from '../board/AnswerForm';
 import { StopReport } from '../board/StopReport';
-import { useMainAction } from '../board/use-main-action';
 import styles from './AgentHeading.module.css';
 import { HandOverDialog } from './HandOverDialog';
 import { formatTime } from './format-time';
+import { useTaskControls } from './use-task-controls';
 
 interface AgentHeadingProps {
   projectId: string;
@@ -19,19 +18,10 @@ interface AgentHeadingProps {
 export function AgentHeading({ projectId, work, onLeave }: AgentHeadingProps) {
   const texts = useTexts().work;
   const { language } = useLanguage();
-  const showNote = useNote();
   const [isHandingOver, setIsHandingOver] = useState(false);
   const { task, startedAt, projectName } = work;
   const { agent = '' } = task;
-  const controls = {
-    projectId,
-    task,
-    onClose: () => undefined,
-    onRefused: (reason?: keyof ReturnType<typeof useTexts>['refusals']) => {
-      if (reason) showNote(({ refusals }) => refusals[reason]);
-    },
-  };
-  const action = useMainAction(controls);
+  const { controls, action } = useTaskControls(projectId, task);
   const isWorking = task.status === 'running' && startedAt !== undefined;
 
   return (
