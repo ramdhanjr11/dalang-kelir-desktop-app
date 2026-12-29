@@ -11,6 +11,10 @@ export const refusals: Record<RefusalReason, string> = {
   daily_limit: 'The daily limit of this project is reached. Raise it in Rules, or go on tomorrow.',
   no_repository:
     'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
+  no_git:
+    'Git is not installed on this computer, and agents need it. Install it from git-scm.com, open Dalang Kelir again, then try again.',
+  no_git_name:
+    'Git does not know your name yet, so the work of an agent could not be saved. In a terminal, run git config --global user.name "Your name" and git config --global user.email "you@example.com". Then try again.',
   no_terminal: 'No terminal could be opened. Check that PowerShell works on this computer.',
   vault_locked: 'The Vault is locked. Unlock it first.',
   account_name_taken: 'Another account already has that name. Choose a different one.',

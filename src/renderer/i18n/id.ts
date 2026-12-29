@@ -37,6 +37,12 @@ export const id: Texts = {
     chooseFolder: 'Pilih folder',
     folderMissing: 'Pilih folder tempat Dalang bekerja.',
     create: 'Buat Dalang',
+    noRepository:
+      'Folder ini belum punya repositori Git dengan commit. Wayang membutuhkannya, karena tiap wayang bekerja di salinannya sendiri.',
+    repositoryHelp:
+      'Versi pertama berisi semua file, kecuali file rahasia dan node_modules. Tidak ada yang keluar dari komputer ini.',
+    createRepository: 'Buat dan lanjutkan',
+    noRepositoryNow: 'Lanjut tanpa itu',
     all: (count) => `Semua ${String(count)}`,
     list: 'Proyek',
     search: 'Cari proyek',

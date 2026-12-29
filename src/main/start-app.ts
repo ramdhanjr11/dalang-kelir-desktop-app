@@ -20,6 +20,7 @@ import { chooseFile, chooseFolder, isFolder } from './platform/folders';
 import { findRemote } from './platform/git';
 import { createKeyFile } from './platform/key-file';
 import { migrations } from './platform/migrations';
+import { repositories } from './platform/repository';
 import { restrictWebContents } from './platform/restrict-web-contents';
 import { openTerminal } from './platform/terminal';
 import { createMainWindow, loadPage, showMainWindow } from './platform/window';
@@ -119,6 +120,7 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
     createHandlers({
       ...services,
       provider,
+      repositories,
       services: online.services,
       chooseFolder: () => chooseFolder(window),
       chooseKeyFile: () => chooseFile(window),

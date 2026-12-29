@@ -29,7 +29,11 @@ it('creates the project with the chosen folder', async () => {
   await userEvent.type(screen.getByRole('textbox', { name: 'Project name' }), 'Store');
   await userEvent.click(screen.getByRole('button', { name: 'Choose folder' }));
   await create();
-  expect(dalang.addProject).toHaveBeenCalledExactlyOnceWith({ name: 'Store', folder: 'C:/store' });
+  expect(dalang.addProject).toHaveBeenCalledExactlyOnceWith({
+    name: 'Store',
+    folder: 'C:/store',
+    repository: undefined,
+  });
 });
 
 it('explains a refusal at the field it belongs to', async () => {
@@ -40,4 +44,18 @@ it('explains a refusal at the field it belongs to', async () => {
   await create();
   const field = screen.getByRole('textbox', { name: 'Project name' });
   expect(field.getAttribute('aria-invalid')).toBe('true');
+});
+
+it('offers to create a missing repository', async () => {
+  const dalang = await renderEmptyApp();
+  dalang.addProject.mockResolvedValueOnce({ ok: false, reason: 'no_repository' });
+  await userEvent.type(screen.getByRole('textbox', { name: 'Project name' }), 'Store');
+  await userEvent.click(screen.getByRole('button', { name: 'Choose folder' }));
+  await create();
+  await userEvent.click(await screen.findByRole('button', { name: 'Create it and go on' }));
+  expect(dalang.addProject).toHaveBeenLastCalledWith({
+    name: 'Store',
+    folder: 'C:/store',
+    repository: 'create',
+  });
 });

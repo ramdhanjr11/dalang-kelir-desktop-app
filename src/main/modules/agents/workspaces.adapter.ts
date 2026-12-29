@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { runGit } from '../../platform/git';
-import { Refusal } from '../../refusal';
+import { checkRepository } from '../../platform/repository';
 
 export interface Workspaces {
   /** Gives the task its own copy of the project, or the one it already has. */
@@ -11,16 +11,6 @@ export interface Workspaces {
 }
 
 export const branchOf = (taskId: string): string => `dalang/${taskId}`;
-
-/** Where the project is inside its repository. Agents need a repository with a commit. */
-async function findPrefix(projectFolder: string): Promise<string> {
-  try {
-    await runGit(projectFolder, 'rev-parse', '--verify', 'HEAD');
-    return await runGit(projectFolder, 'rev-parse', '--show-prefix');
-  } catch {
-    throw new Refusal('no_repository');
-  }
-}
 
 /** Commits everything in the folder, if there is anything. */
 export async function saveFolder(folder: string, message: string): Promise<void> {
@@ -39,7 +29,9 @@ async function findStart(projectFolder: string, branch: string): Promise<string>
 export function createWorkspaces(root: string): Workspaces {
   return {
     prepare: async (projectFolder, taskId) => {
-      const prefix = await findPrefix(projectFolder);
+      await checkRepository(projectFolder);
+      // Where the project is inside its repository.
+      const prefix = await runGit(projectFolder, 'rev-parse', '--show-prefix');
       const path = join(root, taskId);
       if (!existsSync(path)) {
         mkdirSync(root, { recursive: true });

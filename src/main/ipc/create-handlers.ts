@@ -1,3 +1,4 @@
+import { addProject } from '../modules/projects';
 import type { Elsewhere, Task, TaskStatus } from '../../shared/board';
 import type { ActiveTask } from '../../shared/project';
 import type { Handlers } from './answer-request';
@@ -108,6 +109,7 @@ function createProjectHandlers({
   dalang,
   schedules,
   sync,
+  repositories,
   chooseFolder,
 }: Dependencies): Pick<Handlers, 'listProjects' | 'chooseFolder' | 'addProject' | 'pinProject'> {
   return {
@@ -128,7 +130,7 @@ function createProjectHandlers({
         };
       }),
     chooseFolder,
-    addProject: (input) => projects.add(input),
+    addProject: (input) => addProject({ projects, repositories }, input),
     pinProject: ({ projectId, isPinned }) => {
       projects.pin(projectId, isPinned);
       return null;
