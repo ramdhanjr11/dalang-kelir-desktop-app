@@ -25,6 +25,7 @@ Nothing right now.
 | No CI. Checks run on the computer before a pull request | 2026-12-28 |
 | Workspace in three parts, with one Inbox for all projects. Replaces the layout with one column | 2026-12-29 |
 | `react-markdown` and `remark-gfm` show the answers in the chat | 2026-12-29 |
+| [0004](0004-master-password.md): stored keys are locked with a master password | 2026-12-29 |
 
 ## How decisions are made
 

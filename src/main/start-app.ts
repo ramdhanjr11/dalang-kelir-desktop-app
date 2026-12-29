@@ -9,6 +9,7 @@ import { openDatabase } from './platform/database';
 import { createEventBus } from './platform/event-bus';
 import { createEventLog } from './platform/event-log';
 import { chooseFolder, isFolder } from './platform/folders';
+import { createKeyFile } from './platform/key-file';
 import { migrations } from './platform/migrations';
 import { restrictWebContents } from './platform/restrict-web-contents';
 import { openTerminal } from './platform/terminal';
@@ -28,6 +29,7 @@ async function start(provider: AgentProvider): Promise<void> {
     workspaces: createWorkspaces(worktrees),
     changes: createChanges(worktrees),
     isFolder,
+    keyFile: createKeyFile(join(app.getPath('userData'), 'keys')),
   });
   const { supervisor, schedules } = services;
   supervisor.recover();
@@ -52,7 +54,7 @@ async function start(provider: AgentProvider): Promise<void> {
       openLink: (url) => shell.openExternal(url),
     }),
   );
-  announceChanges(window, bus);
+  announceChanges(window, { bus, keys: services.keys });
   announceDrafts(window, services.dalang);
   await loadPage(window);
 }

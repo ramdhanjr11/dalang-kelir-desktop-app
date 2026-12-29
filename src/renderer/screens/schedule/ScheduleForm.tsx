@@ -4,7 +4,7 @@ import { dayOf } from '../../../shared/day';
 import { Button } from '../../components/Button';
 import { Segmented } from '../../components/Segmented';
 import { useTexts } from '../../i18n/language';
-import styles from '../board/DialogForm.module.css';
+import styles from '../../components/Form.module.css';
 import { WEEKDAYS } from './describe-plan';
 import { PlanInputs } from './PlanInputs';
 import { readPlan, type PlanFields } from './read-plan';

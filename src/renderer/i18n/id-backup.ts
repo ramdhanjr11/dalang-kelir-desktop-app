@@ -8,15 +8,9 @@ export const backup: Texts['backup'] = {
     'Salinan terenkripsi dari proyek Anda: nama, folder, aturan, izin, dan jadwal berulangnya.',
   never:
     'Tidak ikut: Papan, obrolan, file proyek, akun, kunci, dan login Claude Anda. Siapkan lagi login di tiap komputer.',
-  password: 'Kata sandi',
-  repeat: 'Ulangi kata sandi',
   passwordHelp:
     'Simpan di pengelola kata sandi. Tanpa itu, filenya tidak bisa dibuka siapa pun, termasuk Dalang Kelir.',
-  tooShort: (length) => `Pakai minimal ${String(length)} karakter.`,
-  different: 'Kedua kata sandi tidak sama.',
-  missing: 'Isi kata sandi cadangannya.',
   save: 'Simpan cadangan terenkripsi',
-  working: 'Sedang diproses…',
   saved: (file) => `Cadangan terenkripsi tersimpan sebagai ${file}.`,
   importHelp: 'Pilih file .dalang. Belum ada yang berubah sampai Anda konfirmasi.',
   choose: 'Pilih file',

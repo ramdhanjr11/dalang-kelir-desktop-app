@@ -1,0 +1,40 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.title {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.help {
+  margin: 4px 0 0;
+}
+
+.panel {
+  max-width: 620px;
+  padding: 24px 28px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.name {
+  margin: 0;
+  font-size: 22px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.row p {
+  margin: 4px 0 0;
+}

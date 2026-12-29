@@ -6,7 +6,7 @@ import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
 import { Select } from '../../components/Select';
 import { useTexts } from '../../i18n/language';
-import styles from './DialogForm.module.css';
+import styles from '../../components/Form.module.css';
 
 export function PermissionsDialog({ board, onClose }: { board: Board; onClose: () => void }) {
   const texts = useTexts();

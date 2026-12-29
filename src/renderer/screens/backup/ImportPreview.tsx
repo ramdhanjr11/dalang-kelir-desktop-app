@@ -4,7 +4,7 @@ import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import { Segmented } from '../../components/Segmented';
 import { useLanguage, useTexts } from '../../i18n/language';
-import styles from '../board/DialogForm.module.css';
+import styles from '../../components/Form.module.css';
 import { formatMoment } from '../schedule/describe-plan';
 import { ImportProject } from './ImportProject';
 

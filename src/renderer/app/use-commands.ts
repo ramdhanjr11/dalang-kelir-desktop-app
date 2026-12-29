@@ -33,6 +33,7 @@ function listScreens(navigation: Navigation, detail: string, texts: Texts): Comm
     { id: 'inbox', name: texts.inbox.open, keys: shortcuts.inbox, run: goTo('inbox') },
     { id: 'usage', name: texts.usage.open, run: goTo('usage') },
     { id: 'report', name: texts.report.open, run: goTo('report') },
+    { id: 'vault', name: texts.vault.open, run: goTo('vault') },
     { id: 'chat', name: texts.search.chat, detail, run: goTo('chat') },
     ...(['board', 'agent', 'changes'] as const).map((tab) => ({
       id: tab,

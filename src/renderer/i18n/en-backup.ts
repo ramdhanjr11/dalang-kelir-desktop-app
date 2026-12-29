@@ -7,15 +7,9 @@ export const backup = {
     'An encrypted copy of your projects: their names, folders, rules, permissions and repeating schedules.',
   never:
     'Not in the file: Boards, chats, project files, accounts, keys and your Claude sign-in. Set up sign-ins again on each computer.',
-  password: 'Password',
-  repeat: 'Password again',
   passwordHelp:
     'Keep it in your password manager. Without it, nobody can open the file, not even Dalang Kelir.',
-  tooShort: (length: number) => `Use at least ${String(length)} characters.`,
-  different: 'The two passwords are not the same.',
-  missing: 'Enter the password of the backup.',
   save: 'Save encrypted backup',
-  working: 'Working…',
   saved: (file: string) => `Encrypted backup saved as ${file}.`,
   importHelp: 'Choose a .dalang file. Nothing changes until you confirm.',
   choose: 'Choose file',

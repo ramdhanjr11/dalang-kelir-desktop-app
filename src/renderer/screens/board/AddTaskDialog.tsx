@@ -7,7 +7,7 @@ import { PrioritySelect } from '../../components/PrioritySelect';
 import { Segmented } from '../../components/Segmented';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
-import styles from './DialogForm.module.css';
+import styles from '../../components/Form.module.css';
 
 interface AddTaskDialogProps {
   projectId: string;

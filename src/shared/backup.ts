@@ -3,9 +3,6 @@ import { permissionsSchema, type ActionKind, type PermissionLevel } from './perm
 import { rulesSchema } from './rules';
 import { repeatPlanSchema } from './schedule';
 
-/** A backup is only as safe as its password, because anyone with the file can keep guessing. */
-export const SHORTEST_PASSWORD = 12;
-
 const settingsSchema = z.object({
   rules: rulesSchema,
   permissions: permissionsSchema,
