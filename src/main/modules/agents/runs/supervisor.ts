@@ -36,6 +36,12 @@ export class Supervisor {
     return this.#runsOf(projectId).length > 0;
   }
 
+  /** Whether an agent works here now. One that waits for the user does not. */
+  isWorkingOn(projectId: string): boolean {
+    const { tasks } = this.#dependencies.board.read(projectId);
+    return tasks.some(({ id, status }) => status === 'running' && this.#runs.has(id));
+  }
+
   /** How many more agents may start in this project now. */
   countFree(projectId: string): number {
     const { agentLimit } = this.#dependencies.rules.read(projectId);

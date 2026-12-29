@@ -46,6 +46,7 @@ src/
       reports/        daily report
       inbox/          what waits for you in every project
       notices/        notifications of Windows, from the events and the inbox
+      awake/          keeps the computer awake while there is work
       backups/        encrypted export and import
       sync/           computers, sync
       moves/          moving a project to another computer, changing and archiving it

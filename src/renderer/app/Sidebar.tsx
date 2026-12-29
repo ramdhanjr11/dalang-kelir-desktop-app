@@ -8,6 +8,7 @@ import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { BackupDialog } from '../screens/backup/BackupDialog';
 import { ProjectList } from '../screens/projects/ProjectList';
 import { SearchButton } from '../screens/search/SearchButton';
+import { AwakeStatus } from './AwakeStatus';
 import { NavItem } from './NavItem';
 import { SharedNav, sharedScreens } from './SharedNav';
 import styles from './Sidebar.module.css';
@@ -66,6 +67,7 @@ export function Sidebar(props: SidebarProps) {
           )}
         </div>
         <div className={styles['controls']}>
+          <AwakeStatus projects={projects} />
           {isAnyoneWorking && (
             <Button variant="danger" onClick={() => void stopAll()}>
               {board.stopAll}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ErrorBoundary } from '../components/ErrorBoundary';
+import { useAwakeChoice } from './awake-choice';
 import { readChatPlace } from './chat-place';
 import { ClosingDialog } from './ClosingDialog';
 import styles from './App.module.css';
@@ -43,6 +44,7 @@ export function App() {
     if (!isNew || taskId || readChatPlace() === 'app') return;
     void window.dalang.openChatTerminal({ projectId }).then(reportWith(show));
   };
+  useAwakeChoice();
   useNotices((target) => {
     if (target) open(target.projectId, target.taskId);
     else navigation.goTo('inbox');

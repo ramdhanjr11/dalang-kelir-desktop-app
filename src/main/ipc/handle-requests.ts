@@ -6,6 +6,7 @@ import {
   requestNames,
   TERMINAL_CHANNEL,
 } from '../../shared/request-names';
+import type { KeepAwake } from '../modules/awake';
 import type { Dalang } from '../modules/agents';
 import type { Sync } from '../modules/sync';
 import type { KeyStore } from '../modules/vault';
@@ -31,23 +32,25 @@ interface ChangeSources {
   keys: KeyStore;
   sync: Sync;
   dalang: Dalang;
+  keepAwake: KeepAwake;
 }
 
-export function announceChanges(
+function announceChanges(
   window: BrowserWindow,
-  { bus, keys, sync, dalang }: ChangeSources,
+  { bus, keys, sync, dalang, keepAwake }: ChangeSources,
 ): void {
-  const announce = () => {
+  const tell = () => {
     if (!window.isDestroyed()) window.webContents.send(CHANGED_CHANNEL);
   };
-  bus.onRecorded(announce);
-  bus.onMerged(announce);
-  keys.onChange(announce);
-  sync.onChange(announce);
-  dalang.onChange(announce);
+  bus.onRecorded(tell);
+  bus.onMerged(tell);
+  keys.onChange(tell);
+  sync.onChange(tell);
+  dalang.onChange(tell);
+  keepAwake.onChange(tell);
 }
 
-export function announceTerminals(window: BrowserWindow, dalang: Dalang): void {
+function announceTerminals(window: BrowserWindow, dalang: Dalang): void {
   dalang.onOutput((output) => {
     if (!window.isDestroyed()) window.webContents.send(TERMINAL_CHANNEL, output);
   });
@@ -56,7 +59,7 @@ export function announceTerminals(window: BrowserWindow, dalang: Dalang): void {
 const SEND_DRAFT_EVERY = 50;
 
 /** Sends what Dalang is writing, but not every single word on its own. */
-export function announceDrafts(window: BrowserWindow, dalang: Dalang): void {
+function announceDrafts(window: BrowserWindow, dalang: Dalang): void {
   const waiting = new Map<string, Draft>();
   dalang.onDraft((draft) => {
     if (waiting.size === 0) {
@@ -71,4 +74,11 @@ export function announceDrafts(window: BrowserWindow, dalang: Dalang): void {
     }
     waiting.set(draft.projectId, draft);
   });
+}
+
+/** Keeps the page up to date without being asked. */
+export function announce(window: BrowserWindow, sources: ChangeSources): void {
+  announceChanges(window, sources);
+  announceDrafts(window, sources.dalang);
+  announceTerminals(window, sources.dalang);
 }

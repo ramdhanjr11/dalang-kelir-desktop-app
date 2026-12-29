@@ -87,6 +87,7 @@ export const requestNames = [
   'signInToClaude',
   'closeApp',
   'setNotices',
+  'setAwake',
   'countUnreadable',
   'editTask',
   'removeTask',

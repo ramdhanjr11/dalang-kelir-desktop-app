@@ -10,6 +10,7 @@ import { useTexts } from '../../i18n/language';
 import { ScheduleView } from '../schedule/ScheduleView';
 import { AgentsPanel } from './AgentsPanel';
 import { AlonePanel } from './AlonePanel';
+import { AwakePanel } from './AwakePanel';
 import { LimitsPanel } from './LimitsPanel';
 import styles from './RulesScreen.module.css';
 
@@ -61,6 +62,7 @@ export function RulesScreen({ project, onLeave }: RulesScreenProps) {
           <div className={styles['side']}>
             <LimitsPanel rules={rules} spentTodayUsd={spentTodayUsd} onChange={change} />
             <AlonePanel alone={rules.alone} onChange={change} />
+            <AwakePanel key={projectId} projectId={projectId} />
           </div>
         </div>
       )}

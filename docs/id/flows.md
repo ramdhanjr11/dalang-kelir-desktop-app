@@ -143,6 +143,8 @@ Akun tidak pernah berganti sendiri saat batas pemakaian habis.
 
 Menutup jendela saat wayang bekerja selalu ditanyakan dulu: lanjut di latar belakang, dengan ikon di area ikon Windows, atau hentikan dan tutup. Jadwal hanya mulai saat aplikasi terbuka atau di latar belakang.
 
+Selama wayang bekerja atau Dalang menjawab di obrolan, layar tetap menyala dan komputer tidak tidur. Ini berakhir satu detik setelah pekerjaan terakhir dari semua proyek, dan juga saat tugas menunggu pengguna, setelah Hentikan semua, saat aplikasi ditutup, dan setelah crash. Aplikasi hanya memintanya ke Windows dan tidak mengubah pengaturan apa pun. Menutup laptop atau memilih Tidur tetap bisa. Tiap proyek punya pilihannya di Aturan, awalnya menyala dan disimpan per komputer, dan kiri bawah menunjukkan untuk proyek mana layar tetap menyala.
+
 Saat jendela tidak di depan, Windows menampilkan notifikasi kalau ada wayang yang menunggu, selesai, atau gagal. Yang terjadi dalam satu detik menjadi satu notifikasi. Isinya nama tugas dan proyek, tidak pernah perintah, pertanyaan, atau kunci. Klik membuka tugasnya, atau Inbox kalau ada beberapa. Ikon di taskbar menunjukkan jumlah yang menunggu. Tiap jenis bisa dimatikan di Inbox, per komputer. Yang dikerjakan komputer lain tidak memunculkan notifikasi di sini.
 
 - Tugas bisa dimulai sekali, setelah tugas lain, atau berulang. Jadwal berulang menambah tugas baru tiap kali, tetapi hanya setelah yang terakhir selesai.

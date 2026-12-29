@@ -143,6 +143,8 @@ The account never changes by itself when a usage limit is reached.
 
 Closing the window while agents work asks first: go on in the background, with an icon in the system tray, or stop and close. Schedules only start while the app is open or in the background.
 
+While an agent works or Dalang answers in the chat, the screen stays on and the computer does not go to sleep. This ends a second after the last work of every project, and also when a task waits for the user, after Stop all, when the app closes and after a crash. The app only asks Windows for this and changes no setting. Closing the lid or choosing Sleep still works. Each project has a switch in Rules, on at first and kept per computer, and the bottom left shows for which projects the screen stays on.
+
 While the window is not in front, Windows shows a notification when an agent waits, finishes or fails. What happens within a second becomes one notification. It has the name of the task and the project, never a command, a question or a key. A click opens the task, or the Inbox for several. The icon in the taskbar shows how much waits. Each kind can be switched off in the Inbox, per computer. What another computer did gives no notification here.
 
 - A task can start once, after another task, or on repeat. A repeating schedule adds a new task every time, but only after the last one is done.
