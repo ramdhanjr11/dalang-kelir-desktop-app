@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { accountRequests } from './account';
 import { additionRequests, type AdditionResponses } from './addition';
+import { appRequests, type AppResponses } from './app-requests';
 import { importSchema, type BackupPreview } from './backup';
 import {
   prioritySchema,
@@ -19,8 +20,7 @@ import type { Report } from './report';
 import { reportRequests, type WriteResult } from './report-text';
 import { rulesSchema, type Rules } from './rules';
 import { planSchema, type Schedule } from './schedule';
-import { closeChoiceSchema } from './closing';
-import { noticeSettingsSchema, type NoticeTarget } from './notice';
+import type { NoticeTarget } from './notice';
 import type { RefusalReason } from './refusal-reason';
 import { moveRequests, type ReleaseCheck, type TakeCheck } from './move';
 import { syncRequests, type Conflict, type SyncState } from './sync';
@@ -99,9 +99,7 @@ export const requestSchemas = {
   listChanges: taskRef,
   readChange: taskRef.extend({ path: z.string().min(1) }),
   openTerminal: taskRef,
-  signInToClaude: z.undefined(),
-  closeApp: closeChoiceSchema,
-  setNotices: noticeSettingsSchema,
+  ...appRequests,
 } satisfies Record<RequestName, z.ZodType>;
 
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
@@ -111,7 +109,7 @@ export interface RulesReport {
   spentTodayUsd: number;
 }
 
-interface Responses extends EditResponses, AdditionResponses {
+interface Responses extends EditResponses, AdditionResponses, AppResponses {
   /** In the order they were added. */
   listProjects: ProjectSummary[];
   /** Null when the user closes the folder window without choosing. */
@@ -193,10 +191,6 @@ interface Responses extends EditResponses, AdditionResponses {
   listChanges: ChangedFile[];
   readChange: FileChange;
   openTerminal: null;
-  /** Answers once the window of the sign-in is closed. */
-  signInToClaude: null;
-  closeApp: null;
-  setNotices: null;
 }
 export type Response<Name extends RequestName> = Responses[Name];
 

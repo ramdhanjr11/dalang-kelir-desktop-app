@@ -31,6 +31,6 @@ export function createTaskEdits(
       const payload = { taskId, priority };
       bus.record({ type: 'task.prioritized', version: 1, projectId, payload });
     },
-    isRemoved: (ref) => state.get(ref).isRemoved === true,
+    isRemoved: (ref) => state.find(ref)?.isRemoved ?? !state.find(ref),
   };
 }

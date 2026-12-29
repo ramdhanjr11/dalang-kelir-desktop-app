@@ -45,10 +45,12 @@ export function createInboxService(dependencies: InboxDependencies): InboxServic
       return [{ id: itemId, kind: 'schedule', project: { id, name }, since, schedule }];
     });
   const listAnswered = () =>
-    history.list(dayOf(new Date())).map(({ projectId, ...answer }) => {
+    history.list(dayOf(new Date())).flatMap(({ projectId, ...answer }) => {
       const title =
-        'title' in answer ? answer.title : board.get({ projectId, taskId: answer.taskId }).title;
-      return { ...answer, title, projectName: projects.get(projectId).name };
+        'title' in answer ? answer.title : board.findTitle({ projectId, taskId: answer.taskId });
+      const projectName = projects.listAll().find(({ id }) => id === projectId)?.name;
+      // What it was about may be unreadable.
+      return title && projectName ? [{ ...answer, title, projectName }] : [];
     });
 
   return {

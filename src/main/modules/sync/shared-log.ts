@@ -87,7 +87,7 @@ export class SharedLog {
   }
 
   /** Adds the events of this computer that the others cannot read yet. */
-  async upload({ deviceId: computerId, count, readPart }: EventBus['saved']): Promise<void> {
+  async upload({ deviceId: computerId, count, copyPart }: EventBus['saved']): Promise<void> {
     const total = count(computerId);
     const own = (await this.#list()).filter((file) => file.computerId === computerId);
     for (let part = 0; part * PART_SIZE < total; part += 1) {
@@ -96,7 +96,7 @@ export class SharedLog {
       const earlier = own.filter((file) => file.part === part);
       if (!earlier.some((file) => file.count >= size)) {
         const place = { keyId: this.#keyId, computerId, part, count: size };
-        await this.#write(place, readPart(computerId, { start, size }));
+        await this.#write(place, copyPart(computerId, { start, size }));
       }
       for (const file of earlier) if (file.count < size) await this.#files.remove(file.id);
     }

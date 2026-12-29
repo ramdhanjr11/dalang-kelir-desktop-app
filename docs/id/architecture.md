@@ -100,6 +100,8 @@ Kunci ada di file tersendiri, `keys` di folder data. Isinya dienkripsi dengan ka
 
 Peristiwa dari komputer lain hanya ditambahkan, tidak pernah diubah. Kalau tempatnya di antara peristiwa yang lebih awal, setiap tampilan melupakan isinya dan membaca ulang seluruh catatan. Karena itu setiap tampilan butuh `apply` dan `reset`. Saat aplikasi dibuka, catatannya dibaca sekali untuk semuanya.
 
+Peristiwa yang rusak atau berasal dari versi lebih baru dilewati tetapi tetap tersimpan, dan komputer lain tetap menerimanya. Aplikasi memberi tahu saat dibuka. Peristiwa seperti itu mungkin mencabut sesuatu, jadi tampilan izin, akun, jadwal, dan tempat proyek berjalan juga punya `skip`: apa pun yang mungkin terkait tidak diizinkan atau tidak mulai sendiri sampai pengguna memutuskan lagi.
+
 SQLite yang dipakai adalah bawaan Electron (`node:sqlite`), jadi tidak perlu paket tambahan. Dari file yang dilampirkan ke pesan, hanya namanya yang disimpan, bukan isinya. Skema peristiwa ada di `src/shared/events.ts`, dan pembaruan penyimpanan ada di `src/main/platform/migrations.ts`.
 
 ## Cara kerja wayang

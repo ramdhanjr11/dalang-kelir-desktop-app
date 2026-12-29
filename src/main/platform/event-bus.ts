@@ -1,5 +1,5 @@
 import type { AppEvent, NewEvent } from '../../shared/events';
-import type { EventLog } from './event-log';
+import { isReadable, type EventLog, type SavedEvent, type UnreadableEvent } from './event-log';
 
 /** Something that the app shows, built from the events. */
 export interface EventView {
@@ -9,11 +9,18 @@ export interface EventView {
    * all of them come again in the right order.
    */
   reset: () => void;
+  /**
+   * An event that this version cannot read. It may have taken a permission away, so whatever
+   * it could be about must not be allowed any more.
+   */
+  skip?: (event: UnreadableEvent) => void;
 }
 
 export interface EventBus {
   /** The part of the log that other computers get. */
-  readonly saved: Pick<EventLog, 'deviceId' | 'count' | 'readPart'>;
+  readonly saved: Pick<EventLog, 'deviceId' | 'count' | 'readPart' | 'copyPart'>;
+  /** How many saved events this version cannot read. */
+  countUnreadable: () => number;
   /** Saves the events, then updates everything that follows them. */
   record: (...events: NewEvent[]) => void;
   /** Hands over every saved event and then each new one. */
@@ -26,10 +33,11 @@ export interface EventBus {
   onMerged: (listener: () => void) => void;
 }
 
-function applyAll(views: EventView[], events: readonly AppEvent[]): void {
+function applyAll(views: EventView[], events: readonly SavedEvent[]): void {
   events.forEach((event) => {
     views.forEach((view) => {
-      view.apply(event);
+      if (isReadable(event)) view.apply(event);
+      else view.skip?.(event);
     });
   });
 }
@@ -40,18 +48,29 @@ function resetAll(views: EventView[]): void {
   });
 }
 
+/** Also counts what could not be read the last time. */
+function createCountedReading(log: EventLog) {
+  let unreadable = 0;
+  const readAll = () => {
+    const events = log.readAll();
+    unreadable = events.filter((event) => !isReadable(event)).length;
+    return events;
+  };
+  return { readAll, countUnreadable: () => unreadable };
+}
+
 /**
  * Reads the whole log once for everything that starts to follow it at the same moment, and then
  * lets go of it. It is long, and every event in it is checked.
  */
-function createFirstReading(log: EventLog) {
-  let events: readonly AppEvent[] | undefined;
+function createFirstReading(readAll: () => SavedEvent[]) {
+  let events: readonly SavedEvent[] | undefined;
   const forget = () => {
     events = undefined;
   };
   const read = () => {
     if (!events) queueMicrotask(forget);
-    events ??= log.readAll();
+    events ??= readAll();
     return events;
   };
   return { read, forget };
@@ -59,11 +78,13 @@ function createFirstReading(log: EventLog) {
 
 export function createEventBus(log: EventLog): EventBus {
   const views: EventView[] = [];
-  const firstReading = createFirstReading(log);
+  const { readAll, countUnreadable } = createCountedReading(log);
+  const firstReading = createFirstReading(readAll);
   const recordListeners: ((events: readonly AppEvent[]) => void)[] = [];
   const mergeListeners: (() => void)[] = [];
   return {
     saved: log,
+    countUnreadable,
     record: (...events) => {
       firstReading.forget();
       const saved = log.append(events);
@@ -84,7 +105,7 @@ export function createEventBus(log: EventLog): EventBus {
       const { added, areLast } = log.merge(events);
       if (added.length === 0) return;
       if (!areLast) resetAll(views);
-      applyAll(views, areLast ? added : log.readAll());
+      applyAll(views, areLast ? added : readAll());
       mergeListeners.forEach((listener) => {
         listener();
       });

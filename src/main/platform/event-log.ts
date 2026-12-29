@@ -5,19 +5,40 @@ import { inTransaction } from './database';
 import { createEventIds } from './event-ids';
 import { removeSecretsFrom } from './remove-secrets';
 
+/** Damaged, or from a newer version of the app. It stays saved as it is. */
+export interface UnreadableEvent {
+  isUnreadable: true;
+  id: string;
+  type: string;
+  projectId: string;
+  deviceId: string;
+  createdAt: string;
+}
+
+export type SavedEvent = AppEvent | UnreadableEvent;
+
+export const isReadable = (event: SavedEvent): event is AppEvent => !('isUnreadable' in event);
+
 export interface EventLog {
   /** Names this computer in every event. */
   readonly deviceId: string;
   /** Saves all the events or none of them. They are safe on disk when this returns. */
   append: (events: readonly NewEvent[]) => AppEvent[];
   /** Every event, oldest first. */
-  readAll: () => AppEvent[];
+  readAll: () => SavedEvent[];
   /** How many events of this computer are here. */
   count: (deviceId: string) => number;
-  /** Some events of this computer, oldest first. */
-  readPart: (deviceId: string, part: { start: number; size: number }) => AppEvent[];
+  /** Some events of this computer, oldest first, without unreadable ones. */
+  readPart: (deviceId: string, part: Part) => AppEvent[];
+  /** The same part exactly as it is saved, so another computer gets the unreadable ones too. */
+  copyPart: (deviceId: string, part: Part) => unknown[];
   /** Saves events of other computers and skips the ones that are already here. */
   merge: (events: readonly AppEvent[]) => Merged;
+}
+
+interface Part {
+  start: number;
+  size: number;
 }
 
 export interface Merged {
@@ -34,24 +55,35 @@ function readDeviceId(database: DatabaseSync): string {
   return id;
 }
 
-function parseRow(row: Record<string, unknown>): AppEvent {
-  const content = eventContentSchema.safeParse({
-    type: row['type'],
-    version: row['version'],
-    payload: JSON.parse(String(row['payload'])) as unknown,
-  });
-  if (!content.success) {
-    throw new Error(`The saved event ${String(row['id'])} cannot be read.`, {
-      cause: content.error,
-    });
+type Row = Record<string, unknown>;
+
+/** Damaged text stays text. */
+function parsePayload(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
   }
-  return {
-    ...content.data,
-    id: String(row['id']),
-    projectId: String(row['project_id']),
-    deviceId: String(row['device_id']),
-    createdAt: String(row['created_at']),
-  };
+}
+
+const readOrigin = (row: Row) => ({
+  id: String(row['id']),
+  projectId: String(row['project_id']),
+  deviceId: String(row['device_id']),
+  createdAt: String(row['created_at']),
+});
+
+const readContent = ({ type, version, payload }: Row) => ({
+  type,
+  version,
+  payload: parsePayload(String(payload)),
+});
+
+function parseRow(row: Row): SavedEvent {
+  const { success, data } = eventContentSchema.safeParse(readContent(row));
+  const origin = readOrigin(row);
+  if (success) return { ...data, ...origin };
+  return { isUnreadable: true, type: String(row['type']), ...origin };
 }
 
 function createStatements(database: DatabaseSync) {
@@ -106,7 +138,12 @@ export function createEventLog(database: DatabaseSync, now: () => number = Date.
     append: (events) => inTransaction(database, () => events.map(save)),
     readAll: () => selectAll.all().map(parseRow),
     count: (device) => Number(selectCount.get(device)?.['count'] ?? 0),
-    readPart: (device, { start, size }) => selectPart.all(device, size, start).map(parseRow),
+    readPart: (device, { start, size }) =>
+      selectPart.all(device, size, start).map(parseRow).filter(isReadable),
+    copyPart: (device, { start, size }) =>
+      selectPart
+        .all(device, size, start)
+        .map((row) => ({ ...readContent(row), ...readOrigin(row) })),
     merge,
   };
 }

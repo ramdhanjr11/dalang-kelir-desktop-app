@@ -100,6 +100,8 @@ Keys are in a file of their own, `keys` in the data folder. They are encrypted w
 
 Events that come from another computer are added, never changed. When one belongs between earlier events, every view forgets what it knows and reads the whole log again. A view therefore needs `apply` and `reset`. At the start, the log is read once for all of them.
 
+An event that is damaged or comes from a newer version is left out but stays saved, and other computers still get it. The app says so when it opens. Such an event may have taken something away, so the views of permissions, accounts, schedules and where a project runs also have `skip`: nothing it could be about is allowed or starts by itself until the user decides again.
+
 SQLite is the one built into Electron (`node:sqlite`), so it needs no package. Of files attached to a message only the names are stored, never what is in them. Schemas for events are in `src/shared/events.ts`, and upgrades of the store are in `src/main/platform/migrations.ts`.
 
 ## How agents work

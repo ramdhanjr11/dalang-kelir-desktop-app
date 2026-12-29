@@ -169,7 +169,6 @@ it('refuses a file that was put in the place of another', async () => {
 
 it('waits with events of a newer app but goes on sharing its own', async () => {
   await shareTask();
-  const spy = vi.spyOn(desk.bus.saved, 'readPart');
   const future = {
     id: randomUUID(),
     projectId,
@@ -180,8 +179,8 @@ it('waits with events of a newer app but goes on sharing its own', async () => {
     payload: {},
   };
   desk.board.add(projectId, { ...task, title: 'Second' });
-  spy.mockImplementationOnce(() => []);
-  spy.mockImplementationOnce(() => [{}, {}, {}, future] as never);
+  vi.spyOn(desk.bus.saved, 'readPart').mockImplementationOnce(() => []);
+  vi.spyOn(desk.bus.saved, 'copyPart').mockImplementationOnce(() => [{}, {}, {}, future]);
   await desk.sync();
   laptop.board.add(projectId, { ...task, title: 'From the laptop' });
   expect(await laptop.sync()).toEqual({ hasNewer: true });

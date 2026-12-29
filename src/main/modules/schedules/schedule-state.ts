@@ -1,5 +1,12 @@
 import type { AppEvent } from '../../../shared/events';
+import type { UnreadableEvent } from '../../platform/event-log';
 import type { Plan, WaitReason } from '../../../shared/schedule';
+
+export interface Wait {
+  reason: WaitReason;
+  dueAt: string;
+  taskId?: string;
+}
 
 export interface SavedSchedule {
   id: string;
@@ -7,7 +14,7 @@ export interface SavedSchedule {
   plan: Plan;
   /** Only times after this one count. */
   since: Date;
-  waiting?: { reason: WaitReason; dueAt: string } | undefined;
+  waiting?: Omit<Wait, 'taskId'> | undefined;
   /** The task that a repeating schedule made last. */
   lastTaskId?: string | undefined;
 }
@@ -59,6 +66,13 @@ export class ScheduleState {
       default:
         break;
     }
+  };
+
+  /** It may have removed any of them, so none of the project starts without the user. */
+  readonly skip = ({ type, projectId, createdAt: dueAt }: UnreadableEvent): void => {
+    if (!type.startsWith('schedule.')) return;
+    for (const { id } of this.list().filter((one) => one.projectId === projectId))
+      this.#change(id, { waiting: { reason: 'held', dueAt } });
   };
 
   #change(id: string, change: Partial<SavedSchedule>): void {

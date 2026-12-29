@@ -1,5 +1,7 @@
 import { defaultAddresses, type Access, type Account } from '../../../shared/account';
+import { NO_PROJECT } from '../../../shared/account-events';
 import type { AppEvent } from '../../../shared/events';
+import type { UnreadableEvent } from '../../platform/event-log';
 
 /** The log does not know about keys. */
 type KnownAccount = Omit<Account, 'hasKey'>;
@@ -40,6 +42,15 @@ export class AccountList {
       if (!current) return;
       access?.set(projectId, { ...current, levels: { ...current.levels, [action]: level } });
     }
+  };
+
+  /** The user can allow the accounts again. */
+  readonly skip = ({ type, projectId }: UnreadableEvent): void => {
+    if (!type.startsWith('account.')) return;
+    this.#accounts.forEach(({ access }) => {
+      if (projectId === NO_PROJECT) access.clear();
+      else access.delete(projectId);
+    });
   };
 
   read(): KnownAccount[] {

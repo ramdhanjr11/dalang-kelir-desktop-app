@@ -30,6 +30,9 @@ export function createPermissionService(bus: EventBus): PermissionService {
     reset: () => {
       projects.clear();
     },
+    skip: ({ type, projectId }) => {
+      if (type.startsWith('permission.')) projects.delete(projectId);
+    },
   });
   return {
     read,

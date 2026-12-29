@@ -1,18 +1,12 @@
 import { randomUUID } from 'node:crypto';
-import {
-  doesPass,
-  waitReasonSchema,
-  type Plan,
-  type Schedule,
-  type WaitReason,
-} from '../../../shared/schedule';
+import { doesPass, waitReasonSchema, type Plan, type Schedule } from '../../../shared/schedule';
 import type { EventBus } from '../../platform/event-bus';
 import { Refusal } from '../../refusal';
 import type { Supervisor } from '../agents';
 import type { BoardService } from '../board';
 import type { ProjectService } from '../projects';
 import { findLastTime, findNextTime } from './due-times';
-import { ScheduleState, type SavedSchedule } from './schedule-state';
+import { ScheduleState, type SavedSchedule, type Wait } from './schedule-state';
 
 /** Later than this, for example after the computer slept, a schedule counts as missed. */
 const LATEST = 10 * 60_000;
@@ -22,12 +16,6 @@ interface ScheduleDependencies {
   board: BoardService;
   projects: Pick<ProjectService, 'canRun' | 'checkCanRun'>;
   supervisor: Pick<Supervisor, 'start'>;
-}
-
-interface Wait {
-  reason: WaitReason;
-  dueAt: string;
-  taskId?: string;
 }
 
 /** Starts tasks at their time. It asks first when the time passed while the app was closed. */
@@ -122,8 +110,8 @@ export class Schedules {
       }
       const due = this.#findDue(schedule);
       if (!due) continue;
-      const isLate = Date.now() - due.getTime() > LATEST;
-      if (isLate) this.#wait(schedule, { reason: 'missed', dueAt: due.toISOString() });
+      if (Date.now() - due.getTime() > LATEST)
+        this.#wait(schedule, { reason: 'missed', dueAt: due.toISOString() });
       else await this.#start(schedule, due.toISOString());
     }
   }
@@ -158,7 +146,9 @@ export class Schedules {
     return plan.kind === 'after' && board.isRemoved({ projectId, taskId: plan.afterTaskId });
   }
 
-  #findDue({ projectId, plan, since }: SavedSchedule): Date | undefined {
+  #findDue(schedule: SavedSchedule): Date | undefined {
+    const { projectId, plan, since } = schedule;
+    if (this.#isLeftAlone(schedule)) return undefined;
     const now = new Date();
     if (plan.kind === 'repeat') return findLastTime(plan, since, now);
     if (plan.kind === 'once') return new Date(plan.at) <= now ? new Date(plan.at) : undefined;
@@ -197,7 +187,7 @@ export class Schedules {
     const { board } = this.#dependencies;
     if (lastTaskId) {
       const last = { projectId, taskId: lastTaskId };
-      if (board.get(last).status !== 'done' && !board.isRemoved(last)) return lastTaskId;
+      if (!board.isRemoved(last) && board.get(last).status !== 'done') return lastTaskId;
     }
     return board.add(projectId, {
       title: plan.title,
@@ -220,7 +210,8 @@ export class Schedules {
   }
 
   #describe({ id, projectId, plan, waiting }: SavedSchedule): Schedule {
-    const titleOf = (taskId: string) => this.#dependencies.board.get({ projectId, taskId }).title;
+    const { findTitle } = this.#dependencies.board;
+    const titleOf = (taskId: string) => findTitle({ projectId, taskId }) ?? '?';
     const nextAt =
       plan.kind === 'repeat' ? findNextTime(plan, new Date())?.toISOString() : undefined;
     return {
