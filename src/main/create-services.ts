@@ -4,6 +4,8 @@ import {
   Dalang,
   Handover,
   Supervisor,
+  WorkAdditions,
+  type Additions,
   type AgentProvider,
   type Branches,
   type Changes,
@@ -36,6 +38,7 @@ export interface Outside {
   provider: AgentProvider;
   workspaces: Workspaces;
   changes: Changes;
+  additions: Additions;
   branches: Branches;
   isFolder: (path: string) => boolean;
   keyFile: KeyFile;
@@ -67,7 +70,11 @@ function createReports(
   },
 ) {
   const reports = createReportsService(shared.bus, shared.projects);
-  return { reports, reportWriter: new ReportWriter({ ...shared, readFacts: reports.readFacts }) };
+  return {
+    reports,
+    reportWriter: new ReportWriter({ ...shared, readFacts: reports.readFacts }),
+    usage: createUsageService(shared),
+  };
 }
 
 /** Connects the business rules with each other. */
@@ -83,7 +90,6 @@ export function createServices(outside: Outside) {
   const shared = { bus, board, projects, provider, rules, spending };
   const work = createWorkService({ bus, board, projects, changes });
   const reports = createReports({ ...shared, projects });
-  const usage = createUsageService({ bus, projects, rules, spending });
   const handover = new Handover(bus, work);
   const online = { accounts, services };
   const supervisor = new Supervisor({ ...shared, ...online, broker, workspaces, handover });
@@ -102,8 +108,8 @@ export function createServices(outside: Outside) {
     supervisor,
     dalang,
     work,
+    workAdditions: new WorkAdditions({ ...outside, board, projects }),
     ...reports,
-    usage,
     inbox,
     schedules,
     backups,

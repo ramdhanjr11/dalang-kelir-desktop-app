@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { vi } from 'vitest';
 import { createServices } from '../create-services';
-import type { Branches, Changes, Workspaces } from '../modules/agents';
+import type { Additions, Branches, Changes, Workspaces } from '../modules/agents';
 import type { NewTask } from '../modules/board';
 import type { CloudFiles } from '../modules/sync';
 import { openDatabase } from '../platform/database';
@@ -29,6 +29,13 @@ function createPretendWorkspaces() {
 const createPretendChanges = () => ({
   list: vi.fn<Changes['list']>(() => Promise.resolve([])),
   read: vi.fn<Changes['read']>(() => Promise.resolve({ lines: [], isCut: false })),
+});
+
+const createPretendAdditions = () => ({
+  check: vi.fn<Additions['check']>(() =>
+    Promise.resolve({ status: 'ready', commit: 'abc', target: 'main' }),
+  ),
+  add: vi.fn<Additions['add']>(() => Promise.resolve({ target: 'main', isCopyKept: false })),
 });
 
 const createPretendBranches = () => ({
@@ -70,6 +77,7 @@ export function createAgentSetup(
     provider,
     keyFile,
     changes: createPretendChanges(),
+    additions: createPretendAdditions(),
     branches: createPretendBranches(),
     services: createPretendServices(),
     findRemote: createPretendRemote(),

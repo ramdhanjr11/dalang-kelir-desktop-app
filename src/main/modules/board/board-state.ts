@@ -6,6 +6,7 @@ import { Refusal } from '../../refusal';
 export interface PlacedTask extends Task {
   position: number;
   finishedAt?: string;
+  isAdded?: boolean;
   /** Kept, so the history still has its title and it can come back. */
   isRemoved?: boolean;
 }
@@ -34,8 +35,8 @@ export class BoardState {
   /** The newest first. */
   readFinished(projectId: string): FinishedTask[] {
     return this.tasksOf(projectId)
-      .flatMap(({ id, title, agent, status, finishedAt = '' }) =>
-        status === 'done' ? [{ id, title, agent, finishedAt }] : [],
+      .flatMap(({ id, title, agent, status, finishedAt = '', isAdded }) =>
+        status === 'done' ? [{ id, title, agent, finishedAt, isAdded }] : [],
       )
       .sort((one, other) => other.finishedAt.localeCompare(one.finishedAt));
   }
@@ -136,6 +137,9 @@ export class BoardState {
         break;
       case 'agent.stopped':
         this.#change(projectId, payload.taskId, { stop: payload.stop });
+        break;
+      case 'work.added':
+        this.#change(projectId, payload.taskId, { isAdded: true });
         break;
       case 'action.requested':
         this.#change(projectId, payload.taskId, { pendingAction: payload.action });

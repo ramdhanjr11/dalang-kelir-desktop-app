@@ -5,8 +5,11 @@ import { Refusal } from '../../../refusal';
 import { checkRepository } from '../../../platform/repository';
 
 export interface Workspaces {
-  /** Gives the task its own copy of the project, or the one it already has. */
-  prepare: (projectFolder: string, taskId: string) => Promise<string>;
+  /**
+   * Gives the task its own copy of the project, or the one it already has. A new copy also has
+   * the work of the task before it, even if that is not in the project yet.
+   */
+  prepare: (projectFolder: string, taskId: string, before?: string) => Promise<string>;
   /**
    * Connects the copies of tasks with a project folder that is somewhere else now. Refuses a
    * folder that does not know the work of a task that still needs it.
@@ -28,16 +31,26 @@ export async function saveFolder(folder: string, message: string): Promise<void>
   await runGit(folder, 'commit', '--quiet', '--no-gpg-sign', '--message', message);
 }
 
-/** Work that came from another computer, or else what the project looks like now. */
-async function findStart(projectFolder: string, branch: string): Promise<string> {
-  const remote = `refs/remotes/origin/${branch}`;
-  return (await runGit(projectFolder, 'for-each-ref', '--format=%(refname)', remote)) || 'HEAD';
+const findRef = (folder: string, ref: string) =>
+  runGit(folder, 'for-each-ref', '--format=%(refname)', ref);
+
+/** Work from another computer, the work of the task before it, or what the project is now. */
+async function findStart(folder: string, taskId: string, before?: string): Promise<string> {
+  const remote = await findRef(folder, `refs/remotes/origin/${branchOf(taskId)}`);
+  if (remote) return remote;
+  const earlier = before && (await findRef(folder, `refs/heads/${branchOf(before)}`));
+  if (!earlier) return 'HEAD';
+  const isIn = runGit(folder, 'merge-base', '--is-ancestor', earlier, 'HEAD');
+  return isIn.then(
+    () => 'HEAD',
+    () => earlier,
+  );
 }
 
 /** Each task works in a Git worktree in `root`, so agents never touch each other's files. */
 export function createWorkspaces(root: string): Workspaces {
   return {
-    prepare: async (projectFolder, taskId) => {
+    prepare: async (projectFolder, taskId, before) => {
       await checkRepository(projectFolder);
       // Where the project is inside its repository.
       const prefix = await runGit(projectFolder, 'rev-parse', '--show-prefix');
@@ -47,7 +60,7 @@ export function createWorkspaces(root: string): Workspaces {
         const branch = branchOf(taskId);
         await runGit(projectFolder, 'worktree', 'prune');
         const isKnown = await runGit(projectFolder, 'branch', '--list', branch);
-        const start = isKnown ? '' : await findStart(projectFolder, branch);
+        const start = isKnown ? '' : await findStart(projectFolder, taskId, before);
         const target = start ? ['--no-track', '-b', branch, path, start] : [path, branch];
         await runGit(projectFolder, 'worktree', 'add', ...target);
       }

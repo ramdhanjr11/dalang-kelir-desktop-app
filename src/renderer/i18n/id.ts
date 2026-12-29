@@ -16,6 +16,7 @@ import { schedule } from './id-schedule';
 import { search } from './id-search';
 import { usage } from './id-usage';
 import { vault } from './id-vault';
+import { addition } from './id-addition';
 import { work } from './id-work';
 import { workspace } from './id-workspace';
 
@@ -51,6 +52,7 @@ export const id: Texts = {
   project,
   chat,
   work,
+  addition,
   workspace,
   inbox,
   usage,

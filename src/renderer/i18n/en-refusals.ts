@@ -60,5 +60,9 @@ export const refusals: Record<RefusalReason, string> = {
   still_working: 'Someone is still working in this project. Pause the agents first.',
   work_elsewhere:
     'Tasks that are not finished have work in the old folder, and this one does not know it. Choose the folder with the same repository, or finish those tasks first.',
+  work_changed:
+    'The work has changed since you looked at it, so nothing was added. Look at the changes again.',
+  project_in_the_way:
+    'Your project folder has files that are not saved in Git and that this work also changes, or an unfinished merge. Nothing was changed. Commit or put away your own changes, then try again.',
   failed: 'That did not work and nothing was changed. Try again.',
 };

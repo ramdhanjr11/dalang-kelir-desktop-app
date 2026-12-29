@@ -6,6 +6,7 @@ import { announceChanges, announceDrafts, handleRequests } from './ipc/handle-re
 import { createServices } from './create-services';
 import {
   createBranches,
+  createAdditions,
   createChanges,
   createWorkspaces,
   type AgentProvider,
@@ -83,6 +84,7 @@ function openServices(provider: AgentProvider, online: Online) {
     provider,
     workspaces: createWorkspaces(worktrees),
     changes: createChanges(worktrees),
+    additions: createAdditions(worktrees),
     branches: createBranches(worktrees),
     isFolder,
     ...online,

@@ -55,6 +55,19 @@ stateDiagram-v2
 - Removing can be undone from the note that follows it. The task stays in the log, so earlier reports still show it, and an issue of another service is not added a second time.
 - A task that waited for a removed one can start. A schedule of a removed task does nothing. A schedule that should start after a removed task asks the user.
 
+### Bringing finished work into the project
+
+1. A finished task keeps its work on its own branch. Its changes have one next step, Add to project.
+2. Only the user can press it. Dalang and the agents cannot, but Dalang reminds the user.
+3. The app first combines both inside Git, without touching a file. Then the work becomes one step on the branch that is open in the project folder. Nothing is pushed.
+4. The copy of the task is removed. Its branch stays.
+
+- Only the work that was on screen is added. If someone went on in the copy, that is saved first and has to be looked at.
+- When the project changed the same places, the app names the files and changes nothing. The user asks for a new task, or combines both with the command that is shown.
+- Files that the user has not committed are never written over. If they are in the way, nothing is changed.
+- The copy stays when a program uses it, or when it has secret files, because Git does not save those.
+- A task that waited for another one starts with the work of that one, even if it is not in the project yet. Its changes then show both.
+
 ### Projects
 
 - The button next to the name of a project renames it, chooses another folder or archives it. A name can be changed on every computer, the rest only on the computer that runs the project, and only while nobody works in it.

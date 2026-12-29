@@ -17,6 +17,7 @@ import { schedule } from './en-schedule';
 import { search } from './en-search';
 import { usage } from './en-usage';
 import { vault } from './en-vault';
+import { addition } from './en-addition';
 import { work } from './en-work';
 import { workspace } from './en-workspace';
 
@@ -84,6 +85,7 @@ export const en = {
   project,
   chat,
   work,
+  addition,
   workspace,
   inbox,
   usage,

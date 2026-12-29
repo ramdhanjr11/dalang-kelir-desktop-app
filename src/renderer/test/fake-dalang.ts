@@ -120,6 +120,13 @@ function createEditRequests() {
   };
 }
 
+function createWorkRequests() {
+  return {
+    getAddition: vi.fn<DalangApi['getAddition']>(() => succeed({ status: 'none' })),
+    addToProject: vi.fn<DalangApi['addToProject']>(() => succeed({ isCopyKept: false })),
+  };
+}
+
 function createReportRequests() {
   return {
     getReport: vi.fn<DalangApi['getReport']>(() => fail()),
@@ -179,6 +186,7 @@ export function installFakeDalang(board: Board = createBoard()) {
     ...createSyncRequests(),
     ...createEditRequests(),
     ...createReportRequests(),
+    ...createWorkRequests(),
     ...channels,
   } satisfies DalangApi;
   window.dalang = fake;
