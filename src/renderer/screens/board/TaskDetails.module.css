@@ -5,9 +5,9 @@
 .facts {
   display: grid;
   grid-template-columns: 130px minmax(0, 1fr);
-  gap: 8px 16px;
+  gap: 8px 12px;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-support);
 }
 
 .facts dt {

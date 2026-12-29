@@ -2,8 +2,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 22px;
-  padding: 16px 20px;
+  gap: 14px 16px;
+  padding: 12px 14px;
   border-color: var(--ask-line);
   background: var(--ask-panel);
   animation: appear var(--motion-slow) var(--ease);
@@ -21,7 +21,7 @@
 
 .content {
   flex: 1 1 300px;
-  font-size: 14px;
+  font-size: var(--font-support);
 }
 
 .content p {
@@ -31,7 +31,7 @@
 
 .question {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--font-panel);
   font-weight: 700;
   line-height: 1.3;
 }

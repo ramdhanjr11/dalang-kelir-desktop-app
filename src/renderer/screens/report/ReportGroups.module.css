@@ -5,7 +5,7 @@
 }
 
 .groups section {
-  padding: 16px 0;
+  padding: 12px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -16,7 +16,7 @@
 
 .name {
   margin: 0 0 6px;
-  font-size: 17px;
+  font-size: var(--font-panel);
 }
 
 .lines {
@@ -29,8 +29,8 @@
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr) auto;
   align-items: start;
-  gap: 16px;
-  min-height: 44px;
+  gap: 12px;
+  min-height: var(--control);
   padding: 6px 0;
   overflow-wrap: anywhere;
   animation: appear var(--motion) var(--ease);
@@ -43,12 +43,12 @@
 .explanation {
   margin: 2px 0 0;
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: var(--font-support);
 }
 
 .status {
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: var(--font-support);
   font-weight: 600;
 }
 
@@ -61,15 +61,15 @@
 }
 
 .leaveOut {
-  width: 44px;
-  height: 44px;
+  width: var(--control-icon);
+  height: var(--control-icon);
   border: 0;
   border-radius: var(--r-control);
   background: transparent;
   color: var(--text-soft);
   cursor: pointer;
   font: inherit;
-  font-size: 20px;
+  font-size: var(--font-panel);
   transition: background-color var(--motion) var(--ease);
 }
 

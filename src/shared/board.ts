@@ -40,6 +40,13 @@ export interface Task {
   pendingAction?: Action;
 }
 
+export interface FinishedTask {
+  id: string;
+  title: string;
+  agent?: string | undefined;
+  finishedAt: string;
+}
+
 export interface Project {
   id: string;
   name: string;

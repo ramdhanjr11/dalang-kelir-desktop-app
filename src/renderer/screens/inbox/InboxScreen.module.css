@@ -12,12 +12,12 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 20px;
+  gap: 10px 14px;
 }
 
 .name {
   margin: 0;
-  font-size: 34px;
+  font-size: var(--font-title);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
@@ -31,8 +31,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 44px;
+  gap: 12px;
+  min-height: var(--control);
 }
 
 .held p {
@@ -50,7 +50,7 @@
   display: grid;
   flex: 1;
   grid-template-columns: minmax(220px, 36%) minmax(0, 1fr);
-  gap: 16px;
+  gap: 12px;
   min-height: 0;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .detail {
-  padding: 24px 28px;
+  padding: 18px 20px;
   overflow-y: auto;
 }
 
@@ -71,5 +71,5 @@
 
 .clear h2 {
   margin: 0;
-  font-size: 22px;
+  font-size: var(--font-heading);
 }

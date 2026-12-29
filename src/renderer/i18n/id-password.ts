@@ -7,4 +7,6 @@ export const password: Texts['password'] = {
   different: 'Kedua kata sandi tidak sama.',
   missing: 'Isi kata sandinya dulu.',
   working: 'Sedang diproses…',
+  show: 'Tampilkan yang diketik',
+  hide: 'Sembunyikan yang diketik',
 };

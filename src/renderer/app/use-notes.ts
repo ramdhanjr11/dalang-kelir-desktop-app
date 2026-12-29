@@ -35,9 +35,13 @@ export function useNotes() {
   const close = useCallback((id: number) => {
     setNotes((all) => all.filter((note) => note.id !== id));
   }, []);
-  /** For a task that no longer waits. */
+  /** For a task that no longer waits, or that the user looks at. */
   const closeTask = useCallback((taskId: string) => {
-    setNotes((all) => all.filter(({ task }) => task?.taskId !== taskId));
+    setNotes((all) => {
+      const rest = all.filter(({ task }) => task?.taskId !== taskId);
+      // The same list means that nothing has to be drawn again.
+      return rest.length === all.length ? all : rest;
+    });
   }, []);
   return { notes, show, close, closeTask };
 }

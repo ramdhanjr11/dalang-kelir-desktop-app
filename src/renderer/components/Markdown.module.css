@@ -11,13 +11,13 @@
 }
 
 .markdown :is(h3, h4, h5, h6) {
-  margin-top: 18px;
-  font-size: 16px;
+  margin-top: 14px;
+  font-size: var(--font-body);
   line-height: 1.4;
 }
 
 .markdown h3 {
-  font-size: 19px;
+  font-size: var(--font-panel);
 }
 
 .markdown > :first-child {
@@ -25,7 +25,7 @@
 }
 
 .markdown :is(ul, ol) {
-  padding-left: 24px;
+  padding-left: 18px;
 }
 
 .markdown li + li {
@@ -52,7 +52,7 @@
   padding: 2px 6px;
   border-radius: var(--r-small);
   background: var(--code);
-  font-size: 13px;
+  font-size: var(--font-small);
 }
 
 .wide {
@@ -65,7 +65,7 @@
 }
 
 .wide :is(th, td) {
-  padding: 9px 16px 9px 0;
+  padding: 9px 12px 9px 0;
   border-bottom: 1px solid var(--line);
   overflow-wrap: normal;
   text-align: left;
@@ -74,7 +74,7 @@
 
 .wide th {
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: var(--font-small);
   font-weight: 400;
 }
 
@@ -83,7 +83,7 @@
 }
 
 .code {
-  padding: 14px 16px;
+  padding: 14px 12px;
   overflow-x: auto;
   border-radius: var(--r-control);
   background: var(--code);

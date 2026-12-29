@@ -183,6 +183,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
       if (!(await provider.isSignedIn())) throw new Refusal('sign_in_stopped');
       return null;
     },
+    getFinished: ({ projectId }) => board.readFinished(projectId),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
       ...findOther(dependencies, projectId),

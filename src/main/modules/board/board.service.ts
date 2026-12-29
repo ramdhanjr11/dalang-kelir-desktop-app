@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { Priority, Task, TaskSource, TaskStatus } from '../../../shared/board';
+import type { FinishedTask, Priority, Task, TaskSource, TaskStatus } from '../../../shared/board';
 import type { EventBus } from '../../platform/event-bus';
 import { Refusal } from '../../refusal';
 import { BoardState, type TaskRef } from './board-state';
@@ -16,6 +16,7 @@ export interface NewTask {
 
 export interface BoardService {
   read: (projectId: string) => { doneCount: number; tasks: Task[] };
+  readFinished: (projectId: string) => FinishedTask[];
   /** Returns the id of the new task. */
   add: (projectId: string, task: NewTask) => string;
   /** Adds a task that has a fixed id, unless it was ever there. */
@@ -48,6 +49,7 @@ export function createBoardService(bus: EventBus): BoardService {
 
   return {
     read: (projectId) => state.read(projectId),
+    readFinished: (projectId) => state.readFinished(projectId),
     add: (projectId, task) => {
       if (task.waitsFor) state.get({ projectId, taskId: task.waitsFor });
       return record(projectId, randomUUID(), task);

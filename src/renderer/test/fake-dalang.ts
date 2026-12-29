@@ -57,6 +57,7 @@ function createBackupRequests() {
     exportBackup: vi.fn<DalangApi['exportBackup']>(() => succeed('dalang-backup.dalang')),
     chooseBackup: vi.fn<DalangApi['chooseBackup']>(() => succeed('dalang-backup.dalang')),
     openBackup: vi.fn<DalangApi['openBackup']>(() => fail()),
+    getFinished: vi.fn<DalangApi['getFinished']>(() => succeed([])),
     importBackup: vi.fn<DalangApi['importBackup']>(() => succeed(null)),
   };
 }

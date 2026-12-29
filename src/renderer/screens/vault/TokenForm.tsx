@@ -4,7 +4,7 @@ import type { Result } from '../../../shared/api';
 import { Button } from '../../components/Button';
 import { CloseButton } from '../../components/CloseButton';
 import form from '../../components/Form.module.css';
-import { TextField } from '../../components/TextField';
+import { PasswordField } from '../../components/PasswordField';
 import { useTexts } from '../../i18n/language';
 
 export type TokenService = Exclude<Service, 'ssh'>;
@@ -49,9 +49,8 @@ export function TokenForm(props: TokenFormProps) {
   return (
     <form className={form['form']} onSubmit={(event) => void submit(event)}>
       {children}
-      <TextField
+      <PasswordField
         label={vault.token}
-        type="password"
         autoComplete="off"
         maxLength={500}
         value={token}

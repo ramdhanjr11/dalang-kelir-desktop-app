@@ -1,7 +1,7 @@
 import { useState, type SyntheticEvent } from 'react';
 import type { BackupPreview } from '../../../shared/backup';
 import { Button } from '../../components/Button';
-import { TextField } from '../../components/TextField';
+import { PasswordField } from '../../components/PasswordField';
 import { useTexts } from '../../i18n/language';
 import styles from '../../components/Form.module.css';
 import { ImportPreview } from './ImportPreview';
@@ -40,10 +40,9 @@ export function ImportForm({ onDone }: { onDone: () => void }) {
       <p>{backup.importHelp}</p>
       <p aria-live="polite">{file}</p>
       {file ? (
-        <TextField
+        <PasswordField
           key={file}
           label={passwordTexts.name}
-          type="password"
           autoComplete="off"
           autoFocus
           maxLength={200}

@@ -1,8 +1,8 @@
 .note {
   display: flex;
-  align-items: flex-start;
   gap: 12px;
-  padding: 12px 8px 12px 14px;
+  align-items: center;
+  padding: 8px 6px 8px 12px;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-card);
   background: var(--sheet);
@@ -53,24 +53,24 @@
 }
 
 .content {
+  display: flex;
   flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
   min-width: 0;
 }
 
 .content p {
+  flex: 1 1 160px;
   margin: 2px 0;
   overflow-wrap: anywhere;
-}
-
-.content button {
-  margin-top: 8px;
 }
 
 .close {
   flex: none;
   width: 32px;
   height: 32px;
-  margin-top: -3px;
   padding: 8px;
   border: 0;
   border-radius: var(--r-small);

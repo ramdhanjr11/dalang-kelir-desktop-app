@@ -2,7 +2,7 @@
   padding: 1px 9px;
   border-radius: var(--r-small);
   background: var(--fill);
-  font-size: 13px;
+  font-size: var(--font-small);
   font-weight: 600;
 }
 

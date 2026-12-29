@@ -19,12 +19,12 @@
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  min-height: 44px;
+  min-height: var(--control);
   padding: 0 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-control);
   background: transparent;
-  font-size: 13px;
+  font-size: var(--font-small);
   cursor: pointer;
   transition:
     background-color var(--motion-fast) var(--ease),

@@ -86,6 +86,14 @@ it('says when an agent starts to wait, until it no longer does', async () => {
   expect(screen.queryByText('Bima needs you: New')).toBeNull();
 });
 
+it('takes the notes about waiting agents away in the Inbox', async () => {
+  await setWaitingBeforeStart();
+  await setWaiting('Old', 'New');
+  fireEvent.click(screen.getByRole('button', { name: /^Inbox/ }));
+  await wait(0);
+  expect(screen.queryByText('Bima needs you: New')).toBeNull();
+});
+
 it('opens the task of a note', async () => {
   await setWaitingBeforeStart();
   await setWaiting('Old', 'New');

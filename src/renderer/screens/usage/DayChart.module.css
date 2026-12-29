@@ -4,7 +4,7 @@
 
 .title {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--font-panel);
 }
 
 .plot {
@@ -25,7 +25,7 @@
   top: -10px;
   right: calc(100% + 8px);
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: var(--font-small);
   line-height: 20px;
 }
 
@@ -64,7 +64,7 @@
   position: absolute;
   top: calc(100% + 6px);
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: var(--font-small);
   white-space: nowrap;
 }
 
@@ -82,7 +82,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--r-small);
   background: var(--sheet);
-  font-size: 13px;
+  font-size: var(--font-small);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--motion-fast) var(--ease);
@@ -115,5 +115,5 @@
   right: 0;
   bottom: 2px;
   color: var(--ask-text);
-  font-size: 13px;
+  font-size: var(--font-small);
 }

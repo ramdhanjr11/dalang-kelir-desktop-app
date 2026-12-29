@@ -7,7 +7,7 @@
   flex-direction: column;
   gap: 2px;
   height: 100%;
-  padding: 16px 10px 12px;
+  padding: 12px 10px 12px;
 }
 
 .name {
@@ -29,7 +29,7 @@
   flex: none;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control);
   padding: 0 12px;
   border: 0;
   border-radius: var(--r-control);
@@ -38,6 +38,21 @@
   text-align: left;
   cursor: pointer;
   transition: background-color var(--motion) var(--ease);
+}
+
+.icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.item[aria-current] .icon {
+  stroke: var(--text);
 }
 
 .text {
@@ -68,6 +83,6 @@
 }
 
 .controls button {
-  font-size: 14px;
+  font-size: var(--font-support);
   padding-inline: 8px;
 }

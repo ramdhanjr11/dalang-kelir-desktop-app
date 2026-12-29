@@ -1,7 +1,13 @@
 import { z } from 'zod';
 import { accountRequests } from './account';
 import { importSchema, type BackupPreview } from './backup';
-import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
+import {
+  prioritySchema,
+  taskStatusSchema,
+  type Board,
+  type FinishedTask,
+  type Project,
+} from './board';
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat, Draft } from './chat';
 import type { Inbox } from './inbox';
@@ -30,6 +36,7 @@ export const requestSchemas = {
   addProject: newProjectSchema,
   pinProject: projectRef.extend({ isPinned: z.boolean() }),
   getBoard: projectRef,
+  getFinished: projectRef,
   addTask: projectRef.extend({
     title: z.string().trim().min(1).max(200),
     description: z.string().trim().max(5_000),
@@ -110,6 +117,7 @@ interface Responses {
   addProject: Project;
   pinProject: null;
   getBoard: Board;
+  getFinished: FinishedTask[];
   addTask: null;
   approveIssue: null;
   importIssues: { added: number };

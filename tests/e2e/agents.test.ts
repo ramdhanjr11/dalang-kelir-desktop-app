@@ -43,6 +43,10 @@ async function startTask(title: string) {
 test('finishes a task on its own branch', async () => {
   await startTask('Write a file');
   await expect(page.getByText('1 done, 0 to go, nothing waiting for you')).toBeVisible();
+  await page.getByRole('button', { name: 'Full board' }).click();
+  await page.getByRole('button', { name: 'Show finished tasks (1)' }).click();
+  await page.getByRole('button', { name: /^Write a file/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Write a file' })).toBeVisible();
   const branches = await runGit(project, 'branch', '--list', 'dalang/*', '--format=%(refname)');
   expect(await runGit(project, 'show', `${branches}:result.txt`)).toBe('Task: Write a file');
   expect(await runGit(project, 'status', '--porcelain')).toBe('');
@@ -147,6 +151,7 @@ test('keeps an agent working while another project is open', async () => {
 test('keeps the rules of a project after a restart and follows them', async () => {
   await page.getByRole('button', { name: 'Rules' }).click();
   await page.getByLabel('Agents working at once').selectOption('1');
+  await page.getByRole('heading', { name: 'Bima' }).click();
   await page.getByLabel('Model of Bima').selectOption('Haiku 5.5');
   await running.close();
   running = await launchApp(dataFolder, PRETEND_AGENT_APP);

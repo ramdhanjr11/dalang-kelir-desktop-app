@@ -1,7 +1,7 @@
 .field {
   box-sizing: border-box;
   width: 100%;
-  min-height: 48px;
+  min-height: var(--control);
   padding: 0 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-control);
