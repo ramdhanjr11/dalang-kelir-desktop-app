@@ -6,7 +6,7 @@ A personal desktop app for getting work done with many AI agents while talking t
 
 In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole show, and the *kelir* is the screen where it all becomes visible.
 
-> **Status: early development.** Projects, the chat, the Board, agents, approvals, rules, schedules, the daily report, backups without keys, the workspace with Inbox and Usage, the Vault with GitHub, and connecting computers through Google Drive already work in the app. More services, issues from GitHub and GitLab, and syncing the data itself are being built [stage by stage](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). The images show the design, so the app can still look different.
+> **Status: early development.** Projects, the chat, the Board, agents, approvals, rules, schedules, the daily report, backups without keys, the workspace with Inbox and Usage, the Vault with GitHub, and sync through Google Drive already work in the app. More services, issues from GitHub and GitLab, and moving a project to another computer are being built [stage by stage](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). The images show the design, so the app can still look different.
 
 ![Workspace with projects on the left, the chat in the middle and the Board on the right](design/screens/workspace.png)
 
@@ -74,7 +74,8 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 
 ### Several computers
 - Sync through your own Google Drive. Data is encrypted before it leaves the computer.
-- Each project runs on one computer at a time. You can follow and approve from the others.
+- The agents of a project run on one computer. Follow the chat and the Board from the others, and add, sort or approve tasks there.
+- Work offline. Changes are combined later, and you see what was changed on two computers at once.
 - Export an encrypted backup. API keys are left out unless you include them.
 
 ![Computers, sync storage and backups](design/screens/computers.png)

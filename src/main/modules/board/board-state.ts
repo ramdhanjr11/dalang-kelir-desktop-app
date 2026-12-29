@@ -49,6 +49,10 @@ export class BoardState {
     return column[direction === 'up' ? index - 1 : index + 1];
   }
 
+  reset(): void {
+    this.#projects.clear();
+  }
+
   readonly apply = (event: AppEvent): void => {
     const { type, projectId, payload } = event;
     switch (type) {
@@ -61,7 +65,10 @@ export class BoardState {
         break;
       }
       case 'task.moved':
-        this.#change(projectId, payload.taskId, { status: payload.to });
+        // Another computer may have moved it before. Then this one came too late.
+        if (this.find({ projectId, taskId: payload.taskId })?.status === payload.from) {
+          this.#change(projectId, payload.taskId, { status: payload.to });
+        }
         break;
       case 'task.prioritized':
         this.#change(projectId, payload.taskId, { priority: payload.priority });

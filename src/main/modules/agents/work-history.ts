@@ -20,6 +20,10 @@ export class WorkHistory {
     return this.#of(taskId).record;
   }
 
+  reset(): void {
+    this.#tasks.clear();
+  }
+
   readonly apply = (event: AppEvent): void => {
     if (isLogged(event)) this.#addToLog(event);
     const { type, payload } = event;

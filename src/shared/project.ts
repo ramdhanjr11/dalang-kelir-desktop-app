@@ -17,5 +17,7 @@ export interface ProjectSummary extends Project {
   /** Tasks that nobody has started. */
   left: number;
   isDalangThinking: boolean;
+  /** The other computer where its agents run, if it is not this one. */
+  runsOn?: string | undefined;
   activeTasks: ActiveTask[];
 }

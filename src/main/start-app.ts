@@ -5,7 +5,7 @@ import { announceChanges, announceDrafts, handleRequests } from './ipc/handle-re
 import { createServices } from './create-services';
 import { createChanges, createWorkspaces, type AgentProvider } from './modules/agents';
 import type { Schedules } from './modules/schedules';
-import { createDrive, createGoogle, type Google, type OpenDrive } from './modules/sync';
+import { createDrive, createGoogle, type Google, type OpenDrive, type Sync } from './modules/sync';
 import { createGitHub, type GitHub } from './modules/vault';
 import { createBackupFiles } from './platform/backup-files';
 import { openDatabase } from './platform/database';
@@ -20,6 +20,8 @@ import { openTerminal } from './platform/terminal';
 import { createMainWindow, loadPage, showMainWindow } from './platform/window';
 
 const CHECK_EVERY = 15_000;
+/** Soon enough to follow the work on another computer. */
+const SYNC_EVERY = 30_000;
 
 /** Services on the internet, apart from the AI. A test replaces them. */
 export interface Online {
@@ -39,18 +41,20 @@ function createOnline(): Online {
   };
 }
 
-function checkRegularly(schedules: Schedules): void {
-  const clock = setInterval(() => void schedules.check(), CHECK_EVERY);
+function checkRegularly({ schedules, sync }: { schedules: Schedules; sync: Sync }): void {
+  const clocks = [
+    setInterval(() => void schedules.check(), CHECK_EVERY),
+    setInterval(() => void sync.check(), SYNC_EVERY),
+  ];
   app.on('will-quit', () => {
-    clearInterval(clock);
+    clocks.forEach(clearInterval);
   });
 }
 
 /** Opens the saved data and builds everything that works with it. */
 function openServices(provider: AgentProvider, online: Online) {
   const database = openDatabase(join(app.getPath('userData'), 'dalang-kelir.sqlite'), migrations);
-  const log = createEventLog(database);
-  const bus = createEventBus(log);
+  const bus = createEventBus(createEventLog(database));
   // Next to the data folder and not inside it, because agents may never read that one.
   const worktrees = `${app.getPath('userData')}-worktrees`;
   const services = createServices({
@@ -60,7 +64,6 @@ function openServices(provider: AgentProvider, online: Online) {
     changes: createChanges(worktrees),
     isFolder,
     ...online,
-    deviceId: log.deviceId,
     findRemote,
     keyFile: createKeyFile(join(app.getPath('userData'), 'keys')),
   });
@@ -73,7 +76,7 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
   const { supervisor, schedules } = services;
   supervisor.recover();
   schedules.recover();
-  checkRegularly(schedules);
+  checkRegularly(services);
   app.on('will-quit', () => {
     supervisor.close();
     services.database.close();

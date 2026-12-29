@@ -10,6 +10,7 @@ import { prioritySchema, taskSourceSchema, taskStatusSchema } from './board';
 import { accountEvents } from './account-events';
 import { chatEvents } from './chat-events';
 import { planningEvents } from './planning-events';
+import { syncEvents } from './sync-events';
 
 const taskId = z.string().min(1);
 
@@ -161,8 +162,19 @@ export const eventContentSchema = z.discriminatedUnion('type', [
   }),
   ...chatEvents,
   ...accountEvents,
+  ...syncEvents,
 ]);
 export type EventContent = z.infer<typeof eventContentSchema>;
+
+/** An event that comes from another computer. */
+export const appEventSchema = z
+  .object({
+    id: z.uuid(),
+    projectId: z.string().min(1),
+    deviceId: z.uuid(),
+    createdAt: z.iso.datetime(),
+  })
+  .and(eventContentSchema);
 
 export type NewEvent = EventContent & { projectId: string };
 

@@ -47,7 +47,6 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
     github,
     google: createPretendGoogle(),
     openDrive: () => files,
-    deviceId: 'this-computer',
     findRemote: () => Promise.resolve('https://github.com/me/store.git'),
   });
   const { board, projects } = services;

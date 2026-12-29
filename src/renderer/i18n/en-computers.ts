@@ -2,9 +2,23 @@
 export const computers = {
   open: 'Computers',
   title: 'Computers',
-  help: 'Connect your computers through your own Google Drive. Everything is encrypted before it leaves this computer.',
-  /** Remove when the data itself is synced. */
-  soon: 'For now this only connects the computers. Your projects and chats are not copied yet.',
+  help: 'See the same projects, chats and Boards on every computer, through your own Google Drive. Everything is encrypted before it leaves this computer.',
+  synced: (time: string) => `Everything is up to date. Last synced at ${time}.`,
+  syncNow: 'Sync now',
+  runsOn: (name: string) =>
+    `The agents of this project run on ${name}. You can follow them here, and add or sort tasks. Talk to Dalang on that computer.`,
+  outdated: 'Another computer has a newer Dalang Kelir',
+  outdatedHelp:
+    'Some of its changes cannot be read here yet. Install the same version on this computer. Your own changes are still shared.',
+  conflicts: 'Changed on two computers',
+  conflictsHelp: 'The later change is in use. Check whether it is the right one.',
+  about: {
+    priority: (project: string, task: string) => `${project}: priority of ${task}`,
+    rules: (project: string) => `${project}: rules`,
+    permissions: (project: string) => `${project}: permissions`,
+  },
+  usedFrom: (name: string) => `In use: the change from ${name}`,
+  understood: 'I have checked them',
   locked: 'Unlock the Vault first',
   lockedHelp: 'The key for your computers is kept in the Vault.',
   openVault: 'Open the Vault',

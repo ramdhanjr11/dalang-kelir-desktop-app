@@ -42,6 +42,8 @@ export interface Project {
 
 export interface Board {
   project: Project;
+  /** The other computer where its agents run, if it is not this one. */
+  runsOn?: string | undefined;
   doneCount: number;
   agentLimit: number;
   permissions: Permissions;

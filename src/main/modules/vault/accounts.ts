@@ -29,7 +29,7 @@ export class Accounts {
 
   constructor(dependencies: AccountDependencies) {
     this.#dependencies = dependencies;
-    dependencies.bus.follow(this.#list.apply);
+    dependencies.bus.follow(this.#list);
   }
 
   list(): Account[] {

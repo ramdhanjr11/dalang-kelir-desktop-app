@@ -35,6 +35,10 @@ export class ChatHistory {
       .join('\n\n');
   }
 
+  reset(): void {
+    this.#projects.clear();
+  }
+
   readonly apply = ({ type, projectId, id, createdAt, payload }: AppEvent): void => {
     switch (type) {
       case 'chat.you_said':

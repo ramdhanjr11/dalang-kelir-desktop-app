@@ -9,7 +9,13 @@ export class Spending {
   readonly #totals = new Map<string, number>();
 
   constructor(bus: EventBus) {
-    bus.follow(this.#apply);
+    bus.follow({
+      apply: this.#apply,
+      reset: () => {
+        this.#days.clear();
+        this.#totals.clear();
+      },
+    });
   }
 
   read(projectId: string, day = dayOf(new Date())): number {

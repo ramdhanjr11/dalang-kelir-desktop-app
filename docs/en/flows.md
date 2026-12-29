@@ -159,7 +159,19 @@ A project runs on one computer. A source computer that comes back online must re
 3. On another computer, the user pastes the recovery key and signs in to the same Google account.
 4. Nothing is saved on a computer until the sign-in and the key are both right.
 
-- Google Drive holds one file to check the key and one encrypted file per computer. Google sees how many computers there are, but not their names.
+- Google Drive holds one file to check the key, one encrypted file per computer and the encrypted logs. Google sees how many computers and events there are, but not what is in them.
 - When a computer is removed, everything is encrypted with a new key. The others show that they need the new recovery key.
 - Removing a computer cannot delete what it already has. If it was stolen, the user also ends its access in the Google account.
 - Disconnecting deletes the key from this computer only. The data in Drive stays.
+
+## 11. Syncing data
+
+1. Every 30 seconds, and when the Computers screen opens, the app reads what is new from the other computers. The Vault must be unlocked.
+2. It adds those events to its own log and builds every view again in the order in which things happened.
+3. Then it uploads its own new events. A computer only writes its own log. The one exception is a new key, for which one computer encrypts all logs again.
+
+- Projects, chats, Boards, rules, permissions, schedules, reports and the names of accounts are synced. Code, keys and sign-ins are not.
+- The agents of a project run only on the computer where it was added. The others follow it, and can add, sort and approve tasks. Talking to Dalang, starting agents and answering their questions happens on that computer.
+- When the same priority, rules or permission was changed on two computers before they knew of each other, the later change counts. The user sees a note until it is checked.
+- A task that has moved on is not moved back by an older change.
+- If another computer has a newer app, its unknown events wait until this one is updated.

@@ -4,7 +4,7 @@ import { createGoogle, type Fetch } from './google-sign-in.adapter';
 
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
 const SECRET = 'pretend-secret';
-const tokens = { access_token: 'short', refresh_token: 'long', scope: SCOPE };
+const tokens = { access_token: 'short', refresh_token: 'long', scope: SCOPE, expires_in: 3_599 };
 
 function setUp(answer: unknown = tokens, status = 200) {
   const fetchTokens = vi.fn<Fetch>(() =>
@@ -86,6 +86,20 @@ it.each([
   const { google } = setUp(answer, status);
   const access = { secret: SECRET, refreshToken: 'long' };
   await expect(google.getToken(access)).rejects.toThrow(reason);
+});
+
+it('uses a token until shortly before it ends', async () => {
+  vi.useFakeTimers();
+  const { google, fetchTokens } = setUp();
+  const access = { secret: SECRET, refreshToken: 'long' };
+  fetchTokens.mockImplementation(() => Promise.resolve(new Response(JSON.stringify(tokens))));
+  expect(await google.getToken(access)).toBe('short');
+  await google.getToken(access);
+  expect(fetchTokens).toHaveBeenCalledTimes(1);
+  vi.advanceTimersByTime(58 * 60_000);
+  await google.getToken(access);
+  expect(fetchTokens).toHaveBeenCalledTimes(2);
+  vi.useRealTimers();
 });
 
 it('says nothing about the request when Google cannot be reached', async () => {

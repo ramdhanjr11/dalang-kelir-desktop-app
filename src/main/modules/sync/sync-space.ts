@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { seal, sealedSchema, unseal } from '../../platform/seal';
 import { Refusal } from '../../refusal';
 import type { CloudFile, CloudFiles } from './drive.adapter';
+import { SharedLog } from './shared-log';
 
 const HEADER = 'sync.json';
 const CHECK = 'dalang-kelir';
@@ -14,6 +15,13 @@ const computerSchema = z.object({ name: z.string() });
 export interface KnownComputer {
   id: string;
   name: string;
+}
+
+interface KeyChange {
+  key: Buffer;
+  nextKey: Buffer;
+  /** The computers that stay. */
+  computers: KnownComputer[];
 }
 
 const fileOf = (id: string) => `computer-${id}.json`;
@@ -36,6 +44,10 @@ export class SyncSpace {
     this.#files = files;
   }
 
+  openLog(key: Buffer): SharedLog {
+    return new SharedLog(this.#files, key);
+  }
+
   async exists(): Promise<boolean> {
     return (await this.#find(HEADER)) !== undefined;
   }
@@ -50,6 +62,17 @@ export class SyncSpace {
   /** From now on only this key opens it. */
   async setKey(key: Buffer): Promise<void> {
     await this.#write(HEADER, { version: 1, check: seal(CHECK, key, CHECK) });
+  }
+
+  /**
+   * Encrypts everything with the next key. The log is copied first, so an interruption at any
+   * moment leaves either the old key or the next one with all of the data.
+   */
+  async changeKey({ key, nextKey, computers }: KeyChange): Promise<void> {
+    await this.openLog(key).copyTo(nextKey);
+    await this.setKey(nextKey);
+    for (const computer of computers) await this.saveComputer(computer, nextKey);
+    await this.openLog(nextKey).removeOthers();
   }
 
   /** Leaves out computers that were saved with another key. */

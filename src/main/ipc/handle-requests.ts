@@ -32,6 +32,7 @@ export function announceChanges(window: BrowserWindow, { bus, keys, sync }: Chan
     if (!window.isDestroyed()) window.webContents.send(CHANGED_CHANNEL);
   };
   bus.onRecorded(announce);
+  bus.onMerged(announce);
   keys.onChange(announce);
   sync.onChange(announce);
 }

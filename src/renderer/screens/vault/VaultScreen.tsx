@@ -23,7 +23,13 @@ function VaultPanel({ status, onStartOver }: { status: VaultStatus; onStartOver:
   return <UnreadableVault onStartOver={onStartOver} />;
 }
 
-export function VaultScreen({ projects, current }: { projects: Project[]; current: Project }) {
+interface VaultScreenProps {
+  projects: Project[];
+  /** Missing while there is no project. */
+  current: Project | undefined;
+}
+
+export function VaultScreen({ projects, current }: VaultScreenProps) {
   const texts = useTexts().vault;
   const [isAsking, setIsAsking] = useState(false);
   const { state, refresh } = useLoaded(load);
@@ -48,7 +54,7 @@ export function VaultScreen({ projects, current }: { projects: Project[]; curren
       {(isOpen || accounts.length > 0) && (
         <div className={styles['columns']}>
           <AccountsPanel accounts={accounts} projects={projects} isOpen={isOpen} />
-          {accounts.length > 0 && (
+          {current && accounts.length > 0 && (
             <AccessPanel accounts={accounts} projects={projects} current={current} />
           )}
         </div>

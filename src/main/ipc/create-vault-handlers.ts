@@ -20,7 +20,10 @@ export function createVaultHandlers({
     connectAccount: ({ name, token }) => accounts.connect(name, token).then(done),
     replaceKey: ({ accountId, token }) => accounts.replaceKey(accountId, token).then(done),
     disconnectAccount: ({ accountId }) => accounts.disconnect(accountId).then(done),
-    allowAccount: (ref) => accounts.allow(ref, projects.get(ref.projectId).folder).then(done),
+    allowAccount: (ref) => {
+      projects.checkHere(ref.projectId);
+      return accounts.allow(ref, projects.get(ref.projectId).folder).then(done);
+    },
     removeAccess: (ref) => {
       accounts.removeAccess(ref);
       return null;

@@ -56,12 +56,8 @@ export function Sidebar(props: SidebarProps) {
           <Gunungan className={styles['logo']} />
           Dalang Kelir
         </span>
-        {current && (
-          <>
-            <SearchButton commands={commands} />
-            <SharedNav projects={projects} screen={navigation.screen} onGoTo={navigation.goTo} />
-          </>
-        )}
+        {current && <SearchButton commands={commands} />}
+        <SharedNav projects={projects} screen={navigation.screen} onGoTo={navigation.goTo} />
         <button
           type="button"
           className={styles['item']}

@@ -36,7 +36,7 @@ function checkMove(state: BoardState, ref: TaskRef, to: TaskStatus): TaskStatus 
 
 export function createBoardService(bus: EventBus): BoardService {
   const state = new BoardState();
-  bus.follow(state.apply);
+  bus.follow(state);
 
   return {
     read: (projectId) => state.read(projectId),

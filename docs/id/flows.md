@@ -159,7 +159,19 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 3. Di komputer lain, pengguna menempel kunci pemulihan lalu login ke akun Google yang sama.
 4. Tidak ada yang disimpan di komputer sebelum login dan kuncinya sama-sama benar.
 
-- Google Drive menyimpan satu file untuk memeriksa kunci dan satu file terenkripsi per komputer. Google melihat jumlah komputernya, tetapi bukan namanya.
+- Google Drive menyimpan satu file untuk memeriksa kunci, satu file terenkripsi per komputer, dan catatan terenkripsi. Google melihat jumlah komputer dan peristiwanya, tetapi bukan isinya.
 - Saat sebuah komputer dikeluarkan, semuanya dienkripsi dengan kunci baru. Komputer lain memberi tahu bahwa kunci pemulihan baru dibutuhkan.
 - Mengeluarkan komputer tidak bisa menghapus data yang sudah ada di sana. Kalau komputernya dicuri, pengguna juga mengakhiri aksesnya di akun Google.
 - Memutuskan komputer hanya menghapus kunci dari komputer itu. Data di Drive tetap ada.
+
+## 11. Menyinkronkan data
+
+1. Setiap 30 detik, dan saat layar Komputer dibuka, aplikasi membaca yang baru dari komputer lain. Kotak harus terbuka.
+2. Peristiwa itu ditambahkan ke catatannya sendiri, lalu semua tampilan disusun ulang sesuai urutan kejadiannya.
+3. Setelah itu aplikasi mengunggah peristiwa barunya sendiri. Komputer hanya menulis catatannya sendiri. Satu-satunya pengecualian adalah saat kunci diganti: satu komputer mengenkripsi ulang semua catatan.
+
+- Proyek, obrolan, Papan, aturan, izin, jadwal, laporan, dan nama akun ikut disinkronkan. Kode, kunci, dan login tidak ikut.
+- Wayang sebuah proyek hanya berjalan di komputer tempat proyek itu ditambahkan. Komputer lain mengikuti, dan bisa menambah, mengurutkan, serta menyetujui tugas. Bicara dengan Dalang, memulai wayang, dan menjawab pertanyaannya dilakukan di komputer itu.
+- Kalau prioritas, aturan, atau izin yang sama diubah di dua komputer sebelum keduanya saling tahu, perubahan yang lebih akhir dipakai. Pengguna melihat catatannya sampai diperiksa.
+- Tugas yang sudah berlanjut tidak dipindah balik oleh perubahan yang lebih lama.
+- Kalau komputer lain memakai aplikasi yang lebih baru, peristiwa yang belum dikenal menunggu sampai aplikasi ini diperbarui.

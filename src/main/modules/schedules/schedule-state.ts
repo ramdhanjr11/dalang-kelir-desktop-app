@@ -24,6 +24,10 @@ export class ScheduleState {
     return this.#schedules.get(id);
   }
 
+  reset(): void {
+    this.#schedules.clear();
+  }
+
   readonly apply = ({ type, projectId, createdAt, payload }: AppEvent): void => {
     switch (type) {
       case 'schedule.added': {

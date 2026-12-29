@@ -30,10 +30,15 @@ function listLastDays(count: number): string[] {
 export function createUsageService(dependencies: UsageDependencies): UsageService {
   const { bus, projects, rules, spending } = dependencies;
   const finished = new Map<string, number>();
-  bus.follow(({ type, projectId, createdAt, payload }) => {
-    if (type !== 'task.moved' || payload.to !== 'done') return;
-    const key = `${projectId} ${dayOf(createdAt)}`;
-    finished.set(key, (finished.get(key) ?? 0) + 1);
+  bus.follow({
+    apply: ({ type, projectId, createdAt, payload }) => {
+      if (type !== 'task.moved' || payload.to !== 'done') return;
+      const key = `${projectId} ${dayOf(createdAt)}`;
+      finished.set(key, (finished.get(key) ?? 0) + 1);
+    },
+    reset: () => {
+      finished.clear();
+    },
   });
 
   return {

@@ -6,7 +6,7 @@ Aplikasi desktop pribadi untuk bekerja dengan banyak AI agent, cukup dengan bica
 
 Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adalah layar tempat semuanya terlihat.
 
-> **Status: awal pengembangan.** Proyek, obrolan, Papan, agent, persetujuan, aturan, jadwal, laporan harian, cadangan tanpa kunci, layar kerja dengan Inbox dan Pemakaian, Vault dengan GitHub, serta menyambungkan komputer lewat Google Drive sudah berjalan di aplikasi. Layanan lain, isu dari GitHub dan GitLab, serta sync datanya sendiri sedang dibuat [tahap demi tahap](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). Gambarnya menunjukkan rancangan, jadi tampilan aplikasi masih bisa berbeda.
+> **Status: awal pengembangan.** Proyek, obrolan, Papan, agent, persetujuan, aturan, jadwal, laporan harian, cadangan tanpa kunci, layar kerja dengan Inbox dan Pemakaian, Vault dengan GitHub, serta sync lewat Google Drive sudah berjalan di aplikasi. Layanan lain, isu dari GitHub dan GitLab, serta memindahkan proyek ke komputer lain sedang dibuat [tahap demi tahap](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). Gambarnya menunjukkan rancangan, jadi tampilan aplikasi masih bisa berbeda.
 
 ![Layar kerja dengan proyek di kiri, obrolan di tengah, dan Papan di kanan](../../design/screens/workspace.png)
 
@@ -74,7 +74,8 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 
 ### Beberapa komputer
 - Sync lewat Google Drive Anda sendiri. Data dienkripsi sebelum keluar dari komputer.
-- Satu proyek berjalan di satu komputer. Anda bisa memantau dan menyetujui dari komputer lain.
+- Wayang sebuah proyek berjalan di satu komputer. Ikuti obrolan dan Papannya dari komputer lain, serta tambah, urutkan, atau setujui tugas di sana.
+- Bisa dipakai offline. Perubahan digabungkan nanti, dan Anda melihat apa yang diubah di dua komputer sekaligus.
 - Ekspor cadangan terenkripsi. API key tidak ikut kecuali Anda menyertakannya.
 
 ![Komputer, penyimpanan sync, dan cadangan](../../design/screens/computers.png)

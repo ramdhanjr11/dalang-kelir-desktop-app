@@ -7,6 +7,10 @@ type StoredAccount = Omit<Account, 'access'> & { access: Map<string, Access> };
 export class AccountList {
   readonly #accounts = new Map<string, StoredAccount>();
 
+  reset(): void {
+    this.#accounts.clear();
+  }
+
   readonly apply = ({ type, projectId, payload }: AppEvent): void => {
     if (type === 'account.connected') {
       const { accountId: id, ...account } = payload;

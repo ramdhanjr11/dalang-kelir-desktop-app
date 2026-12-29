@@ -1,36 +1,74 @@
 import type { AppEvent, NewEvent } from '../../shared/events';
 import type { EventLog } from './event-log';
 
+/** Something that the app shows, built from the events. */
+export interface EventView {
+  apply: (event: AppEvent) => void;
+  /**
+   * Forgets everything. Events of another computer can belong between earlier ones, and then
+   * all of them come again in the right order.
+   */
+  reset: () => void;
+}
+
 export interface EventBus {
+  /** The part of the log that other computers get. */
+  readonly saved: Pick<EventLog, 'deviceId' | 'count' | 'readPart'>;
   /** Saves the events, then updates everything that follows them. */
   record: (...events: NewEvent[]) => void;
-  /** Hands over every saved event and then each new one. Used to build what the app shows. */
-  follow: (apply: (event: AppEvent) => void) => void;
-  /** Tells that something new was saved. */
+  /** Hands over every saved event and then each new one. */
+  follow: (view: EventView) => void;
+  /** Tells that something new was saved on this computer. */
   onRecorded: (listener: (events: readonly AppEvent[]) => void) => void;
+  /** Adds events of other computers. Nothing here acts on them, it only shows them. */
+  merge: (events: readonly AppEvent[]) => void;
+  /** Tells that events of other computers were added. */
+  onMerged: (listener: () => void) => void;
+}
+
+function applyAll(views: EventView[], events: readonly AppEvent[]): void {
+  events.forEach((event) => {
+    views.forEach((view) => {
+      view.apply(event);
+    });
+  });
 }
 
 export function createEventBus(log: EventLog): EventBus {
-  const followers: ((event: AppEvent) => void)[] = [];
-  const listeners: ((events: readonly AppEvent[]) => void)[] = [];
+  const views: EventView[] = [];
+  const recordListeners: ((events: readonly AppEvent[]) => void)[] = [];
+  const mergeListeners: (() => void)[] = [];
   return {
+    saved: log,
     record: (...events) => {
       const saved = log.append(events);
-      saved.forEach((event) => {
-        followers.forEach((apply) => {
-          apply(event);
-        });
-      });
-      listeners.forEach((listener) => {
+      applyAll(views, saved);
+      recordListeners.forEach((listener) => {
         listener(saved);
       });
     },
-    follow: (apply) => {
-      log.readAll().forEach(apply);
-      followers.push(apply);
+    follow: (view) => {
+      applyAll([view], log.readAll());
+      views.push(view);
     },
     onRecorded: (listener) => {
-      listeners.push(listener);
+      recordListeners.push(listener);
+    },
+    merge: (events) => {
+      const { added, areLast } = log.merge(events);
+      if (added.length === 0) return;
+      if (!areLast) {
+        views.forEach((view) => {
+          view.reset();
+        });
+      }
+      applyAll(views, areLast ? added : log.readAll());
+      mergeListeners.forEach((listener) => {
+        listener();
+      });
+    },
+    onMerged: (listener) => {
+      mergeListeners.push(listener);
     },
   };
 }
