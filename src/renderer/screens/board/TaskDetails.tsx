@@ -6,6 +6,8 @@ import { Dialog } from '../../components/Dialog';
 import { findIssuePage, hostNames, sourceText } from '../../components/source-text';
 import { useTexts } from '../../i18n/language';
 import { AnswerForm } from './AnswerForm';
+import { EditActions } from './EditActions';
+import { EditTaskDialog } from './EditTaskDialog';
 import { findBlocker } from './find-blocker';
 import { TaskActions } from './TaskActions';
 import { StopReport } from './StopReport';
@@ -21,11 +23,15 @@ interface TaskDetailsProps {
 export function TaskDetails({ board, task, onClose, onOpenWork }: TaskDetailsProps) {
   const texts = useTexts();
   const [refusal, setRefusal] = useState<RefusalReason>();
+  const [isEditing, setIsEditing] = useState(false);
   const { source } = task;
   const blocker = findBlocker(board, task);
 
   const shared = { projectId: board.project.id, task, onRefused: setRefusal, onClose };
 
+  if (isEditing) {
+    return <EditTaskDialog projectId={board.project.id} task={task} onClose={onClose} />;
+  }
   const describeSource = () => {
     if (source.kind !== 'local') {
       return texts.board.inRepository(sourceText(source, texts), source.repository);
@@ -52,6 +58,12 @@ export function TaskDetails({ board, task, onClose, onOpenWork }: TaskDetailsPro
       {task.stop && <StopReport stop={task.stop} />}
       {blocker && <p className={styles['text']}>{texts.board.waitingFor(blocker.title)}</p>}
       {task.stop?.reason === 'asked' && <AnswerForm {...shared} />}
+      <EditActions
+        {...shared}
+        onEdit={() => {
+          setIsEditing(true);
+        }}
+      />
       <TaskActions {...shared} isBlocked={blocker !== undefined} onOpenWork={onOpenWork} />
       <p className={styles['error']} aria-live="polite">
         {refusal && texts.refusals[refusal]}

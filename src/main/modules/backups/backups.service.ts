@@ -52,7 +52,7 @@ export class Backups {
       version: 1,
       createdAt: new Date().toISOString(),
       computer,
-      projects: projects.list().map((project) => ({ ...project, ...this.#read(project.id) })),
+      projects: projects.listAll().map((project) => ({ ...project, ...this.#read(project.id) })),
       ...(hasKeys && { accounts: await copies.read() }),
     };
     return encryptText(JSON.stringify(backup), password);
@@ -104,7 +104,7 @@ export class Backups {
   }
 
   #find({ id, name }: SavedProject): Project | undefined {
-    const projects = this.#dependencies.projects.list();
+    const projects = this.#dependencies.projects.listAll();
     return (
       projects.find((project) => project.id === id) ??
       projects.find((project) => project.name.toLowerCase() === name.toLowerCase())

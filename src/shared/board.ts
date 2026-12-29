@@ -32,6 +32,8 @@ export interface Task {
   waitsFor?: string;
   agent?: string;
   steps?: { done: number; total: number };
+  /** The user changed its words after an agent had read them. */
+  isEdited?: boolean;
   /** How the agent stopped, until it is started again. */
   stop?: AgentStop;
   /** Answers to choose from, when the agent asked something. */

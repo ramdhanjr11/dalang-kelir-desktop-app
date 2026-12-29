@@ -18,6 +18,9 @@ function readChange({ type, payload }: AppEvent): Omit<Change, 'day'> | undefine
       return { words: payload.stop.detail, failure: payload.stop.failure };
     case 'action.requested':
       return { words: payload.action.reason };
+    case 'task.removed':
+    case 'task.restored':
+      return { isRemoved: type === 'task.removed' };
     default:
       return undefined;
   }
@@ -54,6 +57,12 @@ export class TaskDays {
         projectId,
         tasks.set(id, { id, title, description, changes: [{ day, status }] }),
       );
+      return;
+    }
+    if (type === 'task.edited') {
+      const { taskId, ...words } = payload;
+      const task = this.#projects.get(projectId)?.get(taskId);
+      if (task) Object.assign(task, words);
       return;
     }
     const change = readChange(event);

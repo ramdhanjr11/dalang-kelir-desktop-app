@@ -43,7 +43,7 @@ src/
       notices/        notifications of Windows, from the events and the inbox
       backups/        encrypted export and import
       sync/           computers, sync
-      moves/          moving a project to another computer
+      moves/          moving a project to another computer, changing and archiving it
   preload/            narrow IPC bridge
   renderer/
     app/              shell and navigation

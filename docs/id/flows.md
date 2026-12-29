@@ -48,6 +48,19 @@ stateDiagram-v2
 - Saat batas harian proyek tercapai, tidak ada pekerjaan baru di sana sampai hari berikutnya atau sampai pengguna menaikkannya.
 - Dalang memulai todo, menyetujui isu, dan mengulang pekerjaan yang gagal sendiri hanya kalau Aturan mengizinkan.
 
+### Mengubah dan menghapus
+
+- Judul dan keterangan isu atau todo bisa diubah, dan tugasnya bisa dihapus. Selama wayang mengerjakannya atau menunggu jawaban, keduanya tidak bisa.
+- Wayang yang melanjutkan tugas yang sudah diubah diberi tahu isinya yang sekarang.
+- Penghapusan bisa diurungkan dari catatan yang muncul setelahnya. Tugasnya tetap ada di log, jadi laporan sebelumnya masih menampilkannya, dan isu dari layanan lain tidak masuk dua kali.
+- Tugas yang menunggu tugas terhapus bisa dimulai. Jadwal tugas yang dihapus tidak melakukan apa pun. Jadwal yang seharusnya mulai setelah tugas terhapus bertanya kepada pengguna.
+
+### Proyek
+
+- Tombol di sebelah nama proyek mengganti namanya, memilih folder lain, atau mengarsipkannya. Nama bisa diganti di semua komputer, sisanya hanya di komputer yang menjalankan proyeknya, dan hanya saat tidak ada yang bekerja di sana.
+- Folder baru harus punya repositori yang sama selama tugas yang belum selesai masih punya hasil kerja di folder lama.
+- Proyek yang diarsipkan hilang dari sisi kiri dan tidak menjalankan apa pun. File, tugas, dan laporannya tetap ada. Daftar semua proyek menampilkannya dan bisa mengembalikannya.
+
 ## 3. Aksi yang butuh izin
 
 ```mermaid

@@ -45,7 +45,7 @@ export function createUsageService(dependencies: UsageDependencies): UsageServic
     read: (period) => {
       const count = Number(period);
       const dates = listLastDays(count * 2);
-      return projects.list().map(({ id: projectId, name }) => {
+      return projects.listAll().map(({ id: projectId, name }) => {
         const days = dates.map((day) => ({
           day,
           costUsd: spending.read(projectId, day),

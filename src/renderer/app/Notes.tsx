@@ -16,11 +16,18 @@ export function Notes({ notes, onClose, onOpen }: NotesProps) {
   const ref = useGlide();
   return (
     <div ref={ref} className={styles['notes']} aria-live="polite">
-      {notes.map(({ id, note, kind = 'done', task }) => (
+      {notes.map(({ id, note, kind = 'done', task, onUndo }) => (
         <div key={id} data-glide={id}>
           <StatusNote
             kind={kind}
             text={note(texts)}
+            onUndo={
+              onUndo &&
+              (() => {
+                onClose(id);
+                onUndo();
+              })
+            }
             onOpen={
               task &&
               (() => {

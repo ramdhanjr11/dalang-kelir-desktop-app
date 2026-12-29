@@ -11,6 +11,7 @@ import {
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat, Draft } from './chat';
 import type { Inbox } from './inbox';
+import { editRequests, taskWordsSchema, type EditResponses } from './edit-requests';
 import { FILES_PER_MESSAGE, messageFileSchema } from './message-file';
 import { newProjectSchema, type ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
@@ -39,8 +40,7 @@ export const requestSchemas = {
   getBoard: projectRef,
   getFinished: projectRef,
   addTask: projectRef.extend({
-    title: z.string().trim().min(1).max(200),
-    description: z.string().trim().max(5_000),
+    ...taskWordsSchema.shape,
     status: taskStatusSchema.extract(['issue', 'todo']),
     priority: prioritySchema,
   }),
@@ -87,6 +87,7 @@ export const requestSchemas = {
   ...accountRequests,
   ...syncRequests,
   ...moveRequests,
+  ...editRequests,
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef.extend({ limit: z.number().int().min(1) }),
@@ -111,7 +112,7 @@ export interface RulesReport {
   spentTodayUsd: number;
 }
 
-interface Responses {
+interface Responses extends EditResponses {
   /** In the order they were added. */
   listProjects: ProjectSummary[];
   /** Null when the user closes the folder window without choosing. */

@@ -1,11 +1,20 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { runGit } from '../../platform/git';
+import { Refusal } from '../../refusal';
 import { checkRepository } from '../../platform/repository';
 
 export interface Workspaces {
   /** Gives the task its own copy of the project, or the one it already has. */
   prepare: (projectFolder: string, taskId: string) => Promise<string>;
+  /**
+   * Connects the copies of tasks with a project folder that is somewhere else now. Refuses a
+   * folder that does not know the work of a task that still needs it.
+   */
+  follow: (
+    projectFolder: string,
+    taskIds: { needed: string[]; finished: string[] },
+  ) => Promise<void>;
   /** Keeps the finished work as a commit on the branch of the task. Nothing is pushed. */
   save: (folder: string, message: string) => Promise<void>;
 }
@@ -43,6 +52,17 @@ export function createWorkspaces(root: string): Workspaces {
         await runGit(projectFolder, 'worktree', 'add', ...target);
       }
       return join(path, prefix);
+    },
+    follow: async (projectFolder, { needed, finished }) => {
+      await checkRepository(projectFolder);
+      const names = ['--format=%(refname:lstrip=2)', `refs/heads/${branchOf('')}`];
+      const known = (await runGit(projectFolder, 'for-each-ref', ...names)).split(/\r?\n/);
+      const hasCopy = (taskId: string) => existsSync(join(root, taskId));
+      const isKnown = (taskId: string) => known.includes(branchOf(taskId));
+      if (needed.some((id) => hasCopy(id) && !isKnown(id))) throw new Refusal('work_elsewhere');
+      const copies = [...needed, ...finished].filter((id) => hasCopy(id) && isKnown(id));
+      if (copies.length === 0) return;
+      await runGit(projectFolder, 'worktree', 'repair', ...copies.map((id) => join(root, id)));
     },
     save: saveFolder,
   };

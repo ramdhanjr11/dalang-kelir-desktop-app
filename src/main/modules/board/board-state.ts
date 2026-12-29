@@ -1,10 +1,13 @@
 import type { FinishedTask, Task } from '../../../shared/board';
+import type { TaskWords } from '../../../shared/edit-requests';
 import type { AppEvent } from '../../../shared/events';
 import { Refusal } from '../../refusal';
 
 export interface PlacedTask extends Task {
   position: number;
   finishedAt?: string;
+  /** Kept, so the history still has its title and it can come back. */
+  isRemoved?: boolean;
 }
 
 export interface TaskRef {
@@ -18,7 +21,8 @@ export class BoardState {
 
   tasksOf(projectId: string): PlacedTask[] {
     const tasks = this.#projects.get(projectId)?.values() ?? [];
-    return [...tasks].sort((one, other) => one.position - other.position);
+    const shown = [...tasks].filter(({ isRemoved }) => !isRemoved);
+    return shown.sort((one, other) => one.position - other.position);
   }
 
   read(projectId: string): { doneCount: number; tasks: Task[] } {
@@ -48,7 +52,9 @@ export class BoardState {
 
   isWaiting({ projectId, taskId }: TaskRef): boolean {
     const { waitsFor } = this.get({ projectId, taskId });
-    return waitsFor !== undefined && this.find({ projectId, taskId: waitsFor })?.status !== 'done';
+    if (waitsFor === undefined) return false;
+    const blocker = this.find({ projectId, taskId: waitsFor });
+    return !blocker?.isRemoved && blocker?.status !== 'done';
   }
 
   /** The task directly above or below in the same column. */
@@ -68,7 +74,7 @@ export class BoardState {
     switch (type) {
       case 'task.added': {
         const { taskId, waitsFor, ...rest } = payload;
-        // Two computers can get the same issue before they know of each other.
+        // Two computers can get the same issue at once.
         if (this.find({ projectId, taskId })) break;
         const position = (this.tasksOf(projectId).at(-1)?.position ?? 0) + 1;
         const task = { ...rest, id: taskId, position, ...(waitsFor && { waitsFor }) };
@@ -91,11 +97,23 @@ export class BoardState {
       case 'task.placed':
         this.#change(projectId, payload.taskId, { position: payload.position });
         break;
+      case 'task.edited':
+        this.#edit(projectId, payload);
+        break;
+      case 'task.removed':
+      case 'task.restored':
+        this.#change(projectId, payload.taskId, { isRemoved: type === 'task.removed' });
+        break;
       default:
         this.#applyWork(event);
         break;
     }
   };
+
+  #edit(projectId: string, { taskId, ...words }: TaskWords & { taskId: string }): void {
+    const { agent } = this.find({ projectId, taskId }) ?? {};
+    this.#change(projectId, taskId, { ...words, isEdited: agent !== undefined });
+  }
 
   /** What agents do on a task. */
   #applyWork({ type, projectId, payload }: AppEvent): void {
@@ -104,6 +122,7 @@ export class BoardState {
         this.#change(projectId, payload.taskId, {
           agent: payload.agent,
           stop: undefined,
+          isEdited: false,
           options: undefined,
         });
         break;

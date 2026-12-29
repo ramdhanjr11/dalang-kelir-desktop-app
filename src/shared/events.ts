@@ -9,6 +9,7 @@ import {
 import { prioritySchema, taskSourceSchema, taskStatusSchema } from './board';
 import { accountEvents } from './account-events';
 import { chatEvents } from './chat-events';
+import { editEvents } from './edit-events';
 import { planningEvents } from './planning-events';
 import { syncEvents } from './sync-events';
 
@@ -160,6 +161,7 @@ export const eventContentSchema = z.discriminatedUnion('type', [
       result: z.string(),
     }),
   }),
+  ...editEvents,
   ...chatEvents,
   ...accountEvents,
   ...syncEvents,

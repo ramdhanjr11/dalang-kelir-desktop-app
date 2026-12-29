@@ -78,6 +78,13 @@ export const requestNames = [
   'signInToClaude',
   'closeApp',
   'setNotices',
+  'editTask',
+  'removeTask',
+  'restoreTask',
+  'changeProject',
+  'archiveProject',
+  'bringBackProject',
+  'listArchived',
 ] as const;
 export type RequestName = (typeof requestNames)[number];
 

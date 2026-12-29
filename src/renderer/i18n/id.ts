@@ -8,6 +8,7 @@ import { move } from './id-move';
 import { decision } from './id-decision';
 import { inbox } from './id-inbox';
 import { password } from './id-password';
+import { project } from './id-project';
 import { refusals } from './id-refusals';
 import { report } from './id-report';
 import { rules } from './id-rules';
@@ -22,6 +23,7 @@ export const id: Texts = {
   language: 'Bahasa',
   close: 'Tutup',
   cancel: 'Batal',
+  save: 'Simpan',
   refusals,
   tryAgain: 'Coba lagi',
   loading: 'Memuat…',
@@ -32,6 +34,7 @@ export const id: Texts = {
   note: {
     open: 'Buka tugas',
     close: 'Tutup catatan ini',
+    undo: 'Urungkan',
     needsYou: (agent, title) => `${agent} butuh Anda: ${title}`,
   },
   dialog: {
@@ -45,34 +48,7 @@ export const id: Texts = {
     keep: 'Lanjut bekerja',
     stop: 'Hentikan dan tutup',
   },
-  project: {
-    add: 'Tambah Dalang',
-    help: 'Tiap Dalang menjalankan satu proyek, dengan obrolan, papan, dan izinnya sendiri.',
-    name: 'Nama proyek',
-    nameMissing: 'Isi nama proyeknya dulu.',
-    folder: 'Folder kerja',
-    noFolder: 'Belum ada folder yang dipilih',
-    chooseFolder: 'Pilih folder',
-    folderMissing: 'Pilih folder tempat Dalang bekerja.',
-    create: 'Buat Dalang',
-    noRepository:
-      'Folder ini belum punya repositori Git dengan commit. Wayang membutuhkannya, karena tiap wayang bekerja di salinannya sendiri.',
-    repositoryHelp:
-      'Versi pertama berisi semua file, kecuali file rahasia dan node_modules. Tidak ada yang keluar dari komputer ini.',
-    createRepository: 'Buat dan lanjutkan',
-    noRepositoryNow: 'Lanjut tanpa itu',
-    all: (count) => `Semua ${String(count)}`,
-    list: 'Proyek',
-    search: 'Cari proyek',
-    noMatch: 'Tidak ada proyek dengan nama itu.',
-    groups: { needsYou: 'Perlu Anda', working: 'Sedang berjalan', quiet: 'Sedang tenang' },
-    waiting: (count) => `${String(count)} menunggu Anda`,
-    running: (count) => `${String(count)} wayang berjalan`,
-    left: (count) => `${String(count)} tersisa`,
-    nothing: 'Tidak ada tugas',
-    pin: (name) => `Sematkan ${name}`,
-    unpin: (name) => `Lepas sematan ${name}`,
-  },
+  project,
   chat,
   work,
   workspace,
@@ -180,6 +156,11 @@ export const id: Texts = {
     tryAgain: 'Coba lagi',
     pause: 'Jeda',
     stopAll: 'Hentikan semua wayang',
+    editTask: 'Ubah tugas',
+    edit: 'Ubah',
+    edited: (title) => `${title} disimpan.`,
+    remove: 'Hapus',
+    removed: (title) => `${title} dihapus dari Papan.`,
     showFinished: (count) => `Tampilkan tugas selesai (${String(count)})`,
     hideFinished: 'Sembunyikan tugas selesai',
     stoppedAll: 'Semua wayang dijeda. Kemajuannya tersimpan.',

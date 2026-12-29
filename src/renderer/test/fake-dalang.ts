@@ -1,10 +1,9 @@
 import { vi } from 'vitest';
-import type { NoticeTarget } from '../../shared/notice';
 import type { DalangApi, Result } from '../../shared/api';
 import type { Board, Task } from '../../shared/board';
-import type { Draft } from '../../shared/chat';
 import type { ProjectSummary } from '../../shared/project';
 import { defaultRules } from '../../shared/rules';
+import { createAnnouncements } from './fake-announcements';
 
 const succeed = <Value>(value: Value): Promise<Result<Value>> =>
   Promise.resolve({ ok: true, value });
@@ -109,6 +108,18 @@ function createSyncRequests() {
   };
 }
 
+function createEditRequests() {
+  return {
+    editTask: vi.fn<DalangApi['editTask']>(() => succeed(null)),
+    removeTask: vi.fn<DalangApi['removeTask']>(() => succeed(null)),
+    restoreTask: vi.fn<DalangApi['restoreTask']>(() => succeed(null)),
+    changeProject: vi.fn<DalangApi['changeProject']>(() => succeed(null)),
+    archiveProject: vi.fn<DalangApi['archiveProject']>(() => succeed(null)),
+    bringBackProject: vi.fn<DalangApi['bringBackProject']>(() => succeed(null)),
+    listArchived: vi.fn<DalangApi['listArchived']>(() => succeed([])),
+  };
+}
+
 function createRequests(board: Board) {
   const running = board.tasks.filter(({ status }) => status === 'running').length;
   return {
@@ -150,47 +161,6 @@ function createRequests(board: Board) {
   };
 }
 
-/** What the main process sends by itself, and how a test makes it do so. */
-function createAnnouncements() {
-  const listeners = new Set<() => void>();
-  let tellClosing: () => void = () => undefined;
-  let openNotice: (target: NoticeTarget) => void = () => undefined;
-  let tellDraft: (draft: Draft) => void = () => undefined;
-  const channels = {
-    onChange: (listener: () => void) => {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
-    onDraft: (listener: (draft: Draft) => void) => {
-      tellDraft = listener;
-      return () => undefined;
-    },
-    onOpen: (listener: (target: NoticeTarget) => void) => {
-      openNotice = listener;
-      return () => undefined;
-    },
-    onClosing: (listener: () => void) => {
-      tellClosing = listener;
-      return () => undefined;
-    },
-  };
-  const announce = {
-    announceDraft: (draft: Draft) => {
-      tellDraft(draft);
-    },
-    clickNotice: (target: NoticeTarget) => {
-      openNotice(target);
-    },
-    announceClosing: () => {
-      tellClosing();
-    },
-    announceChange: () => {
-      for (const listener of listeners) listener();
-    },
-  };
-  return { channels, announce };
-}
-
 /** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
 export function installFakeDalang(board: Board = createBoard()) {
   const { channels, announce } = createAnnouncements();
@@ -200,6 +170,7 @@ export function installFakeDalang(board: Board = createBoard()) {
     ...createBackupRequests(),
     ...createVaultRequests(),
     ...createSyncRequests(),
+    ...createEditRequests(),
     ...channels,
   } satisfies DalangApi;
   window.dalang = fake;

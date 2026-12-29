@@ -8,6 +8,8 @@ import styles from './StatusNote.module.css';
 
 /** Long enough to read, short enough not to cover something for long. */
 const STAYS_MS = 6_000;
+/** With something to undo there is more to think about. */
+const UNDO_MS = 12_000;
 
 const icons: Record<NoteKind, string> = {
   done: 'M3.5 8.5 6.5 11.5 12.5 4.5',
@@ -19,25 +21,27 @@ interface StatusNoteProps {
   kind: NoteKind;
   text: string;
   onOpen?: (() => void) | undefined;
+  onUndo?: (() => void) | undefined;
   onClose: () => void;
 }
 
 /** One message in the corner. It waits as long as the mouse or the focus is on it. */
-export function StatusNote({ kind, text, onOpen, onClose }: StatusNoteProps) {
+export function StatusNote({ kind, text, onOpen, onUndo, onClose }: StatusNoteProps) {
   const texts = useTexts();
   const ref = useLeaveSoftly();
   const [isHeld, setIsHeld] = useState(false);
   const close = useEffectEvent(onClose);
+  const stays = onUndo ? UNDO_MS : STAYS_MS;
   const isPassing = kind === 'done' && !isHeld;
   useEffect(() => {
     if (!isPassing) return;
     const timer = setTimeout(() => {
       close();
-    }, STAYS_MS);
+    }, stays);
     return () => {
       clearTimeout(timer);
     };
-  }, [isPassing]);
+  }, [isPassing, stays]);
   const hold = () => {
     setIsHeld(true);
   };
@@ -58,6 +62,7 @@ export function StatusNote({ kind, text, onOpen, onClose }: StatusNoteProps) {
       </svg>
       <div className={styles['content']}>
         <p role={kind === 'problem' ? 'alert' : undefined}>{text}</p>
+        {onUndo && <Button onClick={onUndo}>{texts.note.undo}</Button>}
         {onOpen && <Button onClick={onOpen}>{texts.note.open}</Button>}
       </div>
       <button

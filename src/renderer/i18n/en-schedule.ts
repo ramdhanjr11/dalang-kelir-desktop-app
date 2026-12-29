@@ -6,6 +6,7 @@ const reasons: Record<WaitReason, string> = {
   waits_for_other: 'Waits for another task. Then it starts by itself.',
   still_busy: 'The task of last time is not done yet. The next one starts after it.',
   missed: 'The time passed while the app was closed or the computer slept.',
+  other_removed: 'The task it should start after was removed.',
   held: 'Held back, because you stopped all agents.',
   not_allowed: 'The task could not be started. It may still be an issue.',
   no_repository: 'The project folder needs a Git repository with at least one commit.',

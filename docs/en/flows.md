@@ -48,6 +48,19 @@ stateDiagram-v2
 - When the daily limit of a project is reached, nothing new starts there until the next day or until the user raises it.
 - Dalang starts todos, approves issues and retries failed work alone only where Rules says so.
 
+### Changing and removing
+
+- Title and description of an issue or todo can be changed, and it can be removed. While an agent works on it or waits for an answer, neither is possible.
+- An agent that goes on with a changed task hears what it says now.
+- Removing can be undone from the note that follows it. The task stays in the log, so earlier reports still show it, and an issue of another service is not added a second time.
+- A task that waited for a removed one can start. A schedule of a removed task does nothing. A schedule that should start after a removed task asks the user.
+
+### Projects
+
+- The button next to the name of a project renames it, chooses another folder or archives it. A name can be changed on every computer, the rest only on the computer that runs the project, and only while nobody works in it.
+- A new folder needs the same repository as long as unfinished tasks have work in the old one.
+- An archived project leaves the left side, and nothing runs in it. Its files, tasks and reports stay. All projects lists it and can bring it back.
+
 ## 3. Actions that need permission
 
 ```mermaid

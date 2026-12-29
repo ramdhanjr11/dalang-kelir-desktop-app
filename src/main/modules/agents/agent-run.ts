@@ -8,7 +8,7 @@ import { createActionTools } from './action-tools';
 import type { AgentEvent, AgentProvider, AgentSession } from './agent-provider';
 import { checkFileTool, fileTools } from './file-policy';
 import type { Handover } from './handover';
-import { continueMessage, writeInstructions } from './instructions';
+import { continueMessage, writeEdit, writeInstructions } from './instructions';
 import { recordStop, type AgentRecord } from './record-stop';
 import type { ServiceOptions } from './prepare-service';
 import { saveWork } from './save-work';
@@ -70,7 +70,7 @@ export class AgentRun {
     const { name, model } = agent;
     try {
       this.#folder = await workspaces.prepare(project.folder, ref.taskId);
-      const known = resume ? '' : await handover.write(ref);
+      const known = resume ? writeEdit(board.get(ref)) : await handover.write(ref);
       // Someone may have pressed Stop all in the meantime.
       if (this.#isOver) return;
       board.move(ref, 'running');

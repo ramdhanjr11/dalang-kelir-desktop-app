@@ -6,6 +6,7 @@ import { Keys } from '../../components/Keys';
 import { useTexts } from '../../i18n/language';
 import { ProjectForm } from '../welcome/ProjectForm';
 import { AgentButton } from './AgentButton';
+import { useArchived } from './ArchivedProjects';
 import { findShown } from './find-shown';
 import { NeedsYouBadge } from './NeedsYouBadge';
 import { ProjectPicker } from './ProjectPicker';
@@ -23,6 +24,7 @@ interface ProjectListProps {
 export function ProjectList({ projects, current, isCurrentOpen, onOpen }: ProjectListProps) {
   const texts = useTexts().project;
   const [dialog, setDialog] = useState<'all' | 'add'>();
+  const hasArchived = useArchived().length > 0;
   const shown = findShown(projects, current);
   const hidden = projects.filter((project) => !shown.includes(project));
   const close = () => {
@@ -63,7 +65,7 @@ export function ProjectList({ projects, current, isCurrentOpen, onOpen }: Projec
           ))}
         </div>
       ))}
-      {projects.length > 1 && (
+      {(projects.length > 1 || hasArchived) && (
         <button
           type="button"
           className={styles['open']}

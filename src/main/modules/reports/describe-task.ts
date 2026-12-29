@@ -17,6 +17,7 @@ export interface Change {
   /** The last words of the agent, or why it asks for something. */
   words?: string;
   failure?: AgentFailure | undefined;
+  isRemoved?: boolean;
 }
 
 export interface TrackedTask {
@@ -54,6 +55,8 @@ export function describeTask(task: TrackedTask, day: string): ReportLine | undef
   const past = task.changes.filter((change) => change.day <= day);
   const last = <Name extends keyof Change>(name: Name): Change[Name] | undefined =>
     past.findLast((change) => change[name] !== undefined)?.[name];
+
+  if (last('isRemoved')) return undefined;
 
   const steps = last('steps');
   const create = (

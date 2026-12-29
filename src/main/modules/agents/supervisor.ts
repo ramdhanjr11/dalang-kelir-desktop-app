@@ -32,6 +32,10 @@ export class Supervisor {
     return this.#runs.size > 0;
   }
 
+  isBusy(projectId: string): boolean {
+    return [...this.#runs.values()].some((run) => run.projectId === projectId);
+  }
+
   /** Puts tasks back in Todo whose agent was gone when the app closed or crashed. */
   recoverAll(): void {
     const { projects } = this.#dependencies;

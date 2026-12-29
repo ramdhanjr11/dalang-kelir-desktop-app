@@ -3,6 +3,7 @@ import type { Elsewhere, Task, TaskStatus } from '../../shared/board';
 import type { ActiveTask } from '../../shared/project';
 import type { Handlers } from './answer-request';
 import { createBackupHandlers } from './create-backup-handlers';
+import { createEditHandlers } from './create-edit-handlers';
 import { createMoveHandlers } from './create-move-handlers';
 import { createTaskHandlers } from './create-task-handlers';
 import { createSyncHandlers } from './create-sync-handlers';
@@ -159,20 +160,11 @@ function createWorkHandlers({
   };
 }
 
-export function createHandlers(dependencies: Dependencies): Handlers {
-  const { projects, board, dalang, permissions, rules, schedules } = dependencies;
+/** What is about the app itself and not about a project. */
+function createAppHandlers(
+  dependencies: Dependencies,
+): Pick<Handlers, 'closeApp' | 'setNotices' | 'signInToClaude'> {
   return {
-    ...createAgentHandlers(dependencies),
-    ...createChatHandlers(dependencies),
-    ...createPermissionHandlers(dependencies),
-    ...createWorkHandlers(dependencies),
-    ...createProjectHandlers(dependencies),
-    ...createTaskHandlers(dependencies),
-    ...createPlanningHandlers(dependencies),
-    ...createBackupHandlers(dependencies),
-    ...createVaultHandlers(dependencies),
-    ...createSyncHandlers(dependencies),
-    ...createMoveHandlers(dependencies),
     closeApp: (choice) => {
       dependencies.closeApp(choice);
       return null;
@@ -187,6 +179,25 @@ export function createHandlers(dependencies: Dependencies): Handlers {
       if (!(await provider.isSignedIn())) throw new Refusal('sign_in_stopped');
       return null;
     },
+  };
+}
+
+export function createHandlers(dependencies: Dependencies): Handlers {
+  const { projects, board, dalang, permissions, rules, schedules } = dependencies;
+  return {
+    ...createAgentHandlers(dependencies),
+    ...createChatHandlers(dependencies),
+    ...createPermissionHandlers(dependencies),
+    ...createWorkHandlers(dependencies),
+    ...createProjectHandlers(dependencies),
+    ...createTaskHandlers(dependencies),
+    ...createPlanningHandlers(dependencies),
+    ...createBackupHandlers(dependencies),
+    ...createVaultHandlers(dependencies),
+    ...createSyncHandlers(dependencies),
+    ...createMoveHandlers(dependencies),
+    ...createEditHandlers(dependencies),
+    ...createAppHandlers(dependencies),
     getFinished: ({ projectId }) => board.readFinished(projectId),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),

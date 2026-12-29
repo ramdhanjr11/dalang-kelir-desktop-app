@@ -13,12 +13,14 @@ export class ProjectState {
   readonly projects = new Map<string, Project>();
   /** In the order in which they were pinned. */
   readonly pinned = new Set<string>();
+  readonly archived = new Set<string>();
   /** Where the agents of a project run. */
   readonly homes = new Map<string, Home>();
 
   reset(): void {
     this.projects.clear();
     this.pinned.clear();
+    this.archived.clear();
     this.homes.clear();
   }
 
@@ -31,16 +33,27 @@ export class ProjectState {
     if (type === 'project.released') {
       this.homes.set(projectId, { computerId: deviceId, isReleased: true, sent: payload.sent });
     }
+    if (type === 'project.renamed' || type === 'project.folder_changed') {
+      this.#change(projectId, payload);
+    }
+    if (type === 'project.archived') {
+      if (payload.isArchived) this.archived.add(projectId);
+      else this.archived.delete(projectId);
+    }
     if (type === 'project.taken') this.#take(projectId, deviceId, payload.folder);
     if (type !== 'project.pinned') return;
     if (payload.isPinned) this.pinned.add(projectId);
     else this.pinned.delete(projectId);
   };
 
-  #take(projectId: string, computerId: string, folder: string): void {
+  #change(projectId: string, change: Partial<Project>): void {
     const project = this.projects.get(projectId);
-    if (!project) return;
-    this.projects.set(projectId, { ...project, folder });
+    if (project) this.projects.set(projectId, { ...project, ...change });
+  }
+
+  #take(projectId: string, computerId: string, folder: string): void {
+    if (!this.projects.has(projectId)) return;
+    this.#change(projectId, { folder });
     this.homes.set(projectId, { computerId, isReleased: false, sent: [] });
   }
 }

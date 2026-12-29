@@ -30,6 +30,7 @@ export const waitReasonSchema = z.enum([
   // These need the user.
   'missed',
   'held',
+  'other_removed',
   'not_allowed',
   'no_repository',
   'failed',
