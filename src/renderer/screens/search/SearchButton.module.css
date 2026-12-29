@@ -1,0 +1,19 @@
+.search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--field);
+  cursor: pointer;
+  transition: background-color var(--motion) var(--ease);
+}
+
+.search:hover {
+  background: var(--fill);
+}

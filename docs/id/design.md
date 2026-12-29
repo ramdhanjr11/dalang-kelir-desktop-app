@@ -79,6 +79,8 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **AnswerFields** | Menjawab pertanyaan dengan jawaban yang disarankan atau kata-kata sendiri. Dipakai di Papan, di samping obrolan, dan di Inbox |
 | **KindTag** | Jenis hal di Inbox. Kuning kalau ada wayang yang menunggunya |
 | **DayChart** | Satu batang untuk tiap hari, dengan garis batas kalau ada. Sekali Tab, lalu tombol panah, Home, dan End |
+| **SearchDialog** | Ctrl+K: semua proyek, layar, dan tindakan, dicari dari namanya. Fokus tetap di kolom saat tombol panah memilih |
+| **Keys** | Pintasan di samping tindakannya. Semua pintasan ditentukan di `shortcuts.ts` |
 | **StatusNote** | Hasil aksi dalam satu kalimat, dengan `aria-live="polite"`. Melayang di atas selama 10 detik dan tidak menghalangi klik |
 | **SidePanel** | Pekerjaan di samping obrolan: Papan, Wayang, Perubahan. Lebarnya tetap saat bergerak masuk atau keluar, dan tidak bisa difokus saat tersembunyi |
 | **Markdown** | Teks AI beserta formatnya. HTML tetap teks, gambar tidak dimuat, dan tautan menunjukkan alamatnya lalu terbuka di browser biasa |

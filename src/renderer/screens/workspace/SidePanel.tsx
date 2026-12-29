@@ -1,4 +1,5 @@
 import type { Board, Task } from '../../../shared/board';
+import { shortcuts } from '../../app/shortcuts';
 import type { Navigation } from '../../app/use-navigation';
 import { Button } from '../../components/Button';
 import { GlassPanel } from '../../components/GlassPanel';
@@ -34,9 +35,9 @@ export function SidePanel({ board, navigation, onAddTask, onOpenTask }: SidePane
             openTab(next);
           }}
           options={[
-            { value: 'board', text: texts.board.name },
-            { value: 'agent', text: texts.workspace.agent },
-            { value: 'changes', text: texts.work.changes },
+            { value: 'board', text: texts.board.name, keys: shortcuts.board },
+            { value: 'agent', text: texts.workspace.agent, keys: shortcuts.agent },
+            { value: 'changes', text: texts.work.changes, keys: shortcuts.changes },
           ]}
         />
         {tab === 'board' && (

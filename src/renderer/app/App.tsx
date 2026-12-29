@@ -56,11 +56,7 @@ export function App() {
           projects={projects}
           current={current}
           onOpen={open}
-          screen={navigation.screen}
-          onGoTo={(screen) => {
-            setNote(undefined);
-            navigation.goTo(screen);
-          }}
+          navigation={navigation}
           onStopAll={answers.undo}
         />
         <main className={styles['main']}>
