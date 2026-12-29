@@ -17,6 +17,9 @@ export const refusals: Record<RefusalReason, string> = {
   no_git_name:
     'Git does not know your name yet, so the work of an agent could not be saved. In a terminal, run git config --global user.name "Your name" and git config --global user.email "you@example.com". Then try again.',
   no_terminal: 'No terminal could be opened. Check that PowerShell works on this computer.',
+  no_claude: 'Claude Code is missing from this app. Install Dalang Kelir again.',
+  signed_out: 'Claude is signed out. Choose “Change account” and sign in there, then try again.',
+  in_terminal: 'This conversation is open in Claude Code. Take it back first.',
   vault_locked: 'The Vault is locked. Unlock it first.',
   account_name_taken: 'Another account already has that name. Choose a different one.',
   other_account: 'This token belongs to another account. Connect that one separately.',

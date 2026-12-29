@@ -21,7 +21,7 @@ it('filters the commands, and runs the chosen one with Enter', async () => {
   const { dalang, field } = await openChat();
   await userEvent.type(field, '/');
   const list = within(screen.getByRole('listbox', { name: 'Commands' }));
-  expect(list.getAllByRole('option')).toHaveLength(9);
+  expect(list.getAllByRole('option')).toHaveLength(10);
   await userEvent.type(field, 'r{ArrowDown}');
   const chosen = list.getByRole('option', { selected: true });
   expect(chosen.textContent).toMatch(/^\/rules/);

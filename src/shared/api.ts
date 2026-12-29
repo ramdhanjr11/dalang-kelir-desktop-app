@@ -95,6 +95,9 @@ export const requestSchemas = {
     files: z.array(messageFileSchema).max(FILES_PER_MESSAGE),
   }),
   stopAnswer: projectRef,
+  /** Goes on with the conversation in Claude Code, and back again. */
+  openChatTerminal: projectRef,
+  closeChatTerminal: projectRef,
   getWork: taskRef,
   listChanges: taskRef,
   readChange: taskRef.extend({ path: z.string().min(1) }),
@@ -187,6 +190,8 @@ interface Responses extends EditResponses, AdditionResponses, AppResponses {
   getChat: Chat;
   sendMessage: null;
   stopAnswer: null;
+  openChatTerminal: null;
+  closeChatTerminal: null;
   getWork: Work;
   listChanges: ChangedFile[];
   readChange: FileChange;

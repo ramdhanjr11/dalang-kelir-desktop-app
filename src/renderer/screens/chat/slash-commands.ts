@@ -2,6 +2,7 @@ export const slashNames = [
   'model',
   'account',
   'new',
+  'terminal',
   'task',
   'issue',
   'board',

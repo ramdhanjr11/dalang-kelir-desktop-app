@@ -3,7 +3,9 @@ import type {
   AgentEvent,
   AgentProvider,
   AgentSession,
+  AgentTerminal,
   SessionOptions,
+  TerminalOptions,
   ToolAnswer,
 } from '../modules/agents/agent-provider';
 
@@ -51,13 +53,32 @@ export class FakeSession implements AgentSession {
   }
 }
 
+/** A pretend window with Claude Code. A test decides what is said in it. */
+export class FakeTerminal implements AgentTerminal {
+  readonly #end = Promise.withResolvers<undefined>();
+  readonly closed = this.#end.promise;
+
+  constructor(readonly options: TerminalOptions) {}
+
+  readonly close = (): void => {
+    this.#end.resolve(undefined);
+  };
+}
+
 /** Never calls a real AI, so tests need no sign-in and cost nothing. */
 export class FakeAgentProvider implements AgentProvider {
   readonly sessions: FakeSession[] = [];
+  readonly terminals: FakeTerminal[] = [];
   canResume = true;
   signedIn = true;
   readonly isSignedIn = () => Promise.resolve(this.signedIn);
   readonly openSignIn = () => Promise.resolve();
+  readonly hasSession = () => Promise.resolve(this.canResume);
+  readonly openTerminal = (options: TerminalOptions) => {
+    const terminal = new FakeTerminal(options);
+    this.terminals.push(terminal);
+    return Promise.resolve(terminal);
+  };
 
   readonly open = (options: SessionOptions): FakeSession => {
     const session = new FakeSession(options);

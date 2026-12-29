@@ -25,9 +25,13 @@ interface ChangeSources {
   bus: EventBus;
   keys: KeyStore;
   sync: Sync;
+  dalang: Dalang;
 }
 
-export function announceChanges(window: BrowserWindow, { bus, keys, sync }: ChangeSources): void {
+export function announceChanges(
+  window: BrowserWindow,
+  { bus, keys, sync, dalang }: ChangeSources,
+): void {
   const announce = () => {
     if (!window.isDestroyed()) window.webContents.send(CHANGED_CHANNEL);
   };
@@ -35,6 +39,7 @@ export function announceChanges(window: BrowserWindow, { bus, keys, sync }: Chan
   bus.onMerged(announce);
   keys.onChange(announce);
   sync.onChange(announce);
+  dalang.onChange(announce);
 }
 
 const SEND_DRAFT_EVERY = 50;

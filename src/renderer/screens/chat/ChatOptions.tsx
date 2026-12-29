@@ -6,6 +6,7 @@ import { ModelSelect } from '../../components/ModelSelect';
 import { useTexts } from '../../i18n/language';
 import { AccountDialog } from './AccountDialog';
 import styles from './Composer.module.css';
+import { useOpenTerminal } from './use-open-terminal';
 
 interface ChatOptionsProps {
   projectId: string;
@@ -20,6 +21,7 @@ export function ChatOptions(props: ChatOptionsProps) {
   const { projectId, contextPercent, isSwitching, onSwitch } = props;
   const texts = useTexts();
   const report = useReport();
+  const openTerminal = useOpenTerminal(projectId);
   const load = useCallback(() => window.dalang.getRules({ projectId }), [projectId]);
   const { state } = useLoaded(load);
   const rules = state.status === 'ready' ? state.value.rules : undefined;
@@ -47,6 +49,7 @@ export function ChatOptions(props: ChatOptionsProps) {
       >
         {texts.chat.account}
       </Button>
+      <Button onClick={() => void openTerminal()}>{texts.chat.terminal.open}</Button>
       {contextPercent !== undefined && (
         <p className={styles['context']}>{texts.chat.context(contextPercent)}</p>
       )}

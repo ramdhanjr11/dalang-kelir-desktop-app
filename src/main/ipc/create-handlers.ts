@@ -70,6 +70,21 @@ function createChatHandlers({
   };
 }
 
+function createChatTerminalHandlers({
+  dalang,
+}: Dependencies): Pick<Handlers, 'openChatTerminal' | 'closeChatTerminal'> {
+  return {
+    openChatTerminal: async ({ projectId }) => {
+      await dalang.openTerminal(projectId);
+      return null;
+    },
+    closeChatTerminal: async ({ projectId }) => {
+      await dalang.closeTerminal(projectId);
+      return null;
+    },
+  };
+}
+
 function createPermissionHandlers({
   projects,
   broker,
@@ -167,6 +182,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
   return {
     ...createAgentHandlers(dependencies),
     ...createChatHandlers(dependencies),
+    ...createChatTerminalHandlers(dependencies),
     ...createPermissionHandlers(dependencies),
     ...createWorkHandlers(dependencies),
     ...createProjectHandlers(dependencies),

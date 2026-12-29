@@ -4,6 +4,7 @@ export type {
   AgentSession,
   AppTool,
   SessionOptions,
+  TerminalOptions,
   ToolAnswer,
   ToolRequest,
 } from './agent-provider';

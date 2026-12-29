@@ -63,9 +63,32 @@ export interface AgentSession {
   close: () => void;
 }
 
+export interface TerminalOptions extends Pick<
+  SessionOptions,
+  'folder' | 'instructions' | 'model' | 'resume' | 'builtInTools' | 'appTools' | 'checkTool'
+> {
+  /**
+   * The user writes something there. The text is empty if the agent only goes on by itself. The
+   * answer can hold news for the agent, or say why the message is refused.
+   */
+  onAsked: (asked: { sessionId: string; text: string }) => { news?: string; refusal?: string };
+  /** Only what the agent said and which tools it used. */
+  onEvent: (event: AgentEvent) => void;
+}
+
+/** An agent in a window of its own, where the user talks to it. */
+export interface AgentTerminal {
+  /** Resolves once the window is gone, no matter who closed it. */
+  closed: Promise<void>;
+  close: () => void;
+}
+
 /** The only door to an AI. Nothing outside an adapter knows which SDK is behind it. */
 export interface AgentProvider {
   open: (options: SessionOptions) => AgentSession;
+  openTerminal: (options: TerminalOptions) => Promise<AgentTerminal>;
+  /** Whether a session of this folder can still be continued on this computer. */
+  hasSession: (sessionId: string, folder: string) => Promise<boolean>;
   /** Whether agents have a sign-in here. Undefined if it could not be found out. */
   isSignedIn: () => Promise<boolean | undefined>;
   /** Lets the user sign in outside the app, and resolves when they are done or gave up. */

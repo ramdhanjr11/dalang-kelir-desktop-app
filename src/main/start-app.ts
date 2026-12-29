@@ -142,6 +142,7 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
   checkRegularly(services);
   app.on('will-quit', () => {
     supervisor.close();
+    services.dalang.close();
     services.database.close();
   });
 

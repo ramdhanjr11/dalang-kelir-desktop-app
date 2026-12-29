@@ -16,6 +16,9 @@ export const refusals: Texts['refusals'] = {
   no_git_name:
     'Git belum tahu nama Anda, jadi hasil kerja wayang tidak bisa disimpan. Di terminal, jalankan git config --global user.name "Nama Anda" dan git config --global user.email "anda@example.com". Lalu coba lagi.',
   no_terminal: 'Terminal tidak bisa dibuka. Pastikan PowerShell berjalan di komputer ini.',
+  no_claude: 'Claude Code tidak ada di aplikasi ini. Pasang ulang Dalang Kelir.',
+  signed_out: 'Claude sedang keluar. Pilih “Ganti akun” dan masuk di sana, lalu coba lagi.',
+  in_terminal: 'Obrolan ini sedang terbuka di Claude Code. Ambil kembali dulu.',
   vault_locked: 'Kotak terkunci. Buka dulu.',
   account_name_taken: 'Nama itu sudah dipakai akun lain. Pilih nama lain.',
   other_account: 'Token ini milik akun lain. Sambungkan akun itu secara terpisah.',

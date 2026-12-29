@@ -22,7 +22,7 @@ const failures: Partial<Record<SDKAssistantMessageError, AgentFailure>> = {
 };
 
 /** The one part of a tool call that tells a person what it is about. */
-function describeInput(input: unknown): string {
+export function describeInput(input: unknown): string {
   if (typeof input !== 'object' || input === null) return '';
   const fields = new Map<string, unknown>(Object.entries(input));
   const names = ['command', 'file_path', 'path', 'pattern', 'url', 'title'];

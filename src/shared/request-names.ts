@@ -73,6 +73,8 @@ export const requestNames = [
   'getChat',
   'sendMessage',
   'stopAnswer',
+  'openChatTerminal',
+  'closeChatTerminal',
   'getWork',
   'listChanges',
   'readChange',

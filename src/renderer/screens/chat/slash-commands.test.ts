@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { findSlash, readSlash } from './slash-commands';
 
 it('finds commands only while the first word is typed', () => {
-  expect(findSlash('/')).toHaveLength(9);
+  expect(findSlash('/')).toHaveLength(10);
   expect(findSlash('/R')).toEqual(['report', 'rules']);
   expect(findSlash('/task Fix it')).toEqual([]);
   expect(findSlash('a /')).toEqual([]);
