@@ -72,6 +72,11 @@
   resize: none;
 }
 
+.full {
+  max-height: none;
+  line-height: 1.55;
+}
+
 .hint:empty {
   display: none;
 }

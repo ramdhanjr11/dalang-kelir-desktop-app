@@ -150,12 +150,16 @@ A project runs on one computer. Once another computer is connected, agents only 
 
 1. Take the day's events from the log.
 2. Group them into done, in progress, waiting and next.
-3. AI only polishes the sentences. Status and numbers always come from the log.
-4. The user tidies the report and copies it. It is never sent automatically.
+3. Show that as a simple list. It needs no sign-in and costs nothing.
+4. When the user chooses Write with Dalang, Claude writes the complete text of each project: done, in progress and next.
+5. The user changes the text and copies it. It is never sent automatically.
 
 - Own work can be added and lines can be left out, for one day at a time. Both are saved.
 - A task that was worked on and then paused counts as in progress on that day.
 - Every task is explained in at most two lines. An agent writes them when it finishes: what it did and what the result is. Unfinished work shows its steps, and waiting work shows what it waits for.
+- For the complete text, Claude gets only what was saved about that project and day. It has no files and no other tool. A text with the number of an issue or pull request that is not in the saved data is refused.
+- Writing uses the model of Dalang and counts towards the daily limit of the project. One text costs at most $0.50.
+- The text is kept per day and language. Changes are saved when the user leaves the field. Writing again and going back to the simple list can be undone.
 
 ## 8. Encrypted backup
 

@@ -19,6 +19,18 @@
   font-size: var(--font-panel);
 }
 
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.text > :first-child {
+  width: 100%;
+}
+
 .lines {
   margin: 0;
   padding: 0;

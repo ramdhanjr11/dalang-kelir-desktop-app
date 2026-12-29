@@ -1,5 +1,5 @@
 import type { AgentFailure } from '../../../shared/agent';
-import type { TaskStatus } from '../../../shared/board';
+import type { TaskSource, TaskStatus } from '../../../shared/board';
 import { REPORT_LINE, type Explanation, type ReportLine } from '../../../shared/report';
 import { shorten } from './shorten';
 
@@ -18,12 +18,15 @@ export interface Change {
   words?: string;
   failure?: AgentFailure | undefined;
   isRemoved?: boolean;
+  /** For writing about the task. */
+  note?: string;
 }
 
 export interface TrackedTask {
   id: string;
   title: string;
   description: string;
+  source: TaskSource;
   changes: Change[];
 }
 

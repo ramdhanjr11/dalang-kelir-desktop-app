@@ -11,6 +11,8 @@ import { DayHeading } from './DayHeading';
 import { OwnWorkForm } from './OwnWorkForm';
 import { ReportGroups } from './ReportGroups';
 import styles from './ReportScreen.module.css';
+import { useDrafts } from './use-drafts';
+import { WriteReport } from './WriteReport';
 import { writeReport } from './write-report';
 
 export function ReportScreen({ projects }: { projects: ProjectSummary[] }) {
@@ -19,13 +21,15 @@ export function ReportScreen({ projects }: { projects: ProjectSummary[] }) {
   const { language } = useLanguage();
   const tell = useReport();
   const [day, setDay] = useState(() => dayOf(new Date()));
-  const load = useCallback(() => window.dalang.getReport({ day }), [day]);
+  const load = useCallback(() => window.dalang.getReport({ day, language }), [day, language]);
+  const { drafts, setDraft, dropDrafts } = useDrafts(`${day} ${language}`);
   const { state, refresh } = useLoaded(load);
   if (state.status !== 'ready') return <LoadMessage status={state.status} onRetry={refresh} />;
   const report = state.value;
 
   const copy = async () => {
-    const result = await window.dalang.copyText({ text: writeReport(report, allTexts, language) });
+    const text = writeReport(report, { all: allTexts, language, drafts });
+    const result = await window.dalang.copyText({ text });
     tell(result, (all) => all.report.copied);
   };
   return (
@@ -41,7 +45,18 @@ export function ReportScreen({ projects }: { projects: ProjectSummary[] }) {
       </div>
       <GlassPanel className={styles['panel']}>
         <DayHeading report={report} onOpen={setDay} />
-        <ReportGroups key={report.day} report={report} />
+        <WriteReport
+          key={`${report.day} ${language}`}
+          report={report}
+          drafts={drafts}
+          onWrite={dropDrafts}
+        />
+        <ReportGroups
+          key={`text ${report.day}`}
+          report={report}
+          drafts={drafts}
+          onDraft={setDraft}
+        />
         {report.leftOut > 0 && (
           <Button
             className={styles['restore']}

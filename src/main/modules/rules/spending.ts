@@ -37,6 +37,9 @@ export class Spending {
       case 'chat.turn_ended':
         this.#add(day, projectId, payload.costUsd);
         break;
+      case 'report.written':
+        this.#days.set(day, (this.#days.get(day) ?? 0) + payload.costUsd);
+        break;
       default:
         break;
     }

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { daySchema } from './report';
+import { reportLanguageSchema, reportPointsSchema } from './report-text';
 import { rulesSchema } from './rules';
 import { planSchema, waitReasonSchema } from './schedule';
 
@@ -50,6 +51,23 @@ export const planningEvents = [
     type: z.literal('report.line_left_out'),
     version: z.literal(1),
     payload: z.object({ day: daySchema, lineId: z.string().min(1) }),
+  }),
+  z.object({
+    type: z.literal('report.written'),
+    version: z.literal(1),
+    /** By Dalang, from what was saved. */
+    payload: z.object({
+      day: daySchema,
+      language: reportLanguageSchema,
+      points: reportPointsSchema,
+      costUsd: z.number().nonnegative(),
+    }),
+  }),
+  z.object({
+    type: z.literal('report.edited'),
+    version: z.literal(1),
+    /** The user's own version. Empty for the simple list. */
+    payload: z.object({ day: daySchema, language: reportLanguageSchema, text: z.string() }),
   }),
   z.object({
     type: z.literal('report.restored'),

@@ -14,7 +14,8 @@ import type { Inbox } from './inbox';
 import { editRequests, taskWordsSchema, type EditResponses } from './edit-requests';
 import { FILES_PER_MESSAGE, messageFileSchema } from './message-file';
 import { newProjectSchema, type ProjectSummary } from './project';
-import { daySchema, type Report } from './report';
+import type { Report } from './report';
+import { reportRequests, type WriteResult } from './report-text';
 import { rulesSchema, type Rules } from './rules';
 import { planSchema, type Schedule } from './schedule';
 import { closeChoiceSchema } from './closing';
@@ -29,7 +30,6 @@ import type { ChangedFile, FileChange, Work } from './work';
 
 const projectRef = z.object({ projectId: z.string().min(1) });
 const scheduleRef = projectRef.extend({ scheduleId: z.string().min(1) });
-const reportRef = z.object({ day: daySchema });
 const taskRef = projectRef.extend({ taskId: z.string().min(1) });
 
 export const requestSchemas = {
@@ -68,10 +68,7 @@ export const requestSchemas = {
   skipSchedule: scheduleRef,
   getInbox: z.undefined(),
   getUsage: z.object({ period: periodSchema }),
-  getReport: reportRef,
-  addReportWork: projectRef.extend({ day: daySchema, text: z.string().trim().min(1).max(300) }),
-  leaveOutOfReport: projectRef.extend({ day: daySchema, lineId: z.string().min(1) }),
-  restoreReport: reportRef,
+  ...reportRequests,
   copyText: z.object({ text: z.string().min(1).max(200_000) }),
   openLink: z.object({ url: z.url({ protocol: /^https?$/ }).max(2_000) }),
   exportBackup: z.object({ password: newPasswordSchema, hasKeys: z.boolean() }),
@@ -141,6 +138,8 @@ interface Responses extends EditResponses {
   getInbox: Inbox;
   getUsage: ProjectUsage[];
   getReport: Report;
+  writeReport: WriteResult;
+  editReport: null;
   addReportWork: null;
   leaveOutOfReport: null;
   restoreReport: null;

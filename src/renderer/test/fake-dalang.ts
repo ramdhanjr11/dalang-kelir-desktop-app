@@ -120,6 +120,17 @@ function createEditRequests() {
   };
 }
 
+function createReportRequests() {
+  return {
+    getReport: vi.fn<DalangApi['getReport']>(() => fail()),
+    writeReport: vi.fn<DalangApi['writeReport']>(() => succeed({})),
+    editReport: vi.fn<DalangApi['editReport']>(() => succeed(null)),
+    addReportWork: vi.fn<DalangApi['addReportWork']>(() => succeed(null)),
+    leaveOutOfReport: vi.fn<DalangApi['leaveOutOfReport']>(() => succeed(null)),
+    restoreReport: vi.fn<DalangApi['restoreReport']>(() => succeed(null)),
+  };
+}
+
 function createRequests(board: Board) {
   const running = board.tasks.filter(({ status }) => status === 'running').length;
   return {
@@ -145,10 +156,6 @@ function createRequests(board: Board) {
     skipSchedule: vi.fn<DalangApi['skipSchedule']>(() => succeed(null)),
     getInbox: vi.fn<DalangApi['getInbox']>(() => succeed({ waiting: [], answered: [] })),
     getUsage: vi.fn<DalangApi['getUsage']>(() => succeed([])),
-    getReport: vi.fn<DalangApi['getReport']>(() => fail()),
-    addReportWork: vi.fn<DalangApi['addReportWork']>(() => succeed(null)),
-    leaveOutOfReport: vi.fn<DalangApi['leaveOutOfReport']>(() => succeed(null)),
-    restoreReport: vi.fn<DalangApi['restoreReport']>(() => succeed(null)),
     getRules: vi.fn<DalangApi['getRules']>(() =>
       succeed({ rules: defaultRules, spentTodayUsd: 1.2 }),
     ),
@@ -171,6 +178,7 @@ export function installFakeDalang(board: Board = createBoard()) {
     ...createVaultRequests(),
     ...createSyncRequests(),
     ...createEditRequests(),
+    ...createReportRequests(),
     ...channels,
   } satisfies DalangApi;
   window.dalang = fake;

@@ -62,6 +62,7 @@ Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adala
 
 ### Laporan harian
 - Garis besar pekerjaan semua proyek dalam satu hari: selesai, berjalan, menunggu, dan berikutnya.
+- Minta Dalang menulis teks lengkap per proyek, hanya dari data yang tersimpan. Ubah dulu sebelum dipakai.
 - Keluarkan baris yang tidak perlu, tambahkan pekerjaan Anda sendiri, lalu salin sebagai teks biasa.
 
 ![Laporan harian per proyek](../../design/screens/daily-report.png)

@@ -63,6 +63,14 @@ async function lead({ appTools, onEvent }: SessionOptions, message: string) {
   onEvent({ type: 'turn_ended', costUsd: 0.01 });
 }
 
+/** Writes one point for each task that it hears about. */
+async function writeReport({ appTools, onEvent }: SessionOptions, facts: string) {
+  const { tasks } = JSON.parse(facts) as { tasks: { title: string }[] };
+  const next = tasks.map(({ title }) => ({ title, text: 'Planned for tomorrow.' }));
+  await appTools[0]?.run({ done: [], inProgress: [], next });
+  onEvent({ type: 'turn_ended', costUsd: 0.01 });
+}
+
 async function work({ folder, appTools, onEvent }: SessionOptions, message: string) {
   const useTool = (name: string, input: Record<string, unknown>) =>
     appTools.find((tool) => tool.name === name)?.run(input);
@@ -128,7 +136,8 @@ const pretendProvider: AgentProvider = {
           stopWriting = writeForever({ ...options, onEvent });
           return;
         }
-        const answer = isDalang ? lead : work;
+        const isReport = options.appTools.some(({ name }) => name === 'write_report');
+        const answer = isReport ? writeReport : isDalang ? lead : work;
         setTimeout(() => void answer({ ...options, onEvent }, message), 50);
       },
       interrupt: () => {

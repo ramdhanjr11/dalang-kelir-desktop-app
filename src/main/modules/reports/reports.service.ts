@@ -1,28 +1,24 @@
 import { randomUUID } from 'node:crypto';
 import type { NewEvent } from '../../../shared/events';
-import {
-  OTHER_WORK,
-  reportStatuses,
-  type Report,
-  type ReportGroup,
-  type ReportLine,
-} from '../../../shared/report';
+import { OTHER_WORK, type Report, type ReportGroup } from '../../../shared/report';
 import type { EventBus } from '../../platform/event-bus';
 import type { ProjectService } from '../projects';
-import { ReportEdits } from './report-edits';
-import { TaskDays } from './task-days';
+import type { ReportLanguage } from '../../../shared/report-text';
+import type { DayFacts } from './report-instructions';
+import { ReportTexts } from './report-texts';
+import { ReportLines } from './report-lines';
 
 export interface ReportsService {
-  read: (day: string) => Report;
+  read: (day: string, language?: ReportLanguage) => Report;
+  /** Everything that was saved about one project on that day. */
+  readFacts: (projectId: string, day: string) => DayFacts;
+  edit: (text: { projectId: string; day: string; language: ReportLanguage; text: string }) => void;
   /** Adds something the user did without the app. */
   addWork: (work: { projectId: string; day: string; text: string }) => void;
   leaveOut: (line: { projectId: string; day: string; lineId: string }) => void;
   /** Shows every line of the day again. */
   restore: (day: string) => void;
 }
-
-const byStatus = (one: ReportLine, two: ReportLine) =>
-  reportStatuses.indexOf(one.status) - reportStatuses.indexOf(two.status);
 
 const listGroups = (projects: ProjectService): Omit<ReportGroup, 'lines'>[] => [
   ...projects.listAll().map(({ id, name }) => ({ projectId: id, name })),
@@ -44,29 +40,33 @@ const createRestored = (day: string): NewEvent => ({
 });
 
 export function createReportsService(bus: EventBus, projects: ProjectService): ReportsService {
-  const tasks = new TaskDays();
-  const edits = new ReportEdits();
-  bus.follow(tasks);
-  bus.follow(edits);
+  const days = new ReportLines(bus);
+  const texts = new ReportTexts();
+  bus.follow(texts);
 
-  const read = (day: string): Report => {
-    let leftOut = 0;
-    const groups = listGroups(projects).map((group) => {
-      const { projectId } = group;
-      const all = [...edits.listOwnWork(projectId, day), ...tasks.list(projectId, day)];
-      const lines = all.filter(({ id }) => !edits.isLeftOut(day, id)).sort(byStatus);
-      leftOut += all.length - lines.length;
-      return { ...group, lines };
-    });
-    return {
-      day,
-      firstDay: tasks.firstDay ?? day,
-      groups: groups.filter(({ lines }) => lines.length > 0),
-      leftOut,
-    };
-  };
   return {
-    read,
+    read: (day, language = 'en') => {
+      const all = listGroups(projects).map((group) => {
+        const written = texts.find({ ...group, day, language });
+        const { lines, leftOut } = days.list(group.projectId, day);
+        return { leftOut, group: { ...group, lines, ...(written && { written }) } };
+      });
+      return {
+        day,
+        firstDay: days.firstDay ?? day,
+        groups: all.map(({ group }) => group).filter(({ lines }) => lines.length > 0),
+        leftOut: all.reduce((sum, { leftOut }) => sum + leftOut, 0),
+      };
+    },
+    readFacts: (projectId, day) => ({
+      project: projects.get(projectId).name,
+      day,
+      ...days.listFacts(projectId, day),
+    }),
+    edit: ({ projectId, ...payload }) => {
+      projects.get(projectId);
+      bus.record({ type: 'report.edited', version: 1, projectId, payload });
+    },
     addWork: ({ projectId, day, text }) => {
       if (projectId !== OTHER_WORK) projects.get(projectId);
       const payload = { workId: randomUUID(), day, text };

@@ -9,7 +9,7 @@ import type { InboxService } from '../modules/inbox';
 import type { Issues } from '../modules/issues';
 import type { Moves, ProjectChanges } from '../modules/moves';
 import type { ProjectService } from '../modules/projects';
-import type { ReportsService, UsageService } from '../modules/reports';
+import type { ReportsService, ReportWriter, UsageService } from '../modules/reports';
 import type { Schedules } from '../modules/schedules';
 import type { Repositories } from '../platform/repository';
 import type { EventBus } from '../platform/event-bus';
@@ -31,6 +31,7 @@ export interface Dependencies {
   rules: RulesService;
   spending: Spending;
   reports: ReportsService;
+  reportWriter: ReportWriter;
   usage: UsageService;
   inbox: InboxService;
   schedules: Schedules;
