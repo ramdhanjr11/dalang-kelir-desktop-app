@@ -24,6 +24,14 @@ export const refusals: Record<RefusalReason, string> = {
   wrong_password: 'The password is wrong, or the file is damaged.',
   other_computer: 'The agents of this project run on another computer. Do this there.',
   key_missing: 'The key of this account is not on this computer. Add it in the Vault.',
+  sync_first:
+    'Another computer may have gone on with this project. Unlock the Vault, then let Computers sync first.',
+  push_failed:
+    'The work could not be pushed, so nothing has moved. Check that the project has a remote named origin and that Git is signed in.',
+  fetch_failed:
+    'The work could not be fetched. Check the internet connection and that Git is signed in here.',
+  other_repository:
+    'This folder has none of the work that was pushed. Choose the folder of this project, with the same repository.',
   google_offline: 'Google Drive did not answer. Check the internet connection and try again.',
   google_signed_out: 'Google ended the sign-in. Sign in again.',
   google_refused:

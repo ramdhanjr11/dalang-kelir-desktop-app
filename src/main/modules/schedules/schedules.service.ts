@@ -20,7 +20,7 @@ const LATEST = 10 * 60_000;
 interface ScheduleDependencies {
   bus: EventBus;
   board: BoardService;
-  projects: Pick<ProjectService, 'findHome' | 'checkHere'>;
+  projects: Pick<ProjectService, 'canRun' | 'checkCanRun'>;
   supervisor: Pick<Supervisor, 'start'>;
 }
 
@@ -73,7 +73,7 @@ export class Schedules {
 
   /** The user lets a waiting schedule start its task now. */
   async approve(projectId: string, id: string): Promise<void> {
-    this.#dependencies.projects.checkHere(projectId);
+    this.#dependencies.projects.checkCanRun(projectId);
     const schedule = this.#get(projectId, id);
     if (!schedule.waiting) throw new Refusal('not_found');
     await this.#start(schedule, schedule.waiting.dueAt);
@@ -127,7 +127,7 @@ export class Schedules {
   /** Every computer sees all schedules, but only one may act on each. */
   #listHere(): SavedSchedule[] {
     const { projects } = this.#dependencies;
-    return this.#state.list().filter(({ projectId }) => projects.findHome(projectId).isHere);
+    return this.#state.list().filter(({ projectId }) => projects.canRun(projectId));
   }
 
   #listOf(projectId: string): SavedSchedule[] {

@@ -1,16 +1,14 @@
 import { randomBytes } from 'node:crypto';
-import { NO_PROJECT } from '../../../shared/account-events';
 import type { SyncState } from '../../../shared/sync';
 import type { EventBus } from '../../platform/event-bus';
 import { Refusal } from '../../refusal';
 import type { Accounts, KeyStore } from '../vault';
 import type { OpenDrive } from './drive.adapter';
-import { exchangeEvents } from './exchange-events';
 import type { Google, GoogleAccess } from './google-sign-in.adapter';
-import { KeyExchange } from './key-exchange';
 import { readRecoveryKey, writeRecoveryKey } from './recovery-key';
 import { SavedSync, type Saved } from './saved-sync';
 import { SignIn } from './sign-in';
+import { SyncRound, type Seen } from './sync-round';
 import { SyncNotes } from './sync-notes';
 import { SyncSpace, type KnownComputer } from './sync-space';
 
@@ -24,10 +22,6 @@ export interface SyncDependencies {
   name: string;
 }
 
-type Seen = Pick<SyncState, 'status' | 'syncedAt' | 'sharesKeys'> & { computers: KnownComputer[] };
-
-type Shared = Required<Pick<SyncState, 'sharesKeys'>> & { key: Buffer };
-
 /** What the state is when a check ends with one of these. */
 const states = {
   google_signed_out: 'signed_out',
@@ -39,7 +33,7 @@ export class Sync {
   readonly notes = new SyncNotes();
   readonly #dependencies: SyncDependencies;
   readonly #saved: SavedSync;
-  readonly #keyExchange: KeyExchange;
+  readonly #round: SyncRound;
   #seen: Seen = { status: 'checking', computers: [] };
   readonly #signIn: SignIn;
   #onChange: () => void = () => undefined;
@@ -51,12 +45,22 @@ export class Sync {
     this.#dependencies = dependencies;
     this.#saved = new SavedSync(dependencies.keys);
     this.#signIn = new SignIn(dependencies.google);
-    this.#keyExchange = new KeyExchange({ ...dependencies, computerId: this.#computer.id });
+    this.#round = new SyncRound({ ...dependencies, notes: this.notes, computer: this.#computer });
     dependencies.bus.follow(this.notes);
   }
 
   onChange(listener: () => void): void {
     this.#onChange = listener;
+  }
+
+  /** Called once, when this computer first knows what the others did while it was off. */
+  onFirst(listener: () => void): void {
+    this.#round.onFirst = listener;
+  }
+
+  /** Whether no other computer can have taken a project without this one knowing. */
+  get isCurrent(): boolean {
+    return !this.#saved.exists || this.notes.isAlone || this.#round.isFresh;
   }
 
   read(): SyncState {
@@ -187,7 +191,7 @@ export class Sync {
       const saved = await this.#saved.read();
       const space = await this.#openSpace(saved);
       const key = await this.#saved.findKey(saved, (one) => space.isOpenedBy(one));
-      if (key) await this.#exchange(space, { key, sharesKeys: saved.sharesKeys === true });
+      if (key) this.#show(await this.#round.run(space, key, saved.sharesKeys === true));
       else this.#show({ status: 'key_changed', computers: [] });
     } catch (error) {
       if (!(error instanceof Refusal)) console.error('The computers could not be synced.', error);
@@ -195,26 +199,6 @@ export class Sync {
       const status = reason in states ? states[reason as keyof typeof states] : 'offline';
       this.#show({ status, computers: [], syncedAt: this.#seen.syncedAt });
     }
-  }
-
-  async #exchange(space: SyncSpace, { key, sharesKeys }: Shared): Promise<void> {
-    const { bus } = this.#dependencies;
-    const { id, name } = this.#computer;
-    if (this.notes.findName(id) !== name) {
-      bus.record({ type: 'computer.named', version: 1, projectId: NO_PROJECT, payload: { name } });
-    }
-    const computers = await space.listComputers(key);
-    // It is missing after the connection broke, for example.
-    const isListed = computers.some((computer) => computer.id === id);
-    if (!isListed) await space.saveComputer(this.#computer, key);
-    const { hasNewer } = await exchangeEvents(space.openLog(key), bus);
-    await this.#keyExchange.run(space.openKeys(key), sharesKeys);
-    this.#show({
-      status: hasNewer ? 'outdated' : 'ready',
-      computers: isListed ? computers : [...computers, this.#computer],
-      syncedAt: new Date().toISOString(),
-      sharesKeys,
-    });
   }
 
   async #enter(saved: Saved): Promise<void> {

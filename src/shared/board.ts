@@ -40,10 +40,18 @@ export interface Project {
   folder: string;
 }
 
+/** Where a project is that does not run here. */
+export interface Elsewhere {
+  /** The computer that has it, or had it last. */
+  computer: string;
+  /** It is ready for any computer to go on with. */
+  isReleased: boolean;
+}
+
 export interface Board {
   project: Project;
-  /** The other computer where its agents run, if it is not this one. */
-  runsOn?: string | undefined;
+  /** Missing if its agents run on this computer. */
+  elsewhere?: Elsewhere | undefined;
   doneCount: number;
   agentLimit: number;
   permissions: Permissions;

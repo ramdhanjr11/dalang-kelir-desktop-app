@@ -32,7 +32,7 @@ export function Screens({ state, navigation }: ScreensProps) {
     const openVault = () => {
       navigation.goTo('vault');
     };
-    return page(<ComputersScreen onOpenVault={openVault} />);
+    return page(<ComputersScreen projects={projects} onOpenVault={openVault} />);
   }
   if (!current) return page(<WelcomeScreen onCreated={open} />);
   if (screen === 'report') return page(<ReportScreen projects={projects} />);

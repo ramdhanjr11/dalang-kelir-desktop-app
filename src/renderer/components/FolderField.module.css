@@ -1,0 +1,11 @@
+.folder {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 10px;
+}
+
+/* Lines the button up with the field, below its label. */
+.folder > button {
+  margin-top: 28px;
+}

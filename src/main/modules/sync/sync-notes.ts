@@ -17,6 +17,11 @@ export class SyncNotes {
     return this.#names.get(computerId);
   }
 
+  /** Whether no other computer was ever connected. */
+  get isAlone(): boolean {
+    return this.#names.size <= 1;
+  }
+
   listConflicts(): FoundConflict[] {
     return this.#conflicts.map((conflict) => ({
       ...conflict,

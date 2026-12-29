@@ -61,4 +61,6 @@ export interface AgentSession {
 /** The only door to an AI. Nothing outside an adapter knows which SDK is behind it. */
 export interface AgentProvider {
   open: (options: SessionOptions) => AgentSession;
+  /** Whether agents have a sign-in here. Undefined if it could not be found out. */
+  isSignedIn: () => Promise<boolean | undefined>;
 }

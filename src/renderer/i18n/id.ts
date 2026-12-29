@@ -2,6 +2,7 @@ import type { Texts } from './en';
 import { backup } from './id-backup';
 import { chat } from './id-chat';
 import { computers } from './id-computers';
+import { move } from './id-move';
 import { decision } from './id-decision';
 import { inbox } from './id-inbox';
 import { password } from './id-password';
@@ -55,6 +56,7 @@ export const id: Texts = {
   password,
   vault,
   computers,
+  move,
   search,
   report,
   rules,

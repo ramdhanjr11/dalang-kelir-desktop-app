@@ -68,6 +68,7 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 | **PermissionSwitch** | Deny, Ask, Auto. Risky actions only offer Deny and Ask |
 | **Select** | The arrow sits 14 px from the right edge |
 | **TextField** | The label is always visible. The error below it says how to fix the problem. Only the message field of the chat hides its label, because its placeholder says the same |
+| **FolderField** | Shows the chosen folder. It can only be picked, never typed |
 | **NewPasswordForm** | For a password that cannot be recovered. It is typed twice, and the text below says where to keep it |
 | **Checkbox** | 22 px, and the whole row is clickable |
 | **Dialog** | Solid `--sheet` over `--scrim`. Esc closes it, focus moves in when it opens and returns when it closes |

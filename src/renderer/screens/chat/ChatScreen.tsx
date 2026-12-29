@@ -1,20 +1,23 @@
 import { useCallback } from 'react';
+import type { Elsewhere, Project } from '../../../shared/board';
 import { useLoaded } from '../../app/use-loaded';
 import { GlassPanel } from '../../components/GlassPanel';
 import { LoadMessage } from '../../components/LoadMessage';
 import { useTexts } from '../../i18n/language';
 import styles from './ChatScreen.module.css';
+import { MoveButton } from '../computers/MoveButton';
 import { Composer } from './Composer';
 import { Messages } from './Messages';
 import { useDraft } from './use-draft';
 
 interface ChatScreenProps {
-  projectId: string;
-  /** Another computer where the agents run. */
-  runsOn?: string | undefined;
+  project: Project;
+  /** Missing if the agents run here. */
+  elsewhere?: Elsewhere | undefined;
 }
 
-export function ChatScreen({ projectId, runsOn }: ChatScreenProps) {
+export function ChatScreen({ project, elsewhere }: ChatScreenProps) {
+  const { id: projectId } = project;
   const texts = useTexts().computers;
   const load = useCallback(() => window.dalang.getChat({ projectId }), [projectId]);
   const { state, refresh } = useLoaded(load);
@@ -23,8 +26,11 @@ export function ChatScreen({ projectId, runsOn }: ChatScreenProps) {
   return (
     <GlassPanel className={styles['chat']}>
       <Messages chat={state.value} draft={draft} />
-      {runsOn ? (
-        <p className={styles['elsewhere']}>{texts.runsOn(runsOn)}</p>
+      {elsewhere ? (
+        <div className={styles['elsewhere']}>
+          <p>{elsewhere.isReleased ? texts.runsNowhere : texts.runsOn(elsewhere.computer)}</p>
+          <MoveButton project={project} elsewhere={elsewhere} />
+        </div>
       ) : (
         <Composer
           projectId={projectId}

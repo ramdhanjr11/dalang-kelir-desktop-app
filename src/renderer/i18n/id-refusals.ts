@@ -23,6 +23,14 @@ export const refusals: Texts['refusals'] = {
   wrong_password: 'Kata sandinya salah, atau filenya rusak.',
   other_computer: 'Wayang di proyek ini berjalan di komputer lain. Lakukan ini di sana.',
   key_missing: 'Kunci akun ini tidak ada di komputer ini. Tambahkan di Kotak.',
+  sync_first:
+    'Komputer lain mungkin sudah melanjutkan proyek ini. Buka Kotak, lalu tunggu Komputer selesai sinkron dulu.',
+  push_failed:
+    'Pekerjaannya tidak bisa di-push, jadi belum ada yang pindah. Periksa apakah proyek punya remote bernama origin dan Git sudah login.',
+  fetch_failed:
+    'Pekerjaannya tidak bisa diambil. Periksa koneksi internet dan apakah Git sudah login di sini.',
+  other_repository:
+    'Folder ini tidak berisi pekerjaan yang sudah di-push. Pilih folder proyek ini, dengan repositori yang sama.',
   google_offline: 'Google Drive tidak menjawab. Periksa koneksi internet lalu coba lagi.',
   google_signed_out: 'Google mengakhiri login ini. Login lagi.',
   google_refused:

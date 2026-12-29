@@ -7,6 +7,8 @@ export const computers = {
   syncNow: 'Sync now',
   runsOn: (name: string) =>
     `The agents of this project run on ${name}. You can follow them here, and add or sort tasks. Talk to Dalang on that computer.`,
+  runsNowhere:
+    'This project is ready to move, so its agents run nowhere now. Choose where to go on.',
   outdated: 'Another computer has a newer Dalang Kelir',
   outdatedHelp:
     'Some of its changes cannot be read here yet. Install the same version on this computer. Your own changes are still shared.',

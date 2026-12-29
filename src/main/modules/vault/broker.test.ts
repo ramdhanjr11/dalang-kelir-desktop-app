@@ -152,7 +152,7 @@ it('withdraws the question after a crash', async () => {
   void request(createAction().action);
   await waitForQuestion();
   setup = createAgentSetup(setup.database);
-  setup.supervisor.recover();
+  setup.supervisor.recoverAll();
   expect(setup.board.get(ref)).toMatchObject({
     status: 'todo',
     pendingAction: undefined,

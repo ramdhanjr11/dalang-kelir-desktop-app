@@ -102,17 +102,24 @@ The account never changes by itself when a usage limit is reached.
 
 ```mermaid
 flowchart TD
-  A["Pick the target computer"] --> B{"Is the source computer online?"}
-  B -->|yes| C["Finish the running step"]
-  C --> D["Push the work to its own branch"]
-  D --> E["Release the project and sync"]
-  B -->|no| F["Warn: code that was not pushed stays behind"]
-  F --> G["Use the last sync"]
-  E --> H["The target computer takes the project"]
-  G --> H
+  A{"Can the source computer be used?"}
+  A -->|yes| B["Prepare to move: stop Dalang and the agents"]
+  B --> C["Push the work of each task to its own branch"]
+  C --> D["Release the project and sync"]
+  A -->|no| E["Warn: code that was not pushed stays behind"]
+  D --> F["Continue here: choose the folder on the target computer"]
+  E --> F
+  F --> G["Fetch the work"]
+  G --> H["The target computer takes the project"]
 ```
 
-A project runs on one computer. A source computer that comes back online must read the sync before it runs any agent.
+- If the push fails, nothing has moved. The user's own changes are never committed or pushed. The app says that they stay behind.
+- After the release, the project runs nowhere until a computer takes it.
+- Before it is taken, the app shows whether Claude Code is signed in there and which accounts have no key there.
+- A session of an agent is a file on the old computer. On the new one, agents and Dalang start with a handover summary.
+- If work was left behind, it is kept on a `dalang-kept/` branch when the project comes back.
+
+A project runs on one computer. Once another computer is connected, agents only start if the last sync was at most 10 minutes ago. A source computer that comes back online therefore reads the sync first, and ends its agents if the project was taken.
 
 ## 7. Daily report
 
@@ -173,7 +180,7 @@ A project runs on one computer. A source computer that comes back online must re
 - Projects, chats, Boards, rules, permissions, schedules, reports and the names of accounts are synced. Code and sign-ins are not.
 - API keys of accounts stay on the computer where they were added, until the user switches on sharing on both computers. A key is only added where it is missing, so a replaced key must be replaced on every computer.
 - Disconnecting an account deletes its key on every connected computer.
-- The agents of a project run only on the computer where it was added. The others follow it, and can add, sort and approve tasks. Talking to Dalang, starting agents and answering their questions happens on that computer.
+- The agents of a project run on only one computer, see [Moving to another computer](#6-moving-to-another-computer). The others follow it, and can add, sort and approve tasks. Talking to Dalang, starting agents and answering their questions happens on that computer.
 - When the same priority, rules or permission was changed on two computers before they knew of each other, the later change counts. The user sees a note until it is checked.
 - A task that has moved on is not moved back by an older change.
 - If another computer has a newer app, its unknown events wait until this one is updated.

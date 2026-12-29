@@ -2,8 +2,9 @@ import { resolve } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { vi } from 'vitest';
 import { createServices } from '../create-services';
-import type { Changes, Workspaces } from '../modules/agents';
+import type { Branches, Changes, Workspaces } from '../modules/agents';
 import type { NewTask } from '../modules/board';
+import type { CloudFiles } from '../modules/sync';
 import { openDatabase } from '../platform/database';
 import { migrations } from '../platform/migrations';
 import { createMemoryKeyFile } from './create-memory-key-file';
@@ -29,32 +30,56 @@ const createPretendChanges = () => ({
   read: vi.fn<Changes['read']>(() => Promise.resolve({ lines: [], isCut: false })),
 });
 
+const createPretendBranches = () => ({
+  listUnsent: vi.fn<Branches['listUnsent']>(() => Promise.resolve([])),
+  hasOwnWork: vi.fn<Branches['hasOwnWork']>(() => Promise.resolve(false)),
+  send: vi.fn<Branches['send']>(() => Promise.resolve([])),
+  fetch: vi.fn<Branches['fetch']>(() => Promise.resolve()),
+});
+
+interface SetupOptions {
+  /** Computers with the same files can be connected to each other. */
+  files?: CloudFiles;
+  hasProject?: boolean;
+  keyFile?: ReturnType<typeof createMemoryKeyFile>;
+}
+
+function findProject({ projects }: ReturnType<typeof createServices>, hasProject: boolean) {
+  const [first] = projects.list();
+  if (first || !hasProject) return first?.id ?? '';
+  return projects.add({ name: 'Store', folder: resolve('/store') }).id;
+}
+
 /** The app without a window, with pretend agents and pretend folders. */
-export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:', migrations)) {
+export function createAgentSetup(
+  database: DatabaseSync = openDatabase(':memory:', migrations),
+  options: SetupOptions = {},
+) {
+  const { files = createMemoryFiles().files, hasProject = true } = options;
+  const { keyFile = createMemoryKeyFile() } = options;
   const bus = createMemoryBus(database);
   const provider = new FakeAgentProvider();
   const { workspaces, saved } = createPretendWorkspaces();
-  const changes = createPretendChanges();
-  const github = createPretendGitHub();
-  const { files } = createMemoryFiles();
-  const services = createServices({
-    bus,
+  const pretend = {
     provider,
-    workspaces,
-    changes,
-    isFolder: () => true,
-    keyFile: createMemoryKeyFile(),
-    github,
+    keyFile,
+    changes: createPretendChanges(),
+    branches: createPretendBranches(),
+    github: createPretendGitHub(),
     google: createPretendGoogle(),
+  };
+  const services = createServices({
+    ...pretend,
+    bus,
+    workspaces,
+    isFolder: () => true,
     openDrive: () => files,
     findRemote: () => Promise.resolve('https://github.com/me/store.git'),
   });
-  const { board, projects } = services;
-  const [first] = projects.list();
-  const { id: projectId } = first ?? projects.add({ name: 'Store', folder: resolve('/store') });
+  const projectId = findProject(services, hasProject);
   const addTask = (title: string, change: Partial<NewTask> = {}) => ({
     projectId,
-    taskId: board.add(projectId, {
+    taskId: services.board.add(projectId, {
       title,
       description: '',
       status: 'todo',
@@ -63,5 +88,5 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
       ...change,
     }),
   });
-  return { ...services, database, bus, provider, github, changes, saved, projectId, addTask };
+  return { ...services, ...pretend, database, bus, saved, projectId, addTask };
 }

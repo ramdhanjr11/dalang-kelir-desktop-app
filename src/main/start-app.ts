@@ -3,7 +3,12 @@ import { app, clipboard, dialog, net, shell } from 'electron';
 import { createHandlers } from './ipc/create-handlers';
 import { announceChanges, announceDrafts, handleRequests } from './ipc/handle-requests';
 import { createServices } from './create-services';
-import { createChanges, createWorkspaces, type AgentProvider } from './modules/agents';
+import {
+  createBranches,
+  createChanges,
+  createWorkspaces,
+  type AgentProvider,
+} from './modules/agents';
 import type { Schedules } from './modules/schedules';
 import { createDrive, createGoogle, type Google, type OpenDrive, type Sync } from './modules/sync';
 import { createGitHub, type GitHub, type KeyStore } from './modules/vault';
@@ -70,6 +75,7 @@ function openServices(provider: AgentProvider, online: Online) {
     provider,
     workspaces: createWorkspaces(worktrees),
     changes: createChanges(worktrees),
+    branches: createBranches(worktrees),
     isFolder,
     ...online,
     findRemote,
@@ -78,12 +84,28 @@ function openServices(provider: AgentProvider, online: Online) {
   return { ...services, bus, database };
 }
 
+/** Goes on where the app stopped, but only with projects that are still on this computer. */
+async function followMoves(services: ReturnType<typeof openServices>): Promise<void> {
+  const { supervisor, dalang, schedules, sync, keys, bus } = services;
+  const recover = () => {
+    supervisor.recoverAll();
+    schedules.recover();
+  };
+  bus.onMerged(() => {
+    supervisor.abandonMoved();
+    dalang.abandonMoved();
+  });
+  sync.onFirst(recover);
+  // Only then it is known whether there are other computers.
+  await keys.readStatus();
+  recover();
+}
+
 async function start(provider: AgentProvider, online: Online): Promise<void> {
   await app.whenReady();
   const services = openServices(provider, online);
-  const { supervisor, schedules } = services;
-  supervisor.recover();
-  schedules.recover();
+  const { supervisor } = services;
+  await followMoves(services);
   checkRegularly(services);
   app.on('will-quit', () => {
     supervisor.close();

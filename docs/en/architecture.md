@@ -42,6 +42,7 @@ src/
       inbox/          what waits for you in every project
       backups/        encrypted export and import
       sync/           computers, sync
+      moves/          moving a project to another computer
   preload/            narrow IPC bridge
   renderer/
     app/              shell and navigation

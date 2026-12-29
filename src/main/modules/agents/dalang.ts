@@ -51,7 +51,7 @@ export class Dalang {
 
   say(projectId: string, text: string, files: MessageFile[] = []): void {
     const project = this.#dependencies.projects.get(projectId);
-    this.#dependencies.projects.checkHere(projectId);
+    this.#dependencies.projects.checkCanRun(projectId);
     if (this.#isOverLimit(projectId)) throw new Refusal('daily_limit');
     const session =
       this.#sessions.get(projectId) ??
@@ -82,15 +82,26 @@ export class Dalang {
   async handOver(projectId: string): Promise<void> {
     const { id } = this.#dependencies.projects.get(projectId);
     this.#dependencies.projects.checkHere(id);
-    const session = this.#sessions.get(id);
-    this.#sessions.delete(id);
-    await session?.stop();
+    await this.stop(id);
     this.#dependencies.bus.record({
       type: 'chat.handed_over',
       version: 1,
       projectId: id,
       payload: {},
     });
+  }
+
+  async stop(projectId: string): Promise<void> {
+    const session = this.#sessions.get(projectId);
+    this.#sessions.delete(projectId);
+    await session?.stop();
+  }
+
+  /** Ends the conversations of projects that another computer has taken. */
+  abandonMoved(): void {
+    for (const projectId of this.#sessions.keys()) {
+      if (!this.#dependencies.projects.findHome(projectId).isHere) void this.stop(projectId);
+    }
   }
 
   async stopAll(): Promise<void> {
