@@ -13,7 +13,7 @@ import type { Screen } from './use-navigation';
 import { useNote } from './use-note';
 
 /** What is about all projects and not about one. */
-const sharedScreens = ['inbox', 'report'] as const;
+const sharedScreens = ['inbox', 'usage', 'report'] as const;
 
 interface SidebarProps {
   projects: ProjectSummary[];
@@ -28,7 +28,7 @@ interface SidebarProps {
 
 export function Sidebar(props: SidebarProps) {
   const { projects, current, onOpen, screen, onGoTo, onStopAll } = props;
-  const { report, inbox, backup, board } = useTexts();
+  const { report, inbox, usage, backup, board } = useTexts();
   const showNote = useNote();
   const [isBackupOpen, setIsBackupOpen] = useState(false);
   const isAnyoneWorking = projects.some(
@@ -59,7 +59,7 @@ export function Sidebar(props: SidebarProps) {
                 onGoTo(name);
               }}
             >
-              {{ inbox, report }[name].open}
+              {{ inbox, usage, report }[name].open}
               {name === 'inbox' && <NeedsYouBadge count={waiting} />}
             </button>
           ))}

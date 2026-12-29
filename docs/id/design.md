@@ -78,6 +78,7 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **ProjectList** | Maksimal 3 proyek tersemat beserta wayangnya yang bekerja, sisanya lewat daftar dengan pencarian |
 | **AnswerFields** | Menjawab pertanyaan dengan jawaban yang disarankan atau kata-kata sendiri. Dipakai di Papan, di samping obrolan, dan di Inbox |
 | **KindTag** | Jenis hal di Inbox. Kuning kalau ada wayang yang menunggunya |
+| **DayChart** | Satu batang untuk tiap hari, dengan garis batas kalau ada. Sekali Tab, lalu tombol panah, Home, dan End |
 | **StatusNote** | Hasil aksi dalam satu kalimat, dengan `aria-live="polite"`. Melayang di atas selama 10 detik dan tidak menghalangi klik |
 | **SidePanel** | Pekerjaan di samping obrolan: Papan, Wayang, Perubahan. Lebarnya tetap saat bergerak masuk atau keluar, dan tidak bisa difokus saat tersembunyi |
 | **Markdown** | Teks AI beserta formatnya. HTML tetap teks, gambar tidak dimuat, dan tautan menunjukkan alamatnya lalu terbuka di browser biasa |

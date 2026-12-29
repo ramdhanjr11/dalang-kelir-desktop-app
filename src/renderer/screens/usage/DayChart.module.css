@@ -1,0 +1,119 @@
+.panel {
+  padding: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.plot {
+  position: relative;
+  height: 190px;
+  margin: 34px 0 26px 54px;
+}
+
+.line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-top: 1px solid var(--line);
+}
+
+.line span {
+  position: absolute;
+  top: -10px;
+  right: calc(100% + 8px);
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+/* The whole height reacts, because a low bar is hard to hit. */
+.bar {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-small);
+  background: transparent;
+}
+
+.fill {
+  width: min(70%, 24px);
+  border-radius: 4px 4px 0 0;
+  background: var(--chart);
+  transition: height var(--motion-slow) var(--ease);
+}
+
+.bar:is(:hover, :focus-visible) .fill {
+  filter: brightness(1.25);
+}
+
+.label {
+  position: absolute;
+  top: calc(100% + 6px);
+  color: var(--text-soft);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.bar:last-child .label {
+  right: 0;
+}
+
+.tip {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 4px);
+  display: flex;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-small);
+  background: var(--sheet);
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-fast) var(--ease);
+  white-space: nowrap;
+}
+
+.bar:nth-child(-n + 3) .tip {
+  left: 0;
+}
+
+.bar:nth-last-child(-n + 3) .tip {
+  right: 0;
+}
+
+.bar:is(:hover, :focus-visible) .tip {
+  opacity: 1;
+}
+
+.limit {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  border-top: 2px dashed var(--attention);
+  pointer-events: none;
+}
+
+.limit span {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  color: var(--ask-text);
+  font-size: 13px;
+}

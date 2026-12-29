@@ -31,12 +31,14 @@ function createScheduleHandlers({
 
 function createReportHandlers({
   reports,
+  usage,
   copyText,
 }: Dependencies): Pick<
   Handlers,
-  'getReport' | 'addReportWork' | 'leaveOutOfReport' | 'restoreReport' | 'copyText'
+  'getUsage' | 'getReport' | 'addReportWork' | 'leaveOutOfReport' | 'restoreReport' | 'copyText'
 > {
   return {
+    getUsage: ({ period }) => usage.read(period),
     getReport: ({ day }) => reports.read(day),
     addReportWork: (work) => {
       reports.addWork(work);

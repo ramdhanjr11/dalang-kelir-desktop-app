@@ -4,6 +4,7 @@ import { AgentScreen } from '../screens/agent/AgentScreen';
 import { InboxScreen } from '../screens/inbox/InboxScreen';
 import { ReportScreen } from '../screens/report/ReportScreen';
 import { RulesScreen } from '../screens/rules/RulesScreen';
+import { UsageScreen } from '../screens/usage/UsageScreen';
 import { WelcomeScreen } from '../screens/welcome/WelcomeScreen';
 import { WorkspaceScreen } from '../screens/workspace/WorkspaceScreen';
 import styles from './Screens.module.css';
@@ -27,6 +28,7 @@ export function Screens({ state, navigation }: ScreensProps) {
   if (!current) return page(<WelcomeScreen onCreated={open} />);
   if (screen === 'report') return page(<ReportScreen projects={projects} />);
   if (screen === 'inbox') return <InboxScreen onOpen={open} />;
+  if (screen === 'usage') return page(<UsageScreen />);
   if (screen === 'rules') return page(<RulesScreen project={current} onLeave={goToChat} />);
   if (screen === 'work' && taskId) {
     return page(<AgentScreen projectId={current.id} taskId={taskId} onLeave={goToChat} />);

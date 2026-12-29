@@ -8,6 +8,7 @@ import type { ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
 import { planSchema, type Schedule } from './schedule';
+import { periodSchema, type ProjectUsage } from './usage';
 import type { RequestName } from './request-names';
 import type { ChangedFile, FileChange, Work } from './work';
 
@@ -50,6 +51,7 @@ export const requestSchemas = {
   approveSchedule: scheduleRef,
   skipSchedule: scheduleRef,
   getInbox: z.undefined(),
+  getUsage: z.object({ period: periodSchema }),
   getReport: reportRef,
   addReportWork: projectRef.extend({ day: daySchema, text: z.string().trim().min(1).max(300) }),
   leaveOutOfReport: projectRef.extend({ day: daySchema, lineId: z.string().min(1) }),
@@ -102,6 +104,7 @@ interface Responses {
   approveSchedule: null;
   skipSchedule: null;
   getInbox: Inbox;
+  getUsage: ProjectUsage[];
   getReport: Report;
   addReportWork: null;
   leaveOutOfReport: null;
