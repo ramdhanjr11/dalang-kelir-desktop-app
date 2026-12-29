@@ -63,11 +63,17 @@ function createBackupRequests() {
 
 function createVaultRequests() {
   return {
-    getVault: vi.fn<DalangApi['getVault']>(() => succeed({ status: 'empty' })),
+    getVault: vi.fn<DalangApi['getVault']>(() => succeed({ status: 'empty', accounts: [] })),
     createVault: vi.fn<DalangApi['createVault']>(() => succeed(null)),
     unlockVault: vi.fn<DalangApi['unlockVault']>(() => succeed(null)),
     lockVault: vi.fn<DalangApi['lockVault']>(() => succeed(null)),
     startVaultOver: vi.fn<DalangApi['startVaultOver']>(() => succeed(null)),
+    connectAccount: vi.fn<DalangApi['connectAccount']>(() => succeed(null)),
+    replaceKey: vi.fn<DalangApi['replaceKey']>(() => succeed(null)),
+    disconnectAccount: vi.fn<DalangApi['disconnectAccount']>(() => succeed(null)),
+    allowAccount: vi.fn<DalangApi['allowAccount']>(() => succeed(null)),
+    removeAccess: vi.fn<DalangApi['removeAccess']>(() => succeed(null)),
+    setAccess: vi.fn<DalangApi['setAccess']>(() => succeed(null)),
   };
 }
 

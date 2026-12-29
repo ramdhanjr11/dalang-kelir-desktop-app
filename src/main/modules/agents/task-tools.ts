@@ -16,6 +16,13 @@ export function defineAppTool<Shape extends ZodRawShape>(definition: Definition<
   return { ...rest, run: async (input) => run(z.object(definition.input).parse(input)) };
 }
 
+export const reason = z
+  .string()
+  .trim()
+  .min(1)
+  .max(500)
+  .describe('Why you need this, in one sentence the user understands.');
+
 export interface TaskReports {
   plan: (steps: string[]) => void;
   progress: (done: number, total: number) => void;

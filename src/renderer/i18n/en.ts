@@ -3,6 +3,7 @@ import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
 import { backup } from './en-backup';
 import { chat } from './en-chat';
+import { decision } from './en-decision';
 import { inbox } from './en-inbox';
 import { password } from './en-password';
 import { report } from './en-report';
@@ -40,6 +41,12 @@ const refusals: Record<RefusalReason, string> = {
     'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
   no_terminal: 'No terminal could be opened. Check that PowerShell works on this computer.',
   vault_locked: 'The Vault is locked. Unlock it first.',
+  account_name_taken: 'Another account already has that name. Choose a different one.',
+  other_account: 'This token belongs to another account. Connect that one separately.',
+  key_refused: 'GitHub did not accept this token. Check that you copied all of it.',
+  no_connection: 'GitHub could not be reached. Check the internet connection and try again.',
+  no_github_repository:
+    'The folder of this project has no repository on GitHub. Add one as the remote “origin” first.',
   no_encryption:
     'This computer cannot encrypt keys right now, so nothing was saved. Restart it and try again.',
   wrong_password: 'The password is wrong, or the file is damaged.',
@@ -126,18 +133,7 @@ export const en = {
       } waiting for you`,
     needsDecision: 'Needs your decision',
     waitingForDecision: 'Waiting for your decision',
-    questions: {
-      push: (agent: string) => `Let ${agent} push its work?`,
-      command: (agent: string) => `Let ${agent} run this command?`,
-      delete: (agent: string) => `Let ${agent} delete this file?`,
-    },
-    approvals: { push: 'Approve push', command: 'Approve command', delete: 'Approve delete' },
-    effects: {
-      push: (target: string) => `Sends the work out of this computer, to ${target}.`,
-      command: (target: string) =>
-        `Runs once in ${target}. A command can reach everything you can, also outside this folder.`,
-      delete: () => 'Removes the file from the copy of this task. Your own folder does not change.',
-    },
+    ...decision,
     requestOf: (title: string, reason: string) => `For ${title}: ${reason}`,
     deny: 'Deny',
     denyTitle: 'Deny this request?',

@@ -10,8 +10,9 @@ import { isAllowedPath } from './file-policy';
 export class InvalidAction extends Error {}
 
 // These could make a command look different from what it does.
-// eslint-disable-next-line no-control-regex
-const invisible = /[\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]/;
+export const invisible =
+  // eslint-disable-next-line no-control-regex
+  /[\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]/;
 
 export function prepareCommand(folder: string, command: string, reason: string): PreparedAction {
   if (invisible.test(command)) {

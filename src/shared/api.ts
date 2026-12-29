@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { accountRequests } from './account';
 import { importSchema, type BackupPreview } from './backup';
 import { prioritySchema, taskStatusSchema, type Board, type Project } from './board';
 import { actionKindSchema, permissionLevelSchema } from './permission';
@@ -68,8 +69,9 @@ export const requestSchemas = {
   createVault: z.object({ password: newPasswordSchema }),
   unlockVault: z.object({ password: passwordSchema }),
   lockVault: z.undefined(),
-  /** Deletes every key. */
+  /** Deletes every key and account. */
   startVaultOver: z.undefined(),
+  ...accountRequests,
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef,
@@ -133,6 +135,12 @@ interface Responses {
   unlockVault: null;
   lockVault: null;
   startVaultOver: null;
+  connectAccount: null;
+  replaceKey: null;
+  disconnectAccount: null;
+  allowAccount: null;
+  removeAccess: null;
+  setAccess: null;
   getRules: RulesReport;
   setRules: null;
   getChat: Chat;
@@ -159,6 +167,11 @@ export type RefusalReason =
   | 'wrong_password'
   | 'vault_locked'
   | 'no_encryption'
+  | 'account_name_taken'
+  | 'other_account'
+  | 'key_refused'
+  | 'no_connection'
+  | 'no_github_repository'
   | 'not_a_backup'
   | 'failed';
 

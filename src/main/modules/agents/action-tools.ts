@@ -1,19 +1,13 @@
 import { z } from 'zod';
+import { createGitHubTools } from './github-tools';
+import type { GitHubOptions } from './prepare-github';
 import type { PreparedAction } from '../vault';
 import type { AppTool } from './agent-provider';
 import { prepareCommand, prepareDelete, preparePush } from './prepare-actions';
-import { defineAppTool } from './task-tools';
+import { defineAppTool, reason } from './task-tools';
 
-const reason = z
-  .string()
-  .trim()
-  .min(1)
-  .max(500)
-  .describe('Why you need this, in one sentence the user understands.');
-
-interface ActionToolOptions {
+interface ActionToolOptions extends GitHubOptions {
   folder: string;
-  branch: string;
   /** Commits what is there, so a push has everything. */
   save: () => Promise<void>;
   request: (action: PreparedAction) => Promise<string>;
@@ -46,5 +40,6 @@ export function createActionTools(options: ActionToolOptions): AppTool[] {
         return request(await preparePush(folder, branch, input.reason));
       },
     }),
+    ...createGitHubTools(options),
   ];
 }

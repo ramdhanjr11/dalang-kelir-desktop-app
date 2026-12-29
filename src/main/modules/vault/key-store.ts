@@ -39,6 +39,10 @@ export class KeyStore {
     this.#onChange = listener;
   }
 
+  get isOpen(): boolean {
+    return this.#master !== undefined;
+  }
+
   readStatus(): Promise<VaultStatus> {
     return this.#queue(() => {
       if (this.#isUnreadable) return 'unreadable';

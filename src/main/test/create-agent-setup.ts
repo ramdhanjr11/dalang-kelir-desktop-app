@@ -8,6 +8,7 @@ import { openDatabase } from '../platform/database';
 import { migrations } from '../platform/migrations';
 import { createMemoryKeyFile } from './create-memory-key-file';
 import { createMemoryBus } from './create-memory-bus';
+import { createPretendGitHub } from './create-pretend-github';
 import { FakeAgentProvider } from './fake-agent-provider';
 
 function createPretendWorkspaces() {
@@ -33,6 +34,7 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
   const provider = new FakeAgentProvider();
   const { workspaces, saved } = createPretendWorkspaces();
   const changes = createPretendChanges();
+  const github = createPretendGitHub();
   const services = createServices({
     bus,
     provider,
@@ -40,6 +42,8 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
     changes,
     isFolder: () => true,
     keyFile: createMemoryKeyFile(),
+    github,
+    findRemote: () => Promise.resolve('https://github.com/me/store.git'),
   });
   const { board, projects } = services;
   const [first] = projects.list();
@@ -55,5 +59,5 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
       ...change,
     }),
   });
-  return { ...services, database, bus, provider, changes, saved, projectId, addTask };
+  return { ...services, database, bus, provider, github, changes, saved, projectId, addTask };
 }

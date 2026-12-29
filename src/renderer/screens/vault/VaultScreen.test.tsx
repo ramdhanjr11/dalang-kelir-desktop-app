@@ -11,7 +11,7 @@ const press = (name: string) => userEvent.click(screen.getByRole('button', { nam
 async function openVault(status: VaultStatus) {
   const dalang = installFakeDalang();
   const become = (next: VaultStatus) => {
-    dalang.getVault.mockResolvedValue({ ok: true, value: { status: next } });
+    dalang.getVault.mockResolvedValue({ ok: true, value: { status: next, accounts: [] } });
   };
   become(status);
   render(<App />);

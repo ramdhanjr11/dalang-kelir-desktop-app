@@ -29,4 +29,51 @@ export const vault: Texts['vault'] = {
     'Semua kunci di Kotak dihapus, dan akun perlu Anda sambungkan lagi. Ini tidak bisa dibatalkan. Proyek, obrolan, dan login Claude Anda tetap ada.',
   confirmStartOver: 'Hapus semua kunci',
   startedOver: 'Semua kunci sudah dihapus.',
+  accounts: 'Akun tersambung',
+  noAccounts: 'Belum ada akun. Sambungkan satu, lalu pilih proyek yang boleh memakainya.',
+  connect: 'Sambungkan GitHub',
+  usedBy: (projects) =>
+    projects.length > 0
+      ? `Dipakai di ${projects.join(', ')}`
+      : 'Belum boleh dipakai di proyek mana pun',
+  name: 'Nama di Dalang Kelir',
+  nameMissing: 'Beri nama akunnya dulu.',
+  token: 'Token',
+  tokenMissing: 'Tempel tokennya dulu.',
+  tokenHelp:
+    'Buat fine-grained token hanya untuk repositori yang diperlukan, dengan Issues dan Pull requests diatur ke “Read and write”.',
+  makeToken: 'Buat token di GitHub',
+  connecting: 'Menyambungkan…',
+  connectConfirm: 'Sambungkan',
+  connected: (name) => `${name} tersambung. Belum boleh dipakai di proyek mana pun.`,
+  replace: 'Ganti kunci',
+  replaceOf: (name) => `Ganti kunci ${name}`,
+  replaceHelp: 'Pakai token baru dari akun yang sama. Izinnya tidak berubah.',
+  replaced: (name) => `Kunci ${name} sudah diganti.`,
+  disconnect: 'Putuskan',
+  disconnectOf: (name) => `Putuskan ${name}`,
+  disconnectTitle: (name) => `Putuskan ${name}?`,
+  loses: (projects) =>
+    projects.length > 0
+      ? `Wayang di ${projects.join(', ')} tidak bisa lagi memakai akun ini.`
+      : 'Tidak ada proyek yang memakai akun ini.',
+  disconnectHelp:
+    'Kuncinya dihapus dari komputer ini. Tokennya masih ada di GitHub sampai Anda menghapusnya di sana.',
+  disconnected: (name) => `${name} sudah diputuskan.`,
+  access: 'Izin',
+  project: 'Proyek',
+  blocked: 'Tidak boleh dipakai di proyek ini',
+  only: (repository) => `Hanya repositori ${repository}`,
+  allow: 'Izinkan di sini',
+  allowOf: (name) => `Izinkan ${name} di proyek ini`,
+  remove: 'Cabut izin',
+  removeOf: (name) => `Cabut izin ${name}`,
+  actions: {
+    read_issues: 'Baca isu',
+    create_issue: 'Buat isu',
+    open_pull_request: 'Buka pull request',
+  },
+  levels: { deny: 'Tolak', ask: 'Tanya', auto: 'Otomatis' },
+  pushHelp:
+    'Push memakai login Git di komputer ini. Aturannya ada di Izin pada Papan. Wayang tidak bisa menggabungkan pull request.',
 };

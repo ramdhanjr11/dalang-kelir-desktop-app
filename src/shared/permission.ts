@@ -4,6 +4,10 @@ import { z } from 'zod';
 export const actionKindSchema = z.enum(['push', 'command', 'delete']);
 export type ActionKind = z.infer<typeof actionKindSchema>;
 
+/** What an agent can ask for with an account. Every project has its own permissions for it. */
+export const accountActionSchema = z.enum(['read_issues', 'create_issue', 'open_pull_request']);
+export type AccountAction = z.infer<typeof accountActionSchema>;
+
 export const permissionLevelSchema = z.enum(['deny', 'ask', 'auto']);
 export type PermissionLevel = z.infer<typeof permissionLevelSchema>;
 
@@ -26,7 +30,9 @@ export type Permissions = z.infer<typeof permissionsSchema>;
 /** One exact action, as the user sees it and as it is logged. */
 export const actionSchema = z.object({
   id: z.string().min(1),
-  kind: actionKindSchema,
+  kind: z.enum([...actionKindSchema.options, ...accountActionSchema.options]),
+  /** Only for what is done with an account. */
+  accountId: z.string().min(1).optional(),
   /** Where it has an effect, such as a repository or a folder. */
   target: z.string(),
   /** Exactly what runs. */

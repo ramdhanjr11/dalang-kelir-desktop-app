@@ -6,7 +6,7 @@ A personal desktop app for getting work done with many AI agents while talking t
 
 In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole show, and the *kelir* is the screen where it all becomes visible.
 
-> **Status: early development.** Projects, the chat, the Board, agents, approvals, rules, schedules, the daily report, backups without keys, and the workspace with Inbox and Usage already work in the app. The Vault, issues from GitHub and GitLab, and sync are being built [stage by stage](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). The images show the design, so the app can still look different.
+> **Status: early development.** Projects, the chat, the Board, agents, approvals, rules, schedules, the daily report, backups without keys, the workspace with Inbox and Usage, and the Vault with GitHub already work in the app. More services, issues from GitHub and GitLab, and sync are being built [stage by stage](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). The images show the design, so the app can still look different.
 
 ![Workspace with projects on the left, the chat in the middle and the Board on the right](design/screens/workspace.png)
 

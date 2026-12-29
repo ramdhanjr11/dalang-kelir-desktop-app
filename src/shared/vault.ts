@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Account } from './account';
 
 /**
  * Anyone with a stolen file can keep guessing, so what it protects is only as safe as the
@@ -13,4 +14,5 @@ export type VaultStatus = 'empty' | 'locked' | 'open' | 'unreadable';
 
 export interface Vault {
   status: VaultStatus;
+  accounts: Account[];
 }
