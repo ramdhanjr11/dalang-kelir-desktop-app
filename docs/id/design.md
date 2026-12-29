@@ -58,7 +58,8 @@ Layar kerja punya tiga bagian:
 | Kanan | Pekerjaan: Papan, Wayang, dan Perubahan |
 
 - Bagian kanan bisa ditutup. Obrolan saja selalu cukup untuk melanjutkan.
-- Tiap bagian bergulir sendiri, dan kolom tulis selalu terlihat.
+- Tiap bagian bergulir sendiri, dan kolom tulis selalu terlihat. Bagian yang bergulir punya `position: relative`, karena tanpa itu label tersembunyi di dalamnya membuat seluruh halaman lebih panjang.
+- Teks dari luar, seperti judul atau nama file, bisa berupa satu kata yang sangat panjang. Biarkan terpotong ke baris baru dengan `overflow-wrap: anywhere`.
 - Grafik memakai satu warna, `--chart`, menampilkan nilainya saat disorot dan dengan tombol panah, serta bisa dibaca sebagai tabel.
 
 ## Huruf
