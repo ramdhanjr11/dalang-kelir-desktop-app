@@ -1,9 +1,11 @@
 import type { Texts } from './en';
 import { backup } from './id-backup';
 import { chat } from './id-chat';
+import { computers } from './id-computers';
 import { decision } from './id-decision';
 import { inbox } from './id-inbox';
 import { password } from './id-password';
+import { refusals } from './id-refusals';
 import { report } from './id-report';
 import { rules } from './id-rules';
 import { schedule } from './id-schedule';
@@ -17,30 +19,7 @@ export const id: Texts = {
   language: 'Bahasa',
   close: 'Tutup',
   cancel: 'Batal',
-  refusals: {
-    not_allowed: 'Tugas ini belum bisa dipindah ke sana. Mungkin statusnya baru saja berubah.',
-    waits_for_other: 'Tugas ini menunggu tugas lain. Selesaikan yang itu dulu.',
-    not_found: 'Ini sudah tidak ada. Mungkin baru saja berubah.',
-    name_taken: 'Nama itu sudah dipakai proyek lain. Pilih nama yang berbeda.',
-    folder_missing: 'Folder itu tidak ada. Pilih folder lain.',
-    limit_reached: 'Semua tempat wayang terisi. Jeda salah satu atau tunggu sampai selesai.',
-    daily_limit: 'Batas harian proyek ini tercapai. Naikkan di Aturan, atau lanjutkan besok.',
-    no_repository:
-      'Wayang butuh repositori Git dengan minimal satu commit di folder proyek. Buat dulu, lalu coba lagi.',
-    no_terminal: 'Terminal tidak bisa dibuka. Pastikan PowerShell berjalan di komputer ini.',
-    vault_locked: 'Kotak terkunci. Buka dulu.',
-    account_name_taken: 'Nama itu sudah dipakai akun lain. Pilih nama lain.',
-    other_account: 'Token ini milik akun lain. Sambungkan akun itu secara terpisah.',
-    key_refused: 'GitHub tidak menerima token ini. Periksa apakah sudah tersalin seluruhnya.',
-    no_connection: 'GitHub tidak bisa dihubungi. Periksa koneksi internet lalu coba lagi.',
-    no_github_repository:
-      'Folder proyek ini belum punya repositori di GitHub. Tambahkan dulu sebagai remote “origin”.',
-    no_encryption:
-      'Komputer ini sedang tidak bisa mengenkripsi kunci, jadi tidak ada yang disimpan. Nyalakan ulang lalu coba lagi.',
-    wrong_password: 'Kata sandinya salah, atau filenya rusak.',
-    not_a_backup: 'File ini bukan cadangan yang bisa dibaca versi ini.',
-    failed: 'Tidak berhasil, dan tidak ada yang berubah. Coba lagi.',
-  },
+  refusals,
   tryAgain: 'Coba lagi',
   loading: 'Memuat…',
   loadFailed: 'Data Anda tidak bisa dimuat',
@@ -75,6 +54,7 @@ export const id: Texts = {
   usage,
   password,
   vault,
+  computers,
   search,
   report,
   rules,

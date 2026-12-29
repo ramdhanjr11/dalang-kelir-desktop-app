@@ -6,6 +6,8 @@ import { createEventIds } from './event-ids';
 import { removeSecretsFrom } from './remove-secrets';
 
 export interface EventLog {
+  /** Names this computer in every event. */
+  readonly deviceId: string;
   /** Saves all the events or none of them. They are safe on disk when this returns. */
   append: (events: readonly NewEvent[]) => AppEvent[];
   /** Every event, oldest first. */
@@ -62,6 +64,7 @@ export function createEventLog(database: DatabaseSync, now: () => number = Date.
   };
 
   return {
+    deviceId,
     append: (events) => inTransaction(database, () => events.map(save)),
     readAll: () => selectAll.all().map(parseRow),
   };

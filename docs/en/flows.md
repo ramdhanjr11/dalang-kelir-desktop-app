@@ -151,3 +151,15 @@ A project runs on one computer. A source computer that comes back online must re
 2. No project may use a new account. The user allows it per project.
 3. A key can be replaced, but only with one of the same account. Permissions stay.
 4. Before an account is disconnected, the app shows which projects lose access. Its key is deleted from this computer. The token itself stays valid until the user deletes it at the service.
+
+## 10. Connecting computers
+
+1. On the first computer, the user pastes the client secret of the Google app and signs in to Google in the browser. The app makes a random key for the data.
+2. The user copies the recovery key into a password manager.
+3. On another computer, the user pastes the recovery key and signs in to the same Google account.
+4. Nothing is saved on a computer until the sign-in and the key are both right.
+
+- Google Drive holds one file to check the key and one encrypted file per computer. Google sees how many computers there are, but not their names.
+- When a computer is removed, everything is encrypted with a new key. The others show that they need the new recovery key.
+- Removing a computer cannot delete what it already has. If it was stolen, the user also ends its access in the Google account.
+- Disconnecting deletes the key from this computer only. The data in Drive stays.

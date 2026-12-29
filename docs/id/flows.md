@@ -151,3 +151,15 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 2. Belum ada proyek yang boleh memakai akun baru. Pengguna mengizinkannya per proyek.
 3. Kunci bisa diganti, tetapi hanya dengan milik akun yang sama. Izinnya tetap.
 4. Sebelum akun diputuskan, aplikasi menampilkan proyek yang kehilangan akses. Kuncinya dihapus dari komputer ini. Tokennya sendiri tetap berlaku sampai pengguna menghapusnya di layanan itu.
+
+## 10. Menyambungkan komputer
+
+1. Di komputer pertama, pengguna menempel client secret dari aplikasi Google lalu login ke Google di browser. Aplikasi membuat kunci acak untuk datanya.
+2. Pengguna menyalin kunci pemulihan ke pengelola kata sandi.
+3. Di komputer lain, pengguna menempel kunci pemulihan lalu login ke akun Google yang sama.
+4. Tidak ada yang disimpan di komputer sebelum login dan kuncinya sama-sama benar.
+
+- Google Drive menyimpan satu file untuk memeriksa kunci dan satu file terenkripsi per komputer. Google melihat jumlah komputernya, tetapi bukan namanya.
+- Saat sebuah komputer dikeluarkan, semuanya dienkripsi dengan kunci baru. Komputer lain memberi tahu bahwa kunci pemulihan baru dibutuhkan.
+- Mengeluarkan komputer tidak bisa menghapus data yang sudah ada di sana. Kalau komputernya dicuri, pengguna juga mengakhiri aksesnya di akun Google.
+- Memutuskan komputer hanya menghapus kunci dari komputer itu. Data di Drive tetap ada.

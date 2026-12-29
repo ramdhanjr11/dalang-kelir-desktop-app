@@ -26,7 +26,7 @@ export class KeyStore {
   #content: Content | undefined;
   #isUnreadable = false;
   #master: Buffer | undefined;
-  #onChange: () => void = () => undefined;
+  readonly #listeners: (() => void)[] = [];
   /** Changes run one after the other, so none of them gets lost. */
   #last: Promise<unknown>;
 
@@ -36,11 +36,16 @@ export class KeyStore {
   }
 
   onChange(listener: () => void): void {
-    this.#onChange = listener;
+    this.#listeners.push(listener);
   }
 
   get isOpen(): boolean {
     return this.#master !== undefined;
+  }
+
+  /** Works while the keys are locked too. */
+  has(id: string): boolean {
+    return this.#content?.keys[id] !== undefined;
   }
 
   readStatus(): Promise<VaultStatus> {
@@ -145,7 +150,9 @@ export class KeyStore {
     this.#last = next.catch(() => undefined);
     if (!isChange) return next;
     return next.then((value) => {
-      this.#onChange();
+      this.#listeners.forEach((listener) => {
+        listener();
+      });
       return value;
     });
   }

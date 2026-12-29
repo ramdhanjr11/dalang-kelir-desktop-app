@@ -77,6 +77,21 @@ function createVaultRequests() {
   };
 }
 
+function createSyncRequests() {
+  return {
+    getSync: vi.fn<DalangApi['getSync']>(() => succeed({ status: 'off', computers: [] })),
+    checkSync: vi.fn<DalangApi['checkSync']>(() => succeed(null)),
+    startSync: vi.fn<DalangApi['startSync']>(() => succeed(null)),
+    joinSync: vi.fn<DalangApi['joinSync']>(() => succeed(null)),
+    signInAgain: vi.fn<DalangApi['signInAgain']>(() => succeed(null)),
+    cancelSignIn: vi.fn<DalangApi['cancelSignIn']>(() => succeed(null)),
+    enterNewKey: vi.fn<DalangApi['enterNewKey']>(() => succeed(null)),
+    copyRecoveryKey: vi.fn<DalangApi['copyRecoveryKey']>(() => succeed(null)),
+    removeComputer: vi.fn<DalangApi['removeComputer']>(() => succeed(null)),
+    leaveSync: vi.fn<DalangApi['leaveSync']>(() => succeed(null)),
+  };
+}
+
 function createRequests(board: Board) {
   const running = board.tasks.filter(({ status }) => status === 'running').length;
   return {
@@ -126,6 +141,7 @@ export function installFakeDalang(board: Board = createBoard()) {
     ...createChatRequests(),
     ...createBackupRequests(),
     ...createVaultRequests(),
+    ...createSyncRequests(),
     onChange: (listener: () => void) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

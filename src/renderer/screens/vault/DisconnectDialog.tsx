@@ -1,7 +1,7 @@
 import type { Account } from '../../../shared/account';
 import { useNote } from '../../app/use-note';
 import { useTexts } from '../../i18n/language';
-import { ConfirmDelete } from './ConfirmDelete';
+import { ConfirmDelete } from '../../components/ConfirmDelete';
 
 interface DisconnectDialogProps {
   account: Account;

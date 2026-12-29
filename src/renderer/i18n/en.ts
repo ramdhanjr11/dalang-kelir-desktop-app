@@ -1,11 +1,12 @@
 import type { AgentFailure, AgentStop } from '../../shared/agent';
-import type { RefusalReason } from '../../shared/api';
 import type { Priority, TaskStatus } from '../../shared/board';
 import { backup } from './en-backup';
 import { chat } from './en-chat';
+import { computers } from './en-computers';
 import { decision } from './en-decision';
 import { inbox } from './en-inbox';
 import { password } from './en-password';
+import { refusals } from './en-refusals';
 import { report } from './en-report';
 import { rules } from './en-rules';
 import { schedule } from './en-schedule';
@@ -27,31 +28,6 @@ const priorities: Record<Priority, string> = {
   low: 'Low priority',
   medium: 'Medium priority',
   high: 'High priority',
-};
-
-const refusals: Record<RefusalReason, string> = {
-  not_allowed: 'This task cannot move there now. Its status may have just changed.',
-  waits_for_other: 'This task waits for another one. Finish that one first.',
-  not_found: 'This no longer exists. It may have just changed.',
-  name_taken: 'Another project already has that name. Choose a different one.',
-  folder_missing: 'That folder does not exist. Choose another one.',
-  limit_reached: 'All places for agents are taken. Pause one or wait until it is done.',
-  daily_limit: 'The daily limit of this project is reached. Raise it in Rules, or go on tomorrow.',
-  no_repository:
-    'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
-  no_terminal: 'No terminal could be opened. Check that PowerShell works on this computer.',
-  vault_locked: 'The Vault is locked. Unlock it first.',
-  account_name_taken: 'Another account already has that name. Choose a different one.',
-  other_account: 'This token belongs to another account. Connect that one separately.',
-  key_refused: 'GitHub did not accept this token. Check that you copied all of it.',
-  no_connection: 'GitHub could not be reached. Check the internet connection and try again.',
-  no_github_repository:
-    'The folder of this project has no repository on GitHub. Add one as the remote “origin” first.',
-  no_encryption:
-    'This computer cannot encrypt keys right now, so nothing was saved. Restart it and try again.',
-  wrong_password: 'The password is wrong, or the file is damaged.',
-  not_a_backup: 'This file is not a backup that this version can read.',
-  failed: 'That did not work and nothing was changed. Try again.',
 };
 
 const failures: Record<AgentFailure, string> = {
@@ -111,6 +87,7 @@ export const en = {
   usage,
   password,
   vault,
+  computers,
   search,
   report,
   rules,

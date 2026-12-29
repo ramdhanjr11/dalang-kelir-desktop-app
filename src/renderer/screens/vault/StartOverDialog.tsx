@@ -1,6 +1,6 @@
 import { useNote } from '../../app/use-note';
 import { useTexts } from '../../i18n/language';
-import { ConfirmDelete } from './ConfirmDelete';
+import { ConfirmDelete } from '../../components/ConfirmDelete';
 
 export function StartOverDialog({ onClose }: { onClose: () => void }) {
   const texts = useTexts().vault;

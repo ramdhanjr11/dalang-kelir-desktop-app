@@ -6,7 +6,7 @@ Aplikasi desktop pribadi untuk bekerja dengan banyak AI agent, cukup dengan bica
 
 Dalam pertunjukan wayang, *dalang* menjalankan seluruh cerita, dan *kelir* adalah layar tempat semuanya terlihat.
 
-> **Status: awal pengembangan.** Proyek, obrolan, Papan, agent, persetujuan, aturan, jadwal, laporan harian, cadangan tanpa kunci, layar kerja dengan Inbox dan Pemakaian, serta Vault dengan GitHub sudah berjalan di aplikasi. Layanan lain, isu dari GitHub dan GitLab, serta sync sedang dibuat [tahap demi tahap](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). Gambarnya menunjukkan rancangan, jadi tampilan aplikasi masih bisa berbeda.
+> **Status: awal pengembangan.** Proyek, obrolan, Papan, agent, persetujuan, aturan, jadwal, laporan harian, cadangan tanpa kunci, layar kerja dengan Inbox dan Pemakaian, Vault dengan GitHub, serta menyambungkan komputer lewat Google Drive sudah berjalan di aplikasi. Layanan lain, isu dari GitHub dan GitLab, serta sync datanya sendiri sedang dibuat [tahap demi tahap](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). Gambarnya menunjukkan rancangan, jadi tampilan aplikasi masih bisa berbeda.
 
 ![Layar kerja dengan proyek di kiri, obrolan di tengah, dan Papan di kanan](../../design/screens/workspace.png)
 

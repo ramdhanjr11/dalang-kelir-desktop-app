@@ -46,6 +46,18 @@ export async function launchApp(
   return { app, page, close: () => app.close() };
 }
 
+/** Catches the next copied text. The real clipboard belongs to the person at this computer. */
+export const catchCopy = (running: ElectronApplication): Promise<string> =>
+  running.evaluate(
+    ({ clipboard }) =>
+      new Promise<string>((resolve) => {
+        clipboard.writeText = (text) => {
+          resolve(text);
+          return Promise.resolve();
+        };
+      }),
+  );
+
 export async function addProject({ app, page }: RunningApp, folder: string): Promise<void> {
   // The folder window belongs to Windows and cannot be used by a test.
   await app.evaluate(({ dialog }, path) => {

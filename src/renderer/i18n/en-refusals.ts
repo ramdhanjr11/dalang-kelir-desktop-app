@@ -1,0 +1,40 @@
+import type { RefusalReason } from '../../shared/api';
+
+/** Why something was refused, and what to do about it. */
+export const refusals: Record<RefusalReason, string> = {
+  not_allowed: 'This task cannot move there now. Its status may have just changed.',
+  waits_for_other: 'This task waits for another one. Finish that one first.',
+  not_found: 'This no longer exists. It may have just changed.',
+  name_taken: 'Another project already has that name. Choose a different one.',
+  folder_missing: 'That folder does not exist. Choose another one.',
+  limit_reached: 'All places for agents are taken. Pause one or wait until it is done.',
+  daily_limit: 'The daily limit of this project is reached. Raise it in Rules, or go on tomorrow.',
+  no_repository:
+    'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
+  no_terminal: 'No terminal could be opened. Check that PowerShell works on this computer.',
+  vault_locked: 'The Vault is locked. Unlock it first.',
+  account_name_taken: 'Another account already has that name. Choose a different one.',
+  other_account: 'This token belongs to another account. Connect that one separately.',
+  key_refused: 'GitHub did not accept this token. Check that you copied all of it.',
+  no_connection: 'GitHub could not be reached. Check the internet connection and try again.',
+  no_github_repository:
+    'The folder of this project has no repository on GitHub. Add one as the remote “origin” first.',
+  no_encryption:
+    'This computer cannot encrypt keys right now, so nothing was saved. Restart it and try again.',
+  wrong_password: 'The password is wrong, or the file is damaged.',
+  google_offline: 'Google Drive did not answer. Check the internet connection and try again.',
+  google_signed_out: 'Google ended the sign-in. Sign in again.',
+  google_refused:
+    'Google said no. Sign in again and allow Dalang Kelir to use its own files in Google Drive.',
+  secret_refused: 'Google did not accept this code. Check that you copied all of it.',
+  sign_in_stopped: 'The sign-in was stopped before it was finished. Nothing was changed.',
+  sync_exists:
+    'This Google account already has data of Dalang Kelir. Choose “I have a recovery key” instead. If the key is lost, delete the folder “Dalang Kelir” in Google Drive and start again.',
+  sync_missing:
+    'This Google account has no data of Dalang Kelir. Sign in with the account that the other computer uses.',
+  bad_recovery_key: 'This is not a complete recovery key. Copy it again.',
+  other_recovery_key:
+    'This recovery key is no longer used. Copy the newest one on another computer.',
+  not_a_backup: 'This file is not a backup that this version can read.',
+  failed: 'That did not work and nothing was changed. Try again.',
+};
