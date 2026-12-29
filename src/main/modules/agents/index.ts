@@ -9,10 +9,10 @@ export type {
 } from './agent-provider';
 export { createClaudeProvider } from './claude/claude.adapter';
 export { findEngine } from './claude/find-engine';
-export { createBranches, type Branches } from './branches.adapter';
-export { createChanges, type Changes } from './changes.adapter';
-export { Dalang } from './dalang';
-export { Supervisor } from './supervisor';
-export { createWorkService, type WorkService } from './work.service';
-export { createWorkspaces, type Workspaces } from './workspaces.adapter';
-export { Handover } from './handover';
+export { createBranches, type Branches } from './git/branches.adapter';
+export { createChanges, type Changes } from './git/changes.adapter';
+export { Dalang } from './chat/dalang';
+export { Supervisor } from './runs/supervisor';
+export { createWorkService, type WorkService } from './runs/work.service';
+export { createWorkspaces, type Workspaces } from './git/workspaces.adapter';
+export { Handover } from './runs/handover';
