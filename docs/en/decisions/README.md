@@ -23,6 +23,8 @@ Nothing right now.
 | [0003](0003-sync-storage.md): sync through the user's own Google Drive, encrypted | 2026-12-28 |
 | Work goes to `development` first, and `main` holds only tagged releases | 2026-12-28 |
 | No CI. Checks run on the computer before a pull request | 2026-12-28 |
+| Workspace in three parts, with one Inbox for all projects. Replaces the layout with one column | 2026-12-29 |
+| `react-markdown` and `remark-gfm` show the answers in the chat | 2026-12-29 |
 
 ## How decisions are made
 

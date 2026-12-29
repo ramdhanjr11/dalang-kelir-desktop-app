@@ -24,10 +24,25 @@ Token values live only in [design/tokens.css](../../design/tokens.css). This doc
 | Column icons | `--issues`, `--todo`, `--go-solid` | Issues, Todo, In progress |
 | Project background | `--project-main`, `--project-second` | Gunungan behind the screen |
 | Agent mark | `--agent` | The initial on a running task |
+| Bars in a chart | `--chart` | Cost per day |
 
 - One area has only one white main button.
 - Text contrast is at least 4.5:1.
 - Each project has its own gunungan colour in the background, so you always know where you are. The pairs are in `design/tokens.css` and repeat after six projects.
+
+## Layout
+
+The workspace has three parts:
+
+| Part | Holds |
+|---|---|
+| Left | Search, Inbox, Usage, Daily report, and the projects with their agents |
+| Middle | The chat with Dalang, or the open screen |
+| Right | The work: Board, Agent and Changes |
+
+- The right part can be hidden. The chat is always enough to go on.
+- Each part scrolls by itself, and the message field stays in view.
+- A chart uses one colour, `--chart`, shows its values on hover and with the arrow keys, and can also be read as a table.
 
 ## Type
 

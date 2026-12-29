@@ -24,10 +24,25 @@ Nilai token hanya ditulis di [design/tokens.css](../../design/tokens.css). Dokum
 | Ikon kolom | `--issues`, `--todo`, `--go-solid` | Isu, Todo, Berjalan |
 | Latar proyek | `--project-main`, `--project-second` | Gunungan di belakang layar |
 | Tanda wayang | `--agent` | Inisial di tugas yang berjalan |
+| Batang grafik | `--chart` | Biaya per hari |
 
 - Satu area hanya punya satu tombol utama putih.
 - Kontras teks minimal 4,5:1.
 - Tiap proyek punya satu warna gunungan di latar sebagai penanda tempat. Pasangan warnanya ada di `design/tokens.css` dan berulang setelah enam proyek.
+
+## Susunan
+
+Layar kerja punya tiga bagian:
+
+| Bagian | Isi |
+|---|---|
+| Kiri | Pencarian, Inbox, Pemakaian, Laporan harian, dan proyek beserta wayangnya |
+| Tengah | Obrolan dengan Dalang, atau layar yang dibuka |
+| Kanan | Pekerjaan: Papan, Wayang, dan Perubahan |
+
+- Bagian kanan bisa ditutup. Obrolan saja selalu cukup untuk melanjutkan.
+- Tiap bagian bergulir sendiri, dan kolom tulis selalu terlihat.
+- Grafik memakai satu warna, `--chart`, menampilkan nilainya saat disorot dan dengan tombol panah, serta bisa dibaca sebagai tabel.
 
 ## Huruf
 

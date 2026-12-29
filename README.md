@@ -6,26 +6,42 @@ A personal desktop app for getting work done with many AI agents while talking t
 
 In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole show, and the *kelir* is the screen where it all becomes visible.
 
-> **Status: early development.** The app opens an empty, secured window. The features below describe the plan and are built [stage by stage](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones).
+> **Status: early development.** Projects, the chat, the Board, agents, approvals, rules, schedules, the daily report and backups without keys already work in the app. The Vault, issues from GitHub and GitLab, sync, and the new workspace with Inbox and Usage are being built [stage by stage](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). The images show the design, so the app can still look different.
 
-![Board with issues, todos and work in progress](design/screens/board.png)
+![Workspace with projects on the left, the chat in the middle and the Board on the right](design/screens/workspace.png)
 
 ## Features
+
+### Workspace
+- Projects and agents on the left, the chat in the middle, and the work on the right. Hide the right panel for a calm screen.
+- Answers appear as they are written, with tables and code, and can be stopped.
+- See what Dalang did for an answer in one folded line.
+- Approve, change or deny an action inside the chat, with the exact command in view.
+- Search projects, screens and actions from one field with Ctrl+K.
+
+### Inbox
+- Every question, permission and idea from all projects in one list.
+- Answer with one click or in your own words.
+
+![Inbox with a permission, questions and ideas from several projects](design/screens/inbox.png)
 
 ### One conversation per project
 - Each project has its own Dalang, chat, board, memory and permissions.
 - Write freely, for example "checkout error on mobile, add price filter", and Dalang turns it into cards.
 - Change the account or model without losing the context of the work.
-- Pin up to three projects as tabs and search the rest. Projects that need you come first.
+- Projects that need you come first, and the rest can be searched.
 
 ### Board
 - Issues, todos and work in progress, with anything waiting for you at the top.
 - Issues come from GitHub, GitLab, you, or the agents themselves.
 - A task can wait for another task to finish.
 
+![Board with issues, todos and work in progress](design/screens/board.png)
+
 ### Agent detail
 - Steps, code changes, log, cost and allowed accounts for each agent.
 - Pause one agent, or stop all of them at once.
+- Open the folder of a task in a terminal to take over yourself.
 
 ![Agent detail with steps and code changes](design/screens/agent-detail.png)
 
@@ -49,6 +65,12 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 - Leave lines out, add your own work, and copy the result as plain text.
 
 ![Daily report grouped by project](design/screens/daily-report.png)
+
+### Usage
+- Cost and finished tasks per day, next to your daily limit.
+- Compare projects, or read every chart as a table.
+
+![Usage with cost and finished tasks per day](design/screens/usage.png)
 
 ### Several computers
 - Sync through your own Google Drive. Data is encrypted before it leaves the computer.
@@ -74,7 +96,7 @@ The first start downloads Electron, so it takes longer. The app window runs dire
 
 ## Try the UI prototypes
 
-Clone this repository, then open [design/ui/Main.dc.html](design/ui/Main.dc.html) in your browser. The screens link to each other and use sample data. An internet connection is needed for React and the fonts.
+Clone this repository, then open [design/ui/Kerja.dc.html](design/ui/Kerja.dc.html) in your browser. The screens link to each other and use sample data. An internet connection is needed for React and the fonts.
 
 ## Documentation
 
@@ -104,3 +126,4 @@ Rules for Claude are in English only: [CLAUDE.md](CLAUDE.md), [code](.claude/rul
 3. Vault: GitHub first, then GitLab, SSH and other services.
 4. Schedules, issues from GitHub and GitLab, and encrypted backups.
 5. Sync between computers.
+6. New workspace: chat, Inbox and usage.
