@@ -4,6 +4,7 @@ import type { RefusalReason } from '../../../shared/api';
 import { useLoaded } from '../../app/use-loaded';
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
+import { CloseButton } from '../../components/CloseButton';
 import { Dialog } from '../../components/Dialog';
 import form from '../../components/Form.module.css';
 import { useTexts } from '../../i18n/language';
@@ -43,7 +44,7 @@ export function ReleaseDialog({ project, onClose }: ReleaseDialogProps) {
         )}
         {refusal && <p role="alert">{refusals[refusal]}</p>}
         <div className={form['actions']}>
-          <Button onClick={onClose}>{close}</Button>
+          <CloseButton>{close}</CloseButton>
           <Button variant="primary" disabled={isBusy} onClick={() => void release()}>
             {isBusy ? texts.releasing : texts.release}
           </Button>

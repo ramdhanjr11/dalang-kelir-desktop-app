@@ -2,6 +2,7 @@ import { useState, type ReactNode, type SyntheticEvent } from 'react';
 import type { Result } from '../../../shared/api';
 import type { Server, ServerKey } from '../../../shared/server';
 import { Button } from '../../components/Button';
+import { CloseButton } from '../../components/CloseButton';
 import form from '../../components/Form.module.css';
 import { useTexts } from '../../i18n/language';
 import { KeyFileField } from './KeyFileField';
@@ -79,7 +80,7 @@ export function ServerForm(props: ServerFormProps) {
             {vault.back}
           </Button>
         )}
-        <Button onClick={onClose}>{close}</Button>
+        <CloseButton>{close}</CloseButton>
         <Button type="submit" variant="primary" disabled={isBusy}>
           {isBusy ? vault.connecting : next}
         </Button>

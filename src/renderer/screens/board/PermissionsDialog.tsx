@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { RefusalReason } from '../../../shared/api';
 import type { Board } from '../../../shared/board';
 import { actionKindSchema, allowedLevels } from '../../../shared/permission';
-import { Button } from '../../components/Button';
+import { CloseButton } from '../../components/CloseButton';
 import { Dialog } from '../../components/Dialog';
 import { Select } from '../../components/Select';
 import { useTexts } from '../../i18n/language';
@@ -33,7 +33,7 @@ export function PermissionsDialog({ board, onClose }: { board: Board; onClose: (
         <p>{texts.permissions.neverAutomatic}</p>
         <p aria-live="polite">{refusal && texts.refusals[refusal]}</p>
         <div className={styles['actions']}>
-          <Button onClick={onClose}>{texts.close}</Button>
+          <CloseButton>{texts.close}</CloseButton>
         </div>
       </div>
     </Dialog>

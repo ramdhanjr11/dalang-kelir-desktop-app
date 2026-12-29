@@ -4,6 +4,7 @@ import type { Elsewhere, Project } from '../../../shared/board';
 import { useLoaded } from '../../app/use-loaded';
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
+import { CloseButton } from '../../components/CloseButton';
 import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { Dialog } from '../../components/Dialog';
 import { FolderField } from '../../components/FolderField';
@@ -73,7 +74,7 @@ export function TakeDialog({ project, elsewhere, onClose }: TakeDialogProps) {
           }}
         />
         <div className={form['actions']}>
-          <Button onClick={onClose}>{close}</Button>
+          <CloseButton>{close}</CloseButton>
           <Button variant="primary" disabled={isBusy} onClick={() => void take()}>
             {isBusy ? texts.taking : texts.take}
           </Button>

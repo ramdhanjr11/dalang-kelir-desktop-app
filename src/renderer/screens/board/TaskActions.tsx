@@ -1,4 +1,5 @@
 import { Button } from '../../components/Button';
+import { CloseButton } from '../../components/CloseButton';
 import { PrioritySelect } from '../../components/PrioritySelect';
 import { useTexts } from '../../i18n/language';
 import styles from './TaskActions.module.css';
@@ -12,7 +13,7 @@ interface TaskActionsProps extends TaskControlProps {
 }
 
 export function TaskActions({ isBlocked, onOpenWork, ...props }: TaskActionsProps) {
-  const { projectId, task, onClose } = props;
+  const { projectId, task } = props;
   const texts = useTexts();
   const send = useTaskRequest(props);
   const action = useMainAction(props);
@@ -38,9 +39,7 @@ export function TaskActions({ isBlocked, onOpenWork, ...props }: TaskActionsProp
         <Button onClick={() => void send(window.dalang.reorderTask({ ...ref, direction: 'down' }))}>
           {texts.board.moveDown}
         </Button>
-        <Button className={styles['close']} onClick={onClose}>
-          {texts.close}
-        </Button>
+        <CloseButton className={styles['close']}>{texts.close}</CloseButton>
       </div>
     </>
   );

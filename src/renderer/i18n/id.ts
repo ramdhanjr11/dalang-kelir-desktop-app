@@ -27,6 +27,11 @@ export const id: Texts = {
   loadFailed: 'Data Anda tidak bisa dimuat',
   loadFailedHelp:
     'Tidak ada yang berubah. Coba lagi, atau buka ulang aplikasi kalau masih terjadi.',
+  dialog: {
+    lose: 'Buang yang sudah Anda ketik?',
+    keep: 'Lanjut menulis',
+    discard: 'Buang',
+  },
   closing: {
     title: 'Wayang masih bekerja',
     help: 'Wayang bisa lanjut di latar belakang. Aplikasinya lalu ada di area ikon, di sebelah jam. Kalau dihentikan, tugasnya kembali ke Todo dan file-nya tetap ada.',

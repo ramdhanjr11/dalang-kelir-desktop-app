@@ -2,6 +2,7 @@ import { useState, type SyntheticEvent } from 'react';
 import type { Priority } from '../../../shared/board';
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
+import { CloseButton } from '../../components/CloseButton';
 import { Dialog } from '../../components/Dialog';
 import { PrioritySelect } from '../../components/PrioritySelect';
 import { Segmented } from '../../components/Segmented';
@@ -70,7 +71,7 @@ export function AddTaskDialog({ projectId, onClose }: AddTaskDialogProps) {
         />
         <PrioritySelect value={priority} onChange={setPriority} />
         <div className={styles['actions']}>
-          <Button onClick={onClose}>{texts.cancel}</Button>
+          <CloseButton>{texts.cancel}</CloseButton>
           <Button type="submit" variant="primary">
             {texts.board.addTask}
           </Button>

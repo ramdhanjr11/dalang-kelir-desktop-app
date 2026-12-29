@@ -72,7 +72,8 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **FolderField** | Menampilkan folder yang dipilih. Folder hanya bisa dipilih, tidak diketik |
 | **NewPasswordForm** | Untuk kata sandi yang tidak bisa dipulihkan. Diketik dua kali, dan teks di bawahnya menjelaskan tempat menyimpannya |
 | **Checkbox** | 22 px, seluruh baris bisa diklik |
-| **Dialog** | `--sheet` solid di atas `--scrim`. Esc menutup, fokus masuk saat dibuka dan kembali saat ditutup |
+| **Dialog** | `--sheet` solid di atas `--scrim`. Esc dan klik di sebelahnya menutup. Kalau ada teks yang diketik, klik tidak berpengaruh dan Esc atau Batal bertanya dulu, fokus masuk saat dibuka dan kembali saat ditutup |
+| **CloseButton** | Menutup dialog tempatnya berada, dengan pertanyaan yang sama. Pakai untuk Batal dan Tutup |
 | **ConfirmDelete** | Dialog yang menyebutkan apa yang hilang sebelum sesuatu dihapus permanen. Tombol merahnya menyebut tindakannya |
 | **DecisionBanner** | Kuning, di atas isi. Berisi aksi, tujuan, dampak, dan perintah persisnya |
 | **TaskCard** | Judul, prioritas, dan sumber. Saat berjalan ditambah langkah dan nama wayang |

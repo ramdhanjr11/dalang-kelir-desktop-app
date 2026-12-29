@@ -2,6 +2,7 @@ import { useState, type ReactNode, type SyntheticEvent } from 'react';
 import type { Service } from '../../../shared/account';
 import type { Result } from '../../../shared/api';
 import { Button } from '../../components/Button';
+import { CloseButton } from '../../components/CloseButton';
 import form from '../../components/Form.module.css';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
@@ -67,7 +68,7 @@ export function TokenForm(props: TokenFormProps) {
             {vault.makeToken}
           </Button>
         )}
-        <Button onClick={onClose}>{close}</Button>
+        <CloseButton>{close}</CloseButton>
         <Button type="submit" variant="primary" disabled={isBusy}>
           {isBusy ? vault.connecting : submitText}
         </Button>
