@@ -1,17 +1,16 @@
-import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { appEventSchema, type AppEvent } from '../../../shared/events';
 import type { EventBus } from '../../platform/event-bus';
 import { seal, sealedSchema, unseal } from '../../platform/seal';
 import { Refusal } from '../../refusal';
 import type { CloudFile, CloudFiles } from './drive.adapter';
+import { createKeyId } from './key-id';
 
 /** How many events are in one file. Only the last file of a computer is still growing. */
 export const PART_SIZE = 200;
 const NAME = /^log\.([\w-]+)\.([\w-]+)\.(\d+)\.(\d+)\.json$/;
 
 interface LogFile extends CloudFile {
-  /** Tells which key opens it. The key cannot be found from this. */
   keyId: string;
   computerId: string;
   part: number;
@@ -24,9 +23,6 @@ export interface Download {
   /** Another computer has a newer app that saves something this one cannot read. */
   hasNewer: boolean;
 }
-
-const createKeyId = (key: Buffer) =>
-  createHash('sha256').update('dalang-kelir').update(key).digest('hex').slice(0, 12);
 
 const nameOf = ({ keyId, computerId, part, count }: Omit<LogFile, keyof CloudFile>) =>
   ['log', keyId, computerId, part, count, 'json'].join('.');
@@ -115,12 +111,6 @@ export class SharedLog {
         await other.#write({ ...file, keyId: other.#keyId }, await this.#read(file));
       }
     }
-  }
-
-  /** Removes what another key opens. */
-  async removeOthers(): Promise<void> {
-    const files = (await this.#files.list()).flatMap(readName);
-    for (const file of files) if (file.keyId !== this.#keyId) await this.#files.remove(file.id);
   }
 
   async #list(): Promise<LogFile[]> {

@@ -1,26 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Refusal } from '../../refusal';
-import { createMemoryBus } from '../../test/create-memory-bus';
-import { createMemoryKeyFile } from '../../test/create-memory-key-file';
-import { createMemoryFiles, createPretendGoogle } from '../../test/create-pretend-google';
-import { KeyStore } from '../vault';
-import { Sync } from './sync.service';
+import { createMemoryFiles } from '../../test/create-pretend-google';
+import { createSyncComputer, type TestComputer } from '../../test/create-sync-computer';
 
 const SECRET = 'pretend-secret';
 let drive: ReturnType<typeof createMemoryFiles>;
-
-async function createComputer(name: string) {
-  const keyFile = createMemoryKeyFile();
-  const keys = new KeyStore(keyFile);
-  await keys.create('a pretend password');
-  const google = createPretendGoogle();
-  const bus = createMemoryBus();
-  const { deviceId: id } = bus.saved;
-  const sync = new Sync({ bus, keys, google, openDrive: () => drive.files, name });
-  return { id, sync, bus, keys, keyFile, google };
-}
-type TestComputer = Awaited<ReturnType<typeof createComputer>>;
-
+const createComputer = (name: string) => createSyncComputer(name, () => drive.files);
 let first: TestComputer;
 let second: TestComputer;
 const listNames = ({ sync }: TestComputer) =>

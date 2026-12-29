@@ -52,6 +52,7 @@ export const requestNames = [
   'cancelSignIn',
   'enterNewKey',
   'copyRecoveryKey',
+  'shareKeys',
   'getConflicts',
   'hideConflicts',
   'removeComputer',

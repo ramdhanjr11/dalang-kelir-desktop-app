@@ -73,6 +73,6 @@ export function createServices(outside: Outside) {
     inbox,
     schedules,
     backups,
-    sync: new Sync({ ...outside, keys, name: hostname() }),
+    sync: new Sync({ ...outside, keys, accounts, name: hostname() }),
   };
 }

@@ -3,25 +3,30 @@ import { NO_PROJECT } from '../../../shared/account-events';
 import type { SyncState } from '../../../shared/sync';
 import type { EventBus } from '../../platform/event-bus';
 import { Refusal } from '../../refusal';
-import type { KeyStore } from '../vault';
+import type { Accounts, KeyStore } from '../vault';
 import type { OpenDrive } from './drive.adapter';
 import { exchangeEvents } from './exchange-events';
 import type { Google, GoogleAccess } from './google-sign-in.adapter';
+import { KeyExchange } from './key-exchange';
 import { readRecoveryKey, writeRecoveryKey } from './recovery-key';
 import { SavedSync, type Saved } from './saved-sync';
+import { SignIn } from './sign-in';
 import { SyncNotes } from './sync-notes';
 import { SyncSpace, type KnownComputer } from './sync-space';
 
 export interface SyncDependencies {
   bus: EventBus;
   keys: KeyStore;
+  accounts: Pick<Accounts, 'list'>;
   google: Google;
   openDrive: OpenDrive;
   /** The name of this computer. */
   name: string;
 }
 
-type Seen = Pick<SyncState, 'status' | 'syncedAt'> & { computers: KnownComputer[] };
+type Seen = Pick<SyncState, 'status' | 'syncedAt' | 'sharesKeys'> & { computers: KnownComputer[] };
+
+type Shared = Required<Pick<SyncState, 'sharesKeys'>> & { key: Buffer };
 
 /** What the state is when a check ends with one of these. */
 const states = {
@@ -34,8 +39,9 @@ export class Sync {
   readonly notes = new SyncNotes();
   readonly #dependencies: SyncDependencies;
   readonly #saved: SavedSync;
+  readonly #keyExchange: KeyExchange;
   #seen: Seen = { status: 'checking', computers: [] };
-  #signIn: AbortController | undefined;
+  readonly #signIn: SignIn;
   #onChange: () => void = () => undefined;
   /** One thing at a time, because two of them could change the same files. */
   #last: Promise<unknown> = Promise.resolve();
@@ -44,6 +50,8 @@ export class Sync {
   constructor(dependencies: SyncDependencies) {
     this.#dependencies = dependencies;
     this.#saved = new SavedSync(dependencies.keys);
+    this.#signIn = new SignIn(dependencies.google);
+    this.#keyExchange = new KeyExchange({ ...dependencies, computerId: this.#computer.id });
     dependencies.bus.follow(this.notes);
   }
 
@@ -69,7 +77,7 @@ export class Sync {
   /** On the first computer. */
   async start(secret: string): Promise<void> {
     this.#checkOff();
-    const access = { secret, refreshToken: await this.#askToSignIn(secret) };
+    const access = { secret, refreshToken: await this.#signIn.ask(secret) };
     await this.#queue(async () => {
       const space = await this.#openSpace(access);
       if (await space.exists()) throw new Refusal('sync_exists');
@@ -88,14 +96,14 @@ export class Sync {
   async join(text: string): Promise<void> {
     this.#checkOff();
     const { key, secret } = readRecoveryKey(text);
-    const access = { secret, refreshToken: await this.#askToSignIn(secret) };
+    const access = { secret, refreshToken: await this.#signIn.ask(secret) };
     await this.#queue(() => this.#enter({ ...access, key }));
   }
 
   /** Google ends a sign-in from time to time. */
   async signInAgain(): Promise<void> {
     const saved = await this.#saved.read();
-    const access = { ...saved, refreshToken: await this.#askToSignIn(saved.secret) };
+    const access = { ...saved, refreshToken: await this.#signIn.ask(saved.secret) };
     await this.#queue(async () => {
       // Another Google account has nothing there, and must not replace the right one.
       if (!(await (await this.#openSpace(access)).exists())) throw new Refusal('sync_missing');
@@ -105,18 +113,26 @@ export class Sync {
   }
 
   cancelSignIn(): void {
-    this.#signIn?.abort();
+    this.#signIn.cancel();
   }
 
   /** After another computer was removed, and with it the key that it knew. */
   async enterNewKey(text: string): Promise<void> {
     const { key, secret } = readRecoveryKey(text);
-    const { refreshToken } = await this.#saved.read();
-    await this.#queue(() => this.#enter({ key, secret, refreshToken }));
+    const { refreshToken, sharesKeys } = await this.#saved.read();
+    await this.#queue(() => this.#enter({ key, secret, refreshToken, sharesKeys }));
   }
 
   async writeRecoveryKey(): Promise<string> {
     return writeRecoveryKey(await this.#saved.read());
+  }
+
+  /** Also puts the keys of accounts in the shared data, or takes those of this computer out. */
+  shareKeys(isOn: boolean): Promise<void> {
+    return this.#queue(async () => {
+      await this.#saved.save({ ...(await this.#saved.read()), sharesKeys: isOn });
+      await this.#check();
+    });
   }
 
   /** The removed computer still has the old key, so everything gets a new one. */
@@ -125,7 +141,7 @@ export class Sync {
     return this.#queue(async () => {
       const saved = await this.#saved.read();
       const space = await this.#openSpace(saved);
-      const key = await this.#findKey(saved, space);
+      const key = await this.#saved.findKey(saved, (one) => space.isOpenedBy(one));
       if (!key) throw new Refusal('other_recovery_key');
       const computers = await space.listComputers(key);
       if (!computers.some((computer) => computer.id === id)) throw new Refusal('not_found');
@@ -143,7 +159,9 @@ export class Sync {
     return this.#queue(async () => {
       const saved = await this.#saved.read();
       try {
-        await (await this.#openSpace(saved)).removeComputer(this.#computer.id);
+        const space = await this.#openSpace(saved);
+        await space.openKeys(saved.key).remove(this.#computer.id);
+        await space.removeComputer(this.#computer.id);
       } catch (error) {
         // Without a connection it stays in the list of the others, where they can remove it.
         if (!(error instanceof Refusal)) throw error;
@@ -168,8 +186,8 @@ export class Sync {
     try {
       const saved = await this.#saved.read();
       const space = await this.#openSpace(saved);
-      const key = await this.#findKey(saved, space);
-      if (key) await this.#exchange(space, key);
+      const key = await this.#saved.findKey(saved, (one) => space.isOpenedBy(one));
+      if (key) await this.#exchange(space, { key, sharesKeys: saved.sharesKeys === true });
       else this.#show({ status: 'key_changed', computers: [] });
     } catch (error) {
       if (!(error instanceof Refusal)) console.error('The computers could not be synced.', error);
@@ -179,7 +197,7 @@ export class Sync {
     }
   }
 
-  async #exchange(space: SyncSpace, key: Buffer): Promise<void> {
+  async #exchange(space: SyncSpace, { key, sharesKeys }: Shared): Promise<void> {
     const { bus } = this.#dependencies;
     const { id, name } = this.#computer;
     if (this.notes.findName(id) !== name) {
@@ -190,10 +208,12 @@ export class Sync {
     const isListed = computers.some((computer) => computer.id === id);
     if (!isListed) await space.saveComputer(this.#computer, key);
     const { hasNewer } = await exchangeEvents(space.openLog(key), bus);
+    await this.#keyExchange.run(space.openKeys(key), sharesKeys);
     this.#show({
       status: hasNewer ? 'outdated' : 'ready',
       computers: isListed ? computers : [...computers, this.#computer],
       syncedAt: new Date().toISOString(),
+      sharesKeys,
     });
   }
 
@@ -204,25 +224,9 @@ export class Sync {
     await this.#check();
   }
 
-  /** Finishes a change of the key that was interrupted. */
-  async #findKey(saved: Saved, space: SyncSpace): Promise<Buffer | undefined> {
-    const { nextKey, ...others } = saved;
-    if (nextKey && (await space.isOpenedBy(nextKey))) {
-      await this.#saved.save({ ...others, key: nextKey });
-      return nextKey;
-    }
-    return (await space.isOpenedBy(saved.key)) ? saved.key : undefined;
-  }
-
   async #openSpace(access: GoogleAccess): Promise<SyncSpace> {
     const { google, openDrive } = this.#dependencies;
     return new SyncSpace(openDrive(await google.getToken(access)));
-  }
-
-  #askToSignIn(secret: string): Promise<string> {
-    this.cancelSignIn();
-    this.#signIn = new AbortController();
-    return this.#dependencies.google.signIn(secret, this.#signIn.signal);
   }
 
   #show(seen: Seen): void {

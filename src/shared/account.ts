@@ -32,6 +32,8 @@ export interface Account {
   /** Its name at the service. */
   login: string;
   access: Access[];
+  /** An account can come from another computer, and its key only if the user wants that. */
+  hasKey: boolean;
 }
 
 export const accountNameSchema = z.string().trim().min(1).max(60);

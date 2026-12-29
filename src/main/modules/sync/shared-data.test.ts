@@ -6,6 +6,7 @@ import { createMemoryBus } from '../../test/create-memory-bus';
 import { createMemoryFiles } from '../../test/create-pretend-google';
 import { createBoardService } from '../board';
 import { exchangeEvents } from './exchange-events';
+import { removeOtherKeys } from './key-id';
 import { PART_SIZE, SharedLog } from './shared-log';
 import { SyncNotes } from './sync-notes';
 
@@ -193,7 +194,7 @@ it('keeps what a lost computer wrote when the key changes', async () => {
   const nextKey = randomBytes(32);
   await log.copyTo(nextKey);
   log = new SharedLog(drive.files, nextKey);
-  await log.removeOthers();
+  await removeOtherKeys(drive.files, nextKey);
   const other = createComputer('OTHER');
   await other.sync();
   expect(other.read()).toHaveLength(1);

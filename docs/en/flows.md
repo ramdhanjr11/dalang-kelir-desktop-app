@@ -142,7 +142,7 @@ A project runs on one computer. A source computer that comes back online must re
 3. Only the app opens a key, right before it is used. Neither an agent nor the window ever gets it.
 4. The user can lock the Vault at any moment. It also locks when the app closes.
 
-- Without the password, the only way on is to start over. This deletes all stored keys, and accounts are connected again.
+- Without the password, the only way on is to start over. This deletes all stored keys. The accounts and their permissions stay, and each needs its key again.
 - A file that cannot be read is kept until the user chooses to start over.
 
 ### Connecting an account
@@ -170,7 +170,9 @@ A project runs on one computer. A source computer that comes back online must re
 2. It adds those events to its own log and builds every view again in the order in which things happened.
 3. Then it uploads its own new events. A computer only writes its own log. The one exception is a new key, for which one computer encrypts all logs again.
 
-- Projects, chats, Boards, rules, permissions, schedules, reports and the names of accounts are synced. Code, keys and sign-ins are not.
+- Projects, chats, Boards, rules, permissions, schedules, reports and the names of accounts are synced. Code and sign-ins are not.
+- API keys of accounts stay on the computer where they were added, until the user switches on sharing on both computers. A key is only added where it is missing, so a replaced key must be replaced on every computer.
+- Disconnecting an account deletes its key on every connected computer.
 - The agents of a project run only on the computer where it was added. The others follow it, and can add, sort and approve tasks. Talking to Dalang, starting agents and answering their questions happens on that computer.
 - When the same priority, rules or permission was changed on two computers before they knew of each other, the later change counts. The user sees a note until it is checked.
 - A task that has moved on is not moved back by an older change.

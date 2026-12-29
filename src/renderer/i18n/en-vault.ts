@@ -25,7 +25,7 @@ export const vault = {
   startOver: 'Start over',
   startOverTitle: 'Delete all stored keys?',
   startOverHelp:
-    'Every key in the Vault is deleted, and you connect your accounts again. This cannot be undone. Projects, chats and your Claude sign-in stay.',
+    'Every key in the Vault is deleted, and you add a key to each account again. If your computers are connected, you also need the recovery key. This cannot be undone. Projects, chats, permissions and your Claude sign-in stay.',
   confirmStartOver: 'Delete all keys',
   startedOver: 'All stored keys are deleted.',
   accounts: 'Connected accounts',
@@ -47,6 +47,9 @@ export const vault = {
   replaceOf: (name: string) => `Replace the key of ${name}`,
   replaceHelp: 'Use a new token of the same account. Permissions stay as they are.',
   replaced: (name: string) => `The key of ${name} is replaced.`,
+  noKey: 'Its key is not on this computer yet.',
+  addKey: 'Add key',
+  addKeyOf: (name: string) => `Add the key of ${name}`,
   disconnect: 'Disconnect',
   disconnectOf: (name: string) => `Disconnect ${name}`,
   disconnectTitle: (name: string) => `Disconnect ${name}?`,
@@ -55,7 +58,7 @@ export const vault = {
       ? `Agents in ${projects.join(', ')} lose access to this account.`
       : 'No project uses this account.',
   disconnectHelp:
-    'Its key is deleted from this computer. The token still exists on GitHub until you delete it there.',
+    'Its key is deleted from every connected computer. The token still exists on GitHub until you delete it there.',
   disconnected: (name: string) => `${name} is disconnected.`,
   access: 'Permissions',
   project: 'Project',

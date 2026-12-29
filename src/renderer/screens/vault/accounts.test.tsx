@@ -11,6 +11,7 @@ const account: Account = {
   service: 'github',
   name: 'Work',
   login: 'me',
+  hasKey: true,
   access: [{ projectId: 'store', repository: 'me/store', levels: firstLevels }],
 };
 const press = (name: string) => userEvent.click(screen.getByRole('button', { name }));

@@ -26,7 +26,7 @@ export const vault: Texts['vault'] = {
   startOver: 'Mulai dari awal',
   startOverTitle: 'Hapus semua kunci?',
   startOverHelp:
-    'Semua kunci di Kotak dihapus, dan akun perlu Anda sambungkan lagi. Ini tidak bisa dibatalkan. Proyek, obrolan, dan login Claude Anda tetap ada.',
+    'Semua kunci di Kotak dihapus, dan tiap akun perlu Anda beri kunci lagi. Kalau komputer Anda tersambung, Anda juga perlu kunci pemulihannya. Ini tidak bisa dibatalkan. Proyek, obrolan, izin, dan login Claude Anda tetap ada.',
   confirmStartOver: 'Hapus semua kunci',
   startedOver: 'Semua kunci sudah dihapus.',
   accounts: 'Akun tersambung',
@@ -50,6 +50,9 @@ export const vault: Texts['vault'] = {
   replaceOf: (name) => `Ganti kunci ${name}`,
   replaceHelp: 'Pakai token baru dari akun yang sama. Izinnya tidak berubah.',
   replaced: (name) => `Kunci ${name} sudah diganti.`,
+  noKey: 'Kuncinya belum ada di komputer ini.',
+  addKey: 'Tambah kunci',
+  addKeyOf: (name) => `Tambah kunci ${name}`,
   disconnect: 'Putuskan',
   disconnectOf: (name) => `Putuskan ${name}`,
   disconnectTitle: (name) => `Putuskan ${name}?`,
@@ -58,7 +61,7 @@ export const vault: Texts['vault'] = {
       ? `Wayang di ${projects.join(', ')} tidak bisa lagi memakai akun ini.`
       : 'Tidak ada proyek yang memakai akun ini.',
   disconnectHelp:
-    'Kuncinya dihapus dari komputer ini. Tokennya masih ada di GitHub sampai Anda menghapusnya di sana.',
+    'Kuncinya dihapus dari semua komputer yang tersambung. Tokennya masih ada di GitHub sampai Anda menghapusnya di sana.',
   disconnected: (name) => `${name} sudah diputuskan.`,
   access: 'Izin',
   project: 'Proyek',

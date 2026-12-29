@@ -23,6 +23,7 @@ export const refusals: Record<RefusalReason, string> = {
     'This computer cannot encrypt keys right now, so nothing was saved. Restart it and try again.',
   wrong_password: 'The password is wrong, or the file is damaged.',
   other_computer: 'The agents of this project run on another computer. Do this there.',
+  key_missing: 'The key of this account is not on this computer. Add it in the Vault.',
   google_offline: 'Google Drive did not answer. Check the internet connection and try again.',
   google_signed_out: 'Google ended the sign-in. Sign in again.',
   google_refused:

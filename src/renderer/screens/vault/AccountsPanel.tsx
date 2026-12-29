@@ -38,16 +38,17 @@ export function AccountsPanel({ accounts, projects, isOpen }: AccountsPanelProps
                 <h3 className={styles['name']}>{account.name}</h3>
                 <p className={styles['soft']}>GitHub, {account.login}</p>
                 <p className={styles['soft']}>{texts.usedBy(findUsers(account, projects))}</p>
+                {!account.hasKey && <p>{texts.noKey}</p>}
               </div>
               <div className={styles['actions']}>
                 <Button
                   disabled={!isOpen}
-                  aria-label={texts.replaceOf(account.name)}
+                  aria-label={(account.hasKey ? texts.replaceOf : texts.addKeyOf)(account.name)}
                   onClick={() => {
                     setOpen({ kind: 'replace', account });
                   }}
                 >
-                  {texts.replace}
+                  {account.hasKey ? texts.replace : texts.addKey}
                 </Button>
                 <Button
                   variant="danger"

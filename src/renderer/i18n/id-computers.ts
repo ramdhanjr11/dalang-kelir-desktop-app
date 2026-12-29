@@ -54,6 +54,13 @@ export const computers: Texts['computers'] = {
     'Simpan di pengelola kata sandi. Kunci ini menyambungkan komputer baru, dan tidak ada yang bisa memulihkannya. Siapa pun yang memilikinya dan bisa membuka Google Drive Anda dapat membaca semuanya.',
   copy: 'Salin kunci pemulihan',
   copied: 'Kunci pemulihan tersalin. Tempel di pengelola kata sandi Anda.',
+  shareKeys: 'API key akun',
+  shareKeysHelp:
+    'Bagikan kunci dari Kotak ke komputer Anda yang lain, dalam keadaan terenkripsi. Nyalakan juga di sana. Login Claude dan kunci SSH selalu tetap di tempatnya.',
+  shareOff: 'Hanya di sini',
+  shareOn: 'Bagikan',
+  shareKeysWarning:
+    'Komputer yang Anda keluarkan tetap menyimpan kunci yang sudah dimilikinya. Kalau komputernya hilang, ganti kuncinya di layanan itu.',
   leave: 'Putuskan komputer ini',
   leaveTitle: 'Putuskan komputer ini?',
   leaveHelp:

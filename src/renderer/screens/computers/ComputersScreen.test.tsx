@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import type { Computer, SyncStatus } from '../../../shared/sync';
@@ -94,6 +94,18 @@ it('can be opened before there is a project', async () => {
   render(<App />);
   await userEvent.click(await screen.findByRole('button', { name: 'Computers' }));
   await screen.findByRole('heading', { name: 'Computers', level: 1 });
+});
+
+it('shares keys only after the user switched it on', async () => {
+  const dalang = installFakeDalang();
+  const computers = [{ id: 'a', name: 'DESK', isThis: true }];
+  dalang.getSync.mockResolvedValue({ ok: true, value: { status: 'ready', computers } });
+  render(<App />);
+  await userEvent.click(await screen.findByRole('button', { name: 'Computers' }));
+  const group = await screen.findByRole('radiogroup', { name: 'API keys of accounts' });
+  expect(within(group).getByLabelText<HTMLInputElement>('Only here').checked).toBe(true);
+  await userEvent.click(within(group).getByLabelText('Share'));
+  expect(dalang.shareKeys).toHaveBeenCalledWith({ isOn: true });
 });
 
 it('leads to the Vault while it is locked', async () => {

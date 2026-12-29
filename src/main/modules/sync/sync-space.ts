@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { seal, sealedSchema, unseal } from '../../platform/seal';
 import { Refusal } from '../../refusal';
 import type { CloudFile, CloudFiles } from './drive.adapter';
+import { removeOtherKeys } from './key-id';
+import { SharedKeys } from './shared-keys';
 import { SharedLog } from './shared-log';
 
 const HEADER = 'sync.json';
@@ -48,6 +50,10 @@ export class SyncSpace {
     return new SharedLog(this.#files, key);
   }
 
+  openKeys(key: Buffer): SharedKeys {
+    return new SharedKeys(this.#files, key);
+  }
+
   async exists(): Promise<boolean> {
     return (await this.#find(HEADER)) !== undefined;
   }
@@ -66,13 +72,14 @@ export class SyncSpace {
 
   /**
    * Encrypts everything with the next key. The log is copied first, so an interruption at any
-   * moment leaves either the old key or the next one with all of the data.
+   * moment leaves either the old key or the next one with all of the data. Each computer adds
+   * the keys of its accounts again by itself.
    */
   async changeKey({ key, nextKey, computers }: KeyChange): Promise<void> {
     await this.openLog(key).copyTo(nextKey);
     await this.setKey(nextKey);
     for (const computer of computers) await this.saveComputer(computer, nextKey);
-    await this.openLog(nextKey).removeOthers();
+    await removeOtherKeys(this.#files, nextKey);
   }
 
   /** Leaves out computers that were saved with another key. */

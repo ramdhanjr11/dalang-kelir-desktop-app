@@ -30,10 +30,12 @@ export class Accounts {
   constructor(dependencies: AccountDependencies) {
     this.#dependencies = dependencies;
     dependencies.bus.follow(this.#list);
+    dependencies.bus.onMerged(() => void this.#forgetKeys());
   }
 
   list(): Account[] {
-    return this.#list.read();
+    const { keys } = this.#dependencies;
+    return this.#list.read().map((account) => ({ ...account, hasKey: keys.has(account.id) }));
   }
 
   /** The accounts that agents of this project may use. */
@@ -70,10 +72,9 @@ export class Accounts {
     bus.record({ type: 'account.disconnected', version: 1, projectId: NO_PROJECT, payload });
   }
 
-  /** Deletes every key, and with them every account. */
-  async startOver(): Promise<void> {
-    await this.#dependencies.keys.startOver();
-    for (const { id } of this.list()) await this.disconnect(id);
+  /** Deletes every key. The accounts stay, because other computers may still use them. */
+  startOver(): Promise<void> {
+    return this.#dependencies.keys.startOver();
   }
 
   async allow({ projectId, accountId }: AccessRef, folder: string): Promise<void> {
@@ -101,10 +102,11 @@ export class Accounts {
     });
   }
 
-  /** While the keys are locked, what is automatic asks too, so the user knows why it waits. */
+  /** Without the key, what is automatic asks too, so the user knows why it waits. */
   findLevel(ref: AccessRef, action: AccountAction): PermissionLevel {
     const level = this.#list.findAccess(ref.projectId, ref.accountId)?.levels[action] ?? 'deny';
-    return level === 'auto' && !this.#dependencies.keys.isOpen ? 'ask' : level;
+    const { keys } = this.#dependencies;
+    return level === 'auto' && !(keys.isOpen && keys.has(ref.accountId)) ? 'ask' : level;
   }
 
   checkOpen(): void {
@@ -114,10 +116,17 @@ export class Accounts {
   /** Opens the key for one request, and only in the repository that the project may use. */
   use<Value>(ref: AccessRef, run: (access: GitHubAccess) => Promise<Value>): Promise<Value> {
     const { repository } = this.#getAccess(ref);
-    return this.#dependencies.keys.use(ref.accountId, (key) => run({ key, repository }));
+    const { keys } = this.#dependencies;
+    if (!keys.has(ref.accountId)) throw new Refusal('key_missing');
+    return keys.use(ref.accountId, (key) => run({ key, repository }));
   }
 
-  #get(accountId: string): Account {
+  /** Of accounts that were disconnected on another computer. */
+  async #forgetKeys(): Promise<void> {
+    for (const id of this.#list.listGone()) await this.#dependencies.keys.delete(id);
+  }
+
+  #get(accountId: string) {
     const account = this.#list.find(accountId);
     if (!account) throw new Refusal('not_found');
     return account;
