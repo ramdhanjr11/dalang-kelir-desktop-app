@@ -25,7 +25,7 @@ const byStatus = (one: ReportLine, two: ReportLine) =>
   reportStatuses.indexOf(one.status) - reportStatuses.indexOf(two.status);
 
 const listGroups = (projects: ProjectService): Omit<ReportGroup, 'lines'>[] => [
-  ...projects.list().map(({ id, name }) => ({ projectId: id, name })),
+  ...projects.listAll().map(({ id, name }) => ({ projectId: id, name })),
   { projectId: OTHER_WORK },
 ];
 

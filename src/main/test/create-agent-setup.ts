@@ -17,6 +17,7 @@ function createPretendWorkspaces() {
   const saved: string[] = [];
   const workspaces: Workspaces = {
     prepare: (_folder, taskId) => Promise.resolve(resolve('/work', taskId)),
+    follow: () => Promise.resolve(),
     save: (folder) => {
       saved.push(folder);
       return Promise.resolve();

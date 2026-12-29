@@ -39,4 +39,6 @@ export type RefusalReason =
   | 'sync_missing'
   | 'bad_recovery_key'
   | 'other_recovery_key'
+  | 'still_working'
+  | 'work_elsewhere'
   | 'failed';

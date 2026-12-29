@@ -33,6 +33,7 @@ export const schedule: Texts['schedule'] = {
     waits_for_other: 'Menunggu tugas lain. Setelah itu mulai sendiri.',
     still_busy: 'Tugas yang terakhir belum selesai. Yang berikutnya mulai setelahnya.',
     missed: 'Waktunya lewat saat aplikasi tertutup atau komputer tidur.',
+    other_removed: 'Tugas yang ditunggunya sudah dihapus.',
     held: 'Ditahan, karena Anda menghentikan semua wayang.',
     not_allowed: 'Tugasnya tidak bisa dimulai. Mungkin masih berupa isu.',
     no_repository: 'Folder proyek butuh repositori Git dengan minimal satu commit.',

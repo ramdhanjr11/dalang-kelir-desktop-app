@@ -4,6 +4,7 @@ import { Dialog } from '../../components/Dialog';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 import styles from './ProjectPicker.module.css';
+import { ArchivedProjects } from './ArchivedProjects';
 import { ProjectRow } from './ProjectRow';
 
 interface ProjectPickerProps {
@@ -55,6 +56,7 @@ export function ProjectPicker({ projects, onOpen, onClose }: ProjectPickerProps)
             </section>
           );
         })}
+        <ArchivedProjects />
       </div>
     </Dialog>
   );

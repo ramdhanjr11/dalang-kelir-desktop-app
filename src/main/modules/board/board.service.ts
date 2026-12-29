@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import type { FinishedTask, Priority, Task, TaskSource, TaskStatus } from '../../../shared/board';
+import type { TaskWords } from '../../../shared/edit-requests';
 import type { EventBus } from '../../platform/event-bus';
 import { Refusal } from '../../refusal';
 import { BoardState, type TaskRef } from './board-state';
+import { createTaskEdits } from './task-edits';
 import { isMoveAllowed } from './task-moves';
 
 export interface NewTask {
@@ -25,13 +27,18 @@ export interface BoardService {
   /** Refuses a move that is not allowed now. Returns the current status. */
   checkMove: (ref: TaskRef, to: TaskStatus) => TaskStatus;
   move: (ref: TaskRef, to: TaskStatus) => void;
+  /** Only while no agent works on it or waits for an answer. */
+  edit: (ref: TaskRef, words: TaskWords) => void;
+  setRemoved: (ref: TaskRef, isRemoved: boolean) => void;
+  isRemoved: (ref: TaskRef) => boolean;
   setPriority: (ref: TaskRef, priority: Priority) => void;
   /** Trades places with the task above or below it in the same column. */
   reorder: (ref: TaskRef, direction: 'up' | 'down') => void;
 }
 
 function checkMove(state: BoardState, ref: TaskRef, to: TaskStatus): TaskStatus {
-  const { status } = state.get(ref);
+  const { status, isRemoved } = state.get(ref);
+  if (isRemoved) throw new Refusal('not_found');
   if (!isMoveAllowed(status, to)) throw new Refusal('not_allowed');
   if (to === 'running' && state.isWaiting(ref)) throw new Refusal('waits_for_other');
   return status;
@@ -48,6 +55,7 @@ export function createBoardService(bus: EventBus): BoardService {
   const record = createRecorder(bus);
 
   return {
+    ...createTaskEdits(bus, state),
     read: (projectId) => state.read(projectId),
     readFinished: (projectId) => state.readFinished(projectId),
     add: (projectId, task) => {
@@ -65,11 +73,6 @@ export function createBoardService(bus: EventBus): BoardService {
       const { projectId, taskId } = ref;
       const from = checkMove(state, ref, to);
       bus.record({ type: 'task.moved', version: 1, projectId, payload: { taskId, from, to } });
-    },
-    setPriority: ({ projectId, taskId }, priority) => {
-      state.get({ projectId, taskId });
-      const payload = { taskId, priority };
-      bus.record({ type: 'task.prioritized', version: 1, projectId, payload });
     },
     reorder: (ref, direction) => {
       const task = state.get(ref);

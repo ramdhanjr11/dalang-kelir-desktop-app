@@ -116,6 +116,10 @@ export class Schedules {
         if (doesPass(waiting.reason)) await this.#start(schedule, waiting.dueAt);
         continue;
       }
+      if (this.#isLeftAlone(schedule)) {
+        this.#wait(schedule, { reason: 'other_removed', dueAt: new Date().toISOString() });
+        continue;
+      }
       const due = this.#findDue(schedule);
       if (!due) continue;
       const isLate = Date.now() - due.getTime() > LATEST;
@@ -127,17 +131,31 @@ export class Schedules {
   /** Every computer sees all schedules, but only one may act on each. */
   #listHere(): SavedSchedule[] {
     const { projects } = this.#dependencies;
-    return this.#state.list().filter(({ projectId }) => projects.canRun(projectId));
+    return this.#list().filter(({ projectId }) => projects.canRun(projectId));
+  }
+
+  /** Without those of a removed task. They come back when the task does. */
+  #list(): SavedSchedule[] {
+    const { board } = this.#dependencies;
+    const isRemoved = ({ projectId, plan }: SavedSchedule) =>
+      plan.kind !== 'repeat' && board.isRemoved({ projectId, taskId: plan.taskId });
+    return this.#state.list().filter((schedule) => !isRemoved(schedule));
   }
 
   #listOf(projectId: string): SavedSchedule[] {
-    return this.#state.list().filter((schedule) => schedule.projectId === projectId);
+    return this.#list().filter((schedule) => schedule.projectId === projectId);
   }
 
   #get(projectId: string, id: string): SavedSchedule {
     const schedule = this.#state.get(id);
     if (schedule?.projectId !== projectId) throw new Refusal('not_found');
     return schedule;
+  }
+
+  /** What it should start after will never be done. */
+  #isLeftAlone({ projectId, plan }: SavedSchedule): boolean {
+    const { board } = this.#dependencies;
+    return plan.kind === 'after' && board.isRemoved({ projectId, taskId: plan.afterTaskId });
   }
 
   #findDue({ projectId, plan, since }: SavedSchedule): Date | undefined {
@@ -177,8 +195,9 @@ export class Schedules {
   #findTask({ projectId, plan, lastTaskId }: SavedSchedule): string {
     if (plan.kind !== 'repeat') return plan.taskId;
     const { board } = this.#dependencies;
-    if (lastTaskId && board.get({ projectId, taskId: lastTaskId }).status !== 'done') {
-      return lastTaskId;
+    if (lastTaskId) {
+      const last = { projectId, taskId: lastTaskId };
+      if (board.get(last).status !== 'done' && !board.isRemoved(last)) return lastTaskId;
     }
     return board.add(projectId, {
       title: plan.title,

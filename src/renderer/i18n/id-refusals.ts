@@ -55,5 +55,8 @@ export const refusals: Texts['refusals'] = {
   other_recovery_key:
     'Kunci pemulihan ini sudah tidak dipakai. Salin yang terbaru di komputer lain.',
   not_a_backup: 'File ini bukan cadangan yang bisa dibaca versi ini.',
+  still_working: 'Masih ada yang bekerja di proyek ini. Jeda dulu wayangnya.',
+  work_elsewhere:
+    'Tugas yang belum selesai punya hasil kerja di folder lama, dan folder ini tidak mengenalnya. Pilih folder dengan repositori yang sama, atau selesaikan dulu tugas itu.',
   failed: 'Tidak berhasil, dan tidak ada yang berubah. Coba lagi.',
 };

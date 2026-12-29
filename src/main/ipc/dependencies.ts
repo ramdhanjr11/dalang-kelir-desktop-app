@@ -7,7 +7,7 @@ import type { BoardService } from '../modules/board';
 import type { Accounts, Broker, KeyStore, PermissionService, Services } from '../modules/vault';
 import type { InboxService } from '../modules/inbox';
 import type { Issues } from '../modules/issues';
-import type { Moves } from '../modules/moves';
+import type { Moves, ProjectChanges } from '../modules/moves';
 import type { ProjectService } from '../modules/projects';
 import type { ReportsService, UsageService } from '../modules/reports';
 import type { Schedules } from '../modules/schedules';
@@ -37,6 +37,7 @@ export interface Dependencies {
   backups: Backups;
   sync: Sync;
   moves: Moves;
+  projectChanges: ProjectChanges;
   issues: Issues;
   bus: EventBus;
   backupFiles: BackupFiles;

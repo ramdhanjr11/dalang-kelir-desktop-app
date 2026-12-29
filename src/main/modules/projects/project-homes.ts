@@ -27,6 +27,7 @@ export interface ProjectHomes {
 export function createProjectHomes({ bus, state, isCurrent }: HomeDependencies): ProjectHomes {
   const moving = new Set<string>();
   const { deviceId } = bus.saved;
+  const isAtRest = (id: string) => moving.has(id) || state.archived.has(id);
   const findHome = (projectId: string) => {
     const home = state.homes.get(projectId) ?? {
       computerId: deviceId,
@@ -41,10 +42,10 @@ export function createProjectHomes({ bus, state, isCurrent }: HomeDependencies):
   return {
     findHome,
     checkHere,
-    canRun: (projectId) => findHome(projectId).isHere && !moving.has(projectId) && isCurrent(),
+    canRun: (projectId) => findHome(projectId).isHere && !isAtRest(projectId) && isCurrent(),
     checkCanRun: (projectId) => {
       checkHere(projectId);
-      if (moving.has(projectId)) throw new Refusal('not_allowed');
+      if (isAtRest(projectId)) throw new Refusal('not_allowed');
       if (!isCurrent()) throw new Refusal('sync_first');
     },
     setMoving: (projectId, isMoving) => {

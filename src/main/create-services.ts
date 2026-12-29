@@ -13,7 +13,7 @@ import { Backups } from './modules/backups';
 import { createBoardService } from './modules/board';
 import { createInboxService } from './modules/inbox';
 import { Issues } from './modules/issues';
-import { Moves } from './modules/moves';
+import { Moves, ProjectChanges } from './modules/moves';
 import { createProjectService } from './modules/projects';
 import { createReportsService, createUsageService } from './modules/reports';
 import { createRulesService, Spending } from './modules/rules';
@@ -57,6 +57,10 @@ function createAccess(outside: Outside) {
   return { keys, accounts, copies, sync, projects };
 }
 
+const createMoves = (
+  shared: ConstructorParameters<typeof Moves>[0] & ConstructorParameters<typeof ProjectChanges>[0],
+) => ({ moves: new Moves(shared), projectChanges: new ProjectChanges(shared) });
+
 /** Connects the business rules with each other. */
 export function createServices(outside: Outside) {
   const { bus, provider, workspaces, changes, isFolder, services } = outside;
@@ -95,6 +99,6 @@ export function createServices(outside: Outside) {
     schedules,
     backups,
     issues: new Issues({ ...online, board, projects }),
-    moves: new Moves({ ...outside, projects, supervisor, dalang, accounts, sync }),
+    ...createMoves({ ...outside, projects, board, supervisor, dalang, accounts, sync }),
   };
 }

@@ -6,10 +6,9 @@ import { CloseButton } from '../../components/CloseButton';
 import { Dialog } from '../../components/Dialog';
 import { PrioritySelect } from '../../components/PrioritySelect';
 import { Segmented } from '../../components/Segmented';
-import { TextArea } from '../../components/TextArea';
-import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 import styles from '../../components/Form.module.css';
+import { TaskWordFields } from './TaskWordFields';
 
 /** What is already known about a new card. */
 export interface TaskDraft {
@@ -26,48 +25,36 @@ interface AddTaskDialogProps {
 export function AddTaskDialog({ projectId, draft, onClose }: AddTaskDialogProps) {
   const texts = useTexts();
   const showNote = useNote();
-  const [title, setTitle] = useState(draft?.title ?? '');
-  const [description, setDescription] = useState('');
+  const [words, setWords] = useState({ title: draft?.title ?? '', description: '' });
   const [status, setStatus] = useState(draft?.status ?? 'todo');
   const [priority, setPriority] = useState<Priority>('medium');
   const [error, setError] = useState('');
 
   const add = async (event: SyntheticEvent) => {
     event.preventDefault();
-    if (!title.trim()) {
+    if (!words.title.trim()) {
       setError(texts.board.taskTitleMissing);
       return;
     }
-    const task = { projectId, title, description, status, priority };
+    const task = { projectId, ...words, status, priority };
     const result = await window.dalang.addTask(task);
     if (!result.ok) {
       setError(texts.refusals[result.reason]);
       return;
     }
-    showNote(({ board }) => board.added(title.trim()));
+    showNote(({ board }) => board.added(words.title.trim()));
     onClose();
   };
 
   return (
     <Dialog title={texts.board.addTask} onClose={onClose}>
       <form className={styles['form']} onSubmit={(event) => void add(event)}>
-        <TextField
-          label={texts.board.taskTitle}
-          value={title}
-          maxLength={200}
+        <TaskWordFields
+          words={words}
           error={error}
-          onChange={(event) => {
-            setTitle(event.target.value);
+          onChange={(changed) => {
+            setWords(changed);
             setError('');
-          }}
-        />
-        <TextArea
-          rows={4}
-          hint=""
-          label={texts.board.description}
-          value={description}
-          onChange={(event) => {
-            setDescription(event.target.value);
           }}
         />
         <Segmented

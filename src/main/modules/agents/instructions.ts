@@ -38,6 +38,12 @@ export function writeFirstMessage(task: Task): string {
   return description ? `Task: ${title}\n\n${description}` : `Task: ${title}`;
 }
 
+/** A session that goes on only knows the old words of the task. Empty if they are the same. */
+export const writeEdit = (task: Task): string =>
+  task.isEdited
+    ? `The user changed this task while you were stopped. Follow what it says now, check the state of the files, then go on.\n\n${writeFirstMessage(task)}`
+    : '';
+
 export const continueMessage =
   'You were stopped before the task was done. Check the state of the files, then go on.';
 

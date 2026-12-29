@@ -10,6 +10,8 @@ export type NoteKind = 'done' | 'problem' | 'ask';
 
 export interface NoteOptions {
   kind?: NoteKind;
+  /** Gives the note a button that takes it back. */
+  onUndo?: () => void;
   /** Gives the note a button that opens this task. */
   task?: { projectId: string; taskId: string };
 }

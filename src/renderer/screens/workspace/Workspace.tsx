@@ -9,11 +9,12 @@ import { PendingDecision } from '../board/PendingDecision';
 import { PermissionsDialog } from '../board/PermissionsDialog';
 import { TaskDetails } from '../board/TaskDetails';
 import { ChatScreen } from '../chat/ChatScreen';
+import { ProjectDialog } from '../projects/ProjectDialog';
 import { SidePanel } from './SidePanel';
 import styles from './Workspace.module.css';
 import { WorkspaceHeading } from './WorkspaceHeading';
 
-type OpenDialog = 'permissions' | { draft: TaskDraft | undefined } | { taskId: string };
+type OpenDialog = 'permissions' | 'project' | { draft: TaskDraft | undefined } | { taskId: string };
 
 interface WorkspaceProps {
   board: Board;
@@ -49,6 +50,9 @@ export function Workspace({ board, navigation }: WorkspaceProps) {
           navigation={navigation}
           onAddTask={() => {
             addTask();
+          }}
+          onOpenProject={() => {
+            setOpen('project');
           }}
           onOpenPermissions={() => {
             setOpen('permissions');
@@ -93,6 +97,7 @@ export function Workspace({ board, navigation }: WorkspaceProps) {
       {typeof open === 'object' && 'draft' in open && (
         <AddTaskDialog projectId={projectId} draft={open.draft} onClose={close} />
       )}
+      {open === 'project' && <ProjectDialog board={board} onClose={close} />}
       {open === 'permissions' && <PermissionsDialog board={board} onClose={close} />}
       {shown && (
         <TaskDetails

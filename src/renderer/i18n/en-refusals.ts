@@ -57,5 +57,8 @@ export const refusals: Record<RefusalReason, string> = {
   other_recovery_key:
     'This recovery key is no longer used. Copy the newest one on another computer.',
   not_a_backup: 'This file is not a backup that this version can read.',
+  still_working: 'Someone is still working in this project. Pause the agents first.',
+  work_elsewhere:
+    'Tasks that are not finished have work in the old folder, and this one does not know it. Choose the folder with the same repository, or finish those tasks first.',
   failed: 'That did not work and nothing was changed. Try again.',
 };

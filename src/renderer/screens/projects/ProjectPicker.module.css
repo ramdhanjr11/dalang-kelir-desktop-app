@@ -47,6 +47,17 @@
   white-space: nowrap;
 }
 
+.away {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 0 14px;
+  overflow: hidden;
+  color: var(--text-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .state {
   flex: none;
   color: var(--text-soft);

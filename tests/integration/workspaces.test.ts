@@ -1,4 +1,12 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  renameSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
@@ -90,4 +98,29 @@ it('keeps file tools inside the task and away from secrets', () => {
   expect(write('.env::$DATA')).toBe(false);
   expect(isAllowed('Read', {})).toBe(false);
   expect(isAllowed('Bash', { command: 'echo' })).toBe(false);
+});
+
+it('follows a project folder that was moved', { timeout: 20_000 }, async () => {
+  const folder = await workspaces.prepare(project, 'one');
+  writeFileSync(join(folder, 'draft.txt'), 'half');
+  const moved = join(root, 'moved');
+  renameSync(project, moved);
+  await workspaces.follow(moved, { needed: ['one'], finished: ['never-started'] });
+  expect(await workspaces.prepare(moved, 'one')).toBe(folder);
+  await workspaces.save(folder, 'Half done');
+  expect(await runGit(moved, 'show', 'dalang/one:draft.txt')).toBe('half');
+});
+
+it('refuses another repository while a task needs its work', { timeout: 20_000 }, async () => {
+  await workspaces.prepare(project, 'one');
+  const other = join(root, 'other');
+  mkdirSync(other);
+  await runGit(other, 'init', '--quiet');
+  await runGit(other, 'config', 'user.name', 'Test');
+  await runGit(other, 'config', 'user.email', 'test@example.com');
+  await runGit(other, 'commit', '--quiet', '--allow-empty', '--message', 'First');
+  await expect(workspaces.follow(other, { needed: ['one'], finished: [] })).rejects.toThrow(
+    'work_elsewhere',
+  );
+  await workspaces.follow(other, { needed: [], finished: ['one'] });
 });

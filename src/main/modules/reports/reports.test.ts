@@ -106,3 +106,13 @@ it('explains what waiting work waits for', async () => {
     expect(explanationOf(MONDAY)).toEqual({ kind: 'failure', failure: 'usage_limit' });
   });
 });
+
+it('leaves out a removed task from that day on, and uses its new title', () => {
+  const ref = setup.addTask('Sign in');
+  const other = setup.addTask('Later');
+  setup.board.edit(ref, { title: 'Sign-in', description: '' });
+  vi.setSystemTime(new Date(2026, 0, 6, 9));
+  setup.board.setRemoved(other, true);
+  expect(linesOf(MONDAY)).toEqual(['todo: Sign-in', 'todo: Later']);
+  expect(linesOf(TUESDAY)).toEqual(['todo: Sign-in']);
+});

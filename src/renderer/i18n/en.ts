@@ -9,6 +9,7 @@ import { move } from './en-move';
 import { decision } from './en-decision';
 import { inbox } from './en-inbox';
 import { password } from './en-password';
+import { project } from './en-project';
 import { refusals } from './en-refusals';
 import { report } from './en-report';
 import { rules } from './en-rules';
@@ -56,6 +57,7 @@ export const en = {
   language: 'Language',
   close: 'Close',
   cancel: 'Cancel',
+  save: 'Save',
   refusals,
   tryAgain: 'Try again',
   loading: 'Loading…',
@@ -65,6 +67,7 @@ export const en = {
   note: {
     open: 'Open task',
     close: 'Close this note',
+    undo: 'Undo',
     needsYou: (agent: string, title: string) => `${agent} needs you: ${title}`,
   },
   dialog: {
@@ -78,34 +81,7 @@ export const en = {
     keep: 'Keep working',
     stop: 'Stop and close',
   },
-  project: {
-    add: 'Add a Dalang',
-    help: 'Each Dalang runs one project, with its own chat, board and permissions.',
-    name: 'Project name',
-    nameMissing: 'Give the project a name first.',
-    folder: 'Working folder',
-    noFolder: 'No folder chosen yet',
-    chooseFolder: 'Choose folder',
-    folderMissing: 'Choose the folder Dalang should work in.',
-    create: 'Create Dalang',
-    noRepository:
-      'This folder has no Git repository with a commit yet. Agents need one, because each works on its own copy.',
-    repositoryHelp:
-      'The first version gets all files, apart from secret ones and node_modules. Nothing leaves this computer.',
-    createRepository: 'Create it and go on',
-    noRepositoryNow: 'Go on without',
-    all: (count: number) => `All ${String(count)}`,
-    list: 'Projects',
-    search: 'Search projects',
-    noMatch: 'No project has this in its name.',
-    groups: { needsYou: 'Needs you', working: 'Working now', quiet: 'Quiet' },
-    waiting: (count: number) => `${String(count)} waiting for you`,
-    running: (count: number) => `${String(count)} ${count === 1 ? 'agent' : 'agents'} running`,
-    left: (count: number) => `${String(count)} to go`,
-    nothing: 'Nothing to do',
-    pin: (name: string) => `Pin ${name}`,
-    unpin: (name: string) => `Unpin ${name}`,
-  },
+  project,
   chat,
   work,
   workspace,
@@ -188,6 +164,11 @@ export const en = {
     tryAgain: 'Try again',
     pause: 'Pause',
     stopAll: 'Stop all agents',
+    editTask: 'Edit task',
+    edit: 'Edit',
+    edited: (title: string) => `${title} saved.`,
+    remove: 'Remove',
+    removed: (title: string) => `${title} removed from the Board.`,
     showFinished: (count: number) => `Show finished tasks (${String(count)})`,
     hideFinished: 'Hide finished tasks',
     stoppedAll: 'All agents are paused. Their progress is kept.',

@@ -43,7 +43,7 @@ src/
       notices/        notifikasi Windows, dari peristiwa dan inbox
       backups/        ekspor dan impor terenkripsi
       sync/           komputer, sync
-      moves/          memindahkan proyek ke komputer lain
+      moves/          memindahkan proyek ke komputer lain, mengubah dan mengarsipkannya
   preload/            jembatan IPC yang sempit
   renderer/
     app/              kerangka dan navigasi
