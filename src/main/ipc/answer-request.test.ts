@@ -21,6 +21,7 @@ beforeEach(() => {
     backupFiles: { save: () => Promise.resolve(null), open: () => Promise.resolve(null) },
     copyText: () => Promise.resolve(),
     openTerminal: () => Promise.resolve(),
+    closeApp: () => undefined,
     openLink: () => Promise.resolve(),
   });
 });

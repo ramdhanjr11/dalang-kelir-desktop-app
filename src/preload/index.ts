@@ -1,5 +1,10 @@
 import { contextBridge, ipcRenderer } from 'electron';
-import { CHANGED_CHANNEL, DRAFT_CHANNEL, requestNames } from '../shared/request-names';
+import {
+  CHANGED_CHANNEL,
+  CLOSING_CHANNEL,
+  DRAFT_CHANNEL,
+  requestNames,
+} from '../shared/request-names';
 
 const requests = Object.fromEntries(
   requestNames.map((name) => [
@@ -23,4 +28,5 @@ contextBridge.exposeInMainWorld('dalang', {
   ...requests,
   onChange: listenTo(CHANGED_CHANNEL),
   onDraft: listenTo(DRAFT_CHANNEL),
+  onClosing: listenTo(CLOSING_CHANNEL),
 });

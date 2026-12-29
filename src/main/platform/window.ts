@@ -41,5 +41,6 @@ export function showMainWindow(): void {
   const [window] = BrowserWindow.getAllWindows();
   if (!window) return;
   if (window.isMinimized()) window.restore();
+  window.show();
   window.focus();
 }

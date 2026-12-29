@@ -91,6 +91,7 @@ function createSyncRequests() {
     signInAgain: vi.fn<DalangApi['signInAgain']>(() => succeed(null)),
     cancelSignIn: vi.fn<DalangApi['cancelSignIn']>(() => succeed(null)),
     enterNewKey: vi.fn<DalangApi['enterNewKey']>(() => succeed(null)),
+    closeApp: vi.fn<DalangApi['closeApp']>(() => succeed(null)),
     copyRecoveryKey: vi.fn<DalangApi['copyRecoveryKey']>(() => succeed(null)),
     shareKeys: vi.fn<DalangApi['shareKeys']>(() => succeed(null)),
     importIssues: vi.fn<DalangApi['importIssues']>(() => succeed({ added: 2 })),
@@ -149,6 +150,7 @@ function createRequests(board: Board) {
 /** Puts a main process that always succeeds behind the UI. Replace a request to change that. */
 export function installFakeDalang(board: Board = createBoard()) {
   const listeners = new Set<() => void>();
+  let tellClosing: () => void = () => undefined;
   let tellDraft: (draft: Draft) => void = () => undefined;
   const fake = {
     ...createRequests(board),
@@ -164,12 +166,19 @@ export function installFakeDalang(board: Board = createBoard()) {
       tellDraft = listener;
       return () => undefined;
     },
+    onClosing: (listener: () => void) => {
+      tellClosing = listener;
+      return () => undefined;
+    },
   } satisfies DalangApi;
   window.dalang = fake;
   return {
     ...fake,
     announceDraft: (draft: Draft) => {
       tellDraft(draft);
+    },
+    announceClosing: () => {
+      tellClosing();
     },
     announceChange: () => {
       listeners.forEach((listener) => {

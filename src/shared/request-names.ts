@@ -75,8 +75,10 @@ export const requestNames = [
   'readChange',
   'openTerminal',
   'signInToClaude',
+  'closeApp',
 ] as const;
 export type RequestName = (typeof requestNames)[number];
 
 export const CHANGED_CHANNEL = 'changed';
 export const DRAFT_CHANNEL = 'draft';
+export const CLOSING_CHANNEL = 'closing';

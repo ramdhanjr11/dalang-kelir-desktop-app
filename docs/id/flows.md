@@ -103,6 +103,8 @@ Akun tidak pernah berganti sendiri saat batas pemakaian habis.
 3. Kalau lolos, tugas dimulai. Kalau tidak, tugas menunggu dan alasannya ditampilkan.
 4. Jadwal yang terlewat saat aplikasi tertutup atau komputer tidur menunggu persetujuan.
 
+Menutup jendela saat wayang bekerja selalu ditanyakan dulu: lanjut di latar belakang, dengan ikon di area ikon Windows, atau hentikan dan tutup. Jadwal hanya mulai saat aplikasi terbuka atau di latar belakang.
+
 - Tugas bisa dimulai sekali, setelah tugas lain, atau berulang. Jadwal berulang menambah tugas baru tiap kali, tetapi hanya setelah yang terakhir selesai.
 - Jadwal yang menunggu tempat kosong, batas, atau tugas lain mulai sendiri saat bisa. Setelah Hentikan semua, jadwal itu butuh persetujuan.
 

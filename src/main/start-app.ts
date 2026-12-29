@@ -13,6 +13,7 @@ import type { Schedules } from './modules/schedules';
 import { createDrive, createGoogle, type Google, type OpenDrive, type Sync } from './modules/sync';
 import { createServicesOnline, type Services, type KeyStore } from './modules/vault';
 import { createBackupFiles } from './platform/backup-files';
+import { guardClosing } from './platform/background';
 import { openDatabase } from './platform/database';
 import { createEventBus } from './platform/event-bus';
 import { createEventLog } from './platform/event-log';
@@ -127,6 +128,7 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
       backupFiles: createBackupFiles(window),
       copyText: (text) => clipboard.writeText(text),
       openTerminal,
+      closeApp: guardClosing(window, () => supervisor.isWorking),
       openLink,
     }),
   );

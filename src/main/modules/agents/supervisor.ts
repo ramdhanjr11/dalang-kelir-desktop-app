@@ -27,6 +27,11 @@ export class Supervisor {
     dependencies.bus.follow(this.#history);
   }
 
+  /** Whether an agent would be cut off if the app closed now. */
+  get isWorking(): boolean {
+    return this.#runs.size > 0;
+  }
+
   /** Puts tasks back in Todo whose agent was gone when the app closed or crashed. */
   recoverAll(): void {
     const { projects } = this.#dependencies;

@@ -22,21 +22,20 @@ async function checkGit(folder: string): Promise<void> {
 }
 
 /** Git needs a name for every commit, so it is better to know before the work than after it. */
-async function checkIdentity(folder: string): Promise<void> {
-  const [author, committer] = await Promise.all([
-    doesWork(runGit(folder, 'var', 'GIT_AUTHOR_IDENT')),
-    doesWork(runGit(folder, 'var', 'GIT_COMMITTER_IDENT')),
-  ]);
-  if (!author || !committer) throw new Refusal('no_git_name');
+async function hasIdentity(folder: string): Promise<boolean> {
+  const names = ['GIT_AUTHOR_IDENT', 'GIT_COMMITTER_IDENT'];
+  const found = await Promise.all(names.map((name) => doesWork(runGit(folder, 'var', name))));
+  return found.every(Boolean);
 }
 
 const hasCommit = (folder: string) => doesWork(runGit(folder, 'rev-parse', '--verify', 'HEAD'));
 
 /** Refuses with the exact reason why an agent could not finish its work here. */
 export async function checkRepository(folder: string): Promise<void> {
+  const [isReady, isNamed] = await Promise.all([hasCommit(folder), hasIdentity(folder)]);
+  if (isReady && isNamed) return;
   await checkGit(folder);
-  if (!(await hasCommit(folder))) throw new Refusal('no_repository');
-  await checkIdentity(folder);
+  throw new Refusal(isReady ? 'no_git_name' : 'no_repository');
 }
 
 // A folder needs a second rule for what is in it.
@@ -51,7 +50,7 @@ export const repositories: Repositories = {
   },
   create: async (folder) => {
     await checkGit(folder);
-    await checkIdentity(folder);
+    if (!(await hasIdentity(folder))) throw new Refusal('no_git_name');
     if (!(await doesWork(runGit(folder, 'rev-parse', '--git-dir')))) {
       await runGit(folder, 'init', '--quiet');
     }
