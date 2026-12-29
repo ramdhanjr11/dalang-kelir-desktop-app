@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { ServiceError, type CodeHost, type OtherService } from '../modules/vault';
+import { ServiceError, type CodeHost, type OtherService, type Ssh } from '../modules/vault';
 
 /** Knows keys that look like `key-of-me` and never uses the internet. */
 export const createPretendHost = () => ({
@@ -31,8 +31,16 @@ export const createPretendOther = () => ({
   ),
 });
 
+export const HOST_KEY = `ssh-ed25519 ${'A'.repeat(68)}`;
+
+export const createPretendSsh = () => ({
+  readHostKey: vi.fn<Ssh['readHostKey']>(() => Promise.resolve(HOST_KEY)),
+  run: vi.fn<Ssh['run']>(() => Promise.resolve({ exitCode: 0, output: 'done on the server' })),
+});
+
 export const createPretendServices = () => ({
   github: createPretendHost(),
   gitlab: createPretendHost(),
+  ssh: createPretendSsh(),
   other: createPretendOther(),
 });

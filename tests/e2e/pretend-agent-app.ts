@@ -163,6 +163,10 @@ const pretendHost: CodeHost = {
 const services = {
   github: pretendHost,
   gitlab: pretendHost,
+  ssh: {
+    readHostKey: () => Promise.resolve(`ssh-ed25519 ${'A'.repeat(68)}`),
+    run: () => Promise.resolve({ exitCode: 0, output: '' }),
+  },
   other: { call: () => Promise.resolve({ isOk: true, status: 200, text: '{}' }) },
 };
 startApp(pretendProvider, { services, ...createPretendGoogle() });

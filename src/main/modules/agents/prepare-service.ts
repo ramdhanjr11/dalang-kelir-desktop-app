@@ -12,7 +12,7 @@ import {
   type ServiceCall,
   type Services,
 } from '../vault';
-import { serviceActions, type Service } from '../../../shared/account';
+import { serviceActions, type Account, type Service } from '../../../shared/account';
 import { InvalidAction } from './prepare-actions';
 
 export interface ServiceOptions {
@@ -24,7 +24,7 @@ export interface ServiceOptions {
 }
 
 /** Finds the account by name, or the only one there is. */
-function chooseAccount(
+export function chooseAccount(
   { accounts, projectId }: ServiceOptions,
   { kind, account: name }: { kind: AccountAction; account?: string | undefined },
 ) {
@@ -43,6 +43,10 @@ function chooseAccount(
   }
   return chosen;
 }
+
+/** Where the project may use this account. */
+export const findRepository = ({ projectId }: ServiceOptions, { access }: Account): string =>
+  access.find((one) => one.projectId === projectId)?.repository ?? '';
 
 interface Done {
   result: string;
@@ -72,7 +76,10 @@ function describeFailure(error: unknown): string {
 }
 
 /** Fixes the account and the content, so an approval cannot be used for anything else. */
-function prepare(options: ServiceOptions, { kind, account, shown, reason, run }: Request) {
+export function prepare(
+  options: ServiceOptions,
+  { kind, account: wanted, shown, reason, run }: Request,
+) {
   const { projectId, accounts } = options;
   if (invisible.test(shown.replace(/[\n\t]/g, ''))) {
     throw new InvalidAction('Write it without invisible characters.');
@@ -80,8 +87,9 @@ function prepare(options: ServiceOptions, { kind, account, shown, reason, run }:
   if (removeSecrets(shown) !== shown) {
     throw new InvalidAction('This holds a key or a password. Leave it out.');
   }
-  const { id: accountId, name, access, service } = chooseAccount(options, { kind, account });
-  const repository = access.find((one) => one.projectId === projectId)?.repository ?? '';
+  const account = chooseAccount(options, { kind, account: wanted });
+  const { id: accountId, name, service } = account;
+  const repository = findRepository(options, account);
   const action: PreparedAction = {
     kind,
     accountId,
@@ -120,7 +128,7 @@ export function prepareHost(
   return prepare(options, {
     ...request,
     run: (access, service) => {
-      if (service === 'other') throw new Refusal('not_allowed');
+      if (service === 'other' || service === 'ssh') throw new Refusal('not_allowed');
       return run(access, options.services[service]);
     },
   });

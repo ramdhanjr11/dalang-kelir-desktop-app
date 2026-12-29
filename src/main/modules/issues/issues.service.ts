@@ -61,7 +61,9 @@ export class Issues {
       return await accounts.use(refOf(projectId, account), async (access) => ({
         repository: access.repository,
         issues:
-          account.service === 'other' ? [] : await services[account.service].listIssues(access),
+          account.service === 'other' || account.service === 'ssh'
+            ? []
+            : await services[account.service].listIssues(access),
       }));
     } catch (error) {
       if (!(error instanceof ServiceError)) throw error;

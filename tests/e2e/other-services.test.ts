@@ -11,7 +11,7 @@ import {
   removeDataFolder,
 } from './launch-app';
 
-test('connects an own GitLab and another service', async () => {
+test('connects an own GitLab, a server and another service', async () => {
   const base = await createDataFolder();
   try {
     const running = await launchApp(join(base, 'data'), PRETEND_AGENT_APP);
@@ -45,6 +45,18 @@ test('connects an own GitLab and another service', async () => {
     await press('Allow Unity in this project');
     await expect(page.getByText('Only requests to https://services.example.com')).toBeVisible();
     await expect(page.getByRole('radiogroup', { name: 'Send changes, Unity' })).toBeVisible();
+
+    await press('Connect an account');
+    await dialog.getByText('SSH', { exact: true }).click();
+    await dialog.getByLabel('Name in Dalang Kelir').fill('Web server');
+    await dialog.getByLabel('Server', { exact: true }).fill('web.example.com');
+    await dialog.getByLabel('Username').fill('deploy');
+    await dialog.getByRole('button', { name: 'Check the server' }).click();
+    await expect(dialog.getByText(/^SHA256:/)).toBeVisible();
+    await dialog.getByRole('button', { name: 'It matches, connect' }).click();
+    await page.getByLabel('Allowed folder on the server').fill('/srv/store');
+    await press('Allow Web server in this project');
+    await expect(page.getByText('Reads only in the folder /srv/store')).toBeVisible();
 
     await press('Online store');
     await press('Get issues');

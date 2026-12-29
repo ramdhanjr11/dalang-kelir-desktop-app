@@ -12,6 +12,8 @@ export const accountActionSchema = z.enum([
   'open_pull_request',
   'read_service',
   'change_service',
+  'read_server',
+  'run_on_server',
 ]);
 export type AccountAction = z.infer<typeof accountActionSchema>;
 

@@ -1,12 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import {
-  defaultAddresses,
   firstLevels,
   levelsFor,
   serviceActions,
   type Access,
   type Account,
-  type Service,
   type SignInScheme,
 } from '../../../shared/account';
 import { NO_PROJECT } from '../../../shared/account-events';
@@ -17,7 +15,7 @@ import { AccountList } from './account-list';
 import { findRepository } from './find-repository';
 import type { ServiceAccess } from './code-host';
 import type { KeyStore } from './key-store';
-import { ServiceError } from './service-request';
+import { readLogin } from './read-login';
 import type { Services } from './services';
 
 interface AccountDependencies {
@@ -30,7 +28,7 @@ interface AccountDependencies {
 
 export type ServiceAddress =
   | { service: 'github' }
-  | { service: 'gitlab'; address: string }
+  | { service: 'gitlab' | 'ssh'; address: string }
   | { service: 'other'; address: string; scheme: SignInScheme };
 
 interface AccessRef {
@@ -60,9 +58,9 @@ export class Accounts {
   }
 
   async connect(name: string, key: string, at: ServiceAddress = { service: 'github' }) {
-    const { keys, bus } = this.#dependencies;
+    const { keys, bus, services } = this.#dependencies;
     if (!keys.isOpen) throw new Refusal('vault_locked');
-    const login = await this.#readLogin(key, at);
+    const login = await readLogin(services, key, at);
     const isTaken = this.list().some((one) => one.name.toLowerCase() === name.toLowerCase());
     if (isTaken) throw new Refusal('account_name_taken');
     const accountId = randomUUID();
@@ -74,10 +72,12 @@ export class Accounts {
   /** The permissions stay, so the new key must belong to the same account. */
   async replaceKey(accountId: string, key: string): Promise<void> {
     const account = this.#get(accountId);
-    if ((await this.#readLogin(key, account)) !== account.login) throw new Refusal('other_account');
+    const { services, keys } = this.#dependencies;
+    const login = await readLogin(services, key, account);
+    if (login !== account.login) throw new Refusal('other_account');
     // It may have been disconnected in the meantime.
     this.#get(accountId);
-    await this.#dependencies.keys.set(accountId, key);
+    await keys.set(accountId, key);
   }
 
   async disconnect(accountId: string): Promise<void> {
@@ -93,9 +93,12 @@ export class Accounts {
     return this.#dependencies.keys.startOver();
   }
 
-  async allow({ projectId, accountId }: AccessRef, folder: string): Promise<void> {
+  /** `folder` is where the project is here, and `serverFolder` where it may go on a server. */
+  async allow(ref: AccessRef, folder: string, serverFolder?: string): Promise<void> {
+    const { projectId, accountId } = ref;
     const { service, address } = this.#get(accountId);
-    const repository = service === 'other' ? address : await this.#findRepository(folder, address);
+    const places = { ssh: serverFolder, other: address, github: undefined, gitlab: undefined };
+    const repository = places[service] ?? (await this.#findRepository(folder, address));
     // It may have been disconnected in the meantime.
     this.#get(accountId);
     if (this.#list.findAccess(projectId, accountId)) throw new Refusal('not_allowed');
@@ -162,21 +165,11 @@ export class Accounts {
   }
 
   async #findRepository(folder: string, address: string): Promise<string> {
+    // A server without a folder has no repository either.
+    if (address.startsWith('ssh:')) throw new Refusal('not_allowed');
     const remote = await this.#dependencies.findRemote(folder);
     const repository = remote && findRepository(remote, address);
     if (!repository) throw new Refusal('no_repository_there');
     return repository;
-  }
-
-  /** Another service has no common way to ask whose key it is, so its address stands for it. */
-  async #readLogin(key: string, at: { service: Service; address?: string }): Promise<string> {
-    const { service, address = defaultAddresses.github } = at;
-    if (service === 'other') return new URL(address).host;
-    try {
-      return await this.#dependencies.services[service].readLogin({ key, address });
-    } catch (error) {
-      if (!(error instanceof ServiceError)) throw error;
-      throw new Refusal(error.status === 0 ? 'no_connection' : 'key_refused');
-    }
   }
 }

@@ -15,6 +15,10 @@ export const refusals: Texts['refusals'] = {
   account_name_taken: 'Nama itu sudah dipakai akun lain. Pilih nama lain.',
   other_account: 'Token ini milik akun lain. Sambungkan akun itu secara terpisah.',
   key_refused: 'Layanannya tidak menerima token ini. Periksa apakah sudah tersalin seluruhnya.',
+  server_refused:
+    'Server tidak menerima akun ini. Periksa nama penggunanya dan apakah kunci publik Anda sudah ada di server.',
+  server_changed:
+    'Server menunjukkan sidik jari yang berbeda dari yang Anda konfirmasi. Tanyakan ke penyedia hosting Anda sebelum melanjutkan.',
   no_connection: 'Layanannya tidak bisa dihubungi. Periksa koneksi internet lalu coba lagi.',
   no_repository_there:
     'Folder proyek ini belum punya repositori di layanan ini. Tambahkan dulu sebagai remote “origin”.',

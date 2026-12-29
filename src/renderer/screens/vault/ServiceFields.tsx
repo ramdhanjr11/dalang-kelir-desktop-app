@@ -4,20 +4,20 @@ import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 
 export interface ServiceChoice {
-  service: Service;
   address: string;
   scheme: SignInScheme;
 }
 
 interface ServiceFieldsProps {
+  service: Service;
   choice: ServiceChoice;
   onChange: (choice: ServiceChoice) => void;
 }
 
 /** Where a service is and how it wants the key. GitHub needs neither. */
-export function ServiceFields({ choice, onChange }: ServiceFieldsProps) {
+export function ServiceFields({ service, choice, onChange }: ServiceFieldsProps) {
   const texts = useTexts().vault;
-  const { service, address, scheme } = choice;
+  const { address, scheme } = choice;
   if (service === 'github') return null;
   return (
     <>

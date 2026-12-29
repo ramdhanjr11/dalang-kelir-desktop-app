@@ -144,6 +144,10 @@ interface Responses {
   startVaultOver: null;
   connectAccount: null;
   replaceKey: null;
+  checkServer: { hostKey: string; fingerprint: string };
+  /** Where the file is, or null when the user changes their mind. */
+  chooseKeyFile: string | null;
+  replaceServerKey: null;
   disconnectAccount: null;
   allowAccount: null;
   removeAccess: null;
