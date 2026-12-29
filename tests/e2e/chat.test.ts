@@ -153,3 +153,17 @@ test('offers the sign-in of Claude when it is missing', async () => {
   await page.getByRole('log').getByRole('button', { name: 'Sign in to Claude' }).click();
   await expect(page.getByText('Claude is signed in. You can go on.')).toBeVisible();
 });
+
+test('loads earlier messages above without moving what is being read', async () => {
+  const log = page.getByRole('log', { name: 'Chat' });
+  await page.getByLabel('Message to Dalang').fill('Many');
+  await page.keyboard.press('Enter');
+  await expect(log.getByText('Line 250', { exact: true })).toBeVisible();
+  await expect(log.getByText('Line 149', { exact: true })).toHaveCount(0);
+  await log.evaluate((element) => {
+    element.scrollTop = 0;
+  });
+  await expect(log.getByText('Line 60', { exact: true })).toBeAttached();
+  await expect(log.getByText('Line 152', { exact: true })).toBeInViewport();
+  await expect(log.getByText('Line 60', { exact: true })).not.toBeInViewport();
+});

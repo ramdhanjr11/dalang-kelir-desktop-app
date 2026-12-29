@@ -43,6 +43,10 @@ async function lead({ appTools, onEvent }: SessionOptions, message: string) {
   } else if (message === 'Signed out') {
     onEvent({ type: 'failed', reason: 'signed_out', detail: '' });
     return;
+  } else if (message === 'Many') {
+    for (let count = 1; count <= 250; count += 1) {
+      onEvent({ type: 'said', text: `Line ${String(count)}` });
+    }
   } else if (message === 'Table') {
     onEvent({ type: 'used_tool', tool: 'read_board', detail: '' });
     onEvent({ type: 'said', text: table });

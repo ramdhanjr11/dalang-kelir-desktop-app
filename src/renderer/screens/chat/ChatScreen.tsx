@@ -9,6 +9,7 @@ import { MoveButton } from '../computers/MoveButton';
 import { Composer } from './Composer';
 import { Messages } from './Messages';
 import { useDraft } from './use-draft';
+import { useOlder } from './use-older';
 
 interface ChatScreenProps {
   project: Project;
@@ -19,13 +20,14 @@ interface ChatScreenProps {
 export function ChatScreen({ project, elsewhere }: ChatScreenProps) {
   const { id: projectId } = project;
   const texts = useTexts().computers;
-  const load = useCallback(() => window.dalang.getChat({ projectId }), [projectId]);
+  const { limit, showOlder } = useOlder();
+  const load = useCallback(() => window.dalang.getChat({ projectId, limit }), [projectId, limit]);
   const { state, refresh } = useLoaded(load);
   const draft = useDraft(projectId, state.status === 'ready' ? state.value : undefined);
   if (state.status !== 'ready') return <LoadMessage status={state.status} onRetry={refresh} />;
   return (
     <GlassPanel className={styles['chat']}>
-      <Messages chat={state.value} draft={draft} />
+      <Messages chat={state.value} draft={draft} onOlder={showOlder} />
       {elsewhere ? (
         <div className={styles['elsewhere']}>
           <p>{elsewhere.isReleased ? texts.runsNowhere : texts.runsOn(elsewhere.computer)}</p>

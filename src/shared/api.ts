@@ -81,7 +81,7 @@ export const requestSchemas = {
   ...moveRequests,
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
-  getChat: projectRef,
+  getChat: projectRef.extend({ limit: z.number().int().min(1) }),
   sendMessage: projectRef.extend({
     text: z.string().trim().min(1).max(20_000),
     files: z.array(messageFileSchema).max(FILES_PER_MESSAGE),
