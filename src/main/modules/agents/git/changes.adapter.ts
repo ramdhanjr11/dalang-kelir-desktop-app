@@ -1,9 +1,9 @@
-import { existsSync } from 'node:fs';
 import { lstat, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { ChangedFile, ChangedLine, FileChange } from '../../../../shared/work';
 import { runGit } from '../../../platform/git';
 import { Refusal } from '../../../refusal';
+import { hasCopy } from './make-copy';
 import { parseDiff } from './parse-diff';
 import { branchOf } from './workspaces.adapter';
 
@@ -77,7 +77,7 @@ export function createChanges(root: string): Changes {
   /** Undefined while the task has no folder yet. */
   const open = async (projectFolder: string, taskId: string) => {
     const folder = join(root, taskId);
-    if (!existsSync(folder)) return undefined;
+    if (!hasCopy(folder)) return undefined;
     const base = await readGit(projectFolder, 'merge-base', 'HEAD', branchOf(taskId));
     return { folder, base };
   };

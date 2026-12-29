@@ -1,7 +1,7 @@
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { findRemote, runGit } from '../../../platform/git';
 import { Refusal } from '../../../refusal';
+import { hasCopy } from './make-copy';
 import { branchOf, saveFolder } from './workspaces.adapter';
 
 const OWN = branchOf('');
@@ -44,7 +44,7 @@ async function update(projectFolder: string, taskId: string, worktree: string): 
   const remote = `refs/remotes/origin/${branch}`;
   const local = `refs/heads/${branch}`;
   if (!(await isYes(runGit(projectFolder, 'rev-parse', '--verify', local)))) return;
-  const hasFolder = existsSync(worktree);
+  const hasFolder = hasCopy(worktree);
   if (hasFolder) await saveFolder(worktree, 'Unfinished work');
   if (await isYes(runGit(projectFolder, 'merge-base', '--is-ancestor', remote, local))) return;
   if (!(await isYes(runGit(projectFolder, 'merge-base', '--is-ancestor', local, remote)))) {
@@ -61,7 +61,7 @@ async function listUnsent(root: string, projectFolder: string): Promise<string[]
   const unsent: string[] = [];
   for (const taskId of tasks) {
     const worktree = join(root, taskId);
-    const isOpen = existsSync(worktree) && (await hasChanges(worktree));
+    const isOpen = hasCopy(worktree) && (await hasChanges(worktree));
     if (isOpen || (await countUnsent(projectFolder, `refs/heads/${branchOf(taskId)}`)) > 0) {
       unsent.push(taskId);
     }
@@ -74,7 +74,7 @@ async function send(root: string, projectFolder: string): Promise<string[]> {
   try {
     for (const taskId of unsent) {
       const worktree = join(root, taskId);
-      if (existsSync(worktree)) await saveFolder(worktree, 'Unfinished work');
+      if (hasCopy(worktree)) await saveFolder(worktree, 'Unfinished work');
       const branch = `refs/heads/${branchOf(taskId)}`;
       await runGit(projectFolder, 'push', '--quiet', 'origin', `${branch}:${branch}`);
     }
