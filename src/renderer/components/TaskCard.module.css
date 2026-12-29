@@ -3,6 +3,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  /* A title can be one long word, such as a file name. */
+  overflow-wrap: anywhere;
 }
 
 .title {
@@ -13,6 +15,7 @@
 }
 
 .open {
+  max-width: 100%;
   padding: 0;
   border: 0;
   background: transparent;

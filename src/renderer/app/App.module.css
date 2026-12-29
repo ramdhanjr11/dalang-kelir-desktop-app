@@ -3,9 +3,12 @@
   display: grid;
   grid-template-columns: 236px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
+  position: relative;
   box-sizing: border-box;
   gap: 12px;
   height: 100vh;
+  /* The page itself never scrolls, whatever is inside. */
+  overflow: clip;
   padding: 12px;
 }
 

@@ -58,7 +58,8 @@ The workspace has three parts:
 | Right | The work: Board, Agent and Changes |
 
 - The right part can be hidden. The chat is always enough to go on.
-- Each part scrolls by itself, and the message field stays in view.
+- Each part scrolls by itself, and the message field stays in view. A part that scrolls has `position: relative`, or hidden labels inside it make the whole page longer.
+- Text from outside, such as a title or a file name, can be one very long word. Let it break with `overflow-wrap: anywhere`.
 - A chart uses one colour, `--chart`, shows its values on hover and with the arrow keys, and can also be read as a table.
 
 ## Type

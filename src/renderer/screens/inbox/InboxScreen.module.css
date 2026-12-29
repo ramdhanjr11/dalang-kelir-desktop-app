@@ -55,11 +55,13 @@
 }
 
 .list {
+  position: relative;
   padding: 14px;
   overflow-y: auto;
 }
 
 .detail {
+  position: relative;
   padding: 18px 20px;
   overflow-y: auto;
 }
