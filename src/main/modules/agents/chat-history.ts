@@ -1,4 +1,4 @@
-import type { ChatMessage } from '../../../shared/chat';
+import type { ChatMessage, ChatStep } from '../../../shared/chat';
 import type { AppEvent } from '../../../shared/events';
 
 const SHOWN = 300;
@@ -25,9 +25,7 @@ export class ChatHistory {
   summarize(projectId: string): string {
     return this.#of(projectId)
       .messages.flatMap((message) =>
-        message.from === 'app'
-          ? []
-          : [`${message.from === 'you' ? 'User' : 'You'}: ${message.text}`],
+        'text' in message ? [`${message.from === 'you' ? 'User' : 'You'}: ${message.text}`] : [],
       )
       .slice(-REMEMBERED)
       .join('\n\n');
@@ -40,6 +38,9 @@ export class ChatHistory {
         break;
       case 'chat.dalang_said':
         this.#add(projectId, { id, createdAt, from: 'dalang', text: payload.text });
+        break;
+      case 'chat.dalang_did':
+        this.#addStep(projectId, { id, createdAt }, payload);
         break;
       case 'chat.session_started':
         this.#of(projectId).sessionId = payload.sessionId;
@@ -60,6 +61,18 @@ export class ChatHistory {
     const found = this.#projects.get(projectId) ?? { messages: [] };
     this.#projects.set(projectId, found);
     return found;
+  }
+
+  /** Steps that follow each other belong together. */
+  #addStep(projectId: string, first: Pick<ChatMessage, 'id' | 'createdAt'>, step: ChatStep): void {
+    const conversation = this.#of(projectId);
+    const last = conversation.messages.at(-1);
+    if (last?.from !== 'work') {
+      this.#add(projectId, { ...first, from: 'work', steps: [step] });
+      return;
+    }
+    const longer = { ...last, steps: [...last.steps, step] };
+    conversation.messages = [...conversation.messages.slice(0, -1), longer];
   }
 
   #add(projectId: string, message: ChatMessage): void {

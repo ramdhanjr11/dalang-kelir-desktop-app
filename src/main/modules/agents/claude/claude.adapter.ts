@@ -9,11 +9,9 @@ import {
 } from '@anthropic-ai/claude-agent-sdk';
 import { createAgentEnvironment } from '../../../platform/agent-environment';
 import type { AgentProvider, AgentSession, AppTool, SessionOptions } from '../agent-provider';
+import { APP_SERVER, APP_TOOL_PREFIX } from './app-tool-names';
 import { MessageQueue } from './message-queue';
 import { translateMessage } from './translate-message';
-
-const APP_SERVER = 'dalang';
-const APP_TOOL_PREFIX = `mcp__${APP_SERVER}__`;
 
 type Environment = Record<string, string>;
 

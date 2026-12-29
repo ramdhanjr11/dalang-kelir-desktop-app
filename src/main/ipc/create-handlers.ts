@@ -34,7 +34,8 @@ function createAgentHandlers({
 
 function createChatHandlers({
   dalang,
-}: Dependencies): Pick<Handlers, 'getChat' | 'sendMessage' | 'handOverChat'> {
+  openLink,
+}: Dependencies): Pick<Handlers, 'getChat' | 'sendMessage' | 'handOverChat' | 'openLink'> {
   return {
     getChat: ({ projectId }) => dalang.read(projectId),
     sendMessage: ({ projectId, text }) => {
@@ -43,6 +44,10 @@ function createChatHandlers({
     },
     handOverChat: async ({ projectId }) => {
       await dalang.handOver(projectId);
+      return null;
+    },
+    openLink: async ({ url }) => {
+      await openLink(url);
       return null;
     },
   };

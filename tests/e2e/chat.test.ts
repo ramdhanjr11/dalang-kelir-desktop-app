@@ -54,6 +54,25 @@ test('keeps the chat after a restart', async () => {
   await expect(page.getByRole('log').getByText('I made the cards.')).toBeVisible();
 });
 
+test('shows a formatted answer and opens links in the normal browser', async () => {
+  await running.app.evaluate(({ shell }) => {
+    shell.openExternal = (url) => {
+      process.env['OPENED_LINK'] = url;
+      return Promise.resolve();
+    };
+  });
+  await say('Table');
+  const log = page.getByRole('log');
+  await expect(log.getByRole('row')).toHaveCount(3);
+  await log.getByText('1 step: Read the board').click();
+  await expect(log.getByRole('listitem')).toBeVisible();
+  await log.getByRole('link', { name: 'the guide' }).click();
+  await expect
+    .poll(() => running.app.evaluate(() => process.env['OPENED_LINK']))
+    .toBe('https://example.com/guide');
+  expect(running.app.windows()).toHaveLength(1);
+});
+
 test('answers a decision from the chat', async () => {
   await page.getByRole('button', { name: 'Permissions' }).click();
   await page.getByLabel('Run commands').selectOption('Ask me every time');

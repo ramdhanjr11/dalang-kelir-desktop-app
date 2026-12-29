@@ -138,6 +138,10 @@ export class DalangSession {
         this.#fail(event.reason, event.detail);
         break;
       case 'used_tool':
+        this.#record({
+          type: 'chat.dalang_did',
+          payload: { tool: event.tool, detail: event.detail },
+        });
         break;
     }
   };

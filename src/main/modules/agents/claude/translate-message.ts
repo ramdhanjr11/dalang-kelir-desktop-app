@@ -6,6 +6,7 @@ import type {
 } from '@anthropic-ai/claude-agent-sdk';
 import type { AgentFailure } from '../../../../shared/agent';
 import type { AgentEvent } from '../agent-provider';
+import { APP_TOOL_PREFIX } from './app-tool-names';
 
 const failures: Partial<Record<SDKAssistantMessageError, AgentFailure>> = {
   authentication_failed: 'signed_out',
@@ -37,7 +38,8 @@ function translateAssistant({ message, error }: SDKAssistantMessage): AgentEvent
   return message.content.flatMap((block): AgentEvent[] => {
     if (block.type === 'text' && block.text.trim()) return [{ type: 'said', text: block.text }];
     if (block.type !== 'tool_use') return [];
-    return [{ type: 'used_tool', tool: block.name, detail: describeInput(block.input) }];
+    const tool = block.name.replace(APP_TOOL_PREFIX, '');
+    return [{ type: 'used_tool', tool, detail: describeInput(block.input) }];
   });
 }
 

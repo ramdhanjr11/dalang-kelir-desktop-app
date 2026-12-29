@@ -37,9 +37,57 @@
   background: var(--selected);
 }
 
-.dalang {
-  align-self: flex-start;
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.name svg {
+  width: 13px;
+  height: 18px;
+  fill: var(--attention);
+}
+
+.answer {
+  align-self: stretch;
+  animation: appear var(--motion) var(--ease);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -14px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.tools button {
+  width: 44px;
+  height: 44px;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  cursor: pointer;
+}
+
+.tools button:hover {
   background: var(--card);
+  color: var(--text);
+}
+
+.tools svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
 }
 
 .app {

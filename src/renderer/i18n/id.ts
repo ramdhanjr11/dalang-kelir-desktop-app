@@ -1,5 +1,6 @@
 import type { Texts } from './en';
 import { backup } from './id-backup';
+import { chat } from './id-chat';
 import { report } from './id-report';
 import { rules } from './id-rules';
 import { schedule } from './id-schedule';
@@ -50,20 +51,7 @@ export const id: Texts = {
     pin: (name) => `Sematkan ${name} sebagai tab`,
     unpin: (name) => `Lepas ${name} dari tab`,
   },
-  chat: {
-    name: 'Obrolan',
-    view: 'Tampilan',
-    empty:
-      'Ceritakan ke Dalang apa yang ingin Anda selesaikan. Pesan Anda dijadikan kartu, lalu dikerjakan wayang.',
-    you: 'Anda',
-    dalang: 'Dalang',
-    thinking: 'Dalang sedang berpikir…',
-    message: 'Pesan untuk Dalang',
-    placeholder: 'Misalnya: checkout error di HP, tambah filter harga',
-    keys: 'Enter mengirim. Shift+Enter membuat baris baru.',
-    missing: 'Tulis pesannya dulu.',
-    send: 'Kirim',
-  },
+  chat,
   work,
   report,
   rules,

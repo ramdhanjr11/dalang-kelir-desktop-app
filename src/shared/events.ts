@@ -162,6 +162,11 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     payload: z.object({ text: z.string() }),
   }),
   z.object({
+    type: z.literal('chat.dalang_did'),
+    version: z.literal(1),
+    payload: z.object({ tool: z.string().min(1), detail: z.string() }),
+  }),
+  z.object({
     type: z.literal('chat.model_chosen'),
     version: z.literal(1),
     /** Recorded every time a session is opened. */
