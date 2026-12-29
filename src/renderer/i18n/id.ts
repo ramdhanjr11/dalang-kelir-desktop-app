@@ -1,5 +1,6 @@
 import type { Texts } from './en';
 import { backup } from './id-backup';
+import { broken } from './id-broken';
 import { claude } from './id-claude';
 import { chat } from './id-chat';
 import { computers } from './id-computers';
@@ -27,11 +28,7 @@ export const id: Texts = {
   loadFailed: 'Data Anda tidak bisa dimuat',
   loadFailedHelp:
     'Tidak ada yang berubah. Coba lagi, atau buka ulang aplikasi kalau masih terjadi.',
-  broken: {
-    title: 'Bagian ini tidak bisa ditampilkan',
-    help: 'Tidak ada yang hilang, dan wayang tetap bekerja. Kalau terjadi lagi, buka ulang Dalang Kelir.',
-    recovered: 'Jendelanya sempat berhenti lalu dibuka lagi. Wayang tetap bekerja.',
-  },
+  broken,
   note: {
     open: 'Buka tugas',
     close: 'Tutup catatan ini',
@@ -183,6 +180,8 @@ export const id: Texts = {
     tryAgain: 'Coba lagi',
     pause: 'Jeda',
     stopAll: 'Hentikan semua wayang',
+    showFinished: (count) => `Tampilkan tugas selesai (${String(count)})`,
+    hideFinished: 'Sembunyikan tugas selesai',
     stoppedAll: 'Semua wayang dijeda. Kemajuannya tersimpan.',
     started: (title) => `${title} dimulai.`,
     paused: (title) => `${title} dijeda.`,

@@ -2,7 +2,7 @@ import { useState, type SyntheticEvent } from 'react';
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
 import form from '../../components/Form.module.css';
-import { TextField } from '../../components/TextField';
+import { PasswordField } from '../../components/PasswordField';
 import { useTexts } from '../../i18n/language';
 import styles from './VaultScreen.module.css';
 
@@ -29,9 +29,8 @@ export function UnlockForm({ onStartOver }: { onStartOver: () => void }) {
     <form className={form['form']} onSubmit={(event) => void unlock(event)}>
       <h2 className={styles['name']}>{vault.locked}</h2>
       <p>{vault.lockedHelp}</p>
-      <TextField
+      <PasswordField
         label={texts.name}
-        type="password"
         autoComplete="current-password"
         maxLength={200}
         value={password}

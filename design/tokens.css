@@ -58,11 +58,23 @@
   /* Bars in a chart */
   --chart: #8e86f0;
 
+  /* Text: screen title, dialog title, panel title, body, supporting text, smallest text */
+  --font-title: 24px;
+  --font-heading: 18px;
+  --font-panel: 15px;
+  --font-body: 14px;
+  --font-support: 13px;
+  --font-small: 12px;
+
+  /* Heights: buttons, fields and rows, and buttons with only an icon */
+  --control: 34px;
+  --control-icon: 32px;
+
   /* Corners */
-  --r-panel: 20px;
-  --r-card: 16px;
-  --r-control: 12px;
-  --r-small: 8px;
+  --r-panel: 16px;
+  --r-card: 12px;
+  --r-control: 9px;
+  --r-small: 6px;
 
   /* Movement: a reaction, something small, something that travels */
   --motion-fast: 120ms;

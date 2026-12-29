@@ -28,7 +28,7 @@
 
 .message {
   max-width: 80%;
-  padding: 10px 16px;
+  padding: 10px 12px;
   border-radius: var(--r-card);
   animation: appear var(--motion) var(--ease);
 }
@@ -66,7 +66,7 @@
 .stopped {
   margin: 8px 0 0;
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: var(--font-support);
 }
 
 .tools[hidden] {
@@ -79,12 +79,12 @@
   gap: 4px;
   margin-left: -14px;
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: var(--font-small);
 }
 
 .tools button {
-  width: 44px;
-  height: 44px;
+  width: var(--control-icon);
+  height: var(--control-icon);
   padding: 14px;
   border: 0;
   border-radius: var(--r-control);
@@ -120,7 +120,7 @@
 
 .message .detail {
   margin-top: 4px;
-  font-size: 14px;
+  font-size: var(--font-support);
 }
 
 .thinking {

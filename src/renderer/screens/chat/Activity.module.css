@@ -1,7 +1,7 @@
 .activity {
   align-self: stretch;
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: var(--font-support);
   animation: appear var(--motion) var(--ease);
 }
 
@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control);
   border-radius: var(--r-small);
   cursor: pointer;
   list-style: none;
@@ -49,5 +49,5 @@
   margin-left: 8px;
   overflow-wrap: anywhere;
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--font-small);
 }

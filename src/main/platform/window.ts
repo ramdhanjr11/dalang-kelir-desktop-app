@@ -1,7 +1,8 @@
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { app, BrowserWindow } from 'electron';
+import { app, BrowserWindow, screen } from 'electron';
 import { RECOVERED } from '../../shared/request-names';
+import { fitWindow, readPlace, rememberPlace, SMALLEST } from './window-place';
 
 // Same colour as --bg in design/tokens.css, shown before the page has loaded.
 const BACKGROUND = '#141b33';
@@ -13,11 +14,13 @@ function getPageUrl(): string {
 }
 
 export function createMainWindow(): BrowserWindow {
+  const path = join(app.getPath('userData'), 'window.json');
+  const place = readPlace(path);
+  const display = place ? screen.getDisplayMatching(place) : screen.getPrimaryDisplay();
   const window = new BrowserWindow({
-    width: 1280,
-    height: 940,
-    minWidth: 980,
-    minHeight: 700,
+    ...fitWindow(place, display.workArea),
+    minWidth: SMALLEST.width,
+    minHeight: SMALLEST.height,
     show: false,
     autoHideMenuBar: true,
     backgroundColor: BACKGROUND,
@@ -28,7 +31,9 @@ export function createMainWindow(): BrowserWindow {
       nodeIntegration: false,
     },
   });
+  rememberPlace(window, path);
   window.once('ready-to-show', () => {
+    if (place?.isMaximized) window.maximize();
     window.show();
   });
   return window;

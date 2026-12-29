@@ -28,5 +28,5 @@
 .text {
   margin: 6px 0 0;
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: var(--font-small);
 }

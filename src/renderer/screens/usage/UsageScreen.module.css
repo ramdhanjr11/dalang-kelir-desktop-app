@@ -1,13 +1,13 @@
 .screen {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   animation: appear var(--motion) var(--ease);
 }
 
 .name {
   margin: 0;
-  font-size: 34px;
+  font-size: var(--font-title);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
@@ -31,5 +31,5 @@
 .charts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  gap: 16px;
+  gap: 12px;
 }

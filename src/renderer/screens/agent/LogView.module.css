@@ -1,11 +1,11 @@
 .log {
   flex: 1;
   min-height: 0;
-  padding: 8px 16px;
+  padding: 8px 12px;
   overflow: auto;
   border-radius: var(--r-control);
   background: var(--code);
-  font-size: 14px;
+  font-size: var(--font-support);
   animation: fade-in var(--motion) var(--ease);
 }
 
@@ -35,7 +35,7 @@
 
 .entry code {
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: var(--font-small);
   white-space: pre-wrap;
 }
 

@@ -1,6 +1,7 @@
 import type { AgentFailure, AgentStop } from '../../shared/agent';
 import type { Priority, TaskStatus } from '../../shared/board';
 import { backup } from './en-backup';
+import { broken } from './en-broken';
 import { chat } from './en-chat';
 import { claude } from './en-claude';
 import { computers } from './en-computers';
@@ -60,11 +61,7 @@ export const en = {
   loading: 'Loading…',
   loadFailed: 'Your data could not be loaded',
   loadFailedHelp: 'Nothing was changed. Try again, or restart the app if it keeps happening.',
-  broken: {
-    title: 'This part could not be shown',
-    help: 'Nothing was lost, and agents keep working. If it comes back, open Dalang Kelir again.',
-    recovered: 'The window had stopped and was opened again. Agents kept working.',
-  },
+  broken,
   note: {
     open: 'Open task',
     close: 'Close this note',
@@ -191,6 +188,8 @@ export const en = {
     tryAgain: 'Try again',
     pause: 'Pause',
     stopAll: 'Stop all agents',
+    showFinished: (count: number) => `Show finished tasks (${String(count)})`,
+    hideFinished: 'Hide finished tasks',
     stoppedAll: 'All agents are paused. Their progress is kept.',
     started: (title: string) => `${title} started.`,
     paused: (title: string) => `${title} paused.`,

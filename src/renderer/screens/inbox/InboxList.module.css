@@ -1,7 +1,7 @@
 .heading {
-  margin: 20px 4px 8px;
+  margin: 14px 4px 8px;
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: var(--font-support);
   font-weight: 400;
 }
 
@@ -50,7 +50,7 @@
 
 .soft {
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: var(--font-small);
   overflow-wrap: anywhere;
 }
 

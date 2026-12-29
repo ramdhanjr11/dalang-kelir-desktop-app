@@ -50,11 +50,12 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 
 | Used for | Size | Weight |
 |---|---|---|
-| Screen title | 38 px | 700 |
-| Dialog title | 22–24 px | 700 |
-| Panel title | 17–19 px | 600 |
-| Body | 15 px, line height 1.55 | 400 |
-| Supporting text | 13–14 px | 400 |
+| Screen title | 24 px, `--font-title` | 700 |
+| Dialog title | 18 px, `--font-heading` | 700 |
+| Panel title | 15 px, `--font-panel` | 600 |
+| Body | 14 px, `--font-body`, line height 1.5 | 400 |
+| Supporting text | 13 px, `--font-support` | 400 |
+| Smallest text | 12 px, `--font-small` | 400 |
 
 ## Components
 
@@ -62,12 +63,14 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 |---|---|
 | **GlassPanel** | `--glass`, `--blur`, `--line` border, `--r-panel` radius. The main container on a screen |
 | **Card** | `--card`, `--r-card` radius, no extra blur |
-| **Button** | Variants `primary`, `normal`, `go`, `ask`, `danger`. At least 44 px tall |
-| **IconButton** | 44 x 44 px and always has an `aria-label` |
+| **Button** | Variants `primary`, `normal`, `go`, `ask`, `danger`. `--control` tall, 34 px |
+| **IconButton** | `--control-icon`, 32 x 32 px, the smallest click area, and always has an `aria-label` |
 | **Segmented** | 2–4 options that replace each other. Use Select for more |
 | **PermissionSwitch** | Deny, Ask, Auto. Risky actions only offer Deny and Ask |
-| **Select** | The arrow sits 14 px from the right edge |
+| **Select** | The arrow sits 11 px from the right edge |
 | **TextField** | The label is always visible. The error below it says how to fix the problem. Only the message field of the chat hides its label, because its placeholder says the same |
+| **PasswordField** | For every password and key. Hidden at first and after sending, with an eye button that shows what is typed |
+| **FinishedTasks** | Folded below the columns of the full Board. The newest first, each opens its work |
 | **ClaudeSignIn** | Opens the official sign-in of Claude Code. Shown wherever a missing sign-in is the problem |
 | **FolderField** | Shows the chosen folder. It can only be picked, never typed |
 | **NewPasswordForm** | For a password that cannot be recovered. It is typed twice, and the text below says where to keep it |

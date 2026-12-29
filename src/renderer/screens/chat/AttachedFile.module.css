@@ -13,7 +13,7 @@
   gap: 8px;
   min-width: 0;
   max-width: 100%;
-  font-size: 14px;
+  font-size: var(--font-support);
 }
 
 .file svg {
@@ -22,13 +22,13 @@
 
 .file button {
   flex: none;
-  width: 44px;
-  min-height: 44px;
+  width: var(--control-icon);
+  min-height: var(--control-icon);
   padding: 0;
   border: 0;
   border-radius: var(--r-control);
   background: none;
-  font-size: 20px;
+  font-size: var(--font-panel);
   cursor: pointer;
 }
 

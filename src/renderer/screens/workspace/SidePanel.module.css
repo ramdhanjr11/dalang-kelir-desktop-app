@@ -53,7 +53,7 @@
 /* Panels of the agent screen. Glass on glass would only be blurry twice. */
 .agent section {
   flex: none;
-  padding: 14px 16px;
+  padding: 14px 12px;
   border-color: transparent;
   border-radius: var(--r-card);
   background: var(--card);

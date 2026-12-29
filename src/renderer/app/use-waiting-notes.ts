@@ -33,6 +33,7 @@ export function useWaitingNotes({ projects, show, closeTask, isInSight }: Waitin
         task: { projectId, taskId: id },
       });
     }
-    for (const id of before) if (!known.current.has(id)) closeTask(id);
+    const seen = waiting.filter(({ id }) => isInSight(id)).map(({ id }) => id);
+    for (const id of before) if (!known.current.has(id) || seen.includes(id)) closeTask(id);
   }, [projects, show, closeTask, isInSight]);
 }

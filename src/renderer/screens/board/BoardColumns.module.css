@@ -1,7 +1,7 @@
 .columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 /* In the panel next to the chat, where the panel itself is the glass. */

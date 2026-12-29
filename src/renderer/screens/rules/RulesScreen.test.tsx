@@ -13,11 +13,16 @@ async function openRules() {
   const lastRules = () => dalang.setRules.mock.lastCall?.[0];
   return { dalang, lastRules };
 }
+/** Every agent is one line until it is opened. */
+const openRow = (name: string) => userEvent.click(screen.getByRole('heading', { level: 3, name }));
+
 const choose = (label: string, option: string) =>
   userEvent.selectOptions(screen.getByRole('combobox', { name: label }), option);
 
 it('sets the model and limit of one agent only', async () => {
   const { lastRules } = await openRules();
+  await openRow('Arjuna');
+  await openRow('Bima');
   await choose('Model of Arjuna', 'Haiku 5.5');
   const [bima, arjuna] = lastRules()?.rules.agents ?? [];
   expect(bima).toEqual(defaultRules.agents[0]);
@@ -28,6 +33,7 @@ it('sets the model and limit of one agent only', async () => {
 
 it('saves what an agent works on when the field is left', async () => {
   const { dalang, lastRules } = await openRules();
+  await openRow('Bima');
   await userEvent.type(screen.getByRole('textbox', { name: 'What Bima works on' }), 'Design');
   expect(dalang.setRules).not.toHaveBeenCalled();
   await userEvent.tab();
@@ -38,6 +44,7 @@ it('adds the next free name and removes an agent', async () => {
   const { lastRules } = await openRules();
   await userEvent.click(screen.getByRole('button', { name: 'Add an agent' }));
   expect(lastRules()?.rules.agents.at(-1)?.name).toBe('Nakula');
+  await openRow('Srikandi');
   await userEvent.click(screen.getByRole('button', { name: 'Remove Srikandi' }));
   const names = lastRules()?.rules.agents.map(({ name }) => name);
   expect(names).toEqual(['Bima', 'Arjuna', 'Gatotkaca']);

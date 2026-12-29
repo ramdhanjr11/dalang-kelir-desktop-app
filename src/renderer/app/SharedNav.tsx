@@ -2,8 +2,8 @@ import type { ProjectSummary } from '../../shared/project';
 import { Keys } from '../components/Keys';
 import { useTexts } from '../i18n/language';
 import { NeedsYouBadge } from '../screens/projects/NeedsYouBadge';
+import { NavItem } from './NavItem';
 import { shortcuts } from './shortcuts';
-import styles from './Sidebar.module.css';
 import { useLoaded } from './use-loaded';
 import type { Screen } from './use-navigation';
 
@@ -30,21 +30,20 @@ export function SharedNav({ projects, screen, onGoTo }: SharedNavProps) {
   return shown.map((name) => {
     const isInbox = name === 'inbox';
     return (
-      <button
+      <NavItem
         key={name}
-        type="button"
-        className={styles['item']}
+        icon={name}
+        text={texts[name].open}
         aria-current={screen === name ? 'page' : undefined}
         aria-keyshortcuts={isInbox ? 'Control+I' : undefined}
         onClick={() => {
           onGoTo(name);
         }}
       >
-        <span className={styles['text']}>{texts[name].open}</span>
         {isInbox && <NeedsYouBadge count={waiting} />}
         {name === 'computers' && <NeedsYouBadge count={conflicts} />}
         {isInbox && <Keys>{shortcuts.inbox}</Keys>}
-      </button>
+      </NavItem>
     );
   });
 }

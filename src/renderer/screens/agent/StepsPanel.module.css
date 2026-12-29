@@ -2,12 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 20px 24px;
+  padding: 14px 18px;
 }
 
 .title {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--font-panel);
 }
 
 .empty {
@@ -44,7 +44,7 @@
   place-items: center;
   border: 2px solid var(--line-strong);
   border-radius: 50%;
-  font-size: 12px;
+  font-size: var(--font-small);
   font-weight: 700;
   transition:
     background-color var(--motion) var(--ease),
@@ -64,5 +64,5 @@
 .state {
   display: block;
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: var(--font-small);
 }

@@ -2,6 +2,6 @@
   padding: 2px 9px;
   border-radius: var(--r-small);
   background: var(--field);
-  font-size: 13px;
+  font-size: var(--font-small);
   white-space: nowrap;
 }

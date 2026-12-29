@@ -5,6 +5,7 @@ export const requestNames = [
   'addProject',
   'pinProject',
   'getBoard',
+  'getFinished',
   'addTask',
   'approveIssue',
   'importIssues',

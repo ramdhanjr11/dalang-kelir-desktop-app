@@ -6,4 +6,6 @@ export const password = {
   different: 'The two passwords are not the same.',
   missing: 'Enter the password first.',
   working: 'Working…',
+  show: 'Show what is typed',
+  hide: 'Hide what is typed',
 };

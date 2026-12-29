@@ -8,6 +8,7 @@ import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { BackupDialog } from '../screens/backup/BackupDialog';
 import { ProjectList } from '../screens/projects/ProjectList';
 import { SearchButton } from '../screens/search/SearchButton';
+import { NavItem } from './NavItem';
 import { SharedNav, sharedScreens } from './SharedNav';
 import styles from './Sidebar.module.css';
 import { useCommands } from './use-commands';
@@ -53,14 +54,7 @@ export function Sidebar(props: SidebarProps) {
         </span>
         {current && <SearchButton commands={commands} />}
         <SharedNav projects={projects} screen={navigation.screen} onGoTo={navigation.goTo} />
-        <button
-          type="button"
-          className={styles['item']}
-          aria-haspopup="dialog"
-          onClick={openBackup}
-        >
-          {backup.open}
-        </button>
+        <NavItem icon="backup" text={backup.open} aria-haspopup="dialog" onClick={openBackup} />
         <div className={styles['projects']}>
           {current && (
             <ProjectList

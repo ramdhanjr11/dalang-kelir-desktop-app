@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control);
   margin-bottom: 6px;
   padding: 0 12px;
   border: 1px solid var(--line-strong);

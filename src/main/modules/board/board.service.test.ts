@@ -1,4 +1,4 @@
-import { beforeEach, expect, it } from 'vitest';
+import { beforeEach, expect, it, vi } from 'vitest';
 import { openDatabase } from '../../platform/database';
 import { migrations } from '../../platform/migrations';
 import { createMemoryBus } from '../../test/create-memory-bus';
@@ -81,4 +81,20 @@ it('keeps projects apart', () => {
   expect(() => {
     board.move({ projectId: 'blog', taskId }, 'todo');
   }).toThrow('not_found');
+});
+
+it('lists finished tasks with the newest first', () => {
+  vi.useFakeTimers({ now: new Date('2026-07-01T10:00:00Z') });
+  board = createBoardService(createMemoryBus());
+  for (const title of ['One', 'Two', 'Open']) {
+    const ref = { projectId, taskId: add(title) };
+    board.move(ref, 'running');
+    if (title !== 'Open') board.move(ref, 'done');
+    vi.advanceTimersByTime(60_000);
+  }
+  vi.useRealTimers();
+  expect(board.readFinished(projectId)).toMatchObject([
+    { title: 'Two', finishedAt: '2026-07-01T10:01:00.000Z' },
+    { title: 'One' },
+  ]);
 });

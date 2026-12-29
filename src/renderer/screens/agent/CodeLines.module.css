@@ -5,7 +5,7 @@
   border-radius: var(--r-control);
   background: var(--code);
   font-family: 'JetBrains Mono Variable', monospace;
-  font-size: 13px;
+  font-size: var(--font-small);
   animation: fade-in var(--motion) var(--ease);
 }
 
@@ -24,7 +24,7 @@
 .number {
   flex: none;
   width: 52px;
-  padding-right: 16px;
+  padding-right: 12px;
   color: var(--text-soft);
   text-align: right;
 }

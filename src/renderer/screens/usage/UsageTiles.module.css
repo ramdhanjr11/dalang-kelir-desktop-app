@@ -1,11 +1,11 @@
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .tile {
-  padding: 14px 20px;
+  padding: 14px 14px;
 }
 
 .tile p {
@@ -14,11 +14,11 @@
 
 .name {
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: var(--font-support);
 }
 
 .value {
-  font-size: 30px;
+  font-size: var(--font-title);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.3;

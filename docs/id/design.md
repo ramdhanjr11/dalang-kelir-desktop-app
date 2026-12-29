@@ -50,11 +50,12 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 
 | Dipakai untuk | Ukuran | Tebal |
 |---|---|---|
-| Judul layar | 38 px | 700 |
-| Judul dialog | 22–24 px | 700 |
-| Judul panel | 17–19 px | 600 |
-| Isi | 15 px, jarak baris 1,55 | 400 |
-| Keterangan | 13–14 px | 400 |
+| Judul layar | 24 px, `--font-title` | 700 |
+| Judul dialog | 18 px, `--font-heading` | 700 |
+| Judul panel | 15 px, `--font-panel` | 600 |
+| Isi | 14 px, `--font-body`, jarak baris 1,5 | 400 |
+| Keterangan | 13 px, `--font-support` | 400 |
+| Teks terkecil | 12 px, `--font-small` | 400 |
 
 ## Komponen
 
@@ -62,12 +63,14 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 |---|---|
 | **GlassPanel** | `--glass`, `--blur`, garis `--line`, radius `--r-panel`. Wadah utama di layar |
 | **Card** | `--card`, radius `--r-card`, tanpa blur tambahan |
-| **Button** | Varian `primary`, `normal`, `go`, `ask`, `danger`. Tinggi minimal 44 px |
-| **IconButton** | 44 x 44 px dan selalu punya `aria-label` |
+| **Button** | Varian `primary`, `normal`, `go`, `ask`, `danger`. Setinggi `--control`, 34 px |
+| **IconButton** | `--control-icon`, 32 x 32 px, area klik terkecil, dan selalu punya `aria-label` |
 | **Segmented** | 2–4 pilihan yang saling menggantikan. Lebih dari itu pakai Select |
 | **PermissionSwitch** | Deny, Ask, Auto. Aksi berisiko hanya punya Deny dan Ask |
-| **Select** | Panah berjarak 14 px dari tepi kanan |
+| **Select** | Panah berjarak 11 px dari tepi kanan |
 | **TextField** | Label selalu terlihat. Error di bawahnya menjelaskan cara memperbaiki. Hanya kolom pesan di obrolan yang menyembunyikan labelnya, karena teks contohnya sudah menjelaskan |
+| **PasswordField** | Untuk semua kata sandi dan kunci. Tersembunyi di awal dan setelah dikirim, dengan tombol mata untuk melihat yang diketik |
+| **FinishedTasks** | Terlipat di bawah kolom Papan penuh. Yang terbaru di atas, masing-masing membuka pekerjaannya |
 | **ClaudeSignIn** | Membuka login resmi Claude Code. Tampil di semua tempat yang bermasalah karena belum login |
 | **FolderField** | Menampilkan folder yang dipilih. Folder hanya bisa dipilih, tidak diketik |
 | **NewPasswordForm** | Untuk kata sandi yang tidak bisa dipulihkan. Diketik dua kali, dan teks di bawahnya menjelaskan tempat menyimpannya |

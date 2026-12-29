@@ -2,7 +2,7 @@ import { useState, type ReactNode, type SyntheticEvent } from 'react';
 import type { Result } from '../../../shared/api';
 import { Button } from '../../components/Button';
 import form from '../../components/Form.module.css';
-import { TextField } from '../../components/TextField';
+import { PasswordField } from '../../components/PasswordField';
 import { useTexts } from '../../i18n/language';
 import { useSignIn } from './use-sign-in';
 import { WaitForSignIn } from './WaitForSignIn';
@@ -35,9 +35,8 @@ export function KeyForm(props: KeyFormProps) {
   return (
     <form className={form['form']} onSubmit={submit}>
       <p>{help}</p>
-      <TextField
+      <PasswordField
         label={label}
-        type="password"
         autoComplete="off"
         maxLength={1_000}
         value={key}

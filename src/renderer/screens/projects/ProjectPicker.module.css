@@ -8,7 +8,7 @@
 .group {
   margin: 14px 0 6px;
   color: var(--text-soft);
-  font-size: 13px;
+  font-size: var(--font-small);
   font-weight: 600;
 }
 
@@ -25,7 +25,7 @@
   justify-content: space-between;
   gap: 12px;
   min-width: 0;
-  min-height: 48px;
+  min-height: var(--control);
   padding: 0 14px;
   border: 0;
   border-radius: var(--r-control);
@@ -50,12 +50,12 @@
 .state {
   flex: none;
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: var(--font-support);
 }
 
 .pin {
   flex: none;
-  width: 48px;
+  width: var(--control);
   border: 0;
   border-radius: var(--r-control);
   background: transparent;

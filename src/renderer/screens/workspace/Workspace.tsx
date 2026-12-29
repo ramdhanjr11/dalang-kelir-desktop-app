@@ -4,6 +4,7 @@ import type { Navigation } from '../../app/use-navigation';
 import { joinClasses } from '../../components/join-classes';
 import { AddTaskDialog, type TaskDraft } from '../board/AddTaskDialog';
 import { BoardColumns } from '../board/BoardColumns';
+import { FinishedTasks } from '../board/FinishedTasks';
 import { PendingDecision } from '../board/PendingDecision';
 import { PermissionsDialog } from '../board/PermissionsDialog';
 import { TaskDetails } from '../board/TaskDetails';
@@ -65,6 +66,11 @@ export function Workspace({ board, navigation }: WorkspaceProps) {
         {isBoard ? (
           <div className={styles['board']}>
             <BoardColumns board={board} onOpen={openTask} />
+            <FinishedTasks
+              projectId={projectId}
+              count={board.doneCount}
+              onOpen={navigation.openWork}
+            />
           </div>
         ) : (
           <ChatScreen

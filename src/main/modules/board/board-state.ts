@@ -1,9 +1,10 @@
-import type { Task } from '../../../shared/board';
+import type { FinishedTask, Task } from '../../../shared/board';
 import type { AppEvent } from '../../../shared/events';
 import { Refusal } from '../../refusal';
 
 export interface PlacedTask extends Task {
   position: number;
+  finishedAt?: string;
 }
 
 export interface TaskRef {
@@ -24,6 +25,15 @@ export class BoardState {
     const all = this.tasksOf(projectId);
     const tasks = all.filter((task) => task.status !== 'done');
     return { doneCount: all.length - tasks.length, tasks };
+  }
+
+  /** The newest first. */
+  readFinished(projectId: string): FinishedTask[] {
+    return this.tasksOf(projectId)
+      .flatMap(({ id, title, agent, status, finishedAt = '' }) =>
+        status === 'done' ? [{ id, title, agent, finishedAt }] : [],
+      )
+      .sort((one, other) => other.finishedAt.localeCompare(one.finishedAt));
   }
 
   find({ projectId, taskId }: TaskRef): PlacedTask | undefined {
@@ -69,7 +79,10 @@ export class BoardState {
       case 'task.moved':
         // Another computer may have moved it before. Then this one came too late.
         if (this.find({ projectId, taskId: payload.taskId })?.status === payload.from) {
-          this.#change(projectId, payload.taskId, { status: payload.to });
+          this.#change(projectId, payload.taskId, {
+            status: payload.to,
+            ...(payload.to === 'done' && { finishedAt: event.createdAt }),
+          });
         }
         break;
       case 'task.prioritized':

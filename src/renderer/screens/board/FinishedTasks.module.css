@@ -1,0 +1,44 @@
+.panel {
+  margin-top: 12px;
+  padding: 10px 12px;
+}
+
+.toggle {
+  background: none;
+}
+
+.list {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  animation: appear var(--motion) var(--ease);
+}
+
+.task {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--control);
+  padding: 7px 14px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task:hover {
+  background: var(--card);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  color: var(--text-soft);
+  font-size: var(--font-support);
+}

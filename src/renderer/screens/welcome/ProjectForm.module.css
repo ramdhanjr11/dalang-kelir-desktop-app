@@ -1,7 +1,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 .form > button {
@@ -11,7 +11,7 @@
 .question {
   display: grid;
   gap: 10px;
-  padding: 14px 16px;
+  padding: 14px 12px;
   border-radius: var(--r-card);
   background: var(--card);
   animation: appear var(--motion) var(--ease);

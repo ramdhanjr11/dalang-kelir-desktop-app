@@ -6,6 +6,7 @@ import { CloseButton } from '../../components/CloseButton';
 import { Dialog } from '../../components/Dialog';
 import { PrioritySelect } from '../../components/PrioritySelect';
 import { Segmented } from '../../components/Segmented';
+import { TextArea } from '../../components/TextArea';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 import styles from '../../components/Form.module.css';
@@ -60,7 +61,9 @@ export function AddTaskDialog({ projectId, draft, onClose }: AddTaskDialogProps)
             setError('');
           }}
         />
-        <TextField
+        <TextArea
+          rows={4}
+          hint=""
           label={texts.board.description}
           value={description}
           onChange={(event) => {

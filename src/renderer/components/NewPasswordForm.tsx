@@ -3,7 +3,7 @@ import { SHORTEST_PASSWORD } from '../../shared/vault';
 import { useTexts } from '../i18n/language';
 import { Button } from './Button';
 import styles from './Form.module.css';
-import { TextField } from './TextField';
+import { PasswordField } from './PasswordField';
 
 export interface NewPasswordFormProps {
   submitText: string;
@@ -38,11 +38,11 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
     setError((await props.onSubmit(password)) ?? '');
     setIsBusy(false);
   };
-  const field = { type: 'password', autoComplete: 'new-password', maxLength: 200 } as const;
+  const field = { autoComplete: 'new-password', maxLength: 200 } as const;
   return (
     <form className={styles['form']} onSubmit={(event) => void submit(event)}>
       {props.children}
-      <TextField
+      <PasswordField
         {...field}
         label={texts.name}
         value={password}
@@ -51,7 +51,7 @@ export function NewPasswordForm(props: NewPasswordFormProps) {
           setError('');
         }}
       />
-      <TextField
+      <PasswordField
         {...field}
         label={texts.repeat}
         value={repeated}
