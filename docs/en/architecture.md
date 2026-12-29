@@ -34,6 +34,11 @@ src/
       projects/       projects and their settings
       board/          cards, status, dependencies
       agents/         Dalang, agents, supervisor
+        chat/         the conversation with Dalang
+        runs/         working on a task, limits, handover
+        tools/        what agents may ask for, and how it is checked
+        git/          working copies, branches, changes
+        claude/       the adapter for Claude
       vault/          accounts, permissions, keys, broker
       rules/          models, spending limits
       schedules/      when tasks start

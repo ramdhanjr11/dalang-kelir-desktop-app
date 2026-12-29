@@ -6,7 +6,7 @@ import {
   prepareCommand,
   prepareDelete,
   preparePush,
-} from '../../src/main/modules/agents/prepare-actions';
+} from '../../src/main/modules/agents/tools/prepare-actions';
 import { runGit } from '../../src/main/platform/git';
 
 let root: string;
