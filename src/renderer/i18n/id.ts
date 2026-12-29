@@ -24,6 +24,7 @@ export const id: Texts = {
     daily_limit: 'Batas harian proyek ini tercapai. Naikkan di Aturan, atau lanjutkan besok.',
     no_repository:
       'Wayang butuh repositori Git dengan minimal satu commit di folder proyek. Buat dulu, lalu coba lagi.',
+    no_terminal: 'Terminal tidak bisa dibuka. Pastikan PowerShell berjalan di komputer ini.',
     wrong_password: 'Kata sandinya salah, atau filenya rusak.',
     not_a_backup: 'File ini bukan cadangan yang bisa dibaca versi ini.',
     failed: 'Tidak berhasil, dan tidak ada yang berubah. Coba lagi.',

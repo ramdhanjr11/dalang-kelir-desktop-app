@@ -29,6 +29,13 @@ it('gives each agent its own name, session and folder', async () => {
   expect(one.session.received).toEqual(['Task: Sign-in']);
 });
 
+it('gives the user the folder of the agent, but only of a task with one', async () => {
+  const { ref, session } = await startTask('Sign-in');
+  expect(await setup.supervisor.prepareFolder(ref)).toBe(session.options.folder);
+  const untouched = setup.addTask('Tests');
+  expect(() => setup.supervisor.prepareFolder(untouched)).toThrow('not_allowed');
+});
+
 it('respects the limit and frees a place when an agent stops', async () => {
   const first = await startTask('One');
   await startTask('Two');

@@ -56,6 +56,17 @@ async function openWork(shown: Work = work, lines: ChangedLine[] = []) {
   return dalang;
 }
 
+it('opens a terminal for the task, and says so when that fails', async () => {
+  const dalang = await openWork();
+  await userEvent.click(screen.getByRole('button', { name: 'Open in terminal' }));
+  const ref = { projectId: project.id, taskId: 'sign-in' };
+  expect(dalang.openTerminal).toHaveBeenCalledExactlyOnceWith(ref);
+  expect(screen.queryByText('A terminal opened in the folder of Google sign-in.')).not.toBeNull();
+  dalang.openTerminal.mockResolvedValue({ ok: false, reason: 'no_terminal' });
+  await userEvent.click(screen.getByRole('button', { name: 'Open in terminal' }));
+  expect(await screen.findByText(/^No terminal could be opened/)).not.toBeNull();
+});
+
 it('shows the steps, model, branch and cost', async () => {
   await openWork();
   const steps = screen.getAllByRole('listitem').map(({ textContent }) => textContent);

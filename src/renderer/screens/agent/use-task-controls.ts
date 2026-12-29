@@ -14,5 +14,11 @@ export function useTaskControls(projectId: string, task: Task) {
       if (reason) showNote(({ refusals }) => refusals[reason]);
     },
   };
-  return { controls, action: useMainAction(controls) };
+  const openTerminal = async () => {
+    const result = await window.dalang.openTerminal({ projectId, taskId: task.id });
+    showNote(({ work, refusals }) =>
+      result.ok ? work.terminalOpened(task.title) : refusals[result.reason],
+    );
+  };
+  return { controls, action: useMainAction(controls), openTerminal };
 }

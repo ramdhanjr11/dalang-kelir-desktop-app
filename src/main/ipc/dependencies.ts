@@ -27,6 +27,7 @@ export interface Dependencies {
   backupFiles: BackupFiles;
   chooseFolder: () => Promise<string | null>;
   copyText: (text: string) => Promise<void>;
+  openTerminal: (folder: string) => Promise<void>;
   /** Opens the address in the normal browser. */
   openLink: (url: string) => Promise<void>;
 }

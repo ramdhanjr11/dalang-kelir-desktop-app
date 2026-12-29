@@ -36,6 +36,7 @@ const refusals: Record<RefusalReason, string> = {
   daily_limit: 'The daily limit of this project is reached. Raise it in Rules, or go on tomorrow.',
   no_repository:
     'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
+  no_terminal: 'No terminal could be opened. Check that PowerShell works on this computer.',
   wrong_password: 'The password is wrong, or the file is damaged.',
   not_a_backup: 'This file is not a backup that this version can read.',
   failed: 'That did not work and nothing was changed. Try again.',

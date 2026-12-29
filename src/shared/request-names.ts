@@ -41,6 +41,7 @@ export const requestNames = [
   'getWork',
   'listChanges',
   'readChange',
+  'openTerminal',
 ] as const;
 export type RequestName = (typeof requestNames)[number];
 

@@ -11,6 +11,7 @@ import { createEventLog } from './platform/event-log';
 import { chooseFolder, isFolder } from './platform/folders';
 import { migrations } from './platform/migrations';
 import { restrictWebContents } from './platform/restrict-web-contents';
+import { openTerminal } from './platform/terminal';
 import { createMainWindow, loadPage, showMainWindow } from './platform/window';
 
 const CHECK_EVERY = 15_000;
@@ -47,6 +48,7 @@ async function start(provider: AgentProvider): Promise<void> {
       chooseFolder: () => chooseFolder(window),
       backupFiles: createBackupFiles(window),
       copyText: (text) => clipboard.writeText(text),
+      openTerminal,
       openLink: (url) => shell.openExternal(url),
     }),
   );

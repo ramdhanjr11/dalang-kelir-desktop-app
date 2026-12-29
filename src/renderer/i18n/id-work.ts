@@ -1,6 +1,8 @@
 import type { Texts } from './en';
 
 export const work: Texts['work'] = {
+  openTerminal: 'Buka di terminal',
+  terminalOpened: (title) => `Terminal terbuka di folder ${title}.`,
   open: 'Lihat pekerjaannya',
   back: (project) => `Kembali ke ${project}`,
   statuses: {
