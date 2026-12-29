@@ -21,6 +21,7 @@ export const refusals: Texts['refusals'] = {
   no_encryption:
     'Komputer ini sedang tidak bisa mengenkripsi kunci, jadi tidak ada yang disimpan. Nyalakan ulang lalu coba lagi.',
   wrong_password: 'Kata sandinya salah, atau filenya rusak.',
+  other_computer: 'Wayang di proyek ini berjalan di komputer lain. Lakukan ini di sana.',
   google_offline: 'Google Drive tidak menjawab. Periksa koneksi internet lalu coba lagi.',
   google_signed_out: 'Google mengakhiri login ini. Login lagi.',
   google_refused:

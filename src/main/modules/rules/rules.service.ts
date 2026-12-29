@@ -9,8 +9,13 @@ export interface RulesService {
 /** How Dalang runs a project. Every project has its own rules. */
 export function createRulesService(bus: EventBus): RulesService {
   const projects = new Map<string, Rules>();
-  bus.follow(({ type, projectId, payload }) => {
-    if (type === 'rules.set') projects.set(projectId, payload.rules);
+  bus.follow({
+    apply: ({ type, projectId, payload }) => {
+      if (type === 'rules.set') projects.set(projectId, payload.rules);
+    },
+    reset: () => {
+      projects.clear();
+    },
   });
   return {
     read: (projectId) => projects.get(projectId) ?? defaultRules,

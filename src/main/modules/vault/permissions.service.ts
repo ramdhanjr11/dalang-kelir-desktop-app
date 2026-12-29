@@ -19,12 +19,17 @@ const nothing: Permissions = { push: 'deny', command: 'deny', delete: 'deny' };
 export function createPermissionService(bus: EventBus): PermissionService {
   const projects = new Map<string, Permissions>();
   const read = (projectId: string) => projects.get(projectId) ?? nothing;
-  bus.follow(({ type, projectId, payload }) => {
-    if (type !== 'permission.set') return;
-    const { action, level } = payload;
-    // A stored level that is no longer allowed counts as no rule.
-    const checked = allowedLevels[action].includes(level) ? level : 'deny';
-    projects.set(projectId, { ...read(projectId), [action]: checked });
+  bus.follow({
+    apply: ({ type, projectId, payload }) => {
+      if (type !== 'permission.set') return;
+      const { action, level } = payload;
+      // A stored level that is no longer allowed counts as no rule.
+      const checked = allowedLevels[action].includes(level) ? level : 'deny';
+      projects.set(projectId, { ...read(projectId), [action]: checked });
+    },
+    reset: () => {
+      projects.clear();
+    },
   });
   return {
     read,

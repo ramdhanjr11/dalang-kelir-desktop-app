@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto';
-import { dayOf } from '../../../shared/day';
 import type { NewEvent } from '../../../shared/events';
 import {
   OTHER_WORK,
@@ -47,12 +46,8 @@ const createRestored = (day: string): NewEvent => ({
 export function createReportsService(bus: EventBus, projects: ProjectService): ReportsService {
   const tasks = new TaskDays();
   const edits = new ReportEdits();
-  let firstDay: string | undefined;
-  bus.follow((event) => {
-    firstDay ??= dayOf(event.createdAt);
-    tasks.apply(event);
-    edits.apply(event);
-  });
+  bus.follow(tasks);
+  bus.follow(edits);
 
   const read = (day: string): Report => {
     let leftOut = 0;
@@ -65,7 +60,7 @@ export function createReportsService(bus: EventBus, projects: ProjectService): R
     });
     return {
       day,
-      firstDay: firstDay ?? day,
+      firstDay: tasks.firstDay ?? day,
       groups: groups.filter(({ lines }) => lines.length > 0),
       leftOut,
     };

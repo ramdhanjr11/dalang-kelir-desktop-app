@@ -52,6 +52,8 @@ export const requestNames = [
   'cancelSignIn',
   'enterNewKey',
   'copyRecoveryKey',
+  'getConflicts',
+  'hideConflicts',
   'removeComputer',
   'leaveSync',
   'getRules',

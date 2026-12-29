@@ -5,10 +5,18 @@ import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { ConfirmDelete } from '../../components/ConfirmDelete';
 import { GlassPanel } from '../../components/GlassPanel';
-import { useTexts } from '../../i18n/language';
+import { useLanguage, useTexts } from '../../i18n/language';
+import { formatTime } from '../agent/format-time';
 import styles from './ComputersScreen.module.css';
 
-export function ComputerList({ computers }: { computers: Computer[] }) {
+interface ComputerListProps {
+  computers: Computer[];
+  syncedAt: string | undefined;
+  onSync: () => void;
+}
+
+export function ComputerList({ computers, syncedAt, onSync }: ComputerListProps) {
+  const { language } = useLanguage();
   const texts = useTexts().computers;
   const showNote = useNote();
   const [leaving, setLeaving] = useState<Computer>();
@@ -43,6 +51,8 @@ export function ComputerList({ computers }: { computers: Computer[] }) {
           </li>
         ))}
       </ul>
+      {syncedAt && <p>{texts.synced(formatTime(syncedAt, language))}</p>}
+      <Button onClick={onSync}>{texts.syncNow}</Button>
       {leaving && (
         <ConfirmDelete
           title={texts.removeTitle(leaving.name)}

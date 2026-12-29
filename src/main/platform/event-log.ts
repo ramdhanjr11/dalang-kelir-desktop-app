@@ -12,6 +12,18 @@ export interface EventLog {
   append: (events: readonly NewEvent[]) => AppEvent[];
   /** Every event, oldest first. */
   readAll: () => AppEvent[];
+  /** How many events of this computer are here. */
+  count: (deviceId: string) => number;
+  /** Some events of this computer, oldest first. */
+  readPart: (deviceId: string, part: { start: number; size: number }) => AppEvent[];
+  /** Saves events of other computers and skips the ones that are already here. */
+  merge: (events: readonly AppEvent[]) => Merged;
+}
+
+export interface Merged {
+  added: AppEvent[];
+  /** They all come after what was here before. */
+  areLast: boolean;
 }
 
 function readDeviceId(database: DatabaseSync): string {
@@ -42,30 +54,59 @@ function parseRow(row: Record<string, unknown>): AppEvent {
   };
 }
 
-export function createEventLog(database: DatabaseSync, now: () => number = Date.now): EventLog {
-  const deviceId = readDeviceId(database);
-  const lastId = database.prepare('SELECT max(id) AS id FROM events').get()?.['id'];
-  const createId = createEventIds(typeof lastId === 'string' ? lastId : undefined);
+function createStatements(database: DatabaseSync) {
+  const selectLast = database.prepare('SELECT max(id) AS id FROM events');
+  const readLastId = () => {
+    const id = selectLast.get()?.['id'];
+    return typeof id === 'string' ? id : undefined;
+  };
   const insert = database.prepare(
-    `INSERT INTO events (id, project_id, device_id, type, version, payload, created_at)
+    `INSERT OR IGNORE INTO events (id, project_id, device_id, type, version, payload, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
   );
   const selectAll = database.prepare('SELECT * FROM events ORDER BY id');
+  const selectCount = database.prepare('SELECT count(*) AS count FROM events WHERE device_id = ?');
+  const selectPart = database.prepare(
+    'SELECT * FROM events WHERE device_id = ? ORDER BY id LIMIT ? OFFSET ?',
+  );
 
+  /** Returns whether it was new. */
+  const write = ({ id, projectId, createdAt, type, version, payload, ...event }: AppEvent) => {
+    const text = JSON.stringify(payload);
+    return insert.run(id, projectId, event.deviceId, type, version, text, createdAt).changes === 1;
+  };
+
+  return { selectAll, selectCount, selectPart, readLastId, write };
+}
+
+export function createEventLog(database: DatabaseSync, now: () => number = Date.now): EventLog {
+  const deviceId = readDeviceId(database);
+  const { selectAll, selectCount, selectPart, readLastId, write } = createStatements(database);
+  let createId = createEventIds(readLastId());
   const save = ({ projectId, ...event }: NewEvent): AppEvent => {
     const content = eventContentSchema.parse(removeSecretsFrom(event));
     const time = now();
     const createdAt = new Date(time).toISOString();
     const saved = { ...content, id: createId(time), projectId, deviceId, createdAt };
-    const { type, version } = content;
-    const payload = JSON.stringify(content.payload);
-    insert.run(saved.id, projectId, deviceId, type, version, payload, createdAt);
+    if (!write(saved)) throw new Error('An event could not be saved.');
     return saved;
+  };
+
+  const merge = (events: readonly AppEvent[]): Merged => {
+    const lastId = readLastId() ?? '';
+    const added = inTransaction(database, () => events.filter((event) => write(event)));
+    added.sort((one, other) => (one.id < other.id ? -1 : 1));
+    // What happens here from now on comes after what was just learned.
+    createId = createEventIds(readLastId());
+    return { added, areLast: (added[0]?.id ?? '') > lastId };
   };
 
   return {
     deviceId,
     append: (events) => inTransaction(database, () => events.map(save)),
     readAll: () => selectAll.all().map(parseRow),
+    count: (device) => Number(selectCount.get(device)?.['count'] ?? 0),
+    readPart: (device, { start, size }) => selectPart.all(device, size, start).map(parseRow),
+    merge,
   };
 }

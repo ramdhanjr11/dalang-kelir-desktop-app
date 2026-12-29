@@ -30,7 +30,13 @@ export class Handover {
 
   constructor(bus: EventBus, work: WorkService) {
     this.#work = work;
-    bus.follow(this.#apply);
+    bus.follow({
+      apply: this.#apply,
+      reset: () => {
+        this.#tasks.clear();
+        this.#commands.clear();
+      },
+    });
   }
 
   /** The first message for a new session. A task nobody worked on needs only its description. */

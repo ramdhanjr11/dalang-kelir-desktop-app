@@ -10,7 +10,7 @@ import type { ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
 import { planSchema, type Schedule } from './schedule';
-import { syncRequests, type SyncState } from './sync';
+import { syncRequests, type Conflict, type SyncState } from './sync';
 import { periodSchema, type ProjectUsage } from './usage';
 import { newPasswordSchema, passwordSchema, type Vault } from './vault';
 import type { RequestName } from './request-names';
@@ -151,6 +151,8 @@ interface Responses {
   cancelSignIn: null;
   enterNewKey: null;
   copyRecoveryKey: null;
+  getConflicts: Conflict[];
+  hideConflicts: null;
   removeComputer: null;
   leaveSync: null;
   getRules: RulesReport;
@@ -185,6 +187,7 @@ export type RefusalReason =
   | 'no_connection'
   | 'no_github_repository'
   | 'not_a_backup'
+  | 'other_computer'
   | 'google_offline'
   | 'google_signed_out'
   | 'google_refused'

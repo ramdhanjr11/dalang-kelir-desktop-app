@@ -31,14 +31,8 @@ export interface Outside {
   github: GitHub;
   google: Google;
   openDrive: OpenDrive;
-  /** Names this computer in every event. */
-  deviceId: string;
   /** The address where the project in this folder is, or undefined. */
   findRemote: (folder: string) => Promise<string | undefined>;
-}
-
-function createSync({ google, openDrive, deviceId }: Outside, keys: KeyStore): Sync {
-  return new Sync({ keys, google, openDrive, computer: { id: deviceId, name: hostname() } });
 }
 
 /** Connects the business rules with each other. */
@@ -58,7 +52,7 @@ export function createServices(outside: Outside) {
   const usage = createUsageService({ bus, projects, rules, spending });
   const handover = new Handover(bus, work);
   const supervisor = new Supervisor({ ...shared, broker, accounts, github, workspaces, handover });
-  const schedules = new Schedules({ bus, board, supervisor });
+  const schedules = new Schedules({ bus, board, projects, supervisor });
   const inbox = createInboxService({ bus, board, projects, schedules });
   const saved = { projects, rules, permissions, schedules };
   const backups = new Backups({ ...saved, isFolder, computer: hostname() });
@@ -79,6 +73,6 @@ export function createServices(outside: Outside) {
     inbox,
     schedules,
     backups,
-    sync: createSync(outside, keys),
+    sync: new Sync({ ...outside, keys, name: hostname() }),
   };
 }

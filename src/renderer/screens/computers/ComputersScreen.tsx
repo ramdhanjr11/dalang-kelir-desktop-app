@@ -6,6 +6,7 @@ import { LoadMessage } from '../../components/LoadMessage';
 import { useTexts } from '../../i18n/language';
 import { ComputerList } from './ComputerList';
 import styles from './ComputersScreen.module.css';
+import { ConflictsPanel } from './ConflictsPanel';
 import { KeyForm } from './KeyForm';
 import { LeaveButton } from './LeaveButton';
 import { RecoveryKeyPanel } from './RecoveryKeyPanel';
@@ -40,10 +41,13 @@ function SyncPanel({ sync, onOpenVault }: { sync: SyncState; onOpenVault: () => 
   if (status === 'signed_out') return <SignedOutPanel />;
   if (status === 'key_changed') return <KeyChangedPanel />;
   if (status === 'checking') return <StatePanel title={texts.checking} />;
-  if (status === 'ready') {
+  if (status === 'ready' || status === 'outdated') {
     return (
       <div className={styles['columns']}>
-        <ComputerList computers={computers} />
+        <div className={styles['screen']}>
+          {status === 'outdated' && <StatePanel title={texts.outdated} help={texts.outdatedHelp} />}
+          <ComputerList computers={computers} syncedAt={sync.syncedAt} onSync={check} />
+        </div>
         <RecoveryKeyPanel />
       </div>
     );
@@ -85,8 +89,8 @@ export function ComputersScreen({ onOpenVault }: { onOpenVault: () => void }) {
       <div>
         <h1 className={styles['title']}>{texts.title}</h1>
         <p>{texts.help}</p>
-        <p>{texts.soon}</p>
       </div>
+      <ConflictsPanel />
       <SyncPanel key={state.value.status} sync={state.value} onOpenVault={onOpenVault} />
     </div>
   );

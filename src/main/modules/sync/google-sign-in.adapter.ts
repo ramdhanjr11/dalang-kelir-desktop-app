@@ -10,6 +10,8 @@ const CLIENT_ID = '920280457220-bglti87nutidio5flnipnbekl0v80m65.apps.googleuser
 /** Only files that the app made itself. */
 const SCOPE = 'https://www.googleapis.com/auth/drive.file';
 const LONGEST_WAIT = 30_000;
+/** A token is not used in its last minutes, so it does not end in the middle of a sync. */
+const TOKEN_RESERVE = 5 * 60_000;
 
 export interface GoogleAccess {
   secret: string;
@@ -25,6 +27,8 @@ export interface Google {
 
 const tokenSchema = z.object({
   access_token: z.string().min(1),
+  /** In seconds. */
+  expires_in: z.number(),
   refresh_token: z.string().min(1).optional(),
   scope: z.string(),
 });
@@ -83,6 +87,8 @@ function createTokenRequest(fetch: Fetch) {
 /** Signs in through the normal browser, so the app never sees the password. */
 export function createGoogle(fetch: Fetch, openLink: (url: string) => Promise<void>): Google {
   const askForTokens = createTokenRequest(fetch);
+  /** The last token, only in memory. */
+  let last: { refreshToken: string; token: string; endsAt: number } | undefined;
   return {
     signIn: async (secret, signal) => {
       const state = randomBytes(24).toString('base64url');
@@ -102,8 +108,11 @@ export function createGoogle(fetch: Fetch, openLink: (url: string) => Promise<vo
       return tokens.refresh_token;
     },
     getToken: async ({ secret, refreshToken }) => {
+      if (last?.refreshToken === refreshToken && Date.now() < last.endsAt) return last.token;
       const content = { grant_type: 'refresh_token', refresh_token: refreshToken };
-      return (await askForTokens(secret, content)).access_token;
+      const { access_token: token, expires_in: seconds } = await askForTokens(secret, content);
+      last = { refreshToken, token, endsAt: Date.now() + seconds * 1_000 - TOKEN_RESERVE };
+      return token;
     },
   };
 }

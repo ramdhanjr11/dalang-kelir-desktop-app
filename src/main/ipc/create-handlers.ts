@@ -70,6 +70,7 @@ function createPermissionHandlers({
 }: Dependencies): Pick<Handlers, 'decideAction' | 'setPermission'> {
   return {
     decideAction: ({ projectId, taskId, ...answer }) => {
+      projects.checkHere(projectId);
       broker.decide({ projectId, taskId }, answer);
       return null;
     },
@@ -88,11 +89,21 @@ function findActive(tasks: Task[]): ActiveTask[] {
   });
 }
 
+/** Names the computer where the agents of a project run, if it is not this one. */
+function findOther(
+  { projects, sync }: Pick<Dependencies, 'projects' | 'sync'>,
+  projectId: string,
+): { runsOn?: string } {
+  const { isHere, computerId } = projects.findHome(projectId);
+  return isHere ? {} : { runsOn: sync.notes.findName(computerId) ?? '?' };
+}
+
 function createProjectHandlers({
   projects,
   board,
   dalang,
   schedules,
+  sync,
   chooseFolder,
 }: Dependencies): Pick<Handlers, 'listProjects' | 'chooseFolder' | 'addProject' | 'pinProject'> {
   return {
@@ -103,6 +114,7 @@ function createProjectHandlers({
           tasks.filter(({ status }) => statuses.includes(status)).length;
         return {
           ...project,
+          ...findOther({ projects, sync }, project.id),
           isPinned: projects.isPinned(project.id),
           needsYou: count('needs_you') + schedules.countWaiting(project.id),
           running: count('running'),
@@ -121,11 +133,16 @@ function createProjectHandlers({
 }
 
 function createWorkHandlers({
+  inbox,
   work,
   supervisor,
   openTerminal,
-}: Dependencies): Pick<Handlers, 'getWork' | 'listChanges' | 'readChange' | 'openTerminal'> {
+}: Dependencies): Pick<
+  Handlers,
+  'getInbox' | 'getWork' | 'listChanges' | 'readChange' | 'openTerminal'
+> {
   return {
+    getInbox: () => inbox.read(),
     getWork: (ref) => work.read(ref),
     listChanges: (ref) => work.listChanges(ref),
     readChange: ({ path, ...ref }) => work.readChange(ref, path),
@@ -137,7 +154,7 @@ function createWorkHandlers({
 }
 
 export function createHandlers(dependencies: Dependencies): Handlers {
-  const { projects, board, dalang, permissions, rules, schedules, inbox } = dependencies;
+  const { projects, board, dalang, permissions, rules, schedules } = dependencies;
   return {
     ...createAgentHandlers(dependencies),
     ...createChatHandlers(dependencies),
@@ -148,9 +165,9 @@ export function createHandlers(dependencies: Dependencies): Handlers {
     ...createBackupHandlers(dependencies),
     ...createVaultHandlers(dependencies),
     ...createSyncHandlers(dependencies),
-    getInbox: () => inbox.read(),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
+      ...findOther(dependencies, projectId),
       agentLimit: rules.read(projectId).agentLimit,
       permissions: permissions.read(projectId),
       isDalangThinking: dalang.read(projectId).isThinking,

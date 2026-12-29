@@ -26,15 +26,27 @@ function readChange({ type, payload }: AppEvent): Omit<Change, 'day'> | undefine
 /** Remembers on which day every task changed, so any earlier day can be shown again. */
 export class TaskDays {
   readonly #projects = new Map<string, Map<string, TrackedTask>>();
+  #firstDay: string | undefined;
+
+  /** The day of the very first event. */
+  get firstDay(): string | undefined {
+    return this.#firstDay;
+  }
 
   list(projectId: string, day: string): ReportLine[] {
     const tasks = this.#projects.get(projectId)?.values() ?? [];
     return [...tasks].flatMap((task) => describeTask(task, day) ?? []);
   }
 
+  reset(): void {
+    this.#projects.clear();
+    this.#firstDay = undefined;
+  }
+
   readonly apply = (event: AppEvent): void => {
     const { type, projectId, createdAt, payload } = event;
     const day = dayOf(createdAt);
+    this.#firstDay ??= day;
     if (type === 'task.added') {
       const { taskId: id, title, description, status } = payload;
       const tasks = this.#projects.get(projectId) ?? new Map<string, TrackedTask>();

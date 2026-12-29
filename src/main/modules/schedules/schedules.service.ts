@@ -10,6 +10,7 @@ import type { EventBus } from '../../platform/event-bus';
 import { Refusal } from '../../refusal';
 import type { Supervisor } from '../agents';
 import type { BoardService } from '../board';
+import type { ProjectService } from '../projects';
 import { findLastTime, findNextTime } from './due-times';
 import { ScheduleState, type SavedSchedule } from './schedule-state';
 
@@ -19,6 +20,7 @@ const LATEST = 10 * 60_000;
 interface ScheduleDependencies {
   bus: EventBus;
   board: BoardService;
+  projects: Pick<ProjectService, 'findHome' | 'checkHere'>;
   supervisor: Pick<Supervisor, 'start'>;
 }
 
@@ -36,7 +38,7 @@ export class Schedules {
 
   constructor(dependencies: ScheduleDependencies) {
     this.#dependencies = dependencies;
-    dependencies.bus.follow(this.#state.apply);
+    dependencies.bus.follow(this.#state);
   }
 
   read(projectId: string): Schedule[] {
@@ -71,6 +73,7 @@ export class Schedules {
 
   /** The user lets a waiting schedule start its task now. */
   async approve(projectId: string, id: string): Promise<void> {
+    this.#dependencies.projects.checkHere(projectId);
     const schedule = this.#get(projectId, id);
     if (!schedule.waiting) throw new Refusal('not_found');
     await this.#start(schedule, schedule.waiting.dueAt);
@@ -85,7 +88,7 @@ export class Schedules {
 
   /** For the start of the app: whatever came due before needs approval. */
   recover(): void {
-    for (const schedule of this.#state.list()) {
+    for (const schedule of this.#listHere()) {
       const { waiting } = schedule;
       const dueAt = waiting?.dueAt ?? this.#findDue(schedule)?.toISOString();
       if (dueAt && (!waiting || doesPass(waiting.reason)))
@@ -95,7 +98,7 @@ export class Schedules {
 
   /** For Stop all: nothing that was about to start may start by itself. */
   hold(): void {
-    for (const schedule of this.#state.list()) {
+    for (const schedule of this.#listHere()) {
       const { waiting } = schedule;
       if (waiting && doesPass(waiting.reason))
         this.#wait(schedule, { reason: 'held', dueAt: waiting.dueAt });
@@ -105,7 +108,7 @@ export class Schedules {
   /** Starts what is due now. Call it regularly. */
   async check(): Promise<void> {
     // One by one, so two schedules cannot take the same last place for an agent.
-    for (const { id } of this.#state.list()) {
+    for (const { id } of this.#listHere()) {
       const schedule = this.#state.get(id);
       if (!schedule) continue;
       const { waiting } = schedule;
@@ -119,6 +122,12 @@ export class Schedules {
       if (isLate) this.#wait(schedule, { reason: 'missed', dueAt: due.toISOString() });
       else await this.#start(schedule, due.toISOString());
     }
+  }
+
+  /** Every computer sees all schedules, but only one may act on each. */
+  #listHere(): SavedSchedule[] {
+    const { projects } = this.#dependencies;
+    return this.#state.list().filter(({ projectId }) => projects.findHome(projectId).isHere);
   }
 
   #listOf(projectId: string): SavedSchedule[] {

@@ -26,7 +26,7 @@ const compareItems = (one: InboxItem, two: InboxItem) =>
 export function createInboxService(dependencies: InboxDependencies): InboxService {
   const { bus, board, projects, schedules } = dependencies;
   const history = new AnswerHistory();
-  bus.follow(history.apply);
+  bus.follow(history);
 
   const describeTask = ({ id, name }: Project, task: Task): InboxItem[] => {
     const since = history.findSince(task.id) ?? '';

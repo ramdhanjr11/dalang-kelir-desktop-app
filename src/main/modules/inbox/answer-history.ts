@@ -22,6 +22,13 @@ export class AnswerHistory {
     return this.#answers.filter(({ at }) => dayOf(at) === day).reverse();
   }
 
+  reset(): void {
+    this.#since.clear();
+    this.#asking.clear();
+    this.#schedules.clear();
+    this.#answers = [];
+  }
+
   readonly apply = (event: AppEvent): void => {
     this.#applySchedule(event);
     const { type, payload } = event;

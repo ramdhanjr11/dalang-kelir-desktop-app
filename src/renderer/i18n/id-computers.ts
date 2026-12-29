@@ -3,8 +3,23 @@ import type { Texts } from './en';
 export const computers: Texts['computers'] = {
   open: 'Komputer',
   title: 'Komputer',
-  help: 'Sambungkan komputer Anda lewat Google Drive Anda sendiri. Semuanya dienkripsi sebelum keluar dari komputer ini.',
-  soon: 'Untuk sekarang, ini baru menyambungkan komputernya. Proyek dan obrolan Anda belum ikut disalin.',
+  help: 'Proyek, obrolan, dan Papan yang sama di semua komputer, lewat Google Drive Anda sendiri. Semuanya dienkripsi sebelum keluar dari komputer ini.',
+  synced: (time) => `Semuanya sudah sama. Terakhir disinkronkan pukul ${time}.`,
+  syncNow: 'Sinkronkan sekarang',
+  runsOn: (name) =>
+    `Wayang di proyek ini berjalan di ${name}. Di sini Anda bisa mengikutinya, serta menambah atau mengurutkan tugas. Bicara dengan Dalang di komputer itu.`,
+  outdated: 'Komputer lain memakai Dalang Kelir yang lebih baru',
+  outdatedHelp:
+    'Sebagian perubahannya belum bisa dibaca di sini. Pasang versi yang sama di komputer ini. Perubahan Anda sendiri tetap dibagikan.',
+  conflicts: 'Diubah di dua komputer',
+  conflictsHelp: 'Yang dipakai adalah perubahan yang lebih akhir. Periksa apakah itu yang benar.',
+  about: {
+    priority: (project, task) => `${project}: prioritas ${task}`,
+    rules: (project) => `${project}: aturan`,
+    permissions: (project) => `${project}: izin`,
+  },
+  usedFrom: (name) => `Dipakai: perubahan dari ${name}`,
+  understood: 'Sudah saya periksa',
   locked: 'Buka Kotak dulu',
   lockedHelp: 'Kunci untuk komputer Anda disimpan di Kotak.',
   openVault: 'Buka Kotak',

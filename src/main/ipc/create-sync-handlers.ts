@@ -1,3 +1,4 @@
+import { NO_PROJECT } from '../../shared/account-events';
 import type { syncRequests } from '../../shared/sync';
 import type { Handlers } from './answer-request';
 import type { Dependencies } from './dependencies';
@@ -7,6 +8,9 @@ const done = () => null;
 /** The recovery key goes to the clipboard and never to the page. */
 export function createSyncHandlers({
   sync,
+  bus,
+  board,
+  projects,
   copyText,
 }: Dependencies): Pick<Handlers, keyof typeof syncRequests> {
   return {
@@ -21,6 +25,17 @@ export function createSyncHandlers({
     },
     enterNewKey: ({ recoveryKey }) => sync.enterNewKey(recoveryKey).then(done),
     copyRecoveryKey: () => sync.writeRecoveryKey().then(copyText).then(done),
+    getConflicts: () =>
+      sync.notes.listConflicts().map(({ projectId, taskId, about, usedFrom }) => ({
+        about,
+        usedFrom,
+        projectName: projects.get(projectId).name,
+        ...(taskId && { taskTitle: board.get({ projectId, taskId }).title }),
+      })),
+    hideConflicts: () => {
+      bus.record({ type: 'conflict.seen', version: 1, projectId: NO_PROJECT, payload: {} });
+      return null;
+    },
     removeComputer: ({ computerId }) => sync.removeComputer(computerId).then(done),
     leaveSync: () => sync.leave().then(done),
   };

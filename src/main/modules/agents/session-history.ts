@@ -14,6 +14,11 @@ export class SessionHistory {
     return this.#models.get(taskId);
   }
 
+  reset(): void {
+    this.#sessions.clear();
+    this.#models.clear();
+  }
+
   readonly apply = ({ type, payload }: AppEvent): void => {
     if (type === 'agent.session_started') this.#sessions.set(payload.taskId, payload.sessionId);
     if (type === 'agent.stopped' && payload.stop.failure === 'history_missing') {

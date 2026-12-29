@@ -23,11 +23,12 @@ export interface WorkService {
 export function createWorkService(dependencies: WorkDependencies): WorkService {
   const { bus, board, projects, changes } = dependencies;
   const history = new WorkHistory();
-  bus.follow(history.apply);
+  bus.follow(history);
 
   /** The task must exist in this project, so an id can never point to another folder. */
   const folderOf = (ref: TaskRef) => {
     board.get(ref);
+    projects.checkHere(ref.projectId);
     return projects.get(ref.projectId).folder;
   };
   return {

@@ -34,7 +34,7 @@ export class Dalang {
 
   constructor(dependencies: DalangDependencies) {
     this.#dependencies = dependencies;
-    dependencies.bus.follow(this.#history.apply);
+    dependencies.bus.follow(this.#history);
     dependencies.bus.onRecorded((events) => {
       events.forEach(this.#passOn);
     });
@@ -51,6 +51,7 @@ export class Dalang {
 
   say(projectId: string, text: string, files: MessageFile[] = []): void {
     const project = this.#dependencies.projects.get(projectId);
+    this.#dependencies.projects.checkHere(projectId);
     if (this.#isOverLimit(projectId)) throw new Refusal('daily_limit');
     const session =
       this.#sessions.get(projectId) ??
@@ -80,6 +81,7 @@ export class Dalang {
   /** The next message opens a new session that gets the conversation so far. */
   async handOver(projectId: string): Promise<void> {
     const { id } = this.#dependencies.projects.get(projectId);
+    this.#dependencies.projects.checkHere(id);
     const session = this.#sessions.get(id);
     this.#sessions.delete(id);
     await session?.stop();

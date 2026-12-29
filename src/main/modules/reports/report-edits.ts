@@ -14,6 +14,11 @@ export class ReportEdits {
     return this.#leftOut.get(day)?.has(lineId) ?? false;
   }
 
+  reset(): void {
+    this.#ownWork.clear();
+    this.#leftOut.clear();
+  }
+
   readonly apply = ({ type, projectId, payload }: AppEvent): void => {
     switch (type) {
       case 'report.work_added': {

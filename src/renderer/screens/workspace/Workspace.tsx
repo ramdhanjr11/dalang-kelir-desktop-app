@@ -49,7 +49,8 @@ export function Workspace({ board, navigation }: WorkspaceProps) {
             setOpen('permissions');
           }}
         />
-        {asking?.pendingAction && (
+        {/* Only the computer with the agents can answer them. */}
+        {!board.runsOn && asking?.pendingAction && (
           <PendingDecision
             key={asking.pendingAction.id}
             projectId={projectId}
@@ -62,7 +63,7 @@ export function Workspace({ board, navigation }: WorkspaceProps) {
             <BoardColumns board={board} onOpen={openTask} />
           </div>
         ) : (
-          <ChatScreen projectId={projectId} />
+          <ChatScreen projectId={projectId} runsOn={board.runsOn} />
         )}
       </div>
       {!isBoard && (

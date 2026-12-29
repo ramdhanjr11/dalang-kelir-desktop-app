@@ -24,13 +24,14 @@ export class Supervisor {
 
   constructor(dependencies: SupervisorDependencies) {
     this.#dependencies = dependencies;
-    dependencies.bus.follow(this.#history.apply);
+    dependencies.bus.follow(this.#history);
   }
 
   /** Puts tasks back in Todo whose agent was gone when the app closed or crashed. */
   recover(): void {
     const { board, broker, projects } = this.#dependencies;
     for (const { id: projectId } of projects.list()) {
+      if (!projects.findHome(projectId).isHere) continue;
       const left = board
         .read(projectId)
         .tasks.filter(({ status, pendingAction }) => status === 'running' || pendingAction);
@@ -47,6 +48,7 @@ export class Supervisor {
     const { board, projects, spending } = this.#dependencies;
     const rules = this.#dependencies.rules.read(ref.projectId);
     const project = projects.get(ref.projectId);
+    projects.checkHere(ref.projectId);
     board.checkMove(ref, 'running');
     if (this.#runs.has(ref.taskId)) throw new Refusal('not_allowed');
     const others = [...this.#runs.values()].filter(({ projectId }) => projectId === ref.projectId);
@@ -71,6 +73,7 @@ export class Supervisor {
   /** The folder of a task that has an agent, for a user who wants to take over. */
   prepareFolder(ref: TaskRef): Promise<string> {
     const { board, projects, workspaces } = this.#dependencies;
+    projects.checkHere(ref.projectId);
     if (!board.get(ref).agent) throw new Refusal('not_allowed');
     return workspaces.prepare(projects.get(ref.projectId).folder, ref.taskId);
   }
@@ -83,7 +86,8 @@ export class Supervisor {
 
   /** Goes on with the same work in a new session, with this model and the account in use now. */
   async handOver(ref: TaskRef, model: string): Promise<void> {
-    const { board, bus, handover } = this.#dependencies;
+    const { board, bus, handover, projects } = this.#dependencies;
+    projects.checkHere(ref.projectId);
     if (!board.get(ref).agent) throw new Refusal('not_allowed');
     if (this.#runs.has(ref.taskId)) await this.pause(ref);
     board.checkMove(ref, 'running');

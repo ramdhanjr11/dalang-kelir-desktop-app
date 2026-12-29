@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import type { Computer, SyncStatus } from '../../../shared/sync';
 import { App } from '../../app/App';
-import { installFakeDalang } from '../../test/fake-dalang';
+import { createBoard, installFakeDalang } from '../../test/fake-dalang';
 
 const press = (name: string) => userEvent.click(screen.getByRole('button', { name }));
 const computers: Computer[] = [
@@ -61,6 +61,39 @@ it('copies the recovery key without showing it', async () => {
   await press('Copy recovery key');
   expect(dalang.copyRecoveryKey).toHaveBeenCalled();
   await screen.findByText('Recovery key copied. Paste it in your password manager.');
+});
+
+it('shows what was changed on two computers until it was checked', async () => {
+  const dalang = installFakeDalang();
+  dalang.getConflicts.mockResolvedValue({
+    ok: true,
+    value: [
+      { about: 'priority', projectName: 'Online store', taskTitle: 'Cart crash', usedFrom: 'DESK' },
+    ],
+  });
+  render(<App />);
+  await userEvent.click(await screen.findByRole('button', { name: /^Computers/ }));
+  await screen.findByText('Online store: priority of Cart crash');
+  expect(screen.queryByText('In use: the change from DESK')).not.toBeNull();
+  await press('I have checked them');
+  expect(dalang.hideConflicts).toHaveBeenCalled();
+});
+
+it('follows a project of another computer without talking to its Dalang', async () => {
+  const dalang = installFakeDalang();
+  const board = { ...createBoard(), runsOn: 'LAPTOP' };
+  dalang.getBoard.mockResolvedValue({ ok: true, value: board });
+  render(<App />);
+  await screen.findByText(/run on LAPTOP/);
+  expect(screen.queryByRole('button', { name: 'Send' })).toBeNull();
+});
+
+it('can be opened before there is a project', async () => {
+  const dalang = installFakeDalang();
+  dalang.listProjects.mockResolvedValue({ ok: true, value: [] });
+  render(<App />);
+  await userEvent.click(await screen.findByRole('button', { name: 'Computers' }));
+  await screen.findByRole('heading', { name: 'Computers', level: 1 });
 });
 
 it('leads to the Vault while it is locked', async () => {
