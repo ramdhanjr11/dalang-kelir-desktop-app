@@ -47,7 +47,7 @@ function createChatHandlers({
   'getChat' | 'sendMessage' | 'stopAnswer' | 'handOverChat' | 'openLink'
 > {
   return {
-    getChat: ({ projectId }) => dalang.read(projectId),
+    getChat: ({ projectId, limit }) => dalang.read(projectId, limit),
     sendMessage: ({ projectId, text, files }) => {
       dalang.say(projectId, text, files);
       return null;
@@ -125,7 +125,7 @@ function createProjectHandlers({
           needsYou: count('needs_you') + schedules.countWaiting(project.id),
           running: count('running'),
           left: count('issue', 'todo'),
-          isDalangThinking: dalang.read(project.id).isThinking,
+          isDalangThinking: dalang.isThinking(project.id),
           activeTasks: findActive(tasks),
         };
       }),
@@ -188,7 +188,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
       ...findOther(dependencies, projectId),
       agentLimit: rules.read(projectId).agentLimit,
       permissions: permissions.read(projectId),
-      isDalangThinking: dalang.read(projectId).isThinking,
+      isDalangThinking: dalang.isThinking(projectId),
       waitingSchedules: schedules.countWaiting(projectId),
       ...board.read(projectId),
     }),

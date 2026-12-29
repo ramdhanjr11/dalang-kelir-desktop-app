@@ -1,7 +1,6 @@
-import type { ChatMessage, ChatStep } from '../../../shared/chat';
+import type { Chat, ChatMessage, ChatStep } from '../../../shared/chat';
 import type { AppEvent } from '../../../shared/events';
 
-const SHOWN = 300;
 const REMEMBERED = 30;
 
 interface Conversation {
@@ -19,8 +18,14 @@ function describe(message: Extract<ChatMessage, { text: string }>): string {
 export class ChatHistory {
   readonly #projects = new Map<string, Conversation>();
 
-  read(projectId: string): ChatMessage[] {
-    return this.#of(projectId).messages;
+  /** The newest messages, oldest first, and whether there are older ones. */
+  read(projectId: string, limit: number): Pick<Chat, 'messages' | 'hasOlder'> {
+    const { messages } = this.#of(projectId);
+    return { messages: messages.slice(-limit), hasOlder: messages.length > limit };
+  }
+
+  findNewest(projectId: string): ChatMessage | undefined {
+    return this.#of(projectId).messages.at(-1);
   }
 
   findSession(projectId: string): string | undefined {
@@ -88,19 +93,17 @@ export class ChatHistory {
       this.#add(projectId, { ...first, from: 'work', steps: [step] });
       return;
     }
-    const longer = { ...last, steps: [...last.steps, step] };
-    conversation.messages = [...conversation.messages.slice(0, -1), longer];
+    conversation.messages.splice(-1, 1, { ...last, steps: [...last.steps, step] });
   }
 
   #attach(projectId: string, files: string[]): void {
     const conversation = this.#of(projectId);
     const last = conversation.messages.at(-1);
     if (last?.from !== 'you') return;
-    conversation.messages = [...conversation.messages.slice(0, -1), { ...last, files }];
+    conversation.messages.splice(-1, 1, { ...last, files });
   }
 
   #add(projectId: string, message: ChatMessage): void {
-    const conversation = this.#of(projectId);
-    conversation.messages = [...conversation.messages, message].slice(-SHOWN);
+    this.#of(projectId).messages.push(message);
   }
 }

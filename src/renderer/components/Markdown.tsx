@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import styles from './Markdown.module.css';
@@ -38,8 +39,8 @@ const components: Components = {
   img: ({ alt }) => <>{alt}</>,
 };
 
-/** Text of an AI with its formatting. HTML in it stays text. */
-export function Markdown({ text }: { text: string }) {
+/** Text of an AI with its formatting. Drawn once, because a chat can have hundreds. HTML in it stays text. */
+export const Markdown = memo(function Markdown({ text }: { text: string }) {
   return (
     <div className={styles['markdown']}>
       <ReactMarkdown remarkPlugins={plugins} components={components}>
@@ -47,4 +48,4 @@ export function Markdown({ text }: { text: string }) {
       </ReactMarkdown>
     </div>
   );
-}
+});

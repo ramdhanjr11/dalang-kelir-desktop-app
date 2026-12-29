@@ -3,6 +3,7 @@ import type { Texts } from './en';
 export const chat: Texts['chat'] = {
   name: 'Obrolan',
   view: 'Tampilan',
+  older: 'Tampilkan pesan sebelumnya',
   empty:
     'Ceritakan ke Dalang apa yang ingin Anda selesaikan. Pesan Anda dijadikan kartu, lalu dikerjakan wayang.',
   you: 'Anda',

@@ -40,11 +40,15 @@ export class Dalang {
     });
   }
 
-  read(projectId: string): Chat {
+  isThinking(projectId: string): boolean {
+    return this.#sessions.get(projectId)?.isThinking ?? false;
+  }
+
+  read(projectId: string, limit = Infinity): Chat {
     const session = this.#sessions.get(projectId);
     return {
-      messages: this.#history.read(projectId),
-      isThinking: session?.isThinking ?? false,
+      ...this.#history.read(projectId, limit),
+      isThinking: this.isThinking(projectId),
       contextPercent: session?.contextPercent,
     };
   }
@@ -60,7 +64,7 @@ export class Dalang {
         history: this.#history,
         project,
         onDraft: (text) => {
-          const after = this.#history.read(projectId).at(-1)?.id;
+          const after = this.#history.findNewest(projectId)?.id;
           this.#tellDraft({ projectId, after, text });
         },
       });

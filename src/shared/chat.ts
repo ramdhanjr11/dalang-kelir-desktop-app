@@ -18,6 +18,7 @@ export type ChatMessage = { id: string; createdAt: string } &
 export interface Chat {
   /** The newest part of the conversation, oldest first. */
   messages: ChatMessage[];
+  hasOlder?: boolean;
   isThinking: boolean;
   /** How much of what the model can remember is in use. Unknown before the first answer. */
   contextPercent?: number | undefined;

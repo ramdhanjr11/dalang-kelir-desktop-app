@@ -2,6 +2,7 @@
 export const chat = {
   name: 'Chat',
   view: 'View',
+  older: 'Show earlier messages',
   empty:
     'Tell Dalang what you want to get done. It turns your message into cards and puts agents to work.',
   you: 'You',
