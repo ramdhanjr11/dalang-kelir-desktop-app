@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ErrorBoundary } from '../components/ErrorBoundary';
+import { readChatPlace } from './chat-place';
 import { ClosingDialog } from './ClosingDialog';
 import styles from './App.module.css';
 import { Notes } from './Notes';
@@ -9,7 +10,7 @@ import { Screens } from './Screens';
 import { Sidebar } from './Sidebar';
 import { HeldAnswerContext, useHolding } from './use-held-answer';
 import { useNavigation } from './use-navigation';
-import { NoteContext } from './use-note';
+import { NoteContext, reportWith } from './use-note';
 import { useNotes } from './use-notes';
 import { useProjects } from './use-projects';
 import { useUnreadableNote } from './use-unreadable-note';
@@ -34,6 +35,14 @@ export function App() {
     navigation.openProject(taskId);
     state.open(projectId);
   };
+  /** Goes on in Claude Code if the user prefers that on this computer. */
+  const choose = (projectId: string, taskId?: string) => {
+    open(projectId, taskId);
+    const chosen = projects.find(({ id }) => id === projectId);
+    const isNew = chosen !== undefined && !chosen.elsewhere && projectId !== current?.id;
+    if (!isNew || taskId || readChatPlace() === 'app') return;
+    void window.dalang.openChatTerminal({ projectId }).then(reportWith(show));
+  };
   useNotices((target) => {
     if (target) open(target.projectId, target.taskId);
     else navigation.goTo('inbox');
@@ -50,7 +59,7 @@ export function App() {
         <Sidebar
           projects={projects}
           current={current}
-          onOpen={open}
+          onOpen={choose}
           navigation={navigation}
           onStopAll={answers.undo}
         />

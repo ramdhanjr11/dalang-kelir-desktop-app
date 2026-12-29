@@ -2,6 +2,7 @@ import { useHeldAnswer } from '../../app/use-held-answer';
 import { useReport } from '../../app/use-note';
 import { useStopAll } from '../../app/use-stop-all';
 import type { SlashCommand } from './slash-commands';
+import { useOpenTerminal } from './use-open-terminal';
 
 /** What the chat can open around itself. */
 export interface ChatActions {
@@ -24,6 +25,7 @@ export function useSlash({ projectId, actions, chooseModel, changeAccount }: Sla
     const result = await window.dalang.handOverChat({ projectId });
     report(result, ({ rules }) => rules.newSessionReady);
   };
+  const openTerminal = useOpenTerminal(projectId);
   const stop = async () => {
     await window.dalang.stopAnswer({ projectId });
     await stopAll();
@@ -38,6 +40,9 @@ export function useSlash({ projectId, actions, chooseModel, changeAccount }: Sla
         break;
       case 'new':
         void startNew();
+        break;
+      case 'terminal':
+        void openTerminal();
         break;
       case 'task':
         actions.addTask({ status: 'todo', title });

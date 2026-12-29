@@ -22,6 +22,14 @@ export const chat = {
   accountHelp:
     'First sign in to the other Claude account. Then go on here. Dalang gets a new session with a summary of this conversation.',
   accountGo: 'Go on with this conversation',
+  terminal: {
+    open: 'Open in Claude Code',
+    name: 'Claude Code',
+    cost: 'What is said here also appears in the chat. Its cost is counted with the next answer there.',
+    takeBack: 'Back to the chat',
+    place: 'Open projects on this computer in',
+    places: { app: 'Chat', terminal: 'Claude Code' },
+  },
   context: (percent: number) => `${String(percent)}% context used`,
   files: {
     attach: 'Attach files',
@@ -42,6 +50,7 @@ export const chat = {
     model: 'Choose the model that answers',
     account: 'Go on with another Claude account',
     new: 'Start a new session with a summary of this one',
+    terminal: 'Go on with this conversation in Claude Code',
     task: 'Add a card to Todo. You can type its title after it',
     issue: 'Add a card to Issues. You can type its title after it',
     board: 'Open the full board',

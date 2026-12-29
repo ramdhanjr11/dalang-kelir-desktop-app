@@ -5,6 +5,7 @@ import {
   DRAFT_CHANNEL,
   OPEN_CHANNEL,
   requestNames,
+  TERMINAL_CHANNEL,
 } from '../shared/request-names';
 
 const requests = Object.fromEntries(
@@ -29,6 +30,7 @@ contextBridge.exposeInMainWorld('dalang', {
   ...requests,
   onChange: listenTo(CHANGED_CHANNEL),
   onDraft: listenTo(DRAFT_CHANNEL),
+  onTerminal: listenTo(TERMINAL_CHANNEL),
   onOpen: listenTo(OPEN_CHANNEL),
   onClosing: listenTo(CLOSING_CHANNEL),
 });

@@ -1,25 +1,20 @@
 import { setTimeout } from 'node:timers/promises';
 import {
-  createSdkMcpServer,
+  getSessionInfo,
   query,
-  tool,
   type HookCallback,
   type Options,
   type Query,
   type SDKUserMessage,
 } from '@anthropic-ai/claude-agent-sdk';
-import { secretNames } from '../../../../shared/secret-files';
 import { createAgentEnvironment } from '../../../platform/agent-environment';
-import type {
-  AgentEvent,
-  AgentProvider,
-  AgentSession,
-  AppTool,
-  SessionOptions,
-} from '../agent-provider';
+import type { AgentEvent, AgentProvider, AgentSession, SessionOptions } from '../agent-provider';
+import { createAppServer, patience } from './app-server';
 import { APP_SERVER, APP_TOOL_PREFIX } from './app-tool-names';
 import { createContent } from './create-content';
+import { hiddenFiles } from './hidden-files';
 import { MessageQueue } from './message-queue';
+import { openTerminal } from './open-terminal';
 import { readSignIn } from './read-sign-in';
 import { openSignIn } from './sign-in';
 import { translateMessage } from './translate-message';
@@ -35,20 +30,6 @@ interface ClaudeSettings {
   environment?: Environment;
   /** Where Claude Code is. Without it, the Agent SDK finds its own. */
   engine?: string | undefined;
-}
-
-/** A tool may wait for the user, so Claude Code must not give up on it. One week. */
-const patience = { MCP_TOOL_TIMEOUT: String(7 * 24 * 60 * 60_000) };
-
-function toSdkTool({ name, description, input, run }: AppTool) {
-  return tool(name, description, input, async (content: Record<string, unknown>) => {
-    try {
-      return { content: [{ type: 'text', text: await run(content) }] };
-    } catch (error) {
-      // The agent reads this, so it can choose another way.
-      return { content: [{ type: 'text', text: String(error) }], isError: true };
-    }
-  });
 }
 
 /**
@@ -76,11 +57,6 @@ function guardTools(checkTool: SessionOptions['checkTool']): Options {
   };
 }
 
-/** A search opens files that `checkTool` never hears about, so Claude Code must skip these. */
-const anyCase = (name: string) =>
-  name.replace(/[a-z]/g, (letter) => `[${letter}${letter.toUpperCase()}]`);
-const hiddenFiles = secretNames.map((name) => `Read(**/${anyCase(name)})`);
-
 function createSdkOptions(options: SessionOptions, settings: ClaudeSettings): Options {
   const { environment, engine } = settings;
   const { folder, instructions, model, resume, budgetUsd } = options;
@@ -98,9 +74,7 @@ function createSdkOptions(options: SessionOptions, settings: ClaudeSettings): Op
     tools: [...builtInTools],
     disallowedTools: hiddenFiles,
     allowedTools: appTools.map(({ name }) => `${APP_TOOL_PREFIX}${name}`),
-    mcpServers: {
-      [APP_SERVER]: createSdkMcpServer({ name: APP_SERVER, tools: appTools.map(toSdkTool) }),
-    },
+    mcpServers: { [APP_SERVER]: createAppServer(appTools) },
     strictMcpConfig: true,
     // Settings of the computer or the project could allow actions behind the app's back.
     settingSources: [],
@@ -213,6 +187,9 @@ async function cutOff(stream: Query, cost: Promise<number>): Promise<number | un
 export function createClaudeProvider(settings: ClaudeSettings = {}): AgentProvider {
   return {
     open: (options) => openSession(options, settings),
+    openTerminal: (options) => openTerminal(options, settings.engine, settings.environment),
+    hasSession: async (sessionId, folder) =>
+      (await getSessionInfo(sessionId, { dir: folder })) !== undefined,
     isSignedIn: () => readSignIn(settings.engine, settings.environment),
     openSignIn: () => openSignIn(settings.engine, settings.environment),
   };

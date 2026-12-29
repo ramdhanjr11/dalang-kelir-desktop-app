@@ -38,7 +38,7 @@ src/
         runs/         working on a task, limits, handover
         tools/        what agents may ask for, and how it is checked
         git/          working copies, branches, changes
-        claude/       the adapter for Claude
+        claude/       the adapter for Claude, also in a terminal
       vault/          accounts, permissions, keys, broker
       rules/          models, spending limits
       schedules/      when tasks start

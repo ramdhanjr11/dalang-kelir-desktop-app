@@ -6,7 +6,7 @@ const TIME_LIMIT = 10 * 60_000;
 export const OUTPUT_LIMIT = 20_000;
 
 /** A shell starts other programs, and ending only the shell would leave those running. */
-function endTree({ pid }: ChildProcess): void {
+export function endTree({ pid }: { pid?: number | undefined }): void {
   if (pid === undefined) return;
   if (process.platform === 'win32') {
     execFile('taskkill', ['/pid', String(pid), '/T', '/F'], () => undefined);

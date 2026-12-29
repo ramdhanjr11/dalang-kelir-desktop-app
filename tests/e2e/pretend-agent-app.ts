@@ -5,6 +5,7 @@ import { ServiceError, type CodeHost } from '../../src/main/modules/vault';
 import type { ShowNotice } from '../../src/main/modules/notices';
 import { startApp } from '../../src/main/start-app';
 import { createPretendGoogle } from './pretend-google';
+import { openPretendTerminal } from './pretend-terminal';
 
 const table = [
   'One agent is **working**. See [the guide](https://example.com/guide).',
@@ -122,6 +123,8 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
 const pretendProvider: AgentProvider = {
   isSignedIn: () => Promise.resolve(true),
   openSignIn: () => Promise.resolve(),
+  hasSession: () => Promise.resolve(true),
+  openTerminal: openPretendTerminal,
   open: (options) => {
     let isStopped = false;
     const onEvent: SessionOptions['onEvent'] = (event) => {

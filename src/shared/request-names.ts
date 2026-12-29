@@ -73,6 +73,11 @@ export const requestNames = [
   'getChat',
   'sendMessage',
   'stopAnswer',
+  'openChatTerminal',
+  'closeChatTerminal',
+  'readChatTerminal',
+  'typeInChatTerminal',
+  'resizeChatTerminal',
   'getWork',
   'listChanges',
   'readChange',
@@ -98,5 +103,6 @@ export const RECOVERED = 'recovered';
 
 export const CHANGED_CHANNEL = 'changed';
 export const DRAFT_CHANNEL = 'draft';
+export const TERMINAL_CHANNEL = 'terminal';
 export const OPEN_CHANNEL = 'open';
 export const CLOSING_CHANNEL = 'closing';

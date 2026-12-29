@@ -22,6 +22,7 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 - Answers appear as they are written, with tables and code, and can be stopped.
 - See what Dalang did for an answer in one folded line.
 - Approve, change or deny an action inside the chat, with the exact command in view.
+- Prefer the terminal? Go on with the same conversation in Claude Code, in the place of the chat, and come back at any time.
 - Search projects, screens and actions from one field with Ctrl+K.
 
 ### Inbox

@@ -24,6 +24,7 @@ import type { NoticeTarget } from './notice';
 import type { RefusalReason } from './refusal-reason';
 import { moveRequests, type ReleaseCheck, type TakeCheck } from './move';
 import { syncRequests, type Conflict, type SyncState } from './sync';
+import { terminalRequests, type TerminalOutput, type TerminalResponses } from './terminal';
 import { periodSchema, type ProjectUsage } from './usage';
 import { newPasswordSchema, passwordSchema, type Vault } from './vault';
 import type { RequestName } from './request-names';
@@ -95,6 +96,7 @@ export const requestSchemas = {
     files: z.array(messageFileSchema).max(FILES_PER_MESSAGE),
   }),
   stopAnswer: projectRef,
+  ...terminalRequests,
   getWork: taskRef,
   listChanges: taskRef,
   readChange: taskRef.extend({ path: z.string().min(1) }),
@@ -109,7 +111,7 @@ export interface RulesReport {
   spentTodayUsd: number;
 }
 
-interface Responses extends EditResponses, AdditionResponses, AppResponses {
+interface Responses extends EditResponses, AdditionResponses, AppResponses, TerminalResponses {
   /** In the order they were added. */
   listProjects: ProjectSummary[];
   /** Null when the user closes the folder window without choosing. */
@@ -208,6 +210,8 @@ export type DalangApi = {
   onChange: (listener: () => void) => () => void;
   /** Calls the listener while Dalang writes. Returns a function that stops it. */
   onDraft: (listener: (draft: Draft) => void) => () => void;
+  /** Calls the listener with everything a terminal shows. Returns a function that stops it. */
+  onTerminal: (listener: (output: TerminalOutput) => void) => () => void;
   /** The user clicked a notification of Windows. */
   onOpen: (listener: (target: NoticeTarget) => void) => () => void;
   /** The user closed the window while agents work. */

@@ -8,6 +8,7 @@ import { createEditHandlers } from './create-edit-handlers';
 import { createMoveHandlers } from './create-move-handlers';
 import { createTaskHandlers } from './create-task-handlers';
 import { createSyncHandlers } from './create-sync-handlers';
+import { createTerminalHandlers } from './create-terminal-handlers';
 import { createVaultHandlers } from './create-vault-handlers';
 import { createPlanningHandlers } from './create-planning-handlers';
 import { createWorkHandlers } from './create-work-handlers';
@@ -167,6 +168,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
   return {
     ...createAgentHandlers(dependencies),
     ...createChatHandlers(dependencies),
+    ...createTerminalHandlers(dependencies),
     ...createPermissionHandlers(dependencies),
     ...createWorkHandlers(dependencies),
     ...createProjectHandlers(dependencies),

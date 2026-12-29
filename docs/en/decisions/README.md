@@ -29,6 +29,7 @@ Nothing right now.
 | `electron-builder` makes the Windows installer. It is not part of the app itself | 2026-12-29 |
 | [0005](0005-sync-sign-in.md): Google sign-in in the app, and a recovery key for new computers | 2026-12-29 |
 | Finished work comes into the project only when the user presses Add to project | 2026-12-29 |
+| [0006](0006-claude-code-in-the-chat.md): Claude Code in the place of the chat, with the tools of Dalang. Adds `node-pty`, `@xterm/xterm` and `@xterm/addon-fit` | 2026-12-29 |
 
 ## How decisions are made
 

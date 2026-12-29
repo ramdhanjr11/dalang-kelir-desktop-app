@@ -12,11 +12,16 @@ files:
   - '!out/main/pretend-agent-app*'
   - '!**/*.map'
   - '!node_modules/@anthropic-ai/claude-agent-sdk/{browser-sdk,bridge}*'
+  # Of the terminal, only what runs on this Windows.
+  - '!node_modules/node-pty/{build,deps,scripts,src,third_party,typings}/**'
+  - '!node_modules/node-pty/prebuilds/{darwin-*,win32-arm64}/**'
+  - '!node_modules/node-pty/**/{*.pdb,winpty*,pty.node}'
 
 # Windows cannot start a program from inside the archive.
 asar: true
 asarUnpack:
   - node_modules/@anthropic-ai/claude-agent-sdk-*/**
+  - node_modules/node-pty/**
 
 # No package has code that must be compiled for Electron.
 npmRebuild: false

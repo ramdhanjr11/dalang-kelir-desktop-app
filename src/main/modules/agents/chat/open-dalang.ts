@@ -1,11 +1,9 @@
 import type { Project } from '../../../../shared/board';
 import type { AgentEvent, AgentSession } from '../agent-provider';
-import { checkFileTool } from '../file-policy';
 import { writeDalangInstructions } from '../instructions';
 import type { DalangDependencies } from './dalang';
 import { createDalangTools } from './dalang-tools';
-
-const readingTools = ['Read', 'Glob', 'Grep'];
+import { checkReading, readingTools } from './reading';
 
 interface DalangSettings {
   project: Project;
@@ -34,12 +32,7 @@ export function openDalang(
     isChat: true,
     builtInTools: readingTools,
     appTools: createDalangTools({ ...dependencies, projectId, onStarted }),
-    checkTool: (request) =>
-      Promise.resolve(
-        readingTools.includes(request.tool)
-          ? checkFileTool(folder, request)
-          : { allowed: false, message: 'Let an agent do this.' },
-      ),
+    checkTool: (request) => Promise.resolve(checkReading(folder, request)),
     onEvent,
   });
 }

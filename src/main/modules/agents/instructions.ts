@@ -64,6 +64,15 @@ export function writeDalangInstructions(project: Project): string {
   ].join('\n');
 }
 
+/** The same Dalang, but the user talks to it in Claude Code. */
+export function writeTerminalInstructions(project: Project, summary: string): string {
+  return [
+    writeDalangInstructions(project),
+    'The user now talks to you in a terminal and not in the window of the app. When an agent that you started stops, you hear about it together with the next message of the user.',
+    ...(summary ? [`Your conversation with the user so far:\n${summary}`] : []),
+  ].join('\n');
+}
+
 /** What Dalang hears when an agent that it started has stopped. */
 export function writeStopReport(task: string, { reason, failure, detail }: AgentStop): string {
   return `[App] The agent of ${task} stopped: ${failure ?? reason}. It said:\n${detail}\n\nStart what can go on now, if the user asked for it. Then tell the user in one or two sentences.`;

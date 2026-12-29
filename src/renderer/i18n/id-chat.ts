@@ -23,6 +23,14 @@ export const chat: Texts['chat'] = {
   accountHelp:
     'Login dulu ke akun Claude yang lain. Setelah itu lanjutkan di sini. Dalang mendapat sesi baru dengan ringkasan obrolan ini.',
   accountGo: 'Lanjutkan obrolan ini',
+  terminal: {
+    open: 'Buka di Claude Code',
+    name: 'Claude Code',
+    cost: 'Yang dibicarakan di sini juga muncul di obrolan. Biayanya dihitung bersama jawaban berikutnya di sana.',
+    takeBack: 'Kembali ke obrolan',
+    place: 'Buka proyek di komputer ini lewat',
+    places: { app: 'Obrolan', terminal: 'Claude Code' },
+  },
   context: (percent) => `Konteks terpakai ${String(percent)}%`,
   files: {
     attach: 'Lampirkan file',
@@ -43,6 +51,7 @@ export const chat: Texts['chat'] = {
     model: 'Pilih model yang menjawab',
     account: 'Lanjut dengan akun Claude lain',
     new: 'Mulai sesi baru dengan ringkasan sesi ini',
+    terminal: 'Lanjutkan obrolan ini di Claude Code',
     task: 'Tambah kartu ke Todo. Judulnya bisa diketik di belakangnya',
     issue: 'Tambah kartu ke Isu. Judulnya bisa diketik di belakangnya',
     board: 'Buka Papan penuh',

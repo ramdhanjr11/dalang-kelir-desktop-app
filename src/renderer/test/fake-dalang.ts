@@ -47,6 +47,11 @@ function createChatRequests() {
     copyText: vi.fn<DalangApi['copyText']>(() => succeed(null)),
     openLink: vi.fn<DalangApi['openLink']>(() => succeed(null)),
     getChat: vi.fn<DalangApi['getChat']>(() => succeed({ messages: [], isThinking: false })),
+    openChatTerminal: vi.fn<DalangApi['openChatTerminal']>(() => succeed(null)),
+    closeChatTerminal: vi.fn<DalangApi['closeChatTerminal']>(() => succeed(null)),
+    readChatTerminal: vi.fn<DalangApi['readChatTerminal']>(() => succeed({ text: '', end: 0 })),
+    typeInChatTerminal: vi.fn<DalangApi['typeInChatTerminal']>(() => succeed(null)),
+    resizeChatTerminal: vi.fn<DalangApi['resizeChatTerminal']>(() => succeed(null)),
     stopAnswer: vi.fn<DalangApi['stopAnswer']>(() => succeed(null)),
     sendMessage: vi.fn<DalangApi['sendMessage']>(() => succeed(null)),
   };

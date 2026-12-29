@@ -20,6 +20,8 @@ export interface Chat {
   messages: ChatMessage[];
   hasOlder?: boolean;
   isThinking: boolean;
+  /** The conversation goes on in a terminal of Claude Code. */
+  isInTerminal?: boolean;
   /** How much of what the model can remember is in use. Unknown before the first answer. */
   contextPercent?: number | undefined;
 }
