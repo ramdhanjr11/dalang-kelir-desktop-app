@@ -32,7 +32,11 @@ export function Message({ message }: { message: ChatMessage }) {
     case 'app':
       return (
         <div className={joinClasses(styles['message'], styles['app'])}>
-          <p>{texts.board.failures[message.failure]}</p>
+          <p>
+            {message.failure === 'over_budget'
+              ? texts.chat.overBudget
+              : texts.board.failures[message.failure]}
+          </p>
           {message.detail && <p className={styles['detail']}>{message.detail}</p>}
           {message.failure === 'signed_out' && <ClaudeSignIn />}
         </div>

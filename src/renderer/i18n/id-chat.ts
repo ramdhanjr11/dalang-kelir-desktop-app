@@ -16,6 +16,8 @@ export const chat: Texts['chat'] = {
   send: 'Kirim',
   stop: 'Stop',
   stopped: 'Anda menghentikan jawaban ini.',
+  overBudget:
+    'Biaya untuk satu jawaban Dalang saat ini sudah habis. Wayang yang bekerja tetap memegang bagiannya dari batas harian. Tulis lagi agar Dalang melanjutkan, atau naikkan batasnya di Aturan.',
   account: 'Ganti akun',
   accountTitle: 'Lanjut dengan akun lain',
   accountHelp:

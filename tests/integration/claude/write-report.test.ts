@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import { createClaudeProvider } from '../../../src/main/modules/agents';
+import { Budget } from '../../../src/main/modules/rules';
 import { createAgentSetup } from '../../../src/main/test/create-agent-setup';
 import { ReportWriter } from '../../../src/main/modules/reports';
 import { startPretendServer } from './pretend-server';
@@ -27,7 +28,8 @@ it(
     const { bus, rules, spending, reports, projectId, addTask } = createAgentSetup();
     addTask('Cart');
     const { readFacts } = reports;
-    const writer = new ReportWriter({ bus, provider, rules, spending, readFacts });
+    const budget = new Budget(rules, spending);
+    const writer = new ReportWriter({ bus, provider, rules, budget, readFacts });
     const day = new Date().toLocaleDateString('sv');
     expect(await writer.write({ projectId, day, language: 'id' })).toEqual({});
     expect(reports.read(day, 'id').groups[0]?.written).toEqual({ points, laterIds: [] });

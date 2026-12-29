@@ -15,7 +15,7 @@ import {
   type AgentSession,
   type AppTool,
 } from '../agents';
-import type { RulesService, Spending } from '../rules';
+import type { Budget, RulesService } from '../rules';
 import { findInventedNumbers, writeReportInstructions, type DayFacts } from './report-instructions';
 
 const BUDGET_USD = 0.5;
@@ -25,7 +25,7 @@ interface WriterDependencies {
   bus: EventBus;
   provider: AgentProvider;
   rules: RulesService;
-  spending: Spending;
+  budget: Budget;
   readFacts: (projectId: string, day: string) => DayFacts;
 }
 
@@ -75,18 +75,24 @@ export class ReportWriter {
   }
 
   async #write({ projectId, day, language }: ReportRef): Promise<WriteResult> {
-    const { bus, rules, spending, readFacts } = this.#dependencies;
-    const { dailyLimitUsd, dalangModel: model } = rules.read(projectId);
-    const left = dailyLimitUsd === null ? BUDGET_USD : dailyLimitUsd - spending.read(projectId);
-    if (left <= 0) throw new Refusal('daily_limit');
+    const { bus, rules, budget, readFacts } = this.#dependencies;
+    const { dalangModel: model } = rules.read(projectId);
+    if (budget.isUsedUp(projectId)) throw new Refusal('daily_limit');
     const facts = readFacts(projectId, day);
     if (facts.tasks.length + facts.ownWork.length === 0) throw new Refusal('not_found');
-    const budgetUsd = Math.min(left, BUDGET_USD);
-    const outcome = await this.#ask(JSON.stringify(facts, null, 1), { language, model, budgetUsd });
-    if ('failure' in outcome) return outcome;
-    const payload = { day, language, ...outcome };
-    bus.record({ type: 'report.written', version: 1, projectId, payload });
-    return {};
+    const holder = `report ${projectId} ${day} ${language}`;
+    const budgetUsd =
+      budget.hold(projectId, holder, { limitUsd: BUDGET_USD, parts: 1 }) ?? BUDGET_USD;
+    try {
+      const options = { language, model, budgetUsd };
+      const outcome = await this.#ask(JSON.stringify(facts, null, 1), options);
+      if ('failure' in outcome) return outcome;
+      const payload = { day, language, ...outcome };
+      bus.record({ type: 'report.written', version: 1, projectId, payload });
+      return {};
+    } finally {
+      budget.release(holder);
+    }
   }
 
   async #ask(

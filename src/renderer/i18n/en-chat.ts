@@ -15,6 +15,8 @@ export const chat = {
   send: 'Send',
   stop: 'Stop',
   stopped: 'You stopped this answer.',
+  overBudget:
+    'Dalang used up what one answer may cost now. Agents that work keep their part of the daily limit. Write again to let Dalang go on, or raise the limit in Rules.',
   account: 'Change account',
   accountTitle: 'Go on with another account',
   accountHelp:

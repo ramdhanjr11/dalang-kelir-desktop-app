@@ -16,11 +16,3 @@ export function chooseAgent({ agents }: Rules, { taken, preferred }: Choice): Ag
   if (!agent) throw new Refusal('limit_reached');
   return agent;
 }
-
-/** What the agent may spend now. Undefined means no limit. */
-export function findBudget({ dailyLimitUsd }: Rules, agent: AgentRule, spentToday: number) {
-  const leftToday = dailyLimitUsd === null ? Infinity : dailyLimitUsd - spentToday;
-  if (leftToday <= 0) throw new Refusal('daily_limit');
-  const budget = Math.min(leftToday, agent.limitUsd ?? Infinity);
-  return budget === Infinity ? undefined : budget;
-}

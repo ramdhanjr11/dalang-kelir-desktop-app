@@ -48,8 +48,13 @@ it('adds up the cost of every session, also after a restart', async () => {
   await expect.poll(() => setup.board.get(ref).status).toBe('needs_you');
   setup = createAgentSetup(setup.database);
   await setup.supervisor.start(ref, 'Blue');
-  newestSession().emit({ type: 'turn_ended', costUsd: 0.5 });
+  // The session that goes on starts with its earlier total.
+  newestSession().emit({ type: 'turn_ended', costUsd: 0.75 });
   expect(setup.work.read(ref).costUsd).toBe(0.75);
+  await expect.poll(() => setup.board.get(ref).status).toBe('needs_you');
+  await setup.supervisor.handOver(ref, 'claude-sonnet-5-6');
+  newestSession().emit({ type: 'turn_ended', costUsd: 0.25 });
+  expect(setup.work.read(ref).costUsd).toBe(1);
 });
 
 it('keeps only the newest part of a long log', async () => {

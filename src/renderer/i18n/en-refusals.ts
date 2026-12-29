@@ -8,7 +8,8 @@ export const refusals: Record<RefusalReason, string> = {
   name_taken: 'Another project already has that name. Choose a different one.',
   folder_missing: 'That folder does not exist. Choose another one.',
   limit_reached: 'All places for agents are taken. Pause one or wait until it is done.',
-  daily_limit: 'The daily limit of this project is reached. Raise it in Rules, or go on tomorrow.',
+  daily_limit:
+    'The daily limit of this project is used up or promised to agents that work now. Raise it in Rules, or wait.',
   no_repository:
     'Agents need a Git repository with at least one commit in the project folder. Create one, then try again.',
   no_git:

@@ -13,6 +13,8 @@ export class FakeSession implements AgentSession {
   readonly files: MessageFile[] = [];
   isStopped = false;
   isInterrupted = false;
+  /** What a turn has cost when it is cut off. */
+  cutOffCostUsd: number | undefined;
 
   constructor(readonly options: SessionOptions) {}
 
@@ -25,9 +27,13 @@ export class FakeSession implements AgentSession {
     this.isInterrupted = true;
   };
 
-  readonly stop = (): Promise<void> => {
+  readonly stop = (): Promise<number | undefined> => {
     this.isStopped = true;
-    return Promise.resolve();
+    return Promise.resolve(this.cutOffCostUsd);
+  };
+
+  readonly close = (): void => {
+    this.isStopped = true;
   };
 
   emit(event: AgentEvent): void {

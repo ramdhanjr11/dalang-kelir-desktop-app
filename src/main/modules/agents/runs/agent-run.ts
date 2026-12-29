@@ -11,8 +11,8 @@ import type { Handover } from './handover';
 import { continueMessage, writeEdit, writeInstructions } from '../instructions';
 import { recordStop, type AgentRecord } from './record-stop';
 import type { ServiceOptions } from '../tools/prepare-service';
+import { createRunTools } from './run-tools';
 import { saveWork } from './save-work';
-import { createTaskTools } from '../tools/task-tools';
 import { branchOf, type Workspaces } from '../git/workspaces.adapter';
 
 export interface RunDependencies extends Pick<ServiceOptions, 'accounts' | 'services'> {
@@ -32,6 +32,8 @@ interface Assignment {
   project: Project;
   /** The session to go on with. */
   resume?: string | undefined;
+  /** Its cost is known now and it spends nothing more. */
+  onPaid: () => void;
   onOver: () => void;
 }
 
@@ -104,7 +106,8 @@ export class AgentRun {
     // Still preparing: `start` sees it and gives up before anything runs.
     if (!this.#session) return;
     this.#dependencies.broker.cancel(this.#assignment.ref);
-    await this.#session.stop();
+    const costUsd = await this.#session.stop();
+    if (costUsd !== undefined) this.#saveCost(costUsd);
     const saved =
       stop.reason === 'finished'
         ? await saveWork(this.#dependencies, {
@@ -120,7 +123,7 @@ export class AgentRun {
   /** Ends the process without saving anything. The next start of the app recovers the task. */
   abandon(): void {
     this.#abort.abort();
-    void this.#session?.stop();
+    this.#session?.close();
   }
 
   readonly #handle = (event: AgentEvent): void => {
@@ -143,7 +146,7 @@ export class AgentRun {
         break;
       }
       case 'turn_ended':
-        this.#record({ type: 'agent.cost', payload: { taskId, costUsd: event.costUsd } });
+        this.#saveCost(event.costUsd);
         this.#endTurn();
         break;
       case 'failed':
@@ -154,6 +157,12 @@ export class AgentRun {
         break;
     }
   };
+
+  #saveCost(costUsd: number): void {
+    const { taskId } = this.#assignment.ref;
+    this.#record({ type: 'agent.cost', payload: { taskId, costUsd } });
+    this.#assignment.onPaid();
+  }
 
   /** An agent that ends its turn has either finished or needs an answer. */
   #endTurn(): void {
@@ -178,30 +187,18 @@ export class AgentRun {
   }
 
   #createTools() {
-    const { projectId, taskId } = this.#assignment.ref;
-    return createTaskTools({
-      plan: (steps) => {
-        this.#record({ type: 'agent.planned', payload: { taskId, steps } });
+    return createRunTools({
+      ref: this.#assignment.ref,
+      agent: this.agent,
+      board: this.#dependencies.board,
+      record: (event) => {
+        this.#record(event);
       },
-      progress: (done, total) => {
-        this.#record({ type: 'agent.progressed', payload: { taskId, done, total } });
-      },
-      problem: (title, description) => {
-        this.#dependencies.board.add(projectId, {
-          title,
-          description,
-          status: 'issue',
-          priority: 'medium',
-          source: { kind: 'local', by: this.agent },
-        });
-      },
-      ask: (question, options) => {
+      onAsk: (question) => {
         this.#question = question;
-        if (options.length > 0) this.#record({ type: 'agent.asked', payload: { taskId, options } });
       },
-      finish: ({ summary, did, result }) => {
+      onFinish: (summary) => {
         this.#summary = summary;
-        this.#record({ type: 'agent.reported', payload: { taskId, did, result } });
       },
     });
   }

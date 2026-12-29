@@ -145,7 +145,10 @@ const pretendProvider: AgentProvider = {
       },
       stop: () => {
         isStopped = true;
-        return Promise.resolve();
+        return Promise.resolve(undefined);
+      },
+      close: () => {
+        isStopped = true;
       },
     };
   },

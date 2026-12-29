@@ -16,9 +16,9 @@ import { createBoardService } from './modules/board';
 import { createInboxService } from './modules/inbox';
 import { Issues } from './modules/issues';
 import { Moves, ProjectChanges } from './modules/moves';
-import { type ProjectService, createProjectService } from './modules/projects';
+import { createProjectService } from './modules/projects';
 import { createReportsService, ReportWriter, createUsageService } from './modules/reports';
-import { createRulesService, Spending } from './modules/rules';
+import { Budget, createRulesService, Spending } from './modules/rules';
 import { Schedules } from './modules/schedules';
 import { Sync, type Google, type OpenDrive } from './modules/sync';
 import {
@@ -65,9 +65,8 @@ const createMoves = (
 ) => ({ moves: new Moves(shared), projectChanges: new ProjectChanges(shared) });
 
 function createReports(
-  shared: Omit<ConstructorParameters<typeof ReportWriter>[0], 'readFacts'> & {
-    projects: ProjectService;
-  },
+  shared: Omit<ConstructorParameters<typeof ReportWriter>[0], 'readFacts'> &
+    Parameters<typeof createUsageService>[0],
 ) {
   const reports = createReportsService(shared.bus, shared.projects);
   return {
@@ -87,7 +86,8 @@ export function createServices(outside: Outside) {
   const rules = createRulesService(bus);
   const spending = new Spending(bus);
   const broker = new Broker({ bus, board, permissions, accounts });
-  const shared = { bus, board, projects, provider, rules, spending };
+  const budget = new Budget(rules, spending);
+  const shared = { bus, board, projects, provider, rules, spending, budget };
   const work = createWorkService({ bus, board, projects, changes });
   const reports = createReports({ ...shared, projects });
   const handover = new Handover(bus, work);

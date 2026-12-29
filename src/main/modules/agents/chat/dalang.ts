@@ -4,7 +4,7 @@ import type { MessageFile } from '../../../../shared/message-file';
 import type { EventBus } from '../../../platform/event-bus';
 import type { BoardService } from '../../board';
 import type { ProjectService } from '../../projects';
-import type { RulesService, Spending } from '../../rules';
+import type { Budget, RulesService, Spending } from '../../rules';
 import { Refusal } from '../../../refusal';
 import type { AgentProvider } from '../agent-provider';
 import { ChatHistory } from './chat-history';
@@ -19,6 +19,7 @@ export interface DalangDependencies {
   supervisor: Supervisor;
   rules: RulesService;
   spending: Spending;
+  budget: Budget;
 }
 
 type ChatEvent = Extract<NewEvent, { type: `chat.${string}` }>;
@@ -56,7 +57,7 @@ export class Dalang {
   say(projectId: string, text: string, files: MessageFile[] = []): void {
     const project = this.#dependencies.projects.get(projectId);
     this.#dependencies.projects.checkCanRun(projectId);
-    if (this.#isOverLimit(projectId)) throw new Refusal('daily_limit');
+    if (this.#dependencies.budget.isUsedUp(projectId)) throw new Refusal('daily_limit');
     const session =
       this.#sessions.get(projectId) ??
       new DalangSession({
@@ -114,15 +115,9 @@ export class Dalang {
     await Promise.all(sessions.map((session) => session.stop()));
   }
 
-  #isOverLimit(projectId: string): boolean {
-    const { rules, spending } = this.#dependencies;
-    const { dailyLimitUsd } = rules.read(projectId);
-    return dailyLimitUsd !== null && spending.read(projectId) >= dailyLimitUsd;
-  }
-
   /** Dalang hears how the agents that it started got on, so it can report and go on. */
   readonly #passOn = ({ type, projectId, payload }: AppEvent): void => {
-    if (type !== 'agent.stopped' || this.#isOverLimit(projectId)) return;
+    if (type !== 'agent.stopped' || this.#dependencies.budget.isUsedUp(projectId)) return;
     this.#sessions.get(projectId)?.reportStop(payload.taskId, payload.stop);
   };
 }

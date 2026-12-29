@@ -46,6 +46,8 @@ stateDiagram-v2
 - Tiap wayang punya model, peran, dan batas biaya sendiri di Aturan. Dalang memilih wayang menurut perannya.
 - Saat wayang mencapai batasnya, tugas pindah ke Perlu Anda. Hanya pengguna yang bisa mengizinkannya lanjut.
 - Saat batas harian proyek tercapai, tidak ada pekerjaan baru di sana sampai hari berikutnya atau sampai pengguna menaikkannya.
+- Semua yang bekerja bersamaan di satu proyek berbagi sisa batas hari itu. Wayang mendapat paling banyak batasnya sendiri, dan tiap tempat kosong serta Dalang tetap punya bagian. Yang tidak terpakai bebas lagi sesudahnya.
+- Pekerjaan yang dijeda atau dihentikan ikut dihitung, sejauh Claude Code memberi tahu biayanya. Permintaan yang sudah berjalan bisa sedikit melewati batas.
 - Dalang memulai todo, menyetujui isu, dan mengulang pekerjaan yang gagal sendiri hanya kalau Aturan mengizinkan.
 
 ### Mengubah dan menghapus
