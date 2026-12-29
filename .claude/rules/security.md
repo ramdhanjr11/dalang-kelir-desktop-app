@@ -4,6 +4,7 @@
 
 - Store keys and tokens encrypted with the async version of Electron's `safeStorage`.
 - On Windows, `safeStorage` does not protect against other apps in the same user account. Keys must therefore also be unreadable to agent processes.
+- Keys are also encrypted with the master password. Never save the password or the key made from it, and never send a stored key to the renderer.
 - Only the `vault` module opens a key, right before it is used.
 - Agents ask for an action, not a key. For example: "open a pull request", not "give me the GitHub token".
 - Agents must not read `.ssh`, `.env` or the Dalang Kelir data folder, and must not run `ssh` themselves.

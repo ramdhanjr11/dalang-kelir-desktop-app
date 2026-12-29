@@ -1,0 +1,167 @@
+.messages {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding-right: 6px;
+  overflow-y: auto;
+}
+
+.messages > :first-child {
+  margin-top: auto;
+}
+
+.older {
+  flex: none;
+  align-self: center;
+  /* What the user reads must keep its place, not this button. */
+  overflow-anchor: none;
+}
+
+.empty {
+  max-width: 460px;
+  margin: auto;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.message {
+  max-width: 80%;
+  padding: 10px 12px;
+  border-radius: var(--r-card);
+  animation: appear var(--motion) var(--ease);
+}
+
+.message p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.you {
+  align-self: flex-end;
+  background: var(--selected);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.name svg {
+  width: 17px;
+  height: 20px;
+  fill: var(--attention);
+}
+
+/* No animation: the finished answer takes the place of its draft without a blink. */
+.answer {
+  align-self: stretch;
+}
+
+.stopped {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+  font-size: var(--font-support);
+}
+
+.tools[hidden] {
+  display: none;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -14px;
+  color: var(--text-soft);
+  font-size: var(--font-small);
+}
+
+.tools button {
+  width: var(--control-icon);
+  height: var(--control-icon);
+  padding: 14px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  cursor: pointer;
+}
+
+.tools button:hover {
+  background: var(--card);
+  color: var(--text);
+}
+
+.tools svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.app {
+  align-self: center;
+  border: 1px solid var(--danger-line);
+  background: var(--danger);
+  color: var(--danger-text);
+}
+
+.app button {
+  margin-top: 10px;
+}
+
+.message .detail {
+  margin-top: 4px;
+  font-size: var(--font-support);
+}
+
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-soft);
+  animation: appear var(--motion) var(--ease);
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--attention);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dots i {
+    animation: breathe calc(var(--motion-slow) * 4) var(--ease) infinite alternate;
+  }
+
+  .dots i:nth-child(2) {
+    animation-delay: var(--motion-fast);
+  }
+
+  .dots i:nth-child(3) {
+    animation-delay: var(--motion);
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}

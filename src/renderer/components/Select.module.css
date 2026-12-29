@@ -1,0 +1,46 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--font-support);
+  font-weight: 600;
+}
+
+.control {
+  position: relative;
+}
+
+.select {
+  width: 100%;
+  min-height: var(--control);
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--field);
+  font-weight: 400;
+  appearance: none;
+  cursor: pointer;
+}
+
+.quiet {
+  border-color: transparent;
+  background: var(--fill);
+}
+
+.select option {
+  background: var(--sheet);
+}
+
+.arrow {
+  position: absolute;
+  top: calc(50% - 7px);
+  right: 11px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}

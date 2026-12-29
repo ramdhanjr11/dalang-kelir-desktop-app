@@ -1,0 +1,91 @@
+.groups {
+  display: flex;
+  flex-direction: column;
+  animation: appear var(--motion) var(--ease);
+}
+
+.groups section {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.empty {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.name {
+  margin: 0 0 6px;
+  font-size: var(--font-panel);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.text > :first-child {
+  width: 100%;
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  min-height: var(--control);
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+  animation: appear var(--motion) var(--ease);
+}
+
+.line > :not(button) {
+  padding-top: 10px;
+}
+
+.explanation {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+  font-size: var(--font-support);
+}
+
+.status {
+  color: var(--text-soft);
+  font-size: var(--font-support);
+  font-weight: 600;
+}
+
+.status[data-status='done'] {
+  color: var(--go-text);
+}
+
+.status[data-status='needs_you'] {
+  color: var(--attention);
+}
+
+.leaveOut {
+  width: var(--control-icon);
+  height: var(--control-icon);
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-panel);
+  transition: background-color var(--motion) var(--ease);
+}
+
+.leaveOut:hover {
+  background: var(--card);
+  color: var(--text);
+}

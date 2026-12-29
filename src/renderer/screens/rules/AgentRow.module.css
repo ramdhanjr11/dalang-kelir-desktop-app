@@ -1,0 +1,77 @@
+.row {
+  border-radius: var(--r-card);
+  background: var(--card);
+  animation: appear var(--motion) var(--ease);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: var(--r-card);
+  cursor: pointer;
+  list-style: none;
+}
+
+.line:hover {
+  background: var(--fill);
+}
+
+.line h3 {
+  flex: none;
+  margin: 0;
+  font-size: var(--font-body);
+}
+
+.line svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--motion) var(--ease);
+}
+
+.row[open] .line svg {
+  transform: rotate(90deg);
+}
+
+.summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: var(--font-support);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details {
+  display: grid;
+  gap: 12px;
+  padding: 6px 12px 14px 36px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.add {
+  align-self: flex-start;
+}

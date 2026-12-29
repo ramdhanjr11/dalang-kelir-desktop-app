@@ -1,0 +1,51 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-title);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.help {
+  margin: 4px 0 0;
+}
+
+.panel,
+.narrow {
+  padding: 18px 20px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.narrow {
+  max-width: 620px;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--font-heading);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row p {
+  margin: 4px 0 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  align-items: start;
+  gap: 14px;
+}

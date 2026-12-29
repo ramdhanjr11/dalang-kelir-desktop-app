@@ -1,0 +1,53 @@
+.activity {
+  align-self: stretch;
+  color: var(--text-soft);
+  font-size: var(--font-support);
+  animation: appear var(--motion) var(--ease);
+}
+
+.activity summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control);
+  border-radius: var(--r-small);
+  cursor: pointer;
+  list-style: none;
+}
+
+.activity summary:hover {
+  color: var(--text);
+}
+
+.activity svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--motion) var(--ease);
+}
+
+.activity[open] svg {
+  transform: rotate(90deg);
+}
+
+.activity ol {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 8px 7px;
+  padding: 4px 0 4px 17px;
+  border-left: 1px solid var(--line);
+  list-style: none;
+  animation: fade-in var(--motion) var(--ease);
+}
+
+.activity code {
+  margin-left: 8px;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: var(--font-small);
+}

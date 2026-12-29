@@ -1,0 +1,8 @@
+.keys {
+  flex: none;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: var(--font-small);
+  font-weight: 400;
+  white-space: nowrap;
+}

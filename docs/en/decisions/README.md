@@ -21,6 +21,15 @@ Nothing right now.
 | [0001](0001-stack.md): Electron, TypeScript, React, SQLite and Claude Agent SDK | 2026-12-28 |
 | [0002](0002-event-log.md): an event log in SQLite from the first version | 2026-12-28 |
 | [0003](0003-sync-storage.md): sync through the user's own Google Drive, encrypted | 2026-12-28 |
+| Work goes to `development` first, and `main` holds only tagged releases | 2026-12-28 |
+| No CI. Checks run on the computer before a pull request | 2026-12-28 |
+| Workspace in three parts, with one Inbox for all projects. Replaces the layout with one column | 2026-12-29 |
+| `react-markdown` and `remark-gfm` show the answers in the chat | 2026-12-29 |
+| [0004](0004-master-password.md): stored keys are locked with a master password | 2026-12-29 |
+| `electron-builder` makes the Windows installer. It is not part of the app itself | 2026-12-29 |
+| [0005](0005-sync-sign-in.md): Google sign-in in the app, and a recovery key for new computers | 2026-12-29 |
+| Finished work comes into the project only when the user presses Add to project | 2026-12-29 |
+| [0006](0006-claude-code-in-the-chat.md): Claude Code in the place of the chat, with the tools of Dalang. Adds `node-pty`, `@xterm/xterm` and `@xterm/addon-fit` | 2026-12-29 |
 
 ## How decisions are made
 

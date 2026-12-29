@@ -1,0 +1,17 @@
+.panel {
+  width: 100%;
+  max-width: 560px;
+  margin: 60px auto 0;
+  padding: 20px;
+  animation: appear var(--motion-slow) var(--ease);
+}
+
+.panel > h1 {
+  margin: 0;
+  font-size: var(--font-heading);
+  line-height: 1.25;
+}
+
+.panel > p {
+  margin: 6px 0 14px;
+}

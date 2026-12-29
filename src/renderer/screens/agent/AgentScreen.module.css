@@ -1,0 +1,19 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

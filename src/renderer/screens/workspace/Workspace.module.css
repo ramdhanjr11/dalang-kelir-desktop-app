@@ -1,0 +1,50 @@
+.workspace {
+  --side: 352px;
+
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  transition:
+    grid-template-columns var(--motion-slow) var(--ease),
+    gap var(--motion-slow) var(--ease);
+}
+
+.wide {
+  /* Without the panel, the message field reaches the corner where notes appear. */
+  --in-corner: --corner;
+
+  grid-template-columns: minmax(0, 1fr) 0;
+  gap: 0;
+}
+
+.middle {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.board {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: -4px;
+  padding: 4px;
+  overflow-y: auto;
+}
+
+@media (width <= 1120px) {
+  .workspace {
+    --side: 300px;
+
+    gap: 12px;
+  }
+
+  .wide {
+    gap: 0;
+  }
+}

@@ -1,0 +1,28 @@
+/* Every part scrolls by itself, so the message field always stays in view. */
+.app {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  position: relative;
+  box-sizing: border-box;
+  gap: 12px;
+  height: 100vh;
+  /* The page itself never scrolls, whatever is inside. */
+  overflow: clip;
+  padding: 12px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (width <= 1120px) {
+  .app {
+    grid-template-columns: 212px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+}

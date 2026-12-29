@@ -1,0 +1,88 @@
+.list {
+  height: 340px;
+  margin: 0 -6px;
+  padding: 0 6px;
+  overflow-y: auto;
+}
+
+.group {
+  margin: 14px 0 6px;
+  color: var(--text-soft);
+  font-size: var(--font-small);
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  gap: 4px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: var(--control);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease);
+}
+
+.open:hover,
+.pin:hover {
+  background: var(--fill);
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.away {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 0 14px;
+  overflow: hidden;
+  color: var(--text-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state {
+  flex: none;
+  color: var(--text-soft);
+  font-size: var(--font-support);
+}
+
+.pin {
+  flex: none;
+  width: var(--control);
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease);
+}
+
+.pin svg {
+  width: 20px;
+  fill: transparent;
+  stroke: currentcolor;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  transition: fill var(--motion) var(--ease);
+}
+
+.pin[aria-pressed='true'] svg {
+  fill: currentcolor;
+}

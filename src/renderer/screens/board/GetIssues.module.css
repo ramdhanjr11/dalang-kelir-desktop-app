@@ -1,0 +1,9 @@
+.get {
+  display: grid;
+  gap: 8px;
+}
+
+.get p {
+  margin: 0;
+  animation: appear var(--motion) var(--ease);
+}

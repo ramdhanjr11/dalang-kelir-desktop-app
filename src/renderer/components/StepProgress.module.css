@@ -1,0 +1,32 @@
+.bar {
+  display: flex;
+  gap: 4px;
+}
+
+.step {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--selected);
+  overflow: hidden;
+}
+
+.step::after {
+  display: block;
+  height: 100%;
+  background: var(--go-solid);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-slow) var(--ease);
+}
+
+.done::after {
+  transform: none;
+}
+
+.text {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+  font-size: var(--font-small);
+}

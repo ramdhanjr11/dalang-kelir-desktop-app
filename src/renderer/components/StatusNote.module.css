@@ -1,0 +1,85 @@
+.note {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 6px 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--sheet);
+}
+
+.note svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon {
+  box-sizing: border-box;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+
+.done .icon {
+  border-color: var(--go-line);
+  background: var(--go);
+  color: var(--go-text);
+}
+
+.problem {
+  border-color: var(--danger-line);
+}
+
+.problem .icon {
+  border-color: var(--danger-line);
+  background: var(--danger);
+  color: var(--danger-text);
+}
+
+.ask {
+  border-color: var(--ask-line);
+}
+
+.ask .icon {
+  border-color: var(--ask-line);
+  background: var(--ask);
+  color: var(--ask-text);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+}
+
+.content p {
+  flex: 1 1 160px;
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--r-small);
+  background: none;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--card);
+  color: var(--text);
+}

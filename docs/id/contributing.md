@@ -3,12 +3,23 @@
 ## Alur singkat
 
 1. Mulai dari issue yang jelas.
-2. Buat branch dari `main`.
+2. Buat branch dari `development`.
 3. Kerjakan satu tujuan, lalu uji.
-4. Buka PR dan periksa sendiri isinya.
-5. Pemilik repo menyetujui, lalu PR digabung dengan squash.
+4. Buka PR ke `development` dan periksa sendiri isinya.
+5. Pemilik repo menyetujui, lalu PR digabung dengan squash dan issue-nya ditutup.
+6. Setelah satu tahap selesai, `development` dirilis ke `main` dengan tag versi.
 
-`main` harus selalu bisa dijalankan. Setelah isi awal repo ini, semua perubahan masuk lewat PR.
+| Branch | Isi | Diubah lewat |
+|---|---|---|
+| `main` | Hanya versi yang sudah dirilis. Dikunci | PR rilis atau hotfix |
+| `development` | Pekerjaan selesai untuk rilis berikutnya. Harus selalu bisa dijalankan | PR dari branch kerja |
+| `feat/…`, `fix/…`, `docs/…` | Satu pekerjaan | Commit langsung |
+
+Jalankan ini sekali di setiap clone, supaya Git menolak push langsung ke `main`:
+
+```sh
+git config core.hooksPath .githooks
+```
 
 ## Issue
 
@@ -36,6 +47,34 @@ Jangan menulis kunci, token, atau data pribadi di issue. Masalah keamanan yang b
 - Perubahan UI menyertakan gambar dalam bahasa Inggris dan Indonesia.
 - Pemeriksaan yang belum dijalankan ditulis apa adanya.
 - Claude boleh membuka PR, tetapi tidak menggabungkannya tanpa persetujuan.
+
+## Rilis dan versi
+
+Versi mengikuti [Semantic Versioning](https://semver.org/). Setiap tahap (milestone) yang selesai menjadi satu versi minor: tahap 1 adalah `v0.1.0`, tahap 2 adalah `v0.2.0`. Perbaikan di antaranya menaikkan angka terakhir, misalnya `v0.1.1`. Pemilik repo yang menentukan kapan aplikasi siap menjadi `v1.0.0`.
+
+Rilis siap dibuat kalau:
+
+- semua issue di milestone-nya sudah ditutup, dan tidak ada issue `bug` yang terbuka untuk rilis itu
+- semua pemeriksaan lolos di `development`
+- pemilik repo sudah menyetujui rilisnya
+
+Langkahnya:
+
+1. Naikkan versi di `package.json` lewat PR ke `development`.
+2. Buka PR dari `development` ke `main` dengan judul `release: v0.1.0`.
+3. Gabungkan dengan **merge commit**, bukan squash, supaya riwayat kedua branch tetap sama.
+4. Beri tag beranotasi pada commit itu di `main`, lalu kirim tag-nya:
+
+   ```sh
+   git tag -a v0.1.0 -m "v0.1.0"
+   git push origin v0.1.0
+   ```
+
+5. Buat rilis GitHub dari tag itu, berisi hal yang baru dan yang diperbaiki.
+
+Tag yang sudah terbit tidak pernah dipindah atau dipakai ulang. Kesalahan diperbaiki dengan versi baru.
+
+**Perbaikan mendesak untuk versi yang sudah dirilis:** buat branch `hotfix/…` dari `main`, buka PR ke `main`, beri tag versi patch berikutnya, lalu gabungkan `main` kembali ke `development`.
 
 ## Yang diperiksa saat review
 

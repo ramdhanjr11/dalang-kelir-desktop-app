@@ -29,6 +29,7 @@
   --ask: rgba(250, 199, 117, 0.2);
   --ask-line: rgba(250, 199, 117, 0.55);
   --ask-text: #ffe0a8;
+  --ask-panel: rgba(74, 58, 42, 0.86);
 
   /* Start, allow, running */
   --go: rgba(111, 221, 184, 0.18);
@@ -42,9 +43,73 @@
   --danger-text: #ffcfcf;
   --danger-solid: #f58f8f;
 
+  /* Column icons */
+  --issues: #f7a8a8;
+  --todo: #c4bff8;
+
+  /* Gunungan colours of a project: main and second */
+  --project-main: #453c9e;
+  --project-second: #0c5a47;
+
+  /* Agent marks */
+  --agent: #9fe1cb;
+  --agent-text: #141b33;
+
+  /* Bars in a chart */
+  --chart: #8e86f0;
+
+  /* Text: screen title, dialog title, panel title, body, supporting text, smallest text */
+  --font-title: 24px;
+  --font-heading: 18px;
+  --font-panel: 15px;
+  --font-body: 14px;
+  --font-support: 13px;
+  --font-small: 12px;
+
+  /* Heights: buttons, fields and rows, and buttons with only an icon */
+  --control: 34px;
+  --control-icon: 32px;
+
   /* Corners */
-  --r-panel: 20px;
-  --r-card: 16px;
-  --r-control: 12px;
-  --r-small: 8px;
+  --r-panel: 16px;
+  --r-card: 12px;
+  --r-control: 9px;
+  --r-small: 6px;
+
+  /* Movement: a reaction, something small, something that travels */
+  --motion-fast: 120ms;
+  --motion: 200ms;
+  --motion-slow: 340ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Every movement uses these tokens, so this switches all of it off. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion: 0ms;
+    --motion-slow: 0ms;
+  }
+}
+
+/* The gunungan colours of the other projects. The first project uses the ones above. */
+[data-project-colour='1'] {
+  --project-main: #0c5a47;
+  --project-second: #17508a;
+}
+[data-project-colour='2'] {
+  --project-main: #7e2a48;
+  --project-second: #453c9e;
+}
+[data-project-colour='3'] {
+  --project-main: #17508a;
+  --project-second: #7e2a48;
+}
+[data-project-colour='4'] {
+  --project-main: #6b4a12;
+  --project-second: #0c5a47;
+}
+[data-project-colour='5'] {
+  --project-main: #5a2d82;
+  --project-second: #17508a;
 }

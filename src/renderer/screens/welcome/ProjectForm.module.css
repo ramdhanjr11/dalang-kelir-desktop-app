@@ -1,0 +1,33 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form > button {
+  align-self: flex-end;
+}
+
+.question {
+  display: grid;
+  gap: 10px;
+  padding: 14px 12px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  animation: appear var(--motion) var(--ease);
+}
+
+.question p {
+  margin: 0;
+}
+
+.question p:empty {
+  display: none;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}

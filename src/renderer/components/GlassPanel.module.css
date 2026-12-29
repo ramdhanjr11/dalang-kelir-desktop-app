@@ -1,0 +1,7 @@
+.panel {
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--glass);
+  backdrop-filter: blur(var(--blur));
+}

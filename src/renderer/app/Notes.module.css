@@ -1,0 +1,25 @@
+/* In the corner. Only a message field that reaches the corner itself moves it up. */
+.notes {
+  position: fixed;
+  z-index: 2;
+  right: 28px;
+  bottom: calc(anchor(--corner top, 16px) + 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  width: 320px;
+  pointer-events: none;
+}
+
+.notes > * {
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+/* As narrow as the panel beside the chat, so it never lies over the chat. */
+@media (width <= 1120px) {
+  .notes {
+    width: 264px;
+  }
+}

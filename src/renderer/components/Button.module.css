@@ -1,0 +1,52 @@
+.button {
+  min-height: var(--control);
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
+}
+
+.button:hover:enabled {
+  filter: brightness(1.15);
+}
+
+.button:active:enabled {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--action);
+  color: var(--action-text);
+  font-weight: 700;
+}
+
+.normal {
+  background: var(--fill);
+}
+
+.go {
+  border-color: var(--go-line);
+  background: var(--go);
+  color: var(--go-text);
+}
+
+.ask {
+  background: var(--attention);
+  color: var(--attention-text);
+  font-weight: 700;
+}
+
+.danger {
+  border-color: var(--danger-line);
+  background: var(--danger);
+  color: var(--danger-text);
+}

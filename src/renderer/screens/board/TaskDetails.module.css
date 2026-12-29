@@ -1,0 +1,45 @@
+.text {
+  margin: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 0;
+  font-size: var(--font-support);
+}
+
+.facts dt {
+  color: var(--text-soft);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.text {
+  overflow-wrap: anywhere;
+  /* The user approves what an agent will read, so the lines stay as they are. */
+  white-space: pre-wrap;
+}
+
+.error {
+  margin: 0;
+  color: var(--danger-text);
+}
+
+.error:empty {
+  display: none;
+}
+
+.source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.facts dt {
+  align-self: center;
+}

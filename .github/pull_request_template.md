@@ -10,7 +10,7 @@ Closes #
 
 1.
 
-Result of `npm run check`: <!-- passed, failed, or not run and why -->
+Result of `npm run docker:check`: <!-- passed, failed, or not run and why -->
 
 ## Images
 

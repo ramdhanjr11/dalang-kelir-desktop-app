@@ -1,0 +1,43 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--r-card);
+  background: var(--card);
+  animation: appear var(--motion) var(--ease);
+}
+
+.row[data-needs-you] {
+  border-color: var(--attention);
+}
+
+.words {
+  overflow-wrap: anywhere;
+}
+
+.words h3 {
+  margin: 0 0 4px;
+  font-size: var(--font-body);
+}
+
+.words .reason {
+  margin-top: 6px;
+  color: var(--attention);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

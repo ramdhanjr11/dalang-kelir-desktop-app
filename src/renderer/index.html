@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dalang Kelir</title>
+    <link rel="stylesheet" href="./app/splash.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Here and not in React, so it is seen before the app has loaded. See app/splash.ts. -->
+    <div id="splash" aria-hidden="true">
+      <div class="splash-light"></div>
+      <svg viewBox="0 0 240 280">
+        <g class="splash-mountain">
+          <path
+            d="M120 8C127 54 208 98 214 180C190 186 173 204 169 230H71C67 204 50 186 26 180C32 98 113 54 120 8Z"
+          />
+          <path
+            d="M70 244H170A6 6 0 0 1 176 250V262A6 6 0 0 1 170 268H70A6 6 0 0 1 64 262V250A6 6 0 0 1 70 244Z"
+          />
+        </g>
+        <g class="splash-trunk">
+          <path d="M120 231V92" />
+          <circle cx="120" cy="86" r="12" />
+        </g>
+        <g class="splash-low">
+          <path d="M120 214C120 188 70 200 70 166M120 214C120 188 170 200 170 166" />
+          <circle cx="70" cy="162" r="11" />
+          <circle cx="170" cy="162" r="11" />
+        </g>
+        <g class="splash-high">
+          <path d="M120 168C120 144 88 152 88 124M120 168C120 144 152 152 152 124" />
+          <circle cx="88" cy="120" r="11" />
+          <circle cx="152" cy="120" r="11" />
+        </g>
+      </svg>
+      <p>Dalang Kelir</p>
+    </div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

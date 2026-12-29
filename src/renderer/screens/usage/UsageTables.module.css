@@ -1,0 +1,57 @@
+.panel {
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: var(--font-panel);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(th, td) {
+  padding: 9px 0 9px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.table :is(th, td):first-child {
+  padding-left: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.table thead th {
+  color: var(--text-soft);
+  font-size: var(--font-small);
+  font-weight: 400;
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.cost {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.track {
+  flex: 1;
+  max-width: 280px;
+}
+
+.bar {
+  display: block;
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+  background: var(--chart);
+  transition: width var(--motion-slow) var(--ease);
+}

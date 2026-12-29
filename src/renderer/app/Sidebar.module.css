@@ -1,0 +1,88 @@
+.side {
+  min-height: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 12px 10px 12px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 12px;
+  font-weight: 700;
+}
+
+.logo {
+  width: 24px;
+  height: 28px;
+  fill: var(--attention);
+}
+
+.item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control);
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion) var(--ease);
+}
+
+.icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.item[aria-current] .icon {
+  stroke: var(--text);
+}
+
+.text {
+  flex: 1;
+}
+
+.item:hover {
+  background: var(--fill);
+}
+
+.item[aria-current] {
+  background: var(--selected);
+}
+
+.projects {
+  flex: 1;
+  min-height: 0;
+  margin: 8px -4px 0;
+  padding: 4px;
+  overflow-y: auto;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.controls button {
+  font-size: var(--font-support);
+  padding-inline: 8px;
+}

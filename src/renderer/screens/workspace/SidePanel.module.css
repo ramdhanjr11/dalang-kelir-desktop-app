@@ -1,0 +1,62 @@
+.side {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--r-panel);
+  transition:
+    opacity var(--motion) var(--ease),
+    visibility var(--motion-slow);
+}
+
+.side[inert] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Keeps its width while the part around it closes, so nothing inside jumps. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: var(--side);
+  height: 100%;
+  padding: 10px;
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  margin: 0 -6px;
+  padding: 4px 6px;
+  overflow-y: auto;
+  animation: fade-in var(--motion) var(--ease);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.actions > * {
+  padding-inline: 8px;
+  flex: 1;
+}
+
+.empty {
+  margin: 8px;
+}
+
+/* Panels of the agent screen. Glass on glass would only be blurry twice. */
+.agent section {
+  flex: none;
+  padding: 14px 12px;
+  border-color: transparent;
+  border-radius: var(--r-card);
+  background: var(--card);
+  backdrop-filter: none;
+}

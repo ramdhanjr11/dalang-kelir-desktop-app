@@ -1,0 +1,33 @@
+import type { Texts } from './en';
+
+export const report: Texts['report'] = {
+  open: 'Laporan',
+  title: 'Laporan harian',
+  help: 'Pekerjaan utama dari semua proyek, diambil dari data yang tersimpan. Tidak pernah dikirim sendiri.',
+  statuses: { done: 'Selesai', running: 'Berjalan', needs_you: 'Perlu Anda', todo: 'Berikutnya' },
+  steps: (done, total) => `${String(done)} dari ${String(total)} langkah`,
+  finishedSteps: (steps) => `Sudah: ${steps}`,
+  currentStep: (step) => `Sekarang: ${step}`,
+  otherWork: 'Pekerjaan lain',
+  empty: 'Tidak ada yang tersimpan pada hari ini.',
+  previousDay: 'Hari sebelumnya',
+  nextDay: 'Hari berikutnya',
+  leaveOut: (text) => `Keluarkan ${text}`,
+  restore: (count) => `Tampilkan lagi ${String(count)} baris yang dikeluarkan`,
+  sections: { done: 'Selesai', inProgress: 'Sedang berjalan', next: 'Berikutnya' },
+  write: 'Tulis dengan Dalang',
+  writeAgain: 'Tulis ulang',
+  writing: 'Dalang sedang menulis…',
+  writeHelp:
+    'Dalang menulis laporan lengkap dari data yang tersimpan. Ini memakai akun Claude Anda. Teksnya bisa diubah setelahnya.',
+  textOf: (name) => `Laporan ${name}`,
+  written: 'Laporan sudah ditulis. Baca dulu sebelum mengirimnya.',
+  simpleList: 'Kembali ke daftar sederhana',
+  textRemoved: 'Daftar sederhana sudah kembali.',
+  later: 'Ditambahkan setelah teksnya ditulis:',
+  copy: 'Salin laporan',
+  copied: 'Laporan sudah disalin. Tempelkan di mana saja.',
+  add: 'Tambah',
+  ownWork: 'Yang Anda kerjakan sendiri',
+  project: 'Proyek',
+};

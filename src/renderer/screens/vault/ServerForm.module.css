@@ -1,0 +1,29 @@
+.found {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: appear var(--motion) var(--ease);
+}
+
+.print {
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--field);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.place {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 12px;
+}
+
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  overflow-wrap: anywhere;
+}

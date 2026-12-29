@@ -1,0 +1,11 @@
+out/
+dist/
+coverage/
+test-results/
+playwright-report/
+package-lock.json
+
+# Documents and design prototypes are formatted by hand.
+*.md
+design/
+.github/ISSUE_TEMPLATE/

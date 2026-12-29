@@ -1,0 +1,88 @@
+/* Notes stay above it when it reaches the corner. */
+.composer {
+  anchor-name: var(--in-corner, none);
+}
+
+.box {
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-card);
+  background: var(--field);
+}
+
+.box:has(textarea:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* In the narrowest window only the context needs a second line. */
+.row > button:not(.attach) {
+  flex: none;
+  padding-inline: 11px;
+  white-space: nowrap;
+}
+
+.row > button:last-child {
+  margin-left: auto;
+}
+
+.context {
+  flex: 1 1 0;
+  min-width: 100px;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--font-small);
+  text-align: right;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  animation: fade-in var(--motion) var(--ease);
+}
+
+.suggestions button {
+  min-height: var(--control);
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: none;
+  cursor: pointer;
+}
+
+.suggestions button:hover {
+  background: var(--card);
+}
+
+.help {
+  max-width: 460px;
+  margin: 0 0 14px;
+  color: var(--text-soft);
+}
+
+.attach {
+  display: grid;
+  flex: none;
+  width: var(--control-icon);
+  min-height: var(--control-icon);
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  cursor: pointer;
+}
+
+.attach:hover {
+  background: var(--fill);
+}

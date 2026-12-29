@@ -1,0 +1,55 @@
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--font-support);
+}
+
+.file svg {
+  flex: none;
+}
+
+.file button {
+  flex: none;
+  width: var(--control-icon);
+  min-height: var(--control-icon);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  font-size: var(--font-panel);
+  cursor: pointer;
+}
+
+.file button:hover {
+  background: var(--fill);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* While the message is written. */
+.unsent {
+  margin-bottom: 6px;
+}
+
+.unsent .file {
+  padding-left: 12px;
+  border-radius: var(--r-control);
+  background: var(--card);
+  animation: appear var(--motion) var(--ease);
+}

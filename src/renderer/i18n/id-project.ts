@@ -1,0 +1,42 @@
+import type { Texts } from './en';
+
+export const project: Texts['project'] = {
+  add: 'Tambah Dalang',
+  help: 'Tiap Dalang menjalankan satu proyek, dengan obrolan, papan, dan izinnya sendiri.',
+  name: 'Nama proyek',
+  nameMissing: 'Isi nama proyeknya dulu.',
+  folder: 'Folder kerja',
+  noFolder: 'Belum ada folder yang dipilih',
+  chooseFolder: 'Pilih folder',
+  folderMissing: 'Pilih folder tempat Dalang bekerja.',
+  create: 'Buat Dalang',
+  noRepository:
+    'Folder ini belum punya repositori Git dengan commit. Wayang membutuhkannya, karena tiap wayang bekerja di salinannya sendiri.',
+  repositoryHelp:
+    'Versi pertama berisi semua file, kecuali file rahasia dan node_modules. Tidak ada yang keluar dari komputer ini.',
+  createRepository: 'Buat dan lanjutkan',
+  creatingRepository: 'Sedang dibuat…',
+  creatingHelp: 'Git sedang menyimpan semua file. Folder besar bisa butuh beberapa menit.',
+  noRepositoryNow: 'Lanjut tanpa itu',
+  all: (count) => `Semua ${String(count)}`,
+  list: 'Proyek',
+  search: 'Cari proyek',
+  noMatch: 'Tidak ada proyek dengan nama itu.',
+  groups: { needsYou: 'Perlu Anda', working: 'Sedang berjalan', quiet: 'Sedang tenang' },
+  waiting: (count) => `${String(count)} menunggu Anda`,
+  running: (count) => `${String(count)} wayang berjalan`,
+  left: (count) => `${String(count)} tersisa`,
+  nothing: 'Tidak ada tugas',
+  pin: (name) => `Sematkan ${name}`,
+  unpin: (name) => `Lepas sematan ${name}`,
+  change: 'Ubah proyek',
+  changed: (name) => `${name} disimpan.`,
+  archive: 'Arsipkan',
+  archiveHelp:
+    'Proyek yang diarsipkan hilang dari sisi kiri. File, tugas, dan laporannya tetap ada, dan proyeknya bisa dikembalikan.',
+  archived: 'Diarsipkan',
+  putAway: (name) => `${name} diarsipkan.`,
+  bringBack: 'Kembalikan',
+  bringBackName: (name) => `Kembalikan ${name}`,
+  broughtBack: (name) => `${name} sudah kembali.`,
+};

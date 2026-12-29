@@ -1,0 +1,25 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  padding: 14px 14px;
+}
+
+.tile p {
+  margin: 0;
+}
+
+.name {
+  color: var(--text-soft);
+  font-size: var(--font-support);
+}
+
+.value {
+  font-size: var(--font-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#453c9e"/>
+  <g transform="translate(82 55.9) scale(1.45)">
+  <mask id="tree" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="280">
+    <path fill="#fff" d="M0 0H240V280H0Z"/>
+    <path fill="none" stroke="#000" stroke-width="17" d="M120 236V112M120 204C120 176 78 186 78 152M120 204C120 176 162 186 162 152"/>
+    <circle cx="120" cy="104" r="17"/>
+    <circle cx="78" cy="150" r="16"/>
+    <circle cx="162" cy="150" r="16"/>
+  </mask>
+  <g fill="#fac775">
+    <path mask="url(#tree)" d="M120 8C127 54 208 98 214 180C190 186 173 204 169 230H71C67 204 50 186 26 180C32 98 113 54 120 8Z"/>
+    <path d="M70 244H170A6 6 0 0 1 176 250V262A6 6 0 0 1 170 268H70A6 6 0 0 1 64 262V250A6 6 0 0 1 70 244Z"/>
+  </g>
+  </g>
+</svg>

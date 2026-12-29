@@ -1,0 +1,99 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--font-support);
+  font-weight: 600;
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--control);
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--field);
+  font-weight: 400;
+}
+
+.control {
+  position: relative;
+}
+
+.shorter {
+  padding-right: 38px;
+}
+
+.eye {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: var(--control-icon);
+  height: var(--control-icon);
+  padding: 7px;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.eye:hover {
+  color: var(--text);
+}
+
+.eye svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--danger-line);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger-text);
+  font-weight: 400;
+}
+
+.error:empty {
+  display: none;
+}
+
+.long {
+  max-height: 220px;
+  padding-block: 7px;
+  field-sizing: content;
+  resize: none;
+}
+
+.full {
+  max-height: none;
+  line-height: 1.55;
+}
+
+.hint:empty {
+  display: none;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+.bare {
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+}
+
+/* The box around it shows the focus. */
+.bare:focus-visible {
+  outline: none;
+}

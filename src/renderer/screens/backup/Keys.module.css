@@ -1,0 +1,15 @@
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
