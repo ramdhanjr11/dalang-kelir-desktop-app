@@ -30,6 +30,23 @@ Nilai token hanya ditulis di [design/tokens.css](../../design/tokens.css). Dokum
 - Kontras teks minimal 4,5:1.
 - Tiap proyek punya satu warna gunungan di latar sebagai penanda tempat. Pasangan warnanya ada di `design/tokens.css` dan berulang setelah enam proyek.
 
+## Logo
+
+Logonya gunungan dengan pohon hayat. Batangnya Dalang, dan cabangnya wayang. Filenya ada di `design/logo/`, dan ikon aplikasinya di `build/`.
+
+| Tempat | Gambar |
+|---|---|
+| Ikon aplikasi mulai 64 px | `build/icon.svg`, pohon lengkap |
+| Ikon aplikasi 48 px | `icon-48.svg`, tiga cabang |
+| Ikon aplikasi 32 px ke bawah | `icon-small.svg`, bentuk sederhana |
+| Di dalam aplikasi, sampai 32 px | Komponen `Logo`, bentuk sederhana tanpa kotak |
+| Dengan nama, di latar gelap dan terang | `mark.svg` dengan nama putih, `mark-on-light.svg` dengan nama gelap |
+| Satu warna | `mark-black.svg` atau `mark-white.svg` |
+
+- Logonya kuning walaupun tidak ada yang menunggu pengguna. Hanya logo yang boleh begitu.
+- Jangan memutar, meregangkan, atau mengganti warnanya.
+- `build/icon.ico` berisi semua ukuran dari 16 sampai 256 px. Buat ulang kalau gambarnya berubah.
+
 ## Susunan
 
 Layar kerja punya tiga bagian:
@@ -64,6 +81,7 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **GlassPanel** | `--glass`, `--blur`, garis `--line`, radius `--r-panel`. Wadah utama di layar |
 | **Card** | `--card`, radius `--r-card`, tanpa blur tambahan |
 | **Button** | Varian `primary`, `normal`, `go`, `ask`, `danger`. Setinggi `--control`, 34 px |
+| **Logo** | Bentuk sederhana logo, untuk ukuran kecil. `Gunungan` hanya untuk latar |
 | **IconButton** | `--control-icon`, 32 x 32 px, area klik terkecil, dan selalu punya `aria-label` |
 | **Segmented** | 2–4 pilihan yang saling menggantikan. Lebih dari itu pakai Select |
 | **PermissionSwitch** | Deny, Ask, Auto. Aksi berisiko hanya punya Deny dan Ask |

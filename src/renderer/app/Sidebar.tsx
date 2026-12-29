@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { ProjectSummary } from '../../shared/project';
 import { Button } from '../components/Button';
 import { GlassPanel } from '../components/GlassPanel';
-import { Gunungan } from '../components/Gunungan';
+import { Logo } from '../components/Logo';
 import { useTexts } from '../i18n/language';
 import { LanguageSwitch } from '../i18n/LanguageSwitch';
 import { BackupDialog } from '../screens/backup/BackupDialog';
@@ -49,7 +49,7 @@ export function Sidebar(props: SidebarProps) {
     <header className={styles['side']}>
       <GlassPanel className={styles['panel']}>
         <span className={styles['name']}>
-          <Gunungan className={styles['logo']} />
+          <Logo className={styles['logo']} />
           Dalang Kelir
         </span>
         {current && <SearchButton commands={commands} />}

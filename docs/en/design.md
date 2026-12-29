@@ -30,6 +30,23 @@ Token values live only in [design/tokens.css](../../design/tokens.css). This doc
 - Text contrast is at least 4.5:1.
 - Each project has its own gunungan colour in the background, so you always know where you are. The pairs are in `design/tokens.css` and repeat after six projects.
 
+## Logo
+
+The logo is a gunungan with the tree of life. The trunk is Dalang, and the branches are the agents. The files are in `design/logo/`, and the app icon is in `build/`.
+
+| Where | Drawing |
+|---|---|
+| App icon from 64 px | `build/icon.svg`, the full tree |
+| App icon at 48 px | `icon-48.svg`, three branches |
+| App icon at 32 px and smaller | `icon-small.svg`, the simple shape |
+| Inside the app, up to 32 px | The `Logo` component, the simple shape without the square |
+| With the name, on dark and on light | `mark.svg` with a white name, `mark-on-light.svg` with a dark name |
+| One colour | `mark-black.svg` or `mark-white.svg` |
+
+- The logo is yellow without anything waiting for the user. It is the only thing that may be.
+- Do not turn it, stretch it or give it another colour.
+- `build/icon.ico` has all sizes from 16 to 256 px. Make it again when a drawing changes.
+
 ## Layout
 
 The workspace has three parts:
@@ -64,6 +81,7 @@ Plus Jakarta Sans for all text and JetBrains Mono for code, commands and address
 | **GlassPanel** | `--glass`, `--blur`, `--line` border, `--r-panel` radius. The main container on a screen |
 | **Card** | `--card`, `--r-card` radius, no extra blur |
 | **Button** | Variants `primary`, `normal`, `go`, `ask`, `danger`. `--control` tall, 34 px |
+| **Logo** | The simple shape of the logo, for small sizes. `Gunungan` is only for the background |
 | **IconButton** | `--control-icon`, 32 x 32 px, the smallest click area, and always has an `aria-label` |
 | **Segmented** | 2–4 options that replace each other. Use Select for more |
 | **PermissionSwitch** | Deny, Ask, Auto. Risky actions only offer Deny and Ask |

@@ -1,5 +1,10 @@
 # Dalang Kelir Desktop App
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/logo-dark.png">
+  <img src="../images/logo-light.png" alt="Logo Dalang Kelir" width="430">
+</picture>
+
 [English](../../README.md)
 
 Aplikasi desktop pribadi untuk bekerja dengan banyak AI agent, cukup dengan bicara ke satu agent. Anda memberi arahan ke **Dalang**, si orchestrator. Dalang membagi tugas ke agent lain dan kembali saat butuh keputusan Anda.
