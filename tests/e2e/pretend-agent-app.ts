@@ -2,6 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AgentProvider, SessionOptions } from '../../src/main/modules/agents';
 import { ServiceError, type CodeHost } from '../../src/main/modules/vault';
+import type { ShowNotice } from '../../src/main/modules/notices';
 import { startApp } from '../../src/main/start-app';
 import { createPretendGoogle } from './pretend-google';
 
@@ -177,4 +178,9 @@ const services = {
   },
   other: { call: () => Promise.resolve({ isOk: true, status: 200, text: '{}' }) },
 };
-startApp(pretendProvider, { services, ...createPretendGoogle() });
+
+/** The last notification waits here for a test to click it. The real ones would pop up on screen. */
+const showNotice: ShowNotice = ({ title, body }, onClick) => {
+  Object.assign(globalThis, { pretendNotice: { text: `${title}: ${body}`, onClick } });
+};
+startApp(pretendProvider, { services, showNotice, ...createPretendGoogle() });

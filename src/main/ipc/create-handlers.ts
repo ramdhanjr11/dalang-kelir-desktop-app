@@ -177,6 +177,10 @@ export function createHandlers(dependencies: Dependencies): Handlers {
       dependencies.closeApp(choice);
       return null;
     },
+    setNotices: (settings) => {
+      dependencies.setNotices(settings);
+      return null;
+    },
     signInToClaude: async () => {
       const { provider } = dependencies;
       await provider.openSignIn();

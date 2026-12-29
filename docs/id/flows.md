@@ -105,6 +105,8 @@ Akun tidak pernah berganti sendiri saat batas pemakaian habis.
 
 Menutup jendela saat wayang bekerja selalu ditanyakan dulu: lanjut di latar belakang, dengan ikon di area ikon Windows, atau hentikan dan tutup. Jadwal hanya mulai saat aplikasi terbuka atau di latar belakang.
 
+Saat jendela tidak di depan, Windows menampilkan notifikasi kalau ada wayang yang menunggu, selesai, atau gagal. Yang terjadi dalam satu detik menjadi satu notifikasi. Isinya nama tugas dan proyek, tidak pernah perintah, pertanyaan, atau kunci. Klik membuka tugasnya, atau Inbox kalau ada beberapa. Ikon di taskbar menunjukkan jumlah yang menunggu. Tiap jenis bisa dimatikan di Inbox, per komputer. Yang dikerjakan komputer lain tidak memunculkan notifikasi di sini.
+
 - Tugas bisa dimulai sekali, setelah tugas lain, atau berulang. Jadwal berulang menambah tugas baru tiap kali, tetapi hanya setelah yang terakhir selesai.
 - Jadwal yang menunggu tempat kosong, batas, atau tugas lain mulai sendiri saat bisa. Setelah Hentikan semua, jadwal itu butuh persetujuan.
 

@@ -41,4 +41,13 @@ export const inbox: Texts['inbox'] = {
   held: (title) => `Jawaban Anda untuk “${title}” dikirim beberapa detik lagi.`,
   undo: 'Urungkan',
   openProject: (name) => `Buka di ${name}`,
+  notices: {
+    open: 'Notifikasi',
+    title: 'Notifikasi Windows',
+    help: 'Hanya saat Dalang Kelir tidak di depan. Isinya nama tugas, tidak pernah perintah atau kunci.',
+    kinds: { waiting: 'Wayang butuh Anda', done: 'Tugas selesai', failed: 'Wayang gagal' },
+    on: 'Nyala',
+    off: 'Mati',
+    close: 'Tutup',
+  },
 };

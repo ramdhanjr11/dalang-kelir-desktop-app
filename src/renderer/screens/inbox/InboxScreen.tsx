@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { InboxItem } from '../../../shared/inbox';
 import { useHeldAnswer } from '../../app/use-held-answer';
 import { useLoaded } from '../../app/use-loaded';
+import { Button } from '../../components/Button';
 import { GlassPanel } from '../../components/GlassPanel';
 import { LoadMessage } from '../../components/LoadMessage';
 import { Segmented } from '../../components/Segmented';
@@ -10,6 +11,7 @@ import { AnsweredList } from './AnsweredList';
 import { HeldNote } from './HeldNote';
 import { InboxDetail } from './InboxDetail';
 import { InboxList } from './InboxList';
+import { NoticesDialog } from './NoticesDialog';
 import styles from './InboxScreen.module.css';
 
 const filters = ['all', 'permission', 'question', 'idea'] as const;
@@ -30,6 +32,7 @@ export function InboxScreen({ onOpen }: InboxScreenProps) {
   const { hidden } = useHeldAnswer();
   const { state, refresh } = useLoaded(load);
   const [filter, setFilter] = useState<Filter>('all');
+  const [isNoticesOpen, setIsNoticesOpen] = useState(false);
   const [chosen, setChosen] = useState<string>();
   if (state.status !== 'ready') return <LoadMessage status={state.status} onRetry={refresh} />;
 
@@ -45,13 +48,30 @@ export function InboxScreen({ onOpen }: InboxScreenProps) {
           <h1 className={styles['name']}>{texts.title}</h1>
           <p className={styles['help']}>{texts.help}</p>
         </div>
-        <Segmented
-          label={texts.filter}
-          options={filters.map((value) => ({ value, text: texts.filters[value] }))}
-          value={filter}
-          onChange={setFilter}
-        />
+        <div className={styles['tools']}>
+          <Segmented
+            label={texts.filter}
+            options={filters.map((value) => ({ value, text: texts.filters[value] }))}
+            value={filter}
+            onChange={setFilter}
+          />
+          <Button
+            aria-haspopup="dialog"
+            onClick={() => {
+              setIsNoticesOpen(true);
+            }}
+          >
+            {texts.notices.open}
+          </Button>
+        </div>
       </div>
+      {isNoticesOpen && (
+        <NoticesDialog
+          onClose={() => {
+            setIsNoticesOpen(false);
+          }}
+        />
+      )}
       <HeldNote onUndone={setChosen} />
       <div className={styles['split']}>
         <GlassPanel className={styles['list']} aria-label={texts.waiting}>

@@ -3,6 +3,7 @@ import { ErrorBoundary } from '../components/ErrorBoundary';
 import { ClosingDialog } from './ClosingDialog';
 import styles from './App.module.css';
 import { Notes } from './Notes';
+import { useNotices } from './notice-settings';
 import { ProjectBackground } from './ProjectBackground';
 import { Screens } from './Screens';
 import { Sidebar } from './Sidebar';
@@ -31,6 +32,10 @@ export function App() {
     navigation.openProject(taskId);
     state.open(projectId);
   };
+  useNotices((target) => {
+    if (target) open(target.projectId, target.taskId);
+    else navigation.goTo('inbox');
+  });
   return (
     <NoteContext value={show}>
       <div className={styles['app']}>
