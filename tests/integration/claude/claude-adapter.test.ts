@@ -164,3 +164,19 @@ it('fails before it starts when the earlier session is gone', { timeout: 30_000 
   await run([], { resume: '7f0a4c1e-52a3-4d8e-9b39-0c7f6d1f2a55' });
   expect(events[0]).toMatchObject({ type: 'failed', reason: 'stopped_unexpectedly' });
 });
+
+it('sends pictures and text files with a message', { timeout: 30_000 }, async () => {
+  const data =
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const agent = await open([{ text: 'Hello' }, { text: 'I see it' }]);
+  await waitForEnd();
+  agent.send('Look', [
+    { kind: 'image', name: 'dot.png', type: 'image/png', data },
+    { kind: 'text', name: 'log.txt', text: 'Line 7 failed' },
+  ]);
+  await vi.waitFor(() => {
+    expect(events).toContainEqual({ type: 'said', text: 'I see it' });
+  }, 20_000);
+  expect(server.requests[1]).toContain('"media_type":"image/png"');
+  expect(server.requests[1]).toContain('Line 7 failed');
+});

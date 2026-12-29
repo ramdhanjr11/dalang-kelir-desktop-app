@@ -6,12 +6,14 @@ export interface ChatStep {
   detail: string;
 }
 
-export type ChatMessage = { id: string; createdAt: string } & (
-  | { from: 'you'; text: string }
-  | { from: 'dalang'; text: string; isStopped?: true }
-  | { from: 'work'; steps: ChatStep[] }
-  | { from: 'app'; failure: AgentFailure; detail: string }
-);
+export type ChatMessage = { id: string; createdAt: string } &
+  /** Of attached files only the names are kept. */
+  (
+    | { from: 'you'; text: string; files?: string[] }
+    | { from: 'dalang'; text: string; isStopped?: true }
+    | { from: 'work'; steps: ChatStep[] }
+    | { from: 'app'; failure: AgentFailure; detail: string }
+  );
 
 export interface Chat {
   /** The newest part of the conversation, oldest first. */

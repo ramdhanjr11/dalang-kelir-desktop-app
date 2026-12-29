@@ -125,3 +125,25 @@ test('finds an action with the keyboard and keeps what was typed', async () => {
   await expect(page.getByRole('radio', { name: 'Changes' })).toBeChecked();
   await expect(page.getByLabel('Message to Dalang')).toHaveValue('Half a sentence');
 });
+
+test('attaches files, refuses secret ones and shows the names after a restart', async () => {
+  const png =
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  await page.getByTestId('files').setInputFiles([
+    { name: 'phone.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') },
+    { name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not a picture') },
+    { name: 'log.txt', mimeType: 'text/plain', buffer: Buffer.from('Line 7 failed') },
+    { name: '.env', mimeType: '', buffer: Buffer.from('NAME=value') },
+  ]);
+  const files = page.getByRole('list', { name: 'Attached files' }).getByRole('listitem');
+  await expect(files).toHaveText([/phone\.png/, /log\.txt/]);
+  await expect(page.getByText(/^broken\.png cannot be read.*\.env may hold keys/)).toBeVisible();
+  await page.getByRole('button', { name: 'Remove log.txt' }).click();
+  await say('Slow work');
+  await expect(page.getByRole('log').getByText('phone.png')).toBeVisible();
+  await expect(files).toHaveCount(0);
+  await running.close();
+  running = await launchApp(dataFolder, PRETEND_AGENT_APP);
+  page = running.page;
+  await expect(page.getByRole('log').getByText('phone.png')).toBeVisible();
+});

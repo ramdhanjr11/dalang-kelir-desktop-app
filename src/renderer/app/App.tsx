@@ -9,7 +9,7 @@ import { HeldAnswerContext, useHolding } from './use-held-answer';
 import { useNavigation } from './use-navigation';
 import { NoteContext, type Note } from './use-note';
 import { useProjects } from './use-projects';
-import { UnsentContext } from './use-unsent';
+import { UnsentContext, type Unsent } from './use-unsent';
 
 /** Long enough to read two sentences without hurry. */
 const NOTE_STAYS_MS = 10_000;
@@ -17,7 +17,7 @@ const NOTE_STAYS_MS = 10_000;
 export function App() {
   const texts = useTexts();
   const [note, setNote] = useState<Note>();
-  const [unsent] = useState(() => new Map<string, string>());
+  const [unsent] = useState(() => new Map<string, Unsent>());
   const navigation = useNavigation();
   const state = useProjects();
   const { projects, current } = state;

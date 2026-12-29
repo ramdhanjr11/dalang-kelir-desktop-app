@@ -42,8 +42,8 @@ function createChatHandlers({
 > {
   return {
     getChat: ({ projectId }) => dalang.read(projectId),
-    sendMessage: ({ projectId, text }) => {
-      dalang.say(projectId, text);
+    sendMessage: ({ projectId, text, files }) => {
+      dalang.say(projectId, text, files);
       return null;
     },
     stopAnswer: ({ projectId }) => {

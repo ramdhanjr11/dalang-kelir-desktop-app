@@ -4,6 +4,7 @@ import { prioritySchema, taskStatusSchema, type Board, type Project } from './bo
 import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat, Draft } from './chat';
 import type { Inbox } from './inbox';
+import { FILES_PER_MESSAGE, messageFileSchema } from './message-file';
 import type { ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
@@ -65,7 +66,10 @@ export const requestSchemas = {
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef,
-  sendMessage: projectRef.extend({ text: z.string().trim().min(1).max(20_000) }),
+  sendMessage: projectRef.extend({
+    text: z.string().trim().min(1).max(20_000),
+    files: z.array(messageFileSchema).max(FILES_PER_MESSAGE),
+  }),
   stopAnswer: projectRef,
   getWork: taskRef,
   listChanges: taskRef,
