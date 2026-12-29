@@ -114,6 +114,7 @@ function createProjectHandlers({
   schedules,
   sync,
   repositories,
+  keepAwake,
   chooseFolder,
 }: Dependencies): Pick<Handlers, 'listProjects' | 'chooseFolder' | 'addProject' | 'pinProject'> {
   return {
@@ -130,6 +131,7 @@ function createProjectHandlers({
           running: count('running'),
           left: count('issue', 'todo'),
           isDalangThinking: dalang.isThinking(project.id),
+          isKeepingAwake: keepAwake.isFor(project.id),
           activeTasks: findActive(tasks),
         };
       }),
@@ -151,6 +153,10 @@ function createAppHandlers(dependencies: Dependencies): Pick<Handlers, keyof App
     },
     setNotices: (settings) => {
       dependencies.setNotices(settings);
+      return null;
+    },
+    setAwake: (settings) => {
+      dependencies.keepAwake.set(settings);
       return null;
     },
     countUnreadable: () => dependencies.bus.countUnreadable(),

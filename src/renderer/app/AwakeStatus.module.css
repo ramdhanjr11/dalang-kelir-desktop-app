@@ -1,0 +1,32 @@
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 0 12px;
+  font-size: var(--font-small);
+  line-height: 1.4;
+  animation: appear var(--motion) var(--ease);
+}
+
+.icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--attention);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.words {
+  min-width: 0;
+}
+
+.names {
+  display: block;
+  overflow: hidden;
+  color: var(--text-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

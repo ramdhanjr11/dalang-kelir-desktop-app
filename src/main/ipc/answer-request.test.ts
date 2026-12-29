@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createAgentSetup } from '../test/create-agent-setup';
+import { KeepAwake } from '../modules/awake';
 import type { Repositories } from '../platform/repository';
 import { answerRequest, type Handlers } from './answer-request';
 import { createHandlers } from './create-handlers';
@@ -23,6 +24,7 @@ beforeEach(() => {
     openTerminal: () => Promise.resolve(),
     closeApp: () => undefined,
     setNotices: () => undefined,
+    keepAwake: new KeepAwake({ ...setup, stayAwake: () => undefined }),
     openLink: () => Promise.resolve(),
   });
 });

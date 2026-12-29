@@ -1,5 +1,6 @@
 import type { AgentFailure, AgentStop } from '../../shared/agent';
 import type { Priority, TaskStatus } from '../../shared/board';
+import { awake } from './en-awake';
 import { backup } from './en-backup';
 import { broken } from './en-broken';
 import { chat } from './en-chat';
@@ -97,6 +98,7 @@ export const en = {
   report,
   rules,
   schedule,
+  awake,
   backup,
   claude,
   permissions: {

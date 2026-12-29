@@ -48,6 +48,7 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 - Steps, code changes, log, cost and allowed accounts for each agent.
 - Add finished work to your project with one button, after you looked at the changes.
 - Pause one agent, or stop all of them at once.
+- The computer stays awake while agents work, and goes back to normal when they are done. Choose it per project.
 - Open the folder of a task in a terminal to take over yourself.
 
 ![Agent detail with steps, next to the chat](docs/images/agent.png)

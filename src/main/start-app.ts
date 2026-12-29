@@ -2,12 +2,7 @@ import { join } from 'node:path';
 import { app, clipboard, dialog, net, shell, type BrowserWindow } from 'electron';
 import { OPEN_CHANNEL } from '../shared/request-names';
 import { createHandlers } from './ipc/create-handlers';
-import {
-  announceChanges,
-  announceDrafts,
-  announceTerminals,
-  handleRequests,
-} from './ipc/handle-requests';
+import { announce, handleRequests } from './ipc/handle-requests';
 import { createServices } from './create-services';
 import {
   createBranches,
@@ -16,6 +11,7 @@ import {
   createWorkspaces,
   type AgentProvider,
 } from './modules/agents';
+import { KeepAwake } from './modules/awake';
 import { Notices, type ShowNotice } from './modules/notices';
 import type { Schedules } from './modules/schedules';
 import { createDrive, createGoogle, type Google, type OpenDrive, type Sync } from './modules/sync';
@@ -33,6 +29,7 @@ import { repositories } from './platform/repository';
 import { recoverPage } from './platform/recover-page';
 import { restrictWebContents } from './platform/restrict-web-contents';
 import { createTaskbarCount, nameApp, showNotification } from './platform/notify';
+import { createStayAwake } from './platform/stay-awake';
 import { openTerminal } from './platform/terminal';
 import { createMainWindow, loadPage, loadPageAgain, showMainWindow } from './platform/window';
 
@@ -139,6 +136,14 @@ function createNotices(
   return notices;
 }
 
+function createKeepAwake(services: ReturnType<typeof openServices>): KeepAwake {
+  const keepAwake = new KeepAwake({ ...services, stayAwake: createStayAwake() });
+  app.on('will-quit', () => {
+    keepAwake.close();
+  });
+  return keepAwake;
+}
+
 async function start(provider: AgentProvider, online: Online): Promise<void> {
   await app.whenReady();
   const services = openServices(provider, online);
@@ -155,10 +160,12 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
   nameApp();
   const window = createMainWindow();
   const notices = createNotices(window, services, online.showNotice);
+  const keepAwake = createKeepAwake(services);
   handleRequests(
     window,
     createHandlers({
       ...services,
+      keepAwake,
       provider,
       repositories,
       services: online.services,
@@ -174,9 +181,7 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
       openLink,
     }),
   );
-  announceChanges(window, services);
-  announceDrafts(window, services.dalang);
-  announceTerminals(window, services.dalang);
+  announce(window, { ...services, keepAwake });
   recoverPage(window, () => loadPageAgain(window));
   await loadPage(window);
 }

@@ -1,4 +1,5 @@
 import type { Texts } from './en';
+import { awake } from './id-awake';
 import { backup } from './id-backup';
 import { broken } from './id-broken';
 import { claude } from './id-claude';
@@ -64,6 +65,7 @@ export const id: Texts = {
   report,
   rules,
   schedule,
+  awake,
   backup,
   claude,
   permissions: {

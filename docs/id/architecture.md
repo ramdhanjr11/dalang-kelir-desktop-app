@@ -46,6 +46,7 @@ src/
       reports/        laporan harian
       inbox/          yang menunggu Anda di semua proyek
       notices/        notifikasi Windows, dari peristiwa dan inbox
+      awake/          menjaga komputer tetap menyala selama ada pekerjaan
       backups/        ekspor dan impor terenkripsi
       sync/           komputer, sync
       moves/          memindahkan proyek ke komputer lain, mengubah dan mengarsipkannya

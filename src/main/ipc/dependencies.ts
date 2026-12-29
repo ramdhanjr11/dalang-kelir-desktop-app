@@ -7,6 +7,7 @@ import type {
   WorkAdditions,
   WorkService,
 } from '../modules/agents';
+import type { KeepAwake } from '../modules/awake';
 import type { Backups } from '../modules/backups';
 import type { BackupFiles } from '../platform/backup-files';
 import type { BoardService } from '../modules/board';
@@ -54,6 +55,7 @@ export interface Dependencies {
   services: Services;
   copyText: (text: string) => Promise<void>;
   openTerminal: (folder: string) => Promise<void>;
+  keepAwake: KeepAwake;
   setNotices: (settings: NoticeSettings) => void;
   closeApp: (choice: CloseChoice) => void;
   /** Opens the address in the normal browser. */

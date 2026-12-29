@@ -26,6 +26,8 @@ export interface ProjectSummary extends Project {
   /** Tasks that nobody has started. */
   left: number;
   isDalangThinking: boolean;
+  /** Whether this computer stays awake because of its work. */
+  isKeepingAwake: boolean;
   /** Missing if its agents run on this computer. */
   elsewhere?: Elsewhere | undefined;
   activeTasks: ActiveTask[];

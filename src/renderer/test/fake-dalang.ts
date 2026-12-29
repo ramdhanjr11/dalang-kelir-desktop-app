@@ -5,7 +5,7 @@ import type { ProjectSummary } from '../../shared/project';
 import { defaultRules } from '../../shared/rules';
 import { createAnnouncements } from './fake-announcements';
 
-const succeed = <Value>(value: Value): Promise<Result<Value>> =>
+export const succeed = <Value>(value: Value): Promise<Result<Value>> =>
   Promise.resolve({ ok: true, value });
 
 const fail = (): Promise<Result<never>> => Promise.resolve({ ok: false, reason: 'not_found' });
@@ -23,8 +23,9 @@ export function createTask(change: Partial<Task> & Pick<Task, 'id' | 'title'>): 
 export const project = { id: 'store', name: 'Online store', folder: 'C:/store' };
 
 export function createSummary(change: Partial<ProjectSummary> = {}): ProjectSummary {
-  const quiet = { needsYou: 0, running: 0, left: 0, isDalangThinking: false, activeTasks: [] };
-  return { ...project, isPinned: true, ...quiet, ...change };
+  const quiet = { needsYou: 0, running: 0, left: 0, activeTasks: [] };
+  const off = { isDalangThinking: false, isKeepingAwake: false };
+  return { ...project, isPinned: true, ...quiet, ...off, ...change };
 }
 
 const permissions = { push: 'ask', command: 'ask', delete: 'deny' } as const;
@@ -98,6 +99,7 @@ function createSyncRequests() {
     cancelSignIn: vi.fn<DalangApi['cancelSignIn']>(() => succeed(null)),
     enterNewKey: vi.fn<DalangApi['enterNewKey']>(() => succeed(null)),
     setNotices: vi.fn<DalangApi['setNotices']>(() => succeed(null)),
+    setAwake: vi.fn<DalangApi['setAwake']>(() => succeed(null)),
     countUnreadable: vi.fn<DalangApi['countUnreadable']>(() => succeed(0)),
     closeApp: vi.fn<DalangApi['closeApp']>(() => succeed(null)),
     copyRecoveryKey: vi.fn<DalangApi['copyRecoveryKey']>(() => succeed(null)),
