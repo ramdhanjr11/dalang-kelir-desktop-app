@@ -99,7 +99,7 @@ SQLite is the one built into Electron (`node:sqlite`), so it needs no package. O
 ## How agents work
 
 - Each task gets its own Git worktree and branch, `dalang/<task id>`. The worktrees are in a folder next to the data folder, because agents may never read the data folder.
-- An agent reads and changes files inside its worktree only. Secret files and `.git` are closed. Anything else goes through the broker.
+- An agent reads and changes files inside its worktree only. Secret files and `.git` are closed, also for searches. Their names are in `src/shared/secret-files.ts`. Anything else goes through the broker.
 - Finished work is committed to the branch of the task. Nothing is pushed.
 - Git hooks are off for commands of the app, because an agent could have written the hook.
 - Pausing ends the process. The files and the session stay, so the agent can go on later.

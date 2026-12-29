@@ -99,7 +99,7 @@ SQLite yang dipakai adalah bawaan Electron (`node:sqlite`), jadi tidak perlu pak
 ## Cara kerja wayang
 
 - Tiap tugas punya worktree Git dan branch sendiri, `dalang/<id tugas>`. Worktree ada di folder di sebelah folder data, karena wayang tidak pernah boleh membaca folder data.
-- Wayang hanya membaca dan mengubah file di dalam worktree-nya. File rahasia dan `.git` tertutup. Selain itu harus lewat broker.
+- Wayang hanya membaca dan mengubah file di dalam worktree-nya. File rahasia dan `.git` tertutup, juga untuk pencarian. Nama-namanya ada di `src/shared/secret-files.ts`. Selain itu harus lewat broker.
 - Pekerjaan yang selesai di-commit ke branch tugasnya. Tidak ada yang di-push.
 - Hook Git dimatikan untuk perintah dari aplikasi, karena hook itu bisa saja ditulis wayang.
 - Jeda mengakhiri prosesnya. File dan sesinya tetap ada, jadi wayang bisa melanjutkan nanti.
