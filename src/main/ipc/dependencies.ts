@@ -7,6 +7,7 @@ import type { InboxService } from '../modules/inbox';
 import type { ProjectService } from '../modules/projects';
 import type { ReportsService, UsageService } from '../modules/reports';
 import type { Schedules } from '../modules/schedules';
+import type { Sync } from '../modules/sync';
 import type { RulesService, Spending } from '../modules/rules';
 
 export interface Dependencies {
@@ -26,6 +27,7 @@ export interface Dependencies {
   inbox: InboxService;
   schedules: Schedules;
   backups: Backups;
+  sync: Sync;
   backupFiles: BackupFiles;
   chooseFolder: () => Promise<string | null>;
   copyText: (text: string) => Promise<void>;

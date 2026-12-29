@@ -9,6 +9,7 @@ import { migrations } from '../platform/migrations';
 import { createMemoryKeyFile } from './create-memory-key-file';
 import { createMemoryBus } from './create-memory-bus';
 import { createPretendGitHub } from './create-pretend-github';
+import { createMemoryFiles, createPretendGoogle } from './create-pretend-google';
 import { FakeAgentProvider } from './fake-agent-provider';
 
 function createPretendWorkspaces() {
@@ -35,6 +36,7 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
   const { workspaces, saved } = createPretendWorkspaces();
   const changes = createPretendChanges();
   const github = createPretendGitHub();
+  const { files } = createMemoryFiles();
   const services = createServices({
     bus,
     provider,
@@ -43,6 +45,9 @@ export function createAgentSetup(database: DatabaseSync = openDatabase(':memory:
     isFolder: () => true,
     keyFile: createMemoryKeyFile(),
     github,
+    google: createPretendGoogle(),
+    openDrive: () => files,
+    deviceId: 'this-computer',
     findRemote: () => Promise.resolve('https://github.com/me/store.git'),
   });
   const { board, projects } = services;

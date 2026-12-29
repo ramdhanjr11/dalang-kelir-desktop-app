@@ -10,6 +10,7 @@ import type { ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
 import { planSchema, type Schedule } from './schedule';
+import { syncRequests, type SyncState } from './sync';
 import { periodSchema, type ProjectUsage } from './usage';
 import { newPasswordSchema, passwordSchema, type Vault } from './vault';
 import type { RequestName } from './request-names';
@@ -72,6 +73,7 @@ export const requestSchemas = {
   /** Deletes every key and account. */
   startVaultOver: z.undefined(),
   ...accountRequests,
+  ...syncRequests,
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef,
@@ -141,6 +143,16 @@ interface Responses {
   allowAccount: null;
   removeAccess: null;
   setAccess: null;
+  getSync: SyncState;
+  checkSync: null;
+  startSync: null;
+  joinSync: null;
+  signInAgain: null;
+  cancelSignIn: null;
+  enterNewKey: null;
+  copyRecoveryKey: null;
+  removeComputer: null;
+  leaveSync: null;
   getRules: RulesReport;
   setRules: null;
   getChat: Chat;
@@ -173,6 +185,15 @@ export type RefusalReason =
   | 'no_connection'
   | 'no_github_repository'
   | 'not_a_backup'
+  | 'google_offline'
+  | 'google_signed_out'
+  | 'google_refused'
+  | 'secret_refused'
+  | 'sign_in_stopped'
+  | 'sync_exists'
+  | 'sync_missing'
+  | 'bad_recovery_key'
+  | 'other_recovery_key'
   | 'failed';
 
 export type Result<Value> = { ok: true; value: Value } | { ok: false; reason: RefusalReason };

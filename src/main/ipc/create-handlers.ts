@@ -2,6 +2,7 @@ import type { Task, TaskStatus } from '../../shared/board';
 import type { ActiveTask } from '../../shared/project';
 import type { Handlers } from './answer-request';
 import { createBackupHandlers } from './create-backup-handlers';
+import { createSyncHandlers } from './create-sync-handlers';
 import { createVaultHandlers } from './create-vault-handlers';
 import { createPlanningHandlers } from './create-planning-handlers';
 import type { Dependencies } from './dependencies';
@@ -146,6 +147,7 @@ export function createHandlers(dependencies: Dependencies): Handlers {
     ...createPlanningHandlers(dependencies),
     ...createBackupHandlers(dependencies),
     ...createVaultHandlers(dependencies),
+    ...createSyncHandlers(dependencies),
     getInbox: () => inbox.read(),
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),

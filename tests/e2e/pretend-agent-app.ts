@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { AgentProvider, SessionOptions } from '../../src/main/modules/agents';
 import { GitHubError, type GitHub } from '../../src/main/modules/vault';
 import { startApp } from '../../src/main/start-app';
+import { createPretendGoogle } from './pretend-google';
 
 const table = [
   'One agent is **working**. See [the guide](https://example.com/guide).',
@@ -155,4 +156,4 @@ const pretendGitHub: GitHub = {
   openPullRequest: ({ repository }) => Promise.resolve(`https://github.com/${repository}/pull/2`),
 };
 
-startApp(pretendProvider, pretendGitHub);
+startApp(pretendProvider, { github: pretendGitHub, ...createPretendGoogle() });

@@ -71,6 +71,7 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **NewPasswordForm** | Untuk kata sandi yang tidak bisa dipulihkan. Diketik dua kali, dan teks di bawahnya menjelaskan tempat menyimpannya |
 | **Checkbox** | 22 px, seluruh baris bisa diklik |
 | **Dialog** | `--sheet` solid di atas `--scrim`. Esc menutup, fokus masuk saat dibuka dan kembali saat ditutup |
+| **ConfirmDelete** | Dialog yang menyebutkan apa yang hilang sebelum sesuatu dihapus permanen. Tombol merahnya menyebut tindakannya |
 | **DecisionBanner** | Kuning, di atas isi. Berisi aksi, tujuan, dampak, dan perintah persisnya |
 | **TaskCard** | Judul, prioritas, dan sumber. Saat berjalan ditambah langkah dan nama wayang |
 | **StepProgress** | Langkah nyata, misalnya "3 of 5 steps". Jangan memakai persentase perkiraan |

@@ -7,7 +7,7 @@ import styles from './Sidebar.module.css';
 import type { Screen } from './use-navigation';
 
 /** What is about all projects and not about one. */
-export const sharedScreens = ['inbox', 'usage', 'report', 'vault'] as const;
+export const sharedScreens = ['inbox', 'usage', 'report', 'vault', 'computers'] as const;
 export type SharedScreen = (typeof sharedScreens)[number];
 
 interface SharedNavProps {
@@ -17,9 +17,8 @@ interface SharedNavProps {
 }
 
 export function SharedNav({ projects, screen, onGoTo }: SharedNavProps) {
-  const { inbox, usage, report, vault } = useTexts();
+  const texts = useTexts();
   const waiting = projects.reduce((count, { needsYou }) => count + needsYou, 0);
-  const names = { inbox: inbox.open, usage: usage.open, report: report.open, vault: vault.open };
   return sharedScreens.map((name) => {
     const isInbox = name === 'inbox';
     return (
@@ -33,7 +32,7 @@ export function SharedNav({ projects, screen, onGoTo }: SharedNavProps) {
           onGoTo(name);
         }}
       >
-        <span className={styles['text']}>{names[name]}</span>
+        <span className={styles['text']}>{texts[name].open}</span>
         {isInbox && <NeedsYouBadge count={waiting} />}
         {isInbox && <Keys>{shortcuts.inbox}</Keys>}
       </button>

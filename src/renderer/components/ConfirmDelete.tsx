@@ -1,9 +1,9 @@
 import { useState, type ReactNode } from 'react';
-import type { RefusalReason, Result } from '../../../shared/api';
-import { Button } from '../../components/Button';
-import { Dialog } from '../../components/Dialog';
-import form from '../../components/Form.module.css';
-import { useTexts } from '../../i18n/language';
+import type { RefusalReason, Result } from '../../shared/api';
+import { Button } from './Button';
+import { Dialog } from './Dialog';
+import form from './Form.module.css';
+import { useTexts } from '../i18n/language';
 
 interface ConfirmDeleteProps {
   title: string;

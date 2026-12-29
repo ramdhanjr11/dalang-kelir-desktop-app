@@ -15,6 +15,7 @@ import { createProjectService } from './modules/projects';
 import { createReportsService, createUsageService } from './modules/reports';
 import { createRulesService, Spending } from './modules/rules';
 import { Schedules } from './modules/schedules';
+import { Sync, type Google, type OpenDrive } from './modules/sync';
 import { Accounts, Broker, createPermissionService, KeyStore, type GitHub } from './modules/vault';
 import type { EventBus } from './platform/event-bus';
 import type { KeyFile } from './platform/key-file';
@@ -28,8 +29,16 @@ export interface Outside {
   isFolder: (path: string) => boolean;
   keyFile: KeyFile;
   github: GitHub;
+  google: Google;
+  openDrive: OpenDrive;
+  /** Names this computer in every event. */
+  deviceId: string;
   /** The address where the project in this folder is, or undefined. */
   findRemote: (folder: string) => Promise<string | undefined>;
+}
+
+function createSync({ google, openDrive, deviceId }: Outside, keys: KeyStore): Sync {
+  return new Sync({ keys, google, openDrive, computer: { id: deviceId, name: hostname() } });
 }
 
 /** Connects the business rules with each other. */
@@ -51,9 +60,8 @@ export function createServices(outside: Outside) {
   const supervisor = new Supervisor({ ...shared, broker, accounts, github, workspaces, handover });
   const schedules = new Schedules({ bus, board, supervisor });
   const inbox = createInboxService({ bus, board, projects, schedules });
-  const dalang = new Dalang({ ...shared, supervisor });
-  const computer = hostname();
-  const backups = new Backups({ projects, rules, permissions, schedules, isFolder, computer });
+  const saved = { projects, rules, permissions, schedules };
+  const backups = new Backups({ ...saved, isFolder, computer: hostname() });
   return {
     keys,
     accounts,
@@ -64,12 +72,13 @@ export function createServices(outside: Outside) {
     spending,
     broker,
     supervisor,
-    dalang,
+    dalang: new Dalang({ ...shared, supervisor }),
     work,
     reports,
     usage,
     inbox,
     schedules,
     backups,
+    sync: createSync(outside, keys),
   };
 }
