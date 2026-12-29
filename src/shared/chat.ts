@@ -17,6 +17,8 @@ export interface Chat {
   /** The newest part of the conversation, oldest first. */
   messages: ChatMessage[];
   isThinking: boolean;
+  /** How much of what the model can remember is in use. Unknown before the first answer. */
+  contextPercent?: number | undefined;
 }
 
 /** An answer that is still being written. It is never stored. */

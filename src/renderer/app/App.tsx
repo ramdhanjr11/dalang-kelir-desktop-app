@@ -8,10 +8,12 @@ import { Screens } from './Screens';
 import { TopBar } from './TopBar';
 import { NoteContext, type Note } from './use-note';
 import { useProjects } from './use-projects';
+import { UnsentContext } from './use-unsent';
 
 export function App() {
   const texts = useTexts();
   const [note, setNote] = useState<Note>();
+  const [unsent] = useState(() => new Map<string, string>());
   const [isReportOpen, setIsReportOpen] = useState(false);
   const state = useProjects();
   const { projects, current, open } = state;
@@ -44,11 +46,13 @@ export function App() {
           }}
         />
         <main className={styles['main']}>
-          {isReportOpen ? (
-            <ReportScreen projects={projects} />
-          ) : (
-            <Screens key={current?.id} state={state} />
-          )}
+          <UnsentContext value={unsent}>
+            {isReportOpen ? (
+              <ReportScreen projects={projects} />
+            ) : (
+              <Screens key={current?.id} state={state} />
+            )}
+          </UnsentContext>
         </main>
         <StatusNote text={note?.(texts) ?? ''} />
       </div>

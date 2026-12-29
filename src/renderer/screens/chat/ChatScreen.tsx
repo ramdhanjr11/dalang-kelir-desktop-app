@@ -15,7 +15,11 @@ export function ChatScreen({ projectId }: { projectId: string }) {
   return (
     <GlassPanel className={styles['chat']}>
       <Messages chat={state.value} draft={draft} />
-      <Composer projectId={projectId} isThinking={state.value.isThinking} />
+      <Composer
+        projectId={projectId}
+        isThinking={state.value.isThinking}
+        contextPercent={state.value.contextPercent}
+      />
     </GlassPanel>
   );
 }

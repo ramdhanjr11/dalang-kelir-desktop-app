@@ -2,6 +2,7 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import type { Chat } from '../../../shared/chat';
+import { defaultRules } from '../../../shared/rules';
 import { App } from '../../app/App';
 import { installFakeDalang } from '../../test/fake-dalang';
 
@@ -106,6 +107,48 @@ it('does not send an empty message', async () => {
   await userEvent.type(field, '  {Enter}');
   expect(screen.queryByText('Write a message first.')).not.toBeNull();
   expect(dalang.sendMessage).not.toHaveBeenCalled();
+});
+
+it('chooses the model of Dalang and keeps the other rules', async () => {
+  const { dalang } = await openChat({ ...chat, contextPercent: 48 });
+  expect(screen.queryByText('48% context used')).not.toBeNull();
+  const model = await screen.findByRole('combobox', { name: 'Model of Dalang' });
+  await userEvent.selectOptions(model, 'Sonnet 5.6');
+  expect(dalang.setRules).toHaveBeenCalledExactlyOnceWith({
+    projectId: 'store',
+    rules: { ...defaultRules, dalangModel: 'claude-sonnet-5-6' },
+  });
+});
+
+it('goes on with another account only after explaining it', async () => {
+  const { dalang } = await openChat();
+  await userEvent.click(screen.getByRole('button', { name: 'Change account' }));
+  const dialog = within(screen.getByRole('dialog', { name: 'Go on with another account' }));
+  expect(dalang.handOverChat).not.toHaveBeenCalled();
+  await userEvent.click(dialog.getByRole('button', { name: 'Go on with this conversation' }));
+  expect(dalang.handOverChat).toHaveBeenCalledExactlyOnceWith({ projectId: 'store' });
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('suggests a message while nothing is typed', async () => {
+  const { dalang, field } = await openChat();
+  await userEvent.type(field, 'x');
+  expect(screen.queryByRole('button', { name: 'Summarise today' })).toBeNull();
+  await userEvent.clear(field);
+  await userEvent.click(screen.getByRole('button', { name: 'Summarise today' }));
+  expect(dalang.sendMessage).toHaveBeenCalledExactlyOnceWith({
+    projectId: 'store',
+    text: 'Summarise today',
+  });
+});
+
+it('keeps an unsent message while another view is open', async () => {
+  const { field } = await openChat();
+  await userEvent.type(field, 'Half a though');
+  await userEvent.click(screen.getByRole('radio', { name: 'Board' }));
+  await userEvent.click(await screen.findByRole('radio', { name: 'Chat' }));
+  const again = await screen.findByRole('textbox', { name: 'Message to Dalang' });
+  expect(again).toHaveProperty('value', 'Half a though');
 });
 
 it('gives the message back when sending failed', async () => {

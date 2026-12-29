@@ -67,7 +67,7 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **Segmented** | 2–4 pilihan yang saling menggantikan. Lebih dari itu pakai Select |
 | **PermissionSwitch** | Deny, Ask, Auto. Aksi berisiko hanya punya Deny dan Ask |
 | **Select** | Panah berjarak 14 px dari tepi kanan |
-| **TextField** | Label selalu terlihat. Error di bawahnya menjelaskan cara memperbaiki |
+| **TextField** | Label selalu terlihat. Error di bawahnya menjelaskan cara memperbaiki. Hanya kolom pesan di obrolan yang menyembunyikan labelnya, karena teks contohnya sudah menjelaskan |
 | **Checkbox** | 22 px, seluruh baris bisa diklik |
 | **Dialog** | `--sheet` solid di atas `--scrim`. Esc menutup, fokus masuk saat dibuka dan kembali saat ditutup |
 | **DecisionBanner** | Kuning, di atas isi. Berisi aksi, tujuan, dampak, dan perintah persisnya |

@@ -28,6 +28,7 @@ export class DalangSession {
   #current: string | undefined;
   #isResuming = false;
   #draft = '';
+  contextPercent: number | undefined;
   #interruptLimit: NodeJS.Timeout | undefined;
 
   constructor(options: DalangSessionOptions) {
@@ -119,6 +120,7 @@ export class DalangSession {
   #open(model: string): AgentSession {
     const { board, provider, supervisor, rules } = this.#dependencies;
     this.#model = model;
+    this.contextPercent = undefined;
     this.#record({ type: 'chat.model_chosen', payload: { model } });
     const { id: projectId, folder } = this.#project;
     const resume = this.#history.findSession(projectId);
@@ -128,7 +130,7 @@ export class DalangSession {
       instructions: writeDalangInstructions(this.#project),
       model,
       ...(resume && { resume }),
-      hasDrafts: true,
+      isChat: true,
       builtInTools: readingTools,
       appTools: createDalangTools({
         projectId,
@@ -149,7 +151,8 @@ export class DalangSession {
 
   readonly #handle = (event: AgentEvent): void => {
     // A stopped answer may still say something, or call its own end a failure.
-    if (this.#interruptLimit && event.type !== 'turn_ended') return;
+    const isEnd = event.type === 'turn_ended' || event.type === 'context_used';
+    if (this.#interruptLimit && !isEnd) return;
     switch (event.type) {
       case 'started':
         this.#isResuming = false;
@@ -169,11 +172,11 @@ export class DalangSession {
         this.#draft = '';
         this.#record({ type: 'chat.dalang_said', payload: { text: event.text } });
         break;
+      case 'context_used':
+        this.contextPercent = event.percent;
+        break;
       case 'turn_ended':
-        this.#endInterrupt();
-        this.#current = undefined;
-        this.#record({ type: 'chat.turn_ended', payload: { costUsd: event.costUsd } });
-        this.#next();
+        this.#endTurn(event.costUsd);
         break;
       case 'failed':
         this.#fail(event.reason, event.detail);
@@ -186,6 +189,13 @@ export class DalangSession {
         break;
     }
   };
+
+  #endTurn(costUsd: number): void {
+    this.#endInterrupt();
+    this.#current = undefined;
+    this.#record({ type: 'chat.turn_ended', payload: { costUsd } });
+    this.#next();
+  }
 
   #fail(reason: AgentFailure, detail: string): void {
     const session = this.#session;

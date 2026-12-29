@@ -1,3 +1,4 @@
+import { setTimeout } from 'node:timers/promises';
 import {
   createSdkMcpServer,
   query,
@@ -8,10 +9,18 @@ import {
   type SDKUserMessage,
 } from '@anthropic-ai/claude-agent-sdk';
 import { createAgentEnvironment } from '../../../platform/agent-environment';
-import type { AgentProvider, AgentSession, AppTool, SessionOptions } from '../agent-provider';
+import type {
+  AgentEvent,
+  AgentProvider,
+  AgentSession,
+  AppTool,
+  SessionOptions,
+} from '../agent-provider';
 import { APP_SERVER, APP_TOOL_PREFIX } from './app-tool-names';
 import { MessageQueue } from './message-queue';
 import { translateMessage } from './translate-message';
+
+const CONTEXT_LIMIT_MS = 2_000;
 
 type Environment = Record<string, string>;
 
@@ -56,12 +65,12 @@ function guardTools(checkTool: SessionOptions['checkTool']): Options {
 
 function createSdkOptions(options: SessionOptions, environment: Environment): Options {
   const { folder, instructions, model, resume, budgetUsd } = options;
-  const { builtInTools, appTools, checkTool, hasDrafts = false } = options;
+  const { builtInTools, appTools, checkTool, isChat = false } = options;
   return {
     ...guardTools(checkTool),
     cwd: folder,
     model,
-    includePartialMessages: hasDrafts,
+    includePartialMessages: isChat,
     ...(resume && { resume }),
     ...(budgetUsd !== undefined && { maxBudgetUsd: budgetUsd }),
     env: { ...createAgentEnvironment(process.env), ...patience, ...environment },
@@ -77,10 +86,22 @@ function createSdkOptions(options: SessionOptions, environment: Environment): Op
   };
 }
 
-async function reportAll(stream: Query, { onEvent }: SessionOptions, isStopped: () => boolean) {
+/** Not worth waiting long for, and nothing depends on it. */
+async function readContext(stream: Query): Promise<AgentEvent[]> {
+  const usage = await Promise.race([
+    stream.getContextUsage({ detail: 'summary' }).catch(() => undefined),
+    setTimeout(CONTEXT_LIMIT_MS, undefined, { ref: false }),
+  ]);
+  return usage ? [{ type: 'context_used', percent: Math.round(usage.percentage) }] : [];
+}
+
+async function reportAll(stream: Query, options: SessionOptions, isStopped: () => boolean) {
+  const { onEvent, isChat = false } = options;
   try {
     for await (const message of stream) {
+      const context = isChat && message.type === 'result' ? await readContext(stream) : [];
       if (isStopped()) return;
+      context.forEach(onEvent);
       translateMessage(message).forEach(onEvent);
     }
   } catch (error) {

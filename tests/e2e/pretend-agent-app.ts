@@ -26,6 +26,7 @@ function writeForever({ onEvent }: SessionOptions): () => void {
   }, 20);
   return () => {
     clearInterval(timer);
+    onEvent({ type: 'context_used', percent: 48 });
     onEvent({ type: 'turn_ended', costUsd: 0.01 });
   };
 }

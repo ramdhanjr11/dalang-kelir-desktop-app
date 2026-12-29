@@ -168,6 +168,16 @@ it('tells what is being written without storing it', () => {
   expect(textsOf()).toEqual(['Hello']);
 });
 
+it('knows how full the context is, until another model starts', () => {
+  say('Hello');
+  expect(read().contextPercent).toBeUndefined();
+  sessionAt(0).emit({ type: 'context_used', percent: 48 });
+  sessionAt(0).emit({ type: 'turn_ended', costUsd: 0.1 });
+  expect(read().contextPercent).toBe(48);
+  setup.dalang.handOver(setup.projectId).catch(() => undefined);
+  expect(read().contextPercent).toBeUndefined();
+});
+
 it('stops an answer, keeps what was written and goes on in the same session', () => {
   say('Hello');
   say('And then?');

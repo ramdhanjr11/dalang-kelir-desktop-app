@@ -8,6 +8,8 @@ export type AgentEvent =
   | { type: 'drafted'; text: string }
   | { type: 'said'; text: string }
   | { type: 'used_tool'; tool: string; detail: string }
+  /** Comes just before the end of a turn in a chat, if it is known. */
+  | { type: 'context_used'; percent: number }
   /** The agent finished answering. The cost is the total of this session so far, in dollars. */
   | { type: 'turn_ended'; costUsd: number }
   | { type: 'failed'; reason: AgentFailure; detail: string };
@@ -36,8 +38,8 @@ export interface SessionOptions {
   budgetUsd?: number;
   /** The session to continue, with everything that was said in it. */
   resume?: string;
-  /** Report also what the agent is still writing. */
-  hasDrafts?: boolean;
+  /** A person reads along. Reports also drafts and how full the context is. */
+  isChat?: boolean;
   /** Names of the agent's own tools it may see at all. */
   builtInTools: readonly string[];
   appTools: readonly AppTool[];

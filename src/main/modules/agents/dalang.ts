@@ -40,8 +40,12 @@ export class Dalang {
   }
 
   read(projectId: string): Chat {
-    const isThinking = this.#sessions.get(projectId)?.isThinking ?? false;
-    return { messages: this.#history.read(projectId), isThinking };
+    const session = this.#sessions.get(projectId);
+    return {
+      messages: this.#history.read(projectId),
+      isThinking: session?.isThinking ?? false,
+      contextPercent: session?.contextPercent,
+    };
   }
 
   say(projectId: string, text: string): void {
