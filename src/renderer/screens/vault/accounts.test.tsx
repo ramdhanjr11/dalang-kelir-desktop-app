@@ -111,3 +111,40 @@ it('connects another service with its address, and offers only what it supports'
     token: 'id:pretend',
   });
 });
+
+it('connects a server only after its fingerprint is confirmed', async () => {
+  const dalang = await openVault([]);
+  await press('Connect an account');
+  await userEvent.click(screen.getByRole('radio', { name: 'SSH' }));
+  await userEvent.type(screen.getByLabelText('Name in Dalang Kelir'), 'Web server');
+  await userEvent.type(screen.getByLabelText('Username'), 'deploy');
+  await press('Check the server');
+  expect(screen.queryByText(/^Give the address of the server/)).not.toBeNull();
+  await userEvent.type(screen.getByLabelText('Server'), 'web.example.com');
+  await press('Choose a key file');
+  await press('Check the server');
+  expect(await screen.findByText('SHA256:pretend')).not.toBeNull();
+  expect(dalang.connectAccount).not.toHaveBeenCalled();
+  await press('It matches, connect');
+  expect(dalang.connectAccount).toHaveBeenCalledExactlyOnceWith({
+    service: 'ssh',
+    name: 'Web server',
+    server: { host: 'web.example.com', port: 22, user: 'deploy' },
+    hostKey: `ssh-ed25519 ${'A'.repeat(68)}`,
+    keyFile: 'C:/keys/deploy',
+  });
+});
+
+it('allows a server only with a folder', async () => {
+  const address = 'ssh://deploy@web.example.com:22';
+  const dalang = await openVault([{ ...account, service: 'ssh', address, access: [] }]);
+  await press('Allow Work in this project');
+  expect(screen.queryByText(/^Give a full path/)).not.toBeNull();
+  await userEvent.type(screen.getByLabelText('Allowed folder on the server'), '/srv/store/');
+  await press('Allow Work in this project');
+  expect(dalang.allowAccount).toHaveBeenCalledExactlyOnceWith({
+    accountId: 'one',
+    projectId: 'store',
+    folder: '/srv/store',
+  });
+});

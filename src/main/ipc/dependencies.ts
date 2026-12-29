@@ -2,7 +2,7 @@ import type { Dalang, Supervisor, WorkService } from '../modules/agents';
 import type { Backups } from '../modules/backups';
 import type { BackupFiles } from '../platform/backup-files';
 import type { BoardService } from '../modules/board';
-import type { Accounts, Broker, KeyStore, PermissionService } from '../modules/vault';
+import type { Accounts, Broker, KeyStore, PermissionService, Services } from '../modules/vault';
 import type { InboxService } from '../modules/inbox';
 import type { Issues } from '../modules/issues';
 import type { Moves } from '../modules/moves';
@@ -36,6 +36,8 @@ export interface Dependencies {
   bus: EventBus;
   backupFiles: BackupFiles;
   chooseFolder: () => Promise<string | null>;
+  chooseKeyFile: () => Promise<string | null>;
+  services: Services;
   copyText: (text: string) => Promise<void>;
   openTerminal: (folder: string) => Promise<void>;
   /** Opens the address in the normal browser. */

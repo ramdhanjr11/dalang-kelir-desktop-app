@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { createServerTools } from './server-tools';
 import { createServiceTools } from './service-tools';
 import type { ServiceOptions } from './prepare-service';
 import type { PreparedAction } from '../vault';
@@ -41,5 +42,6 @@ export function createActionTools(options: ActionToolOptions): AppTool[] {
       },
     }),
     ...createServiceTools(options),
+    ...createServerTools(options),
   ];
 }

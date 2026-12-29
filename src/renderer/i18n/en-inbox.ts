@@ -42,6 +42,8 @@ export const inbox = {
     open_pull_request: 'Open a pull request',
     read_service: 'Read from a service',
     change_service: 'Send a change to a service',
+    read_server: 'Read from a server',
+    run_on_server: 'Run a command on a server',
   },
   details: 'Details',
   noDescription: 'There is no description.',

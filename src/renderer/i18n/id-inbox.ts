@@ -32,6 +32,8 @@ export const inbox: Texts['inbox'] = {
     open_pull_request: 'Buka pull request',
     read_service: 'Baca dari layanan',
     change_service: 'Kirim perubahan ke layanan',
+    read_server: 'Baca dari server',
+    run_on_server: 'Jalankan perintah di server',
   },
   details: 'Keterangan',
   noDescription: 'Tidak ada keterangan.',

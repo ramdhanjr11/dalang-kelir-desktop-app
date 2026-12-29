@@ -70,6 +70,11 @@ function createVaultRequests() {
     startVaultOver: vi.fn<DalangApi['startVaultOver']>(() => succeed(null)),
     connectAccount: vi.fn<DalangApi['connectAccount']>(() => succeed(null)),
     replaceKey: vi.fn<DalangApi['replaceKey']>(() => succeed(null)),
+    checkServer: vi.fn<DalangApi['checkServer']>(() =>
+      succeed({ hostKey: `ssh-ed25519 ${'A'.repeat(68)}`, fingerprint: 'SHA256:pretend' }),
+    ),
+    chooseKeyFile: vi.fn<DalangApi['chooseKeyFile']>(() => succeed('C:/keys/deploy')),
+    replaceServerKey: vi.fn<DalangApi['replaceServerKey']>(() => succeed(null)),
     disconnectAccount: vi.fn<DalangApi['disconnectAccount']>(() => succeed(null)),
     allowAccount: vi.fn<DalangApi['allowAccount']>(() => succeed(null)),
     removeAccess: vi.fn<DalangApi['removeAccess']>(() => succeed(null)),

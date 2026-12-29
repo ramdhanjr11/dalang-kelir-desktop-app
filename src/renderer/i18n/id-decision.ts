@@ -11,6 +11,8 @@ export const decision: typeof english = {
     open_pull_request: (agent) => `Izinkan ${agent} membuka pull request ini?`,
     read_service: (agent) => `Izinkan ${agent} membaca dari layanan ini?`,
     change_service: (agent) => `Izinkan ${agent} mengirim ini ke layanannya?`,
+    read_server: (agent) => `Izinkan ${agent} membaca dari server?`,
+    run_on_server: (agent) => `Izinkan ${agent} menjalankan ini di server?`,
   },
   approvals: {
     push: 'Setujui push',
@@ -22,6 +24,8 @@ export const decision: typeof english = {
     open_pull_request: 'Setujui pull request',
     read_service: 'Setujui membaca',
     change_service: 'Setujui permintaan',
+    read_server: 'Setujui membaca',
+    run_on_server: 'Setujui perintah',
   },
   effects: {
     push: (target) => `Mengirim hasil kerja keluar dari komputer ini, ke ${target}.`,
@@ -36,5 +40,8 @@ export const decision: typeof english = {
     read_service: (target) => `Membaca dari ${target}. Seharusnya tidak ada yang berubah di sana.`,
     change_service: (target) =>
       `Dikirim ke ${target}. Ini bisa mengubah atau menghapus sesuatu di sana.`,
+    read_server: (target) => `Membaca dari ${target}. Tidak ada yang berubah di sana.`,
+    run_on_server: (target) =>
+      `Mulai di ${target}. Perintah bisa menjangkau semua yang bisa dijangkau akunnya di server, juga di luar folder ini.`,
   },
 };

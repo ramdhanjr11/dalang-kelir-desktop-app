@@ -6,14 +6,16 @@ import form from '../../components/Form.module.css';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 
+export type TokenService = Exclude<Service, 'ssh'>;
+
 /** Another service has its own way to make a key. */
-function findTokenPage(service: Service, address: string): string | undefined {
+function findTokenPage(service: TokenService, address: string): string | undefined {
   if (service === 'github') return 'https://github.com/settings/personal-access-tokens/new';
   return service === 'gitlab' ? `${address}/-/user_settings/personal_access_tokens` : undefined;
 }
 
 interface TokenFormProps {
-  service: Service;
+  service: TokenService;
   address: string;
   submitText: string;
   onSubmit: (token: string) => Promise<Result<null>>;

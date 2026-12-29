@@ -12,3 +12,10 @@ export async function chooseFolder(window: BrowserWindow): Promise<string | null
   });
   return filePaths[0] ?? null;
 }
+
+export async function chooseFile(window: BrowserWindow): Promise<string | null> {
+  // Where people keep SSH keys is hidden on some systems.
+  const properties = ['openFile' as const, 'showHiddenFiles' as const];
+  const { filePaths } = await dialog.showOpenDialog(window, { properties });
+  return filePaths[0] ?? null;
+}

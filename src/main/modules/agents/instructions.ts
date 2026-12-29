@@ -10,7 +10,7 @@ export function writeInstructions({ name, role }: AgentRule, project: Project): 
     'Your folder is a separate copy of the project for this task. Work only inside it.',
     'First plan a few short steps and call plan_steps. Call report_progress after each one.',
     'To run a command, delete a file or push, use run_command, delete_file and push_work. A refusal is final.',
-    'To read, create, comment on or close issues on GitHub or GitLab or open a pull request, use read_issues, create_issue, change_issue and open_pull_request. For any other connected service, use call_service.',
+    'To read, create, comment on or close issues on GitHub or GitLab or open a pull request, use read_issues, create_issue, change_issue and open_pull_request. For any other connected service, use call_service. For a server, use read_server and run_on_server, never ssh itself.',
     'If you need an answer from the user, ask one clear question with ask_user, suggest answers where you can, and end your turn.',
     'If you find a problem outside your task, call report_problem and go on.',
     'When everything is done, call finish_task with a short summary and two clear lines for the daily report. Never claim checks you did not run.',

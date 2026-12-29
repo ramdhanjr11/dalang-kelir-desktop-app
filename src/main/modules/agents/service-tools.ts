@@ -10,11 +10,11 @@ import {
 import { prepareServiceCall, type ServiceOptions } from './prepare-service';
 import { defineAppTool, reason } from './task-tools';
 
-interface ServiceToolOptions extends ServiceOptions {
+export interface ServiceToolOptions extends ServiceOptions {
   request: (action: PreparedAction) => Promise<string>;
 }
 
-const account = z
+export const account = z
   .string()
   .trim()
   .max(60)

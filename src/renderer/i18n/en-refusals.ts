@@ -16,6 +16,10 @@ export const refusals: Record<RefusalReason, string> = {
   account_name_taken: 'Another account already has that name. Choose a different one.',
   other_account: 'This token belongs to another account. Connect that one separately.',
   key_refused: 'The service did not accept this token. Check that you copied all of it.',
+  server_refused:
+    'The server did not let this account in. Check the username and that your public key is on the server.',
+  server_changed:
+    'The server shows another fingerprint than the one you confirmed. Ask your hosting provider before you go on.',
   no_connection: 'The service could not be reached. Check the internet connection and try again.',
   no_repository_there:
     'The folder of this project has no repository at this service. Add one as the remote “origin” first.',

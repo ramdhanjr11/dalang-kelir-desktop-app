@@ -9,6 +9,7 @@ beforeEach(() => {
   handlers = createHandlers({
     ...createAgentSetup(),
     chooseFolder: () => Promise.resolve(null),
+    chooseKeyFile: () => Promise.resolve(null),
     backupFiles: { save: () => Promise.resolve(null), open: () => Promise.resolve(null) },
     copyText: () => Promise.resolve(),
     openTerminal: () => Promise.resolve(),

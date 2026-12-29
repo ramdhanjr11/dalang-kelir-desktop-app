@@ -10,9 +10,15 @@ import { isAllowedPath } from './file-policy';
 /** Something is wrong with the request itself. The agent reads why. */
 export class InvalidAction extends Error {}
 
+/** The user sees every command anyway. This tells an agent early that there is another way. */
+const connects = /(?:^|[^\w.:-])(?:ssh|scp|sftp|ssh-[a-z]+)(?:\.exe)?(?=$|[\s"';&|)])|\.ssh\b/i;
+
 export function prepareCommand(folder: string, command: string, reason: string): PreparedAction {
   if (invisible.test(command)) {
     throw new InvalidAction('Write one command on one line, without invisible characters.');
+  }
+  if (connects.test(command)) {
+    throw new InvalidAction('Do not use SSH here. Ask with read_server or run_on_server.');
   }
   return {
     kind: 'command',

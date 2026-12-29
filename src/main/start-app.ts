@@ -16,7 +16,7 @@ import { createBackupFiles } from './platform/backup-files';
 import { openDatabase } from './platform/database';
 import { createEventBus } from './platform/event-bus';
 import { createEventLog } from './platform/event-log';
-import { chooseFolder, isFolder } from './platform/folders';
+import { chooseFile, chooseFolder, isFolder } from './platform/folders';
 import { findRemote } from './platform/git';
 import { createKeyFile } from './platform/key-file';
 import { migrations } from './platform/migrations';
@@ -118,7 +118,9 @@ async function start(provider: AgentProvider, online: Online): Promise<void> {
     window,
     createHandlers({
       ...services,
+      services: online.services,
       chooseFolder: () => chooseFolder(window),
+      chooseKeyFile: () => chooseFile(window),
       backupFiles: createBackupFiles(window),
       copyText: (text) => clipboard.writeText(text),
       openTerminal,

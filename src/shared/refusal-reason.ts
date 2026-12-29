@@ -15,6 +15,8 @@ export type RefusalReason =
   | 'account_name_taken'
   | 'other_account'
   | 'key_refused'
+  | 'server_refused'
+  | 'server_changed'
   | 'no_connection'
   | 'no_repository_there'
   | 'not_a_backup'

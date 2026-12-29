@@ -177,6 +177,26 @@ Satu proyek berjalan di satu komputer. Setelah ada komputer lain yang tersambung
 - Permintaan yang bisa mengubah sesuatu tidak pernah otomatis. Membaca bisa, kalau pengguna memilihnya.
 - Kunci hanya dikirim ke alamat akunnya sendiri, dan tidak pernah ikut ke alamat lain.
 
+### Menyambungkan server
+
+1. Pengguna mengisi alamat, port, dan nama pengguna server, lalu memilih file kunci atau kunci yang sudah berfungsi di komputer ini.
+2. Aplikasi membaca sidik jari server tanpa login. Pengguna membandingkan dan mengonfirmasinya. Baru setelah itu aplikasi login.
+3. Pengguna mengizinkan server per proyek, untuk satu folder. Tidak pernah bisa seluruh server.
+4. Wayang meminta membaca file atau folder di sana, atau menjalankan satu perintah. Pengguna melihat perintah persisnya.
+
+- Membaca tetap di dalam folder, juga kalau ada tautan di dalamnya yang menuju tempat lain. Ini bisa dibuat Otomatis.
+- Perintah lain tidak pernah bisa Otomatis, jadi menghapus dan `sudo` selalu bertanya. Perintah mulai di folder itu, tetapi menjangkau semua yang bisa dijangkau akunnya di server. Jadi batas yang sebenarnya adalah akun server dengan hak terbatas.
+- Kalau nanti server menunjukkan sidik jari lain, tidak ada yang dikirim dan wayang diberi tahu.
+- Kunci SSH tetap di tempatnya. Kotak hanya tahu server yang dikonfirmasi dan letak file kuncinya. Keduanya tidak ikut sync, jadi tiap komputer mengonfirmasi server sendiri.
+- Aplikasi memakai `ssh` di komputer tanpa pengaturan pribadi pengguna. Kunci dengan kata sandi hanya bisa dipakai lewat agen SSH komputer.
+
+Untuk membuat akun terbatas di server, misalnya dengan Linux:
+
+1. Buat pengguna tanpa hak administrator: `sudo adduser dalang`.
+2. Beri hanya folder proyeknya: `sudo chown -R dalang /srv/toko`.
+3. Tambahkan kunci publik Anda ke `/home/dalang/.ssh/authorized_keys`.
+4. Baca sidik jarinya di server: `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`.
+
 ## 10. Menyambungkan komputer
 
 1. Di komputer pertama, pengguna menempel client secret dari aplikasi Google lalu login ke Google di browser. Aplikasi membuat kunci acak untuk datanya.

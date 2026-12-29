@@ -5,8 +5,9 @@ import {
   type AccountAction,
   type PermissionLevel,
 } from './permission';
+import { serverFolderSchema, serverKeySchema, serverSchema } from './server';
 
-export const serviceSchema = z.enum(['github', 'gitlab', 'other']);
+export const serviceSchema = z.enum(['github', 'gitlab', 'ssh', 'other']);
 export type Service = z.infer<typeof serviceSchema>;
 
 /** How a key is sent: as a token, or as an id and a secret with a colon between them. */
@@ -19,12 +20,15 @@ const hostActions = ['read_issues', 'create_issue', 'change_issue', 'open_pull_r
 export const serviceActions: Record<Service, readonly AccountAction[]> = {
   github: hostActions,
   gitlab: hostActions,
+  ssh: ['read_server', 'run_on_server'],
   other: ['read_service', 'change_service'],
 };
 
-/** What a user may choose. A free request can change or delete anything, so it always asks. */
+/** What a user may choose. These two can change or delete anything, so they always ask. */
 export const levelsFor = (action: AccountAction): readonly PermissionLevel[] =>
-  action === 'change_service' ? ['deny', 'ask'] : permissionLevelSchema.options;
+  action === 'change_service' || action === 'run_on_server'
+    ? ['deny', 'ask']
+    : permissionLevelSchema.options;
 
 /** Projects from before an action was there have no level for it. */
 const laterLevel = permissionLevelSchema.default('deny');
@@ -37,6 +41,8 @@ export const accountLevelsSchema = z.object({
   open_pull_request: permissionLevelSchema,
   read_service: laterLevel,
   change_service: laterLevel,
+  read_server: laterLevel,
+  run_on_server: laterLevel,
 });
 export type AccountLevels = z.infer<typeof accountLevelsSchema>;
 
@@ -51,13 +57,15 @@ export function firstLevels(service: Service): AccountLevels {
     open_pull_request: level('open_pull_request', 'ask'),
     read_service: level('read_service', 'ask'),
     change_service: level('change_service', 'ask'),
+    read_server: level('read_server', 'ask'),
+    run_on_server: level('run_on_server', 'ask'),
   };
 }
 
 /** A project that may use an account, and only there. */
 export interface Access {
   projectId: string;
-  /** Such as `owner/name`. For another service, its address. */
+  /** Such as `owner/name`. For another service its address, and for a server a folder. */
   repository: string;
   levels: AccountLevels;
 }
@@ -113,6 +121,12 @@ export const accountRequests = {
       address: serviceAddressSchema.refine((address) => new URL(address).pathname === '/'),
     }),
     z.object({
+      ...serverKeySchema.shape,
+      service: z.literal('ssh'),
+      name: accountNameSchema,
+      server: serverSchema,
+    }),
+    z.object({
       ...newAccount,
       service: z.literal('other'),
       address: serviceAddressSchema,
@@ -120,8 +134,13 @@ export const accountRequests = {
     }),
   ]),
   replaceKey: accountRef.extend({ token: tokenSchema }),
+  /** What identifies a server, before anything is sent there. */
+  checkServer: serverSchema,
+  chooseKeyFile: z.undefined(),
+  replaceServerKey: accountRef.extend(serverKeySchema.shape),
   disconnectAccount: accountRef,
-  allowAccount: accessRef,
+  /** The folder is only for a server. */
+  allowAccount: accessRef.extend({ folder: serverFolderSchema.optional() }),
   removeAccess: accessRef,
   setAccess: accessRef.extend({ action: accountActionSchema, level: permissionLevelSchema }),
 };

@@ -177,6 +177,26 @@ A project runs on one computer. Once another computer is connected, agents only 
 - Requests that can change something are never automatic. Reading can be, if the user chooses so.
 - A key is only sent to the address of its own account, and never follows to another one.
 
+### Connecting a server
+
+1. The user gives the address, port and username of a server, and chooses a key file or the keys that already work on this computer.
+2. The app reads the fingerprint of the server without signing in. The user compares it and confirms it. Only then does the app sign in.
+3. The user allows the server per project, for one folder. It can never be the whole server.
+4. An agent asks to read a file or folder there, or to run one command. The user sees the exact command.
+
+- Reading stays inside the folder, also when a link in it leads elsewhere. The user can set it to Auto.
+- Every other command can never be Auto, so deleting and `sudo` always ask. It starts in the folder, but reaches everything that the account on the server can. A limited account on the server is therefore the real border.
+- If the server shows another fingerprint later, nothing is sent and the agent is told so.
+- The SSH key stays where it is. The Vault only knows the confirmed server and the place of the key file. Neither is synced, so each computer confirms a server itself.
+- The app uses the `ssh` of the computer without the user's own settings for it. A key with a password only works through the SSH agent of the computer.
+
+To make a limited account on the server, for example with Linux:
+
+1. Create a user without administrator rights: `sudo adduser dalang`.
+2. Give it only the folder of the project: `sudo chown -R dalang /srv/store`.
+3. Add your public key to `/home/dalang/.ssh/authorized_keys`.
+4. Read the fingerprint on the server: `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`.
+
 ## 10. Connecting computers
 
 1. On the first computer, the user pastes the client secret of the Google app and signs in to Google in the browser. The app makes a random key for the data.
