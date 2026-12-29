@@ -1,8 +1,9 @@
-import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { runGit } from '../../../platform/git';
 import { Refusal } from '../../../refusal';
 import { checkRepository } from '../../../platform/repository';
+import { shareRunning } from '../../../platform/share-running';
+import { hasCopy, makeCopy } from './make-copy';
 
 export interface Workspaces {
   /**
@@ -47,22 +48,29 @@ async function findStart(folder: string, taskId: string, before?: string): Promi
   );
 }
 
+/** What Git needs to know to make the copy of a task. */
+async function findTarget(
+  projectFolder: string,
+  { path, taskId, before }: { path: string; taskId: string; before?: string | undefined },
+): Promise<string[]> {
+  const branch = branchOf(taskId);
+  if (await runGit(projectFolder, 'branch', '--list', branch)) return [path, branch];
+  const start = await findStart(projectFolder, taskId, before);
+  return ['--no-track', '-b', branch, path, start];
+}
+
 /** Each task works in a Git worktree in `root`, so agents never touch each other's files. */
 export function createWorkspaces(root: string): Workspaces {
+  const share = shareRunning<unknown>();
   return {
     prepare: async (projectFolder, taskId, before) => {
       await checkRepository(projectFolder);
       // Where the project is inside its repository.
       const prefix = await runGit(projectFolder, 'rev-parse', '--show-prefix');
       const path = join(root, taskId);
-      if (!existsSync(path)) {
-        mkdirSync(root, { recursive: true });
-        const branch = branchOf(taskId);
-        await runGit(projectFolder, 'worktree', 'prune');
-        const isKnown = await runGit(projectFolder, 'branch', '--list', branch);
-        const start = isKnown ? '' : await findStart(projectFolder, taskId, before);
-        const target = start ? ['--no-track', '-b', branch, path, start] : [path, branch];
-        await runGit(projectFolder, 'worktree', 'add', ...target);
+      if (!hasCopy(path)) {
+        const find = () => findTarget(projectFolder, { path, taskId, before });
+        await share(path, () => makeCopy(projectFolder, path, find));
       }
       return join(path, prefix);
     },
@@ -70,10 +78,10 @@ export function createWorkspaces(root: string): Workspaces {
       await checkRepository(projectFolder);
       const names = ['--format=%(refname:lstrip=2)', `refs/heads/${branchOf('')}`];
       const known = (await runGit(projectFolder, 'for-each-ref', ...names)).split(/\r?\n/);
-      const hasCopy = (taskId: string) => existsSync(join(root, taskId));
+      const isHere = (taskId: string) => hasCopy(join(root, taskId));
       const isKnown = (taskId: string) => known.includes(branchOf(taskId));
-      if (needed.some((id) => hasCopy(id) && !isKnown(id))) throw new Refusal('work_elsewhere');
-      const copies = [...needed, ...finished].filter((id) => hasCopy(id) && isKnown(id));
+      if (needed.some((id) => isHere(id) && !isKnown(id))) throw new Refusal('work_elsewhere');
+      const copies = [...needed, ...finished].filter((id) => isHere(id) && isKnown(id));
       if (copies.length === 0) return;
       await runGit(projectFolder, 'worktree', 'repair', ...copies.map((id) => join(root, id)));
     },

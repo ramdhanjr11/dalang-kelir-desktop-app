@@ -1,8 +1,8 @@
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Addition, AdditionResponses } from '../../../../shared/addition';
 import { runGit } from '../../../platform/git';
 import { Refusal } from '../../../refusal';
+import { hasCopy } from './make-copy';
 import { removeCopy } from './remove-copy';
 import { branchOf, saveFolder } from './workspaces.adapter';
 
@@ -53,7 +53,7 @@ async function compare(projectFolder: string, copy: string, taskId: string) {
   const head = await runGit(projectFolder, 'rev-parse', 'HEAD');
   const isIn =
     (await tryGit(projectFolder, 'merge-base', '--is-ancestor', commit, head)) !== undefined;
-  if (isIn && !(existsSync(copy) && (await hasChanges(copy)))) {
+  if (isIn && !(hasCopy(copy) && (await hasChanges(copy)))) {
     return { addition: { status: 'added' } satisfies Addition };
   }
   const target = await tryGit(projectFolder, 'symbolic-ref', '--quiet', '--short', 'HEAD');
@@ -71,12 +71,12 @@ export function createAdditions(root: string): Additions {
     check: async (projectFolder, taskId) => {
       const { addition } = await compare(projectFolder, join(root, taskId), taskId);
       // Without a copy there are no changes to look at.
-      const isShown = addition.status === 'added' || existsSync(join(root, taskId));
+      const isShown = addition.status === 'added' || hasCopy(join(root, taskId));
       return isShown ? addition : { status: 'none' };
     },
     add: async (projectFolder, { taskId, commit, title }) => {
       const copy = join(root, taskId);
-      if (existsSync(copy) && (await hasChanges(copy))) {
+      if (hasCopy(copy) && (await hasChanges(copy))) {
         // Someone went on in the copy. That is saved now, but it has to be looked at first.
         await saveFolder(copy, 'Later changes');
         throw new Refusal('work_changed');

@@ -1,8 +1,8 @@
-import { existsSync } from 'node:fs';
 import { rename, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { isSecretName } from '../../../../shared/secret-files';
 import { runGit } from '../../../platform/git';
+import { hasCopy } from './make-copy';
 
 /** Files Git does not save, such as packages. Someone may have written the secret ones by hand. */
 async function hasOwnSecrets(copy: string): Promise<boolean> {
@@ -13,7 +13,7 @@ async function hasOwnSecrets(copy: string): Promise<boolean> {
 
 /** Removes the copy of a task. Returns false, with everything still there, if it must stay. */
 export async function removeCopy(projectFolder: string, copy: string): Promise<boolean> {
-  if (!existsSync(copy)) return true;
+  if (!hasCopy(copy)) return true;
   if ((await runGit(copy, 'status', '--porcelain')) || (await hasOwnSecrets(copy))) return false;
   const away = join(dirname(copy), `removed-${Date.now().toString()}`);
   try {
