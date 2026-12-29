@@ -15,7 +15,7 @@ import { createProjectService } from './modules/projects';
 import { createReportsService, createUsageService } from './modules/reports';
 import { createRulesService, Spending } from './modules/rules';
 import { Schedules } from './modules/schedules';
-import { Broker, createPermissionService, KeyStore } from './modules/vault';
+import { Accounts, Broker, createPermissionService, KeyStore, type GitHub } from './modules/vault';
 import type { EventBus } from './platform/event-bus';
 import type { KeyFile } from './platform/key-file';
 
@@ -27,30 +27,36 @@ export interface Outside {
   changes: Changes;
   isFolder: (path: string) => boolean;
   keyFile: KeyFile;
+  github: GitHub;
+  /** The address where the project in this folder is, or undefined. */
+  findRemote: (folder: string) => Promise<string | undefined>;
 }
 
 /** Connects the business rules with each other. */
 export function createServices(outside: Outside) {
-  const { bus, provider, workspaces, changes, isFolder } = outside;
+  const { bus, provider, workspaces, changes, isFolder, github, findRemote } = outside;
   const board = createBoardService(bus);
   const projects = createProjectService({ bus, isFolder });
   const permissions = createPermissionService(bus);
+  const keys = new KeyStore(outside.keyFile);
+  const accounts = new Accounts({ bus, keys, github, findRemote });
   const rules = createRulesService(bus);
   const spending = new Spending(bus);
-  const broker = new Broker({ bus, board, permissions });
+  const broker = new Broker({ bus, board, permissions, accounts });
   const shared = { bus, board, projects, provider, rules, spending };
   const work = createWorkService({ bus, board, projects, changes });
   const reports = createReportsService(bus, projects);
   const usage = createUsageService({ bus, projects, rules, spending });
   const handover = new Handover(bus, work);
-  const supervisor = new Supervisor({ ...shared, broker, workspaces, handover });
+  const supervisor = new Supervisor({ ...shared, broker, accounts, github, workspaces, handover });
   const schedules = new Schedules({ bus, board, supervisor });
   const inbox = createInboxService({ bus, board, projects, schedules });
   const dalang = new Dalang({ ...shared, supervisor });
   const computer = hostname();
   const backups = new Backups({ projects, rules, permissions, schedules, isFolder, computer });
   return {
-    keys: new KeyStore(outside.keyFile),
+    keys,
+    accounts,
     board,
     projects,
     permissions,

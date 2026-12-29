@@ -1,9 +1,12 @@
 import { useState } from 'react';
+import type { Project } from '../../../shared/board';
 import type { VaultStatus } from '../../../shared/vault';
 import { useLoaded } from '../../app/use-loaded';
 import { GlassPanel } from '../../components/GlassPanel';
 import { LoadMessage } from '../../components/LoadMessage';
 import { useTexts } from '../../i18n/language';
+import { AccessPanel } from './AccessPanel';
+import { AccountsPanel } from './AccountsPanel';
 import { CreateVault } from './CreateVault';
 import { OpenVault } from './OpenVault';
 import { StartOverDialog } from './StartOverDialog';
@@ -20,12 +23,13 @@ function VaultPanel({ status, onStartOver }: { status: VaultStatus; onStartOver:
   return <UnreadableVault onStartOver={onStartOver} />;
 }
 
-export function VaultScreen() {
+export function VaultScreen({ projects, current }: { projects: Project[]; current: Project }) {
   const texts = useTexts().vault;
   const [isAsking, setIsAsking] = useState(false);
   const { state, refresh } = useLoaded(load);
   if (state.status !== 'ready') return <LoadMessage status={state.status} onRetry={refresh} />;
-  const { status } = state.value;
+  const { status, accounts } = state.value;
+  const isOpen = status === 'open';
   return (
     <div className={styles['screen']}>
       <div>
@@ -33,7 +37,7 @@ export function VaultScreen() {
         <p className={styles['help']}>{texts.help}</p>
       </div>
       {/* The key lets every state come in softly. */}
-      <GlassPanel key={status} className={styles['panel']}>
+      <GlassPanel key={status} className={isOpen ? styles['panel'] : styles['narrow']}>
         <VaultPanel
           status={status}
           onStartOver={() => {
@@ -41,6 +45,14 @@ export function VaultScreen() {
           }}
         />
       </GlassPanel>
+      {(isOpen || accounts.length > 0) && (
+        <div className={styles['columns']}>
+          <AccountsPanel accounts={accounts} projects={projects} isOpen={isOpen} />
+          {accounts.length > 0 && (
+            <AccessPanel accounts={accounts} projects={projects} current={current} />
+          )}
+        </div>
+      )}
       {isAsking && (
         <StartOverDialog
           onClose={() => {

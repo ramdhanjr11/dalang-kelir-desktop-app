@@ -28,4 +28,49 @@ export const vault = {
     'Every key in the Vault is deleted, and you connect your accounts again. This cannot be undone. Projects, chats and your Claude sign-in stay.',
   confirmStartOver: 'Delete all keys',
   startedOver: 'All stored keys are deleted.',
+  accounts: 'Connected accounts',
+  noAccounts: 'No account yet. Connect one, then choose which projects may use it.',
+  connect: 'Connect GitHub',
+  usedBy: (projects: string[]) =>
+    projects.length > 0 ? `Used by ${projects.join(', ')}` : 'No project may use it yet',
+  name: 'Name in Dalang Kelir',
+  nameMissing: 'Give the account a name first.',
+  token: 'Token',
+  tokenMissing: 'Paste a token first.',
+  tokenHelp:
+    'Create a fine-grained token for only the repositories you need, with Issues and Pull requests set to “Read and write”.',
+  makeToken: 'Create a token on GitHub',
+  connecting: 'Connecting…',
+  connectConfirm: 'Connect',
+  connected: (name: string) => `${name} is connected. No project may use it yet.`,
+  replace: 'Replace key',
+  replaceOf: (name: string) => `Replace the key of ${name}`,
+  replaceHelp: 'Use a new token of the same account. Permissions stay as they are.',
+  replaced: (name: string) => `The key of ${name} is replaced.`,
+  disconnect: 'Disconnect',
+  disconnectOf: (name: string) => `Disconnect ${name}`,
+  disconnectTitle: (name: string) => `Disconnect ${name}?`,
+  loses: (projects: string[]) =>
+    projects.length > 0
+      ? `Agents in ${projects.join(', ')} lose access to this account.`
+      : 'No project uses this account.',
+  disconnectHelp:
+    'Its key is deleted from this computer. The token still exists on GitHub until you delete it there.',
+  disconnected: (name: string) => `${name} is disconnected.`,
+  access: 'Permissions',
+  project: 'Project',
+  blocked: 'May not be used in this project',
+  only: (repository: string) => `Only the repository ${repository}`,
+  allow: 'Allow here',
+  allowOf: (name: string) => `Allow ${name} in this project`,
+  remove: 'Remove access',
+  removeOf: (name: string) => `Remove access to ${name}`,
+  actions: {
+    read_issues: 'Read issues',
+    create_issue: 'Create issues',
+    open_pull_request: 'Open pull requests',
+  },
+  levels: { deny: 'Deny', ask: 'Ask', auto: 'Auto' },
+  pushHelp:
+    'Pushing uses the Git sign-in of this computer. You set it under Permissions on the Board. Agents cannot merge.',
 };

@@ -1,6 +1,7 @@
 import type { Texts } from './en';
 import { backup } from './id-backup';
 import { chat } from './id-chat';
+import { decision } from './id-decision';
 import { inbox } from './id-inbox';
 import { password } from './id-password';
 import { report } from './id-report';
@@ -28,6 +29,12 @@ export const id: Texts = {
       'Wayang butuh repositori Git dengan minimal satu commit di folder proyek. Buat dulu, lalu coba lagi.',
     no_terminal: 'Terminal tidak bisa dibuka. Pastikan PowerShell berjalan di komputer ini.',
     vault_locked: 'Kotak terkunci. Buka dulu.',
+    account_name_taken: 'Nama itu sudah dipakai akun lain. Pilih nama lain.',
+    other_account: 'Token ini milik akun lain. Sambungkan akun itu secara terpisah.',
+    key_refused: 'GitHub tidak menerima token ini. Periksa apakah sudah tersalin seluruhnya.',
+    no_connection: 'GitHub tidak bisa dihubungi. Periksa koneksi internet lalu coba lagi.',
+    no_github_repository:
+      'Folder proyek ini belum punya repositori di GitHub. Tambahkan dulu sebagai remote “origin”.',
     no_encryption:
       'Komputer ini sedang tidak bisa mengenkripsi kunci, jadi tidak ada yang disimpan. Nyalakan ulang lalu coba lagi.',
     wrong_password: 'Kata sandinya salah, atau filenya rusak.',
@@ -104,18 +111,7 @@ export const id: Texts = {
       } menunggu Anda`,
     needsDecision: 'Perlu keputusan Anda',
     waitingForDecision: 'Menunggu keputusan Anda',
-    questions: {
-      push: (agent) => `Izinkan ${agent} push hasil kerjanya?`,
-      command: (agent) => `Izinkan ${agent} menjalankan perintah ini?`,
-      delete: (agent) => `Izinkan ${agent} menghapus file ini?`,
-    },
-    approvals: { push: 'Setujui push', command: 'Setujui perintah', delete: 'Setujui hapus' },
-    effects: {
-      push: (target) => `Mengirim hasil kerja keluar dari komputer ini, ke ${target}.`,
-      command: (target) =>
-        `Berjalan sekali di ${target}. Perintah bisa menjangkau semua yang bisa Anda akses, juga di luar folder ini.`,
-      delete: () => 'Menghapus file dari salinan tugas ini. Folder Anda sendiri tidak berubah.',
-    },
+    ...decision,
     requestOf: (title, reason) => `Untuk ${title}: ${reason}`,
     deny: 'Tolak',
     denyTitle: 'Tolak permintaan ini?',

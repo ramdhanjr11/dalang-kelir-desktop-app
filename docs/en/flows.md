@@ -66,6 +66,9 @@ sequenceDiagram
 
 - An approval is bound to one request. A push is fixed to one commit and one address.
 - Commands and deleting files are never automatic. A command runs with your rights, so read it before you approve.
+- What an agent does with an account needs a permission of its own, per account and per project. At first, reading asks nothing, and creating asks every time.
+- An account may only be used for the repository that the project had when you allowed it. Allow it again after the project moved.
+- While the Vault is locked, everything that needs an account waits for you, also what is automatic. Unlock it, then approve.
 - One question per task at a time. If its agent stops, the question is withdrawn.
 
 ### Everything that waits for you
@@ -141,3 +144,10 @@ A project runs on one computer. A source computer that comes back online must re
 
 - Without the password, the only way on is to start over. This deletes all stored keys, and accounts are connected again.
 - A file that cannot be read is kept until the user chooses to start over.
+
+### Connecting an account
+
+1. The user pastes a token. The app asks the service whose it is, and then stores it in the Vault. The token never enters the event log.
+2. No project may use a new account. The user allows it per project.
+3. A key can be replaced, but only with one of the same account. Permissions stay.
+4. Before an account is disconnected, the app shows which projects lose access. Its key is deleted from this computer. The token itself stays valid until the user deletes it at the service.

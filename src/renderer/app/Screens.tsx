@@ -29,7 +29,7 @@ export function Screens({ state, navigation }: ScreensProps) {
   if (!current) return page(<WelcomeScreen onCreated={open} />);
   if (screen === 'report') return page(<ReportScreen projects={projects} />);
   if (screen === 'inbox') return <InboxScreen onOpen={open} />;
-  if (screen === 'vault') return page(<VaultScreen />);
+  if (screen === 'vault') return page(<VaultScreen projects={projects} current={current} />);
   if (screen === 'usage') return page(<UsageScreen />);
   if (screen === 'rules') return page(<RulesScreen project={current} onLeave={goToChat} />);
   if (screen === 'work' && taskId) {

@@ -3,6 +3,10 @@ import { promisify } from 'node:util';
 
 const execute = promisify(execFile);
 
+/** Where a folder sends its work, or undefined when it has no such address. */
+export const findRemote = (folder: string): Promise<string | undefined> =>
+  runGit(folder, 'remote', 'get-url', 'origin').catch(() => undefined);
+
 /**
  * Runs Git in a folder and returns what it printed. Hooks are off, because an agent can write
  * files in a repository and a hook would run them without asking.

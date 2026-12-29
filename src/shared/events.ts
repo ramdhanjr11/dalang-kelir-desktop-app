@@ -7,6 +7,7 @@ import {
   permissionLevelSchema,
 } from './permission';
 import { prioritySchema, taskSourceSchema, taskStatusSchema } from './board';
+import { accountEvents } from './account-events';
 import { chatEvents } from './chat-events';
 import { planningEvents } from './planning-events';
 
@@ -159,6 +160,7 @@ export const eventContentSchema = z.discriminatedUnion('type', [
     }),
   }),
   ...chatEvents,
+  ...accountEvents,
 ]);
 export type EventContent = z.infer<typeof eventContentSchema>;
 

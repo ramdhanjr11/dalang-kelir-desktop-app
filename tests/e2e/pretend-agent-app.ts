@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AgentProvider, SessionOptions } from '../../src/main/modules/agents';
+import { GitHubError, type GitHub } from '../../src/main/modules/vault';
 import { startApp } from '../../src/main/start-app';
 
 const table = [
@@ -73,6 +74,10 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
     await useTool('ask_user', { question: 'Which colour should the button have?', options });
   } else if (message.includes('Question')) {
     onEvent({ type: 'said', text: 'Which colour do you want?' });
+  } else if (message.includes('Pull request')) {
+    const input = { title: 'Add sign-in', body: 'Tested.', base: 'main', reason: 'To review it.' };
+    const text = String(await useTool('open_pull_request', input));
+    await useTool('finish_task', { summary: text, did: 'Opened it.', result: 'It can be read.' });
   } else if (message.includes('Command')) {
     const command = 'git branch made-by-command';
     const text = String(await useTool('run_command', { command, reason: 'To mark this point.' }));
@@ -96,7 +101,7 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
 
 /** Follows the words in a task: Slow never ends, Question asks,
  * Choice asks with suggested answers,
- * Command runs a command, and anything else gets done. */
+ * Command runs a command, Pull request opens one, and anything else gets done. */
 const pretendProvider: AgentProvider = {
   open: (options) => {
     let isStopped = false;
@@ -138,4 +143,16 @@ function moveClock(): void {
 }
 if (process.argv.includes('--pretend-tomorrow')) moveClock();
 
-startApp(pretendProvider);
+/** Accepts one key and never uses the internet. */
+const pretendGitHub: GitHub = {
+  readLogin: (key) =>
+    key === 'pretend-token'
+      ? Promise.resolve('octo-example')
+      : Promise.reject(new GitHubError(401, 'Bad credentials')),
+  listIssues: () => Promise.resolve([]),
+  readIssue: (_access, number) => Promise.resolve({ number, title: '', body: '' }),
+  createIssue: ({ repository }) => Promise.resolve(`https://github.com/${repository}/issues/1`),
+  openPullRequest: ({ repository }) => Promise.resolve(`https://github.com/${repository}/pull/2`),
+};
+
+startApp(pretendProvider, pretendGitHub);

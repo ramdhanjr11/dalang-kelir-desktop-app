@@ -2,7 +2,7 @@ import type { Dalang, Supervisor, WorkService } from '../modules/agents';
 import type { Backups } from '../modules/backups';
 import type { BackupFiles } from '../platform/backup-files';
 import type { BoardService } from '../modules/board';
-import type { Broker, KeyStore, PermissionService } from '../modules/vault';
+import type { Accounts, Broker, KeyStore, PermissionService } from '../modules/vault';
 import type { InboxService } from '../modules/inbox';
 import type { ProjectService } from '../modules/projects';
 import type { ReportsService, UsageService } from '../modules/reports';
@@ -17,6 +17,7 @@ export interface Dependencies {
   work: WorkService;
   broker: Broker;
   keys: KeyStore;
+  accounts: Accounts;
   permissions: PermissionService;
   rules: RulesService;
   spending: Spending;

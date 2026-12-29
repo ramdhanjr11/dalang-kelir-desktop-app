@@ -1,8 +1,15 @@
 import { randomUUID } from 'node:crypto';
-import type { Action, Decision } from '../../../shared/permission';
+import {
+  accountActionSchema,
+  actionKindSchema,
+  type Action,
+  type Decision,
+  type PermissionLevel,
+} from '../../../shared/permission';
 import type { EventBus } from '../../platform/event-bus';
 import { Refusal } from '../../refusal';
 import type { BoardService, TaskRef } from '../board';
+import type { Accounts } from './accounts';
 import type { PermissionService } from './permissions.service';
 
 export interface ActionResult {
@@ -40,10 +47,11 @@ interface BrokerDependencies {
   bus: EventBus;
   board: BoardService;
   permissions: PermissionService;
+  accounts: Accounts;
 }
 
 const blockedText =
-  'Not allowed in this project. Go on without it, or tell the user that they can change it under Permissions.';
+  'Not allowed in this project. Go on without it, or tell the user that they can change it under Permissions, or in the Vault for an account.';
 
 /** The only way for an agent to push, run a command or delete something. */
 export class Broker {
@@ -71,8 +79,11 @@ export class Broker {
 
   decide(ref: TaskRef, answer: Answer): void {
     const pending = this.#pending.get(ref.taskId);
-    const isShown = this.#dependencies.board.get(ref).pendingAction?.id === answer.actionId;
-    if (!isShown || pending?.actionId !== answer.actionId) throw new Refusal('not_found');
+    const shown = this.#dependencies.board.get(ref).pendingAction;
+    if (shown?.id !== answer.actionId || pending?.actionId !== answer.actionId)
+      throw new Refusal('not_found');
+    // It keeps waiting, so the user can unlock the Vault and then approve it.
+    if (answer.isApproved && shown.accountId) this.#dependencies.accounts.checkOpen();
     this.#pending.delete(ref.taskId);
     this.#record(ref, answer.actionId, {
       decision: answer.isApproved ? 'approved' : 'denied',
@@ -97,7 +108,7 @@ export class Broker {
   async #handle(requester: Requester, { run, ...content }: PreparedAction): Promise<string> {
     const { ref, agent, signal } = requester;
     signal.throwIfAborted();
-    const { bus, permissions } = this.#dependencies;
+    const { bus } = this.#dependencies;
     const { projectId, taskId } = ref;
     const action: Action = { id: randomUUID(), ...content };
     bus.record({
@@ -107,7 +118,7 @@ export class Broker {
       payload: { taskId, agent, action },
     });
 
-    const level = permissions.read(projectId)[action.kind];
+    const level = this.#findLevel(projectId, action);
     if (level === 'deny') {
       this.#record(ref, action.id, { decision: 'blocked', by: 'rule' });
       return blockedText;
@@ -124,6 +135,14 @@ export class Broker {
     const payload = { taskId, actionId: action.id, ...outcome };
     bus.record({ type: 'action.finished', version: 1, projectId, payload });
     return text;
+  }
+
+  #findLevel(projectId: string, { kind, accountId }: Action): PermissionLevel {
+    const { permissions, accounts } = this.#dependencies;
+    const own = actionKindSchema.safeParse(kind);
+    if (own.success) return permissions.read(projectId)[own.data];
+    if (!accountId) return 'deny';
+    return accounts.findLevel({ projectId, accountId }, accountActionSchema.parse(kind));
   }
 
   #ask(ref: TaskRef, actionId: string): Promise<Answer> {

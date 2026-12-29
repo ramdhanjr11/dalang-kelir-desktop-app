@@ -1,6 +1,5 @@
 import type { AgentFailure, AgentStop } from '../../../shared/agent';
 import type { Project } from '../../../shared/board';
-import type { NewEvent } from '../../../shared/events';
 import type { AgentRule } from '../../../shared/rules';
 import type { EventBus } from '../../platform/event-bus';
 import type { BoardService, TaskRef } from '../board';
@@ -10,12 +9,13 @@ import type { AgentEvent, AgentProvider, AgentSession } from './agent-provider';
 import { checkFileTool, fileTools } from './file-policy';
 import type { Handover } from './handover';
 import { continueMessage, writeInstructions } from './instructions';
-import { recordStop } from './record-stop';
+import { recordStop, type AgentRecord } from './record-stop';
+import type { GitHubOptions } from './prepare-github';
 import { saveWork } from './save-work';
 import { createTaskTools } from './task-tools';
 import { branchOf, type Workspaces } from './workspaces.adapter';
 
-export interface RunDependencies {
+export interface RunDependencies extends Pick<GitHubOptions, 'accounts' | 'github'> {
   bus: EventBus;
   board: BoardService;
   broker: Broker;
@@ -211,6 +211,8 @@ export class AgentRun {
     const { broker, board, workspaces } = this.#dependencies;
     const { ref } = this.#assignment;
     return createActionTools({
+      ...this.#dependencies,
+      projectId: this.projectId,
       folder: this.#folder,
       branch: branchOf(ref.taskId),
       save: () => workspaces.save(this.#folder, board.get(ref).title),
@@ -223,6 +225,3 @@ export class AgentRun {
     this.#dependencies.bus.record({ ...event, version: 1, projectId: this.projectId });
   }
 }
-
-type WithoutOrigin<Event> = Event extends unknown ? Omit<Event, 'version' | 'projectId'> : never;
-type AgentRecord = WithoutOrigin<Extract<NewEvent, { type: `agent.${string}` }>>;

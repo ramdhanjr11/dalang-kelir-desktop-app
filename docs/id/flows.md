@@ -66,6 +66,9 @@ sequenceDiagram
 
 - Persetujuan terikat pada satu permintaan. Push terkunci ke satu commit dan satu alamat.
 - Perintah dan penghapusan file tidak pernah otomatis. Perintah berjalan dengan hak Anda, jadi baca dulu sebelum menyetujui.
+- Yang dilakukan wayang dengan akun punya izin sendiri, per akun dan per proyek. Awalnya, membaca tidak bertanya, dan membuat sesuatu selalu bertanya.
+- Akun hanya bisa dipakai untuk repositori proyek pada saat Anda mengizinkannya. Izinkan lagi kalau proyeknya pindah.
+- Selama Kotak terkunci, semua yang memakai akun menunggu Anda, termasuk yang otomatis. Buka Kotak, lalu setujui.
 - Satu pertanyaan per tugas pada satu waktu. Kalau wayangnya berhenti, pertanyaannya ditarik.
 
 ### Semua yang menunggu Anda
@@ -141,3 +144,10 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 
 - Tanpa kata sandi, satu-satunya jalan adalah mulai dari awal. Semua kunci yang disimpan dihapus, dan akun disambungkan lagi.
 - File yang tidak bisa dibaca tetap disimpan sampai pengguna memilih mulai dari awal.
+
+### Menyambungkan akun
+
+1. Pengguna menempelkan token. Aplikasi menanyakan ke layanan itu milik siapa, lalu menyimpannya di Kotak. Token tidak pernah masuk ke catatan peristiwa.
+2. Belum ada proyek yang boleh memakai akun baru. Pengguna mengizinkannya per proyek.
+3. Kunci bisa diganti, tetapi hanya dengan milik akun yang sama. Izinnya tetap.
+4. Sebelum akun diputuskan, aplikasi menampilkan proyek yang kehilangan akses. Kuncinya dihapus dari komputer ini. Tokennya sendiri tetap berlaku sampai pengguna menghapusnya di layanan itu.
