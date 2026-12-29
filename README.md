@@ -8,7 +8,7 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 
 > **Status: early development.** Projects, the chat, the Board, agents, approvals, rules, schedules, the daily report, encrypted backups, the workspace with Inbox and Usage, the Vault with GitHub, GitLab, servers over SSH and other services, issues from GitHub and GitLab, sync through Google Drive, and moving a project to another computer already work in the app. More is being built [stage by stage](https://github.com/ramdhanjr11/dalang-kelir-desktop-app/milestones). The images show the design, so the app can still look different.
 
-![Workspace with projects on the left, the chat in the middle and the Board on the right](design/screens/workspace.png)
+![Workspace with projects on the left, the chat in the middle and the Board on the right](docs/images/workspace.png)
 
 ## Features
 
@@ -23,7 +23,7 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 - Every question, permission and idea from all projects in one list.
 - Answer with one click or in your own words.
 
-![Inbox with a permission, questions and ideas from several projects](design/screens/inbox.png)
+![Inbox with a question from an agent and ideas](docs/images/inbox.png)
 
 ### One conversation per project
 - Each project has its own Dalang, chat, board, memory and permissions.
@@ -36,14 +36,14 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 - Issues come from GitHub, GitLab, you, or the agents themselves.
 - A task can wait for another task to finish.
 
-![Board with issues, todos and work in progress](design/screens/board.png)
+![Board with issues, todos and work in progress](docs/images/board.png)
 
 ### Agent detail
 - Steps, code changes, log, cost and allowed accounts for each agent.
 - Pause one agent, or stop all of them at once.
 - Open the folder of a task in a terminal to take over yourself.
 
-![Agent detail with steps and code changes](design/screens/agent-detail.png)
+![Agent detail with steps, next to the chat](docs/images/agent.png)
 
 ### Vault
 - Connect GitHub, GitLab, Bitbucket, Unity, Google, hosting, databases, SSH servers and other services.
@@ -51,27 +51,27 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 - Agents ask for an action and never see the key.
 - For SSH, you see the exact command before approving it. Free-form commands, deleting and sudo can never run automatically.
 
-![Vault with permissions per project](design/screens/vault.png)
+![Permissions of one project](docs/images/permissions.png)
 
 ### Rules and schedule
 - Choose the model and spending limit for each agent.
 - Limit how many agents run at once and decide what Dalang may do alone.
 - Schedule tasks once, on repeat, or after another task.
 
-![Rules for agents, limits and decisions](design/screens/rules-schedule.png)
+![Rules for agents, limits and decisions](docs/images/rules.png)
 
 ### Daily report
 - A short outline of the day across all projects: done, in progress, waiting and next.
 - Let Dalang write a complete text per project, only from what the app saved. Change it before you use it.
 - Leave lines out, add your own work, and copy the result as plain text.
 
-![Daily report grouped by project](design/screens/daily-report.png)
+![Daily report grouped by project](docs/images/report.png)
 
 ### Usage
 - Cost and finished tasks per day, next to your daily limit.
 - Compare projects, or read every chart as a table.
 
-![Usage with cost and finished tasks per day](design/screens/usage.png)
+![Usage with cost and finished tasks per day](docs/images/usage.png)
 
 ### Several computers
 - Sync through your own Google Drive. Data is encrypted before it leaves the computer.
@@ -80,7 +80,7 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 - Work offline. Changes are combined later, and you see what was changed on two computers at once.
 - Export an encrypted backup. API keys are left out unless you include them.
 
-![Computers, sync storage and backups](design/screens/computers.png)
+![Connecting a computer through Google Drive](docs/images/computers.png)
 
 ### Everywhere
 - English first, with Indonesian one click away.
