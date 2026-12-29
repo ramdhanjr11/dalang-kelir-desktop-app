@@ -13,6 +13,9 @@
 }
 
 .wide {
+  /* Without the panel, the message field reaches the corner where notes appear. */
+  --in-corner: --corner;
+
   grid-template-columns: minmax(0, 1fr) 0;
   gap: 0;
 }
