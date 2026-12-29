@@ -1,4 +1,4 @@
-import type { Dalang, Supervisor, WorkService } from '../modules/agents';
+import type { AgentProvider, Dalang, Supervisor, WorkService } from '../modules/agents';
 import type { Backups } from '../modules/backups';
 import type { BackupFiles } from '../platform/backup-files';
 import type { BoardService } from '../modules/board';
@@ -18,6 +18,7 @@ export interface Dependencies {
   board: BoardService;
   supervisor: Supervisor;
   dalang: Dalang;
+  provider: AgentProvider;
   work: WorkService;
   broker: Broker;
   keys: KeyStore;

@@ -63,4 +63,6 @@ export interface AgentProvider {
   open: (options: SessionOptions) => AgentSession;
   /** Whether agents have a sign-in here. Undefined if it could not be found out. */
   isSignedIn: () => Promise<boolean | undefined>;
+  /** Lets the user sign in outside the app, and resolves when they are done or gave up. */
+  openSignIn: () => Promise<void>;
 }

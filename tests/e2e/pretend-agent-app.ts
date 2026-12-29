@@ -40,6 +40,9 @@ async function lead({ appTools, onEvent }: SessionOptions, message: string) {
 
   if (message.startsWith('[App]')) {
     onEvent({ type: 'said', text: 'An agent is done.' });
+  } else if (message === 'Signed out') {
+    onEvent({ type: 'failed', reason: 'signed_out', detail: '' });
+    return;
   } else if (message === 'Table') {
     onEvent({ type: 'used_tool', tool: 'read_board', detail: '' });
     onEvent({ type: 'said', text: table });
@@ -105,6 +108,7 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
  * Command runs a command, Pull request opens one, and anything else gets done. */
 const pretendProvider: AgentProvider = {
   isSignedIn: () => Promise.resolve(true),
+  openSignIn: () => Promise.resolve(),
   open: (options) => {
     let isStopped = false;
     const onEvent: SessionOptions['onEvent'] = (event) => {

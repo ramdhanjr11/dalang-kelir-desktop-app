@@ -8,6 +8,7 @@ import { createSyncHandlers } from './create-sync-handlers';
 import { createVaultHandlers } from './create-vault-handlers';
 import { createPlanningHandlers } from './create-planning-handlers';
 import type { Dependencies } from './dependencies';
+import { Refusal } from '../refusal';
 
 function createAgentHandlers({
   supervisor,
@@ -170,6 +171,12 @@ export function createHandlers(dependencies: Dependencies): Handlers {
     ...createVaultHandlers(dependencies),
     ...createSyncHandlers(dependencies),
     ...createMoveHandlers(dependencies),
+    signInToClaude: async () => {
+      const { provider } = dependencies;
+      await provider.openSignIn();
+      if (!(await provider.isSignedIn())) throw new Refusal('sign_in_stopped');
+      return null;
+    },
     getBoard: ({ projectId }) => ({
       project: projects.get(projectId),
       ...findOther(dependencies, projectId),

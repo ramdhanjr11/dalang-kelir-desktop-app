@@ -2,6 +2,7 @@ import type { AgentFailure, AgentStop } from '../../shared/agent';
 import type { Priority, TaskStatus } from '../../shared/board';
 import { backup } from './en-backup';
 import { chat } from './en-chat';
+import { claude } from './en-claude';
 import { computers } from './en-computers';
 import { move } from './en-move';
 import { decision } from './en-decision';
@@ -32,7 +33,7 @@ const priorities: Record<Priority, string> = {
 };
 
 const failures: Record<AgentFailure, string> = {
-  signed_out: 'Claude is signed out. Sign in with the official Claude Code, then try again.',
+  signed_out: 'Claude is not signed in on this computer. Sign in here, then try again.',
   usage_limit: 'The usage limit of this Claude account is reached. Try again when it resets.',
   over_budget:
     'The agent reached its spending limit. If you let it go on, it may spend that much again.',
@@ -95,6 +96,7 @@ export const en = {
   rules,
   schedule,
   backup,
+  claude,
   permissions: {
     title: 'Permissions',
     help: 'What agents may do in this project. Every request is logged.',

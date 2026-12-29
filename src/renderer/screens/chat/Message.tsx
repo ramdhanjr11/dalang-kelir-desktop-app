@@ -1,4 +1,5 @@
 import type { ChatMessage } from '../../../shared/chat';
+import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { joinClasses } from '../../components/join-classes';
 import { useTexts } from '../../i18n/language';
 import { Activity } from './Activity';
@@ -33,6 +34,7 @@ export function Message({ message }: { message: ChatMessage }) {
         <div className={joinClasses(styles['message'], styles['app'])}>
           <p>{texts.board.failures[message.failure]}</p>
           {message.detail && <p className={styles['detail']}>{message.detail}</p>}
+          {message.failure === 'signed_out' && <ClaudeSignIn />}
         </div>
       );
   }

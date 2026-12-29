@@ -88,7 +88,7 @@ sequenceDiagram
 
 ## 4. Changing the model or account
 
-1. The user chooses the model. For another account, they sign in with the official Claude Code first.
+1. The user chooses the model. For another account, they first sign in. The app opens the official sign-in of the Claude Code that comes with it, and never sees the account or its token. A sign-in in the Claude desktop app does not count here.
 2. The agent stops, as with a pause. Its files stay.
 3. The app writes a handover summary from what it has saved: goal, decisions, changed files and remaining work. This needs no AI, so it works even when the old account has reached its limit.
 4. A new session starts with the new account or model and that summary.

@@ -4,6 +4,7 @@ import type { Elsewhere, Project } from '../../../shared/board';
 import { useLoaded } from '../../app/use-loaded';
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
+import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { Dialog } from '../../components/Dialog';
 import { FolderField } from '../../components/FolderField';
 import form from '../../components/Form.module.css';
@@ -53,7 +54,12 @@ export function TakeDialog({ project, elsewhere, onClose }: TakeDialogProps) {
         ) : (
           <p role="alert">{texts.notReleased(elsewhere.computer)}</p>
         )}
-        {check?.isSignedIn === false && <p role="alert">{texts.noClaude}</p>}
+        {check?.isSignedIn === false && (
+          <>
+            <p role="alert">{texts.noClaude}</p>
+            <ClaudeSignIn />
+          </>
+        )}
         {check && check.missingKeys.length > 0 && (
           <p role="alert">{texts.noKeys(check.missingKeys)}</p>
         )}

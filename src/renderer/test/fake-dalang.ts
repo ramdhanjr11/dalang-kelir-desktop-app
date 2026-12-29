@@ -140,6 +140,7 @@ function createRequests(board: Board) {
     setRules: vi.fn<DalangApi['setRules']>(() => succeed(null)),
     getWork: vi.fn<DalangApi['getWork']>(() => fail()),
     openTerminal: vi.fn<DalangApi['openTerminal']>(() => succeed(null)),
+    signInToClaude: vi.fn<DalangApi['signInToClaude']>(() => succeed(null)),
     listChanges: vi.fn<DalangApi['listChanges']>(() => succeed([])),
     readChange: vi.fn<DalangApi['readChange']>(() => succeed({ lines: [], isCut: false })),
   };

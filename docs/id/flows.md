@@ -88,7 +88,7 @@ sequenceDiagram
 
 ## 4. Ganti model atau akun
 
-1. Pengguna memilih modelnya. Untuk akun lain, ia masuk dulu lewat Claude Code resmi.
+1. Pengguna memilih modelnya. Untuk akun lain, ia login dulu. Aplikasi membuka login resmi dari Claude Code yang ikut terpasang, dan tidak pernah melihat akun atau tokennya. Login di aplikasi Claude desktop tidak berlaku di sini.
 2. Wayang berhenti, sama seperti dijeda. File-nya tetap ada.
 3. Aplikasi menulis ringkasan serah terima dari data yang tersimpan: tujuan, keputusan, file yang berubah, dan sisa tugas. Ini tidak butuh AI, jadi tetap bisa walau batas akun lama sudah habis.
 4. Sesi baru dimulai dengan akun atau model baru dan ringkasan itu.

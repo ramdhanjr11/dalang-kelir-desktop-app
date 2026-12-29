@@ -202,3 +202,16 @@ it('shows that Dalang is thinking', async () => {
   });
   expect(await log.findByText('Dalang is thinking…')).not.toBeNull();
 });
+
+it('lets the user sign in to Claude where it is missing', async () => {
+  const { dalang, log } = await openChat({
+    isThinking: false,
+    messages: [{ id: '1', createdAt: '', from: 'app', failure: 'signed_out', detail: '' }],
+  });
+  const button = log.getByRole('button', { name: 'Sign in to Claude' });
+  dalang.signInToClaude.mockResolvedValueOnce({ ok: false, reason: 'sign_in_stopped' });
+  await userEvent.click(button);
+  await screen.findByText(/^The sign-in was stopped/);
+  await userEvent.click(button);
+  await screen.findByText('Claude is signed in. You can go on.');
+});

@@ -18,7 +18,7 @@ export const chat: Texts['chat'] = {
   account: 'Ganti akun',
   accountTitle: 'Lanjut dengan akun lain',
   accountHelp:
-    'Masuk dulu ke akun Claude yang lain di Claude Code resmi. Setelah itu lanjutkan di sini. Dalang mendapat sesi baru dengan ringkasan obrolan ini.',
+    'Login dulu ke akun Claude yang lain. Setelah itu lanjutkan di sini. Dalang mendapat sesi baru dengan ringkasan obrolan ini.',
   accountGo: 'Lanjutkan obrolan ini',
   context: (percent) => `Konteks terpakai ${String(percent)}%`,
   files: {

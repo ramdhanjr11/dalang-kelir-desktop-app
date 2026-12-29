@@ -34,6 +34,8 @@ function translateAssistant({ message, error }: SDKAssistantMessage): AgentEvent
   const text = message.content.flatMap((block) => (block.type === 'text' ? [block.text] : []));
   if (error) {
     const reason = failures[error] ?? 'stopped_unexpectedly';
+    // Its text names a command that only exists in a terminal. The app has a button for it.
+    if (error === 'authentication_failed') return [{ type: 'failed', reason, detail: '' }];
     return [{ type: 'failed', reason, detail: text.join('\n') || error }];
   }
   return message.content.flatMap((block): AgentEvent[] => {

@@ -1,5 +1,6 @@
 import { useNote } from '../../app/use-note';
 import { Button } from '../../components/Button';
+import { ClaudeSignIn } from '../../components/ClaudeSignIn';
 import { Dialog } from '../../components/Dialog';
 import { useTexts } from '../../i18n/language';
 import styles from './Composer.module.css';
@@ -23,6 +24,7 @@ export function AccountDialog({ projectId, onClose }: AccountDialogProps) {
   return (
     <Dialog title={texts.accountTitle} onClose={onClose}>
       <p className={styles['help']}>{texts.accountHelp}</p>
+      <ClaudeSignIn />
       <Button variant="primary" onClick={() => void goOn()}>
         {texts.accountGo}
       </Button>

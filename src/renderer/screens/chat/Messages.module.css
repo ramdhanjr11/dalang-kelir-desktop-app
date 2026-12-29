@@ -107,6 +107,10 @@
   color: var(--danger-text);
 }
 
+.app button {
+  margin-top: 10px;
+}
+
 .message .detail {
   margin-top: 4px;
   font-size: 14px;
