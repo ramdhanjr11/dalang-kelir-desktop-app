@@ -1,6 +1,7 @@
 import { useState, type SyntheticEvent } from 'react';
 import type { RefusalReason } from '../../../shared/api';
 import { Button } from '../../components/Button';
+import { FolderField } from '../../components/FolderField';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 import styles from './ProjectForm.module.css';
@@ -16,14 +17,6 @@ export function ProjectForm({ onCreated }: ProjectFormProps) {
   const [name, setName] = useState('');
   const [folder, setFolder] = useState('');
   const [problem, setProblem] = useState<Problem>();
-
-  const pickFolder = async () => {
-    const result = await window.dalang.chooseFolder();
-    if (!result.ok) setProblem(result.reason);
-    if (!result.ok || !result.value) return;
-    setFolder(result.value);
-    setProblem(undefined);
-  };
 
   const create = async (event: SyntheticEvent) => {
     event.preventDefault();
@@ -58,16 +51,15 @@ export function ProjectForm({ onCreated }: ProjectFormProps) {
           setProblem(undefined);
         }}
       />
-      <div className={styles['folder']}>
-        <TextField
-          label={texts.project.folder}
-          value={folder}
-          placeholder={texts.project.noFolder}
-          readOnly
-          error={problem && !isNameProblem ? describe(problem) : undefined}
-        />
-        <Button onClick={() => void pickFolder()}>{texts.project.chooseFolder}</Button>
-      </div>
+      <FolderField
+        folder={folder}
+        error={problem && !isNameProblem ? describe(problem) : undefined}
+        onRefuse={setProblem}
+        onChoose={(chosen) => {
+          setFolder(chosen);
+          setProblem(undefined);
+        }}
+      />
       <Button type="submit" variant="primary">
         {texts.project.create}
       </Button>

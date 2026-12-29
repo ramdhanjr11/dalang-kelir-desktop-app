@@ -104,6 +104,7 @@ async function work({ folder, appTools, onEvent }: SessionOptions, message: stri
  * Choice asks with suggested answers,
  * Command runs a command, Pull request opens one, and anything else gets done. */
 const pretendProvider: AgentProvider = {
+  isSignedIn: () => Promise.resolve(true),
   open: (options) => {
     let isStopped = false;
     const onEvent: SessionOptions['onEvent'] = (event) => {

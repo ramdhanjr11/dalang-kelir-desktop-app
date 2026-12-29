@@ -1,4 +1,4 @@
-import type { Project, Task } from './board';
+import type { Elsewhere, Project, Task } from './board';
 
 export const PINNED_LIMIT = 3;
 
@@ -17,7 +17,7 @@ export interface ProjectSummary extends Project {
   /** Tasks that nobody has started. */
   left: number;
   isDalangThinking: boolean;
-  /** The other computer where its agents run, if it is not this one. */
-  runsOn?: string | undefined;
+  /** Missing if its agents run on this computer. */
+  elsewhere?: Elsewhere | undefined;
   activeTasks: ActiveTask[];
 }

@@ -150,8 +150,8 @@ it('loses and doubles nothing after a crash', async () => {
   const { ref } = await startTask('Sign-in');
   // The app is gone without a chance to save anything. A new one opens the same data.
   setup = createAgentSetup(setup.database);
-  setup.supervisor.recover();
-  setup.supervisor.recover();
+  setup.supervisor.recoverAll();
+  setup.supervisor.recoverAll();
   expect(setup.board.get(ref)).toMatchObject({ status: 'todo', stop: { reason: 'interrupted' } });
   expect(setup.provider.sessions).toHaveLength(0);
   await setup.supervisor.start(ref);

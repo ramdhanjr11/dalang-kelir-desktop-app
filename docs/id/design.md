@@ -68,6 +68,7 @@ Plus Jakarta Sans untuk semua teks dan JetBrains Mono untuk kode, perintah, dan 
 | **PermissionSwitch** | Deny, Ask, Auto. Aksi berisiko hanya punya Deny dan Ask |
 | **Select** | Panah berjarak 14 px dari tepi kanan |
 | **TextField** | Label selalu terlihat. Error di bawahnya menjelaskan cara memperbaiki. Hanya kolom pesan di obrolan yang menyembunyikan labelnya, karena teks contohnya sudah menjelaskan |
+| **FolderField** | Menampilkan folder yang dipilih. Folder hanya bisa dipilih, tidak diketik |
 | **NewPasswordForm** | Untuk kata sandi yang tidak bisa dipulihkan. Diketik dua kali, dan teks di bawahnya menjelaskan tempat menyimpannya |
 | **Checkbox** | 22 px, seluruh baris bisa diklik |
 | **Dialog** | `--sheet` solid di atas `--scrim`. Esc menutup, fokus masuk saat dibuka dan kembali saat ditutup |

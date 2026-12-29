@@ -61,6 +61,7 @@ export class ChatHistory {
       case 'chat.session_started':
         this.#of(projectId).sessionId = payload.sessionId;
         break;
+      case 'project.taken':
       case 'chat.handed_over':
         this.#of(projectId).sessionId = undefined;
         break;

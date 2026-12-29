@@ -19,6 +19,7 @@ import type {
 import { APP_SERVER, APP_TOOL_PREFIX } from './app-tool-names';
 import { createContent } from './create-content';
 import { MessageQueue } from './message-queue';
+import { readSignIn } from './read-sign-in';
 import { translateMessage } from './translate-message';
 
 const CONTEXT_LIMIT_MS = 2_000;
@@ -153,5 +154,8 @@ function openSession(options: SessionOptions, settings: ClaudeSettings): AgentSe
  * and signing in happens there. The app never sees the sign-in.
  */
 export function createClaudeProvider(settings: ClaudeSettings = {}): AgentProvider {
-  return { open: (options) => openSession(options, settings) };
+  return {
+    open: (options) => openSession(options, settings),
+    isSignedIn: () => readSignIn(settings.engine, settings.environment),
+  };
 }

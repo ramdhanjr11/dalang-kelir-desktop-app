@@ -20,6 +20,8 @@ it('shows a project of another computer but never runs its agents', async () => 
   expect(second.projects.findHome(ref.projectId)).toEqual({
     computerId: first.bus.saved.deviceId,
     isHere: false,
+    isReleased: false,
+    sent: [],
   });
   await expect(second.supervisor.start(ref)).rejects.toThrow('other_computer');
   await expect(second.supervisor.handOver(ref, 'model')).rejects.toThrow('other_computer');
@@ -39,7 +41,7 @@ it('leaves running tasks and schedules of another computer alone', async () => {
   const at = new Date(Date.now() + 60_000).toISOString();
   first.schedules.add(later.projectId, { kind: 'once', taskId: later.taskId, at });
   const second = copyToAnother(first);
-  second.supervisor.recover();
+  second.supervisor.recoverAll();
   expect(second.board.get(ref).status).toBe('running');
   vi.advanceTimersByTime(90_000);
   const before = second.bus.saved.count(second.bus.saved.deviceId);

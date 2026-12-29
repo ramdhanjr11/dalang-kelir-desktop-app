@@ -102,17 +102,24 @@ Akun tidak pernah berganti sendiri saat batas pemakaian habis.
 
 ```mermaid
 flowchart TD
-  A["Pilih komputer tujuan"] --> B{"Komputer asal online?"}
-  B -->|ya| C["Selesaikan langkah berjalan"]
-  C --> D["Push pekerjaan ke cabang khusus"]
-  D --> E["Lepas proyek dan sync"]
-  B -->|tidak| F["Beri tahu: kode yang belum di-push tidak ikut"]
-  F --> G["Pakai sync terakhir"]
-  E --> H["Komputer tujuan mengambil proyek"]
-  G --> H
+  A{"Komputer asal bisa dipakai?"}
+  A -->|ya| B["Siapkan pindah: hentikan Dalang dan wayang"]
+  B --> C["Push pekerjaan tiap tugas ke cabangnya sendiri"]
+  C --> D["Lepas proyek dan sync"]
+  A -->|tidak| E["Beri tahu: kode yang belum di-push tidak ikut"]
+  D --> F["Lanjutkan di sini: pilih folder di komputer tujuan"]
+  E --> F
+  F --> G["Ambil pekerjaannya"]
+  G --> H["Komputer tujuan mengambil proyek"]
 ```
 
-Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus membaca sync dulu sebelum menjalankan wayang.
+- Kalau push gagal, belum ada yang pindah. Perubahan milik pengguna sendiri tidak pernah di-commit atau di-push. Aplikasi memberi tahu bahwa perubahan itu tidak ikut.
+- Setelah dilepas, proyek tidak berjalan di mana pun sampai ada komputer yang mengambilnya.
+- Sebelum diambil, aplikasi menunjukkan apakah Claude Code sudah login di sana dan akun mana yang kuncinya belum ada di sana.
+- Sesi wayang adalah file di komputer lama. Di komputer baru, wayang dan Dalang mulai dengan ringkasan serah terima.
+- Kalau ada pekerjaan yang tertinggal, pekerjaan itu disimpan di cabang `dalang-kept/` saat proyek kembali.
+
+Satu proyek berjalan di satu komputer. Setelah ada komputer lain yang tersambung, wayang hanya mulai kalau sync terakhir paling lama 10 menit lalu. Jadi komputer asal yang kembali online membaca sync dulu, dan menghentikan wayangnya kalau proyeknya sudah diambil.
 
 ## 7. Laporan harian
 
@@ -173,7 +180,7 @@ Satu proyek berjalan di satu komputer. Komputer asal yang kembali online harus m
 - Proyek, obrolan, Papan, aturan, izin, jadwal, laporan, dan nama akun ikut disinkronkan. Kode dan login tidak ikut.
 - API key akun tetap di komputer tempat kunci itu ditambahkan, sampai pengguna menyalakan berbagi di kedua komputer. Kunci hanya ditambahkan di tempat yang belum punya, jadi kunci yang diganti harus diganti di setiap komputer.
 - Memutuskan akun menghapus kuncinya di semua komputer yang tersambung.
-- Wayang sebuah proyek hanya berjalan di komputer tempat proyek itu ditambahkan. Komputer lain mengikuti, dan bisa menambah, mengurutkan, serta menyetujui tugas. Bicara dengan Dalang, memulai wayang, dan menjawab pertanyaannya dilakukan di komputer itu.
+- Wayang sebuah proyek hanya berjalan di satu komputer, lihat [Pindah komputer](#6-pindah-komputer). Komputer lain mengikuti, dan bisa menambah, mengurutkan, serta menyetujui tugas. Bicara dengan Dalang, memulai wayang, dan menjawab pertanyaannya dilakukan di komputer itu.
 - Kalau prioritas, aturan, atau izin yang sama diubah di dua komputer sebelum keduanya saling tahu, perubahan yang lebih akhir dipakai. Pengguna melihat catatannya sampai diperiksa.
 - Tugas yang sudah berlanjut tidak dipindah balik oleh perubahan yang lebih lama.
 - Kalau komputer lain memakai aplikasi yang lebih baru, peristiwa yang belum dikenal menunggu sampai aplikasi ini diperbarui.

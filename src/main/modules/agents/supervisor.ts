@@ -28,19 +28,32 @@ export class Supervisor {
   }
 
   /** Puts tasks back in Todo whose agent was gone when the app closed or crashed. */
-  recover(): void {
-    const { board, broker, projects } = this.#dependencies;
-    for (const { id: projectId } of projects.list()) {
-      if (!projects.findHome(projectId).isHere) continue;
-      const left = board
-        .read(projectId)
-        .tasks.filter(({ status, pendingAction }) => status === 'running' || pendingAction);
-      for (const { id: taskId } of left) {
-        broker.cancel({ projectId, taskId });
-        const stop: AgentStop = { reason: 'interrupted', detail: '' };
-        recordStop(this.#dependencies, { projectId, taskId }, stop);
-      }
+  recoverAll(): void {
+    const { projects } = this.#dependencies;
+    for (const { id } of projects.list()) if (projects.canRun(id)) this.recover(id);
+  }
+
+  /** The same for one project, for example one that was taken from another computer. */
+  recover(projectId: string): void {
+    const { board, broker } = this.#dependencies;
+    const left = board
+      .read(projectId)
+      .tasks.filter(({ status, pendingAction }) => status === 'running' || pendingAction)
+      .filter(({ id }) => !this.#runs.has(id));
+    for (const { id: taskId } of left) {
+      broker.cancel({ projectId, taskId });
+      const stop: AgentStop = { reason: 'interrupted', detail: '' };
+      recordStop(this.#dependencies, { projectId, taskId }, stop);
     }
+  }
+
+  /** Ends the agents of projects that another computer has taken. It has its own by now. */
+  abandonMoved(): void {
+    this.#runs.forEach((run, taskId) => {
+      if (this.#dependencies.projects.findHome(run.projectId).isHere) return;
+      run.abandon();
+      this.#runs.delete(taskId);
+    });
   }
 
   /** Starts an agent on a task, or lets the earlier one go on, with an answer if there is one. */
@@ -48,7 +61,7 @@ export class Supervisor {
     const { board, projects, spending } = this.#dependencies;
     const rules = this.#dependencies.rules.read(ref.projectId);
     const project = projects.get(ref.projectId);
-    projects.checkHere(ref.projectId);
+    projects.checkCanRun(ref.projectId);
     board.checkMove(ref, 'running');
     if (this.#runs.has(ref.taskId)) throw new Refusal('not_allowed');
     const others = [...this.#runs.values()].filter(({ projectId }) => projectId === ref.projectId);
@@ -87,7 +100,7 @@ export class Supervisor {
   /** Goes on with the same work in a new session, with this model and the account in use now. */
   async handOver(ref: TaskRef, model: string): Promise<void> {
     const { board, bus, handover, projects } = this.#dependencies;
-    projects.checkHere(ref.projectId);
+    projects.checkCanRun(ref.projectId);
     if (!board.get(ref).agent) throw new Refusal('not_allowed');
     if (this.#runs.has(ref.taskId)) await this.pause(ref);
     board.checkMove(ref, 'running');
@@ -95,6 +108,11 @@ export class Supervisor {
     const payload = { taskId, model, summary: await handover.write(ref) };
     bus.record({ type: 'agent.handed_over', version: 1, projectId, payload });
     await this.start(ref);
+  }
+
+  async stopProject(projectId: string): Promise<void> {
+    const runs = [...this.#runs.values()].filter((run) => run.projectId === projectId);
+    await Promise.all(runs.map((run) => run.stop(paused)));
   }
 
   async stopAll(): Promise<void> {

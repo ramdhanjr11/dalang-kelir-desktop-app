@@ -21,7 +21,7 @@ afterEach(() => {
 
 const reopen = (database: DatabaseSync = setup.database) => {
   setup = createAgentSetup(database);
-  setup.supervisor.recover();
+  setup.supervisor.recoverAll();
   setup.schedules.recover();
 };
 const add = (plan: Plan) => {

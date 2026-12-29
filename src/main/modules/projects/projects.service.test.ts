@@ -3,7 +3,11 @@ import { createMemoryBus } from '../../test/create-memory-bus';
 import { createProjectService } from '.';
 
 const createService = () =>
-  createProjectService({ bus: createMemoryBus(), isFolder: (path) => path === 'C:/store' });
+  createProjectService({
+    bus: createMemoryBus(),
+    isFolder: (path) => path === 'C:/store',
+    isCurrent: () => true,
+  });
 
 it('adds a project', () => {
   const projects = createService();

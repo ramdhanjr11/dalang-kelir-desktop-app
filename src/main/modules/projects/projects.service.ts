@@ -4,15 +4,14 @@ import type { NewEvent } from '../../../shared/events';
 import { PINNED_LIMIT } from '../../../shared/project';
 import type { EventBus } from '../../platform/event-bus';
 import { Refusal } from '../../refusal';
+import { createProjectHomes, type ProjectHomes } from './project-homes';
 import { ProjectState } from './project-state';
 
-export interface ProjectService {
+export interface ProjectService extends ProjectHomes {
   list: () => Project[];
   get: (projectId: string) => Project;
-  /** The computer where the agents of this project run. */
-  findHome: (projectId: string) => { computerId: string; isHere: boolean };
-  /** Refuses what only works where the files and the agents are. */
-  checkHere: (projectId: string) => void;
+  /** Refuses a folder that is not on this computer. */
+  checkFolder: (folder: string) => void;
   /** A project from a backup keeps its id. */
   add: (input: { id?: string; name: string; folder: string }) => Project;
   isPinned: (projectId: string) => boolean;
@@ -23,6 +22,7 @@ export interface ProjectService {
 interface Dependencies {
   bus: EventBus;
   isFolder: (path: string) => boolean;
+  isCurrent: () => boolean;
 }
 
 const createPin = (projectId: string, isPinned: boolean): NewEvent => ({
@@ -34,21 +34,15 @@ const createPin = (projectId: string, isPinned: boolean): NewEvent => ({
 
 const isSameName = (one: string, other: string) => one.toLowerCase() === other.toLowerCase();
 
-export function createProjectService({ bus, isFolder }: Dependencies): ProjectService {
+export function createProjectService({ bus, isFolder, isCurrent }: Dependencies): ProjectService {
   const state = new ProjectState();
-  const { projects, pinned, homes } = state;
+  const { projects, pinned } = state;
   bus.follow(state);
 
   const get = (projectId: string) => {
     const project = projects.get(projectId);
     if (!project) throw new Refusal('not_found');
     return project;
-  };
-
-  const { deviceId } = bus.saved;
-  const findHome = (projectId: string) => {
-    const computerId = homes.get(projectId) ?? deviceId;
-    return { computerId, isHere: computerId === deviceId };
   };
 
   const pin = (projectId: string, isPinned: boolean) => {
@@ -59,19 +53,21 @@ export function createProjectService({ bus, isFolder }: Dependencies): ProjectSe
     bus.record(...(isFull ? [createPin(oldest, false)] : []), createPin(projectId, isPinned));
   };
 
+  const checkFolder = (folder: string) => {
+    if (!isFolder(folder)) throw new Refusal('folder_missing');
+  };
+
   return {
+    ...createProjectHomes({ bus, state, isCurrent }),
     get,
-    findHome,
-    checkHere: (projectId) => {
-      if (!findHome(projectId).isHere) throw new Refusal('other_computer');
-    },
+    checkFolder,
     list: () => [...projects.values()],
     isPinned: (projectId) => pinned.has(projectId),
     pin,
     add: ({ id: projectId = randomUUID(), name, folder }) => {
       const isTaken = [...projects.values()].some((one) => isSameName(one.name, name));
       if (isTaken) throw new Refusal('name_taken');
-      if (!isFolder(folder)) throw new Refusal('folder_missing');
+      checkFolder(folder);
       bus.record({ type: 'project.added', version: 1, projectId, payload: { name, folder } });
       if (pinned.size < PINNED_LIMIT) bus.record(createPin(projectId, true));
       return get(projectId);

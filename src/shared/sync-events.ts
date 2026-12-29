@@ -25,4 +25,16 @@ export const syncEvents = [
     /** The user has read every conflict up to here. */
     payload: z.object({}),
   }),
+  z.object({
+    type: z.literal('project.released'),
+    version: z.literal(1),
+    /** Its agents run nowhere until a computer takes it. The tasks are those that were pushed. */
+    payload: z.object({ sent: z.array(z.string().min(1)) }),
+  }),
+  z.object({
+    type: z.literal('project.taken'),
+    version: z.literal(1),
+    /** From now on its agents run on the computer that saved the event, in this folder. */
+    payload: z.object({ folder: z.string().min(1) }),
+  }),
 ] as const;

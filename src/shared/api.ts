@@ -10,6 +10,8 @@ import type { ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
 import { planSchema, type Schedule } from './schedule';
+import type { RefusalReason } from './refusal-reason';
+import { moveRequests, type ReleaseCheck, type TakeCheck } from './move';
 import { syncRequests, type Conflict, type SyncState } from './sync';
 import { periodSchema, type ProjectUsage } from './usage';
 import { newPasswordSchema, passwordSchema, type Vault } from './vault';
@@ -74,6 +76,7 @@ export const requestSchemas = {
   startVaultOver: z.undefined(),
   ...accountRequests,
   ...syncRequests,
+  ...moveRequests,
   getRules: projectRef,
   setRules: projectRef.extend({ rules: rulesSchema }),
   getChat: projectRef,
@@ -152,6 +155,10 @@ interface Responses {
   enterNewKey: null;
   copyRecoveryKey: null;
   shareKeys: null;
+  checkRelease: ReleaseCheck;
+  releaseProject: null;
+  checkTake: TakeCheck;
+  takeProject: null;
   getConflicts: Conflict[];
   hideConflicts: null;
   removeComputer: null;
@@ -168,38 +175,7 @@ interface Responses {
 }
 export type Response<Name extends RequestName> = Responses[Name];
 
-/** Why something was refused. The UI has a text for each in every language. */
-export type RefusalReason =
-  | 'not_allowed'
-  | 'waits_for_other'
-  | 'not_found'
-  | 'name_taken'
-  | 'folder_missing'
-  | 'limit_reached'
-  | 'daily_limit'
-  | 'no_repository'
-  | 'no_terminal'
-  | 'wrong_password'
-  | 'vault_locked'
-  | 'no_encryption'
-  | 'account_name_taken'
-  | 'other_account'
-  | 'key_refused'
-  | 'no_connection'
-  | 'no_github_repository'
-  | 'not_a_backup'
-  | 'other_computer'
-  | 'key_missing'
-  | 'google_offline'
-  | 'google_signed_out'
-  | 'google_refused'
-  | 'secret_refused'
-  | 'sign_in_stopped'
-  | 'sync_exists'
-  | 'sync_missing'
-  | 'bad_recovery_key'
-  | 'other_recovery_key'
-  | 'failed';
+export type { RefusalReason };
 
 export type Result<Value> = { ok: true; value: Value } | { ok: false; reason: RefusalReason };
 

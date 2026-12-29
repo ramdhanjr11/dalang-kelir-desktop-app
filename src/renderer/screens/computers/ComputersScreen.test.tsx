@@ -81,7 +81,7 @@ it('shows what was changed on two computers until it was checked', async () => {
 
 it('follows a project of another computer without talking to its Dalang', async () => {
   const dalang = installFakeDalang();
-  const board = { ...createBoard(), runsOn: 'LAPTOP' };
+  const board = { ...createBoard(), elsewhere: { computer: 'LAPTOP', isReleased: false } };
   dalang.getBoard.mockResolvedValue({ ok: true, value: board });
   render(<App />);
   await screen.findByText(/run on LAPTOP/);

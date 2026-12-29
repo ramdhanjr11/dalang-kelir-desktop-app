@@ -42,6 +42,7 @@ src/
       inbox/          yang menunggu Anda di semua proyek
       backups/        ekspor dan impor terenkripsi
       sync/           komputer, sync
+      moves/          memindahkan proyek ke komputer lain
   preload/            jembatan IPC yang sempit
   renderer/
     app/              kerangka dan navigasi

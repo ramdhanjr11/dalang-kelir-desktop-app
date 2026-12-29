@@ -1,7 +1,8 @@
-import type { Task, TaskStatus } from '../../shared/board';
+import type { Elsewhere, Task, TaskStatus } from '../../shared/board';
 import type { ActiveTask } from '../../shared/project';
 import type { Handlers } from './answer-request';
 import { createBackupHandlers } from './create-backup-handlers';
+import { createMoveHandlers } from './create-move-handlers';
 import { createSyncHandlers } from './create-sync-handlers';
 import { createVaultHandlers } from './create-vault-handlers';
 import { createPlanningHandlers } from './create-planning-handlers';
@@ -89,13 +90,14 @@ function findActive(tasks: Task[]): ActiveTask[] {
   });
 }
 
-/** Names the computer where the agents of a project run, if it is not this one. */
+/** Where a project is, if its agents do not run on this computer. */
 function findOther(
   { projects, sync }: Pick<Dependencies, 'projects' | 'sync'>,
   projectId: string,
-): { runsOn?: string } {
-  const { isHere, computerId } = projects.findHome(projectId);
-  return isHere ? {} : { runsOn: sync.notes.findName(computerId) ?? '?' };
+): { elsewhere?: Elsewhere } {
+  const { isHere, computerId, isReleased } = projects.findHome(projectId);
+  if (isHere) return {};
+  return { elsewhere: { computer: sync.notes.findName(computerId) ?? '?', isReleased } };
 }
 
 function createProjectHandlers({
@@ -153,27 +155,11 @@ function createWorkHandlers({
   };
 }
 
-export function createHandlers(dependencies: Dependencies): Handlers {
-  const { projects, board, dalang, permissions, rules, schedules } = dependencies;
+function createTaskHandlers({
+  projects,
+  board,
+}: Dependencies): Pick<Handlers, 'addTask' | 'approveIssue' | 'setPriority' | 'reorderTask'> {
   return {
-    ...createAgentHandlers(dependencies),
-    ...createChatHandlers(dependencies),
-    ...createPermissionHandlers(dependencies),
-    ...createWorkHandlers(dependencies),
-    ...createProjectHandlers(dependencies),
-    ...createPlanningHandlers(dependencies),
-    ...createBackupHandlers(dependencies),
-    ...createVaultHandlers(dependencies),
-    ...createSyncHandlers(dependencies),
-    getBoard: ({ projectId }) => ({
-      project: projects.get(projectId),
-      ...findOther(dependencies, projectId),
-      agentLimit: rules.read(projectId).agentLimit,
-      permissions: permissions.read(projectId),
-      isDalangThinking: dalang.read(projectId).isThinking,
-      waitingSchedules: schedules.countWaiting(projectId),
-      ...board.read(projectId),
-    }),
     addTask: ({ projectId, ...task }) => {
       projects.get(projectId);
       board.add(projectId, { ...task, source: { kind: 'local', by: 'you' } });
@@ -191,5 +177,31 @@ export function createHandlers(dependencies: Dependencies): Handlers {
       board.reorder(ref, direction);
       return null;
     },
+  };
+}
+
+export function createHandlers(dependencies: Dependencies): Handlers {
+  const { projects, board, dalang, permissions, rules, schedules } = dependencies;
+  return {
+    ...createAgentHandlers(dependencies),
+    ...createChatHandlers(dependencies),
+    ...createPermissionHandlers(dependencies),
+    ...createWorkHandlers(dependencies),
+    ...createProjectHandlers(dependencies),
+    ...createTaskHandlers(dependencies),
+    ...createPlanningHandlers(dependencies),
+    ...createBackupHandlers(dependencies),
+    ...createVaultHandlers(dependencies),
+    ...createSyncHandlers(dependencies),
+    ...createMoveHandlers(dependencies),
+    getBoard: ({ projectId }) => ({
+      project: projects.get(projectId),
+      ...findOther(dependencies, projectId),
+      agentLimit: rules.read(projectId).agentLimit,
+      permissions: permissions.read(projectId),
+      isDalangThinking: dalang.read(projectId).isThinking,
+      waitingSchedules: schedules.countWaiting(projectId),
+      ...board.read(projectId),
+    }),
   };
 }

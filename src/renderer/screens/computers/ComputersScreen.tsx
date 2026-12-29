@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import type { ProjectSummary } from '../../../shared/project';
 import type { SyncState } from '../../../shared/sync';
 import { useLoaded } from '../../app/use-loaded';
 import { Button } from '../../components/Button';
@@ -9,6 +10,7 @@ import styles from './ComputersScreen.module.css';
 import { ConflictsPanel } from './ConflictsPanel';
 import { KeyForm } from './KeyForm';
 import { LeaveButton } from './LeaveButton';
+import { ProjectsPanel } from './ProjectsPanel';
 import { RecoveryKeyPanel } from './RecoveryKeyPanel';
 import { SetUpPanel } from './SetUpPanel';
 import { ShareKeysPanel } from './ShareKeysPanel';
@@ -35,7 +37,12 @@ function KeyChangedPanel() {
   );
 }
 
-function SyncPanel({ sync, onOpenVault }: { sync: SyncState; onOpenVault: () => void }) {
+interface ComputersScreenProps {
+  projects: ProjectSummary[];
+  onOpenVault: () => void;
+}
+
+function SyncPanel({ sync, projects, onOpenVault }: ComputersScreenProps & { sync: SyncState }) {
   const { computers: texts, tryAgain } = useTexts();
   const { status, computers } = sync;
   if (status === 'off') return <SetUpPanel />;
@@ -48,6 +55,7 @@ function SyncPanel({ sync, onOpenVault }: { sync: SyncState; onOpenVault: () => 
         <div className={styles['screen']}>
           {status === 'outdated' && <StatePanel title={texts.outdated} help={texts.outdatedHelp} />}
           <ComputerList computers={computers} syncedAt={sync.syncedAt} onSync={check} />
+          <ProjectsPanel projects={projects} />
         </div>
         <div className={styles['screen']}>
           <RecoveryKeyPanel />
@@ -83,7 +91,7 @@ function SyncPanel({ sync, onOpenVault }: { sync: SyncState; onOpenVault: () => 
   );
 }
 
-export function ComputersScreen({ onOpenVault }: { onOpenVault: () => void }) {
+export function ComputersScreen(props: ComputersScreenProps) {
   const texts = useTexts().computers;
   const { state, refresh } = useLoaded(load);
   useEffect(check, []);
@@ -95,7 +103,7 @@ export function ComputersScreen({ onOpenVault }: { onOpenVault: () => void }) {
         <p>{texts.help}</p>
       </div>
       <ConflictsPanel />
-      <SyncPanel key={state.value.status} sync={state.value} onOpenVault={onOpenVault} />
+      <SyncPanel key={state.value.status} sync={state.value} {...props} />
     </div>
   );
 }

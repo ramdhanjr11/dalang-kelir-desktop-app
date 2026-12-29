@@ -3,6 +3,7 @@ import type { Priority, TaskStatus } from '../../shared/board';
 import { backup } from './en-backup';
 import { chat } from './en-chat';
 import { computers } from './en-computers';
+import { move } from './en-move';
 import { decision } from './en-decision';
 import { inbox } from './en-inbox';
 import { password } from './en-password';
@@ -88,6 +89,7 @@ export const en = {
   password,
   vault,
   computers,
+  move,
   search,
   report,
   rules,

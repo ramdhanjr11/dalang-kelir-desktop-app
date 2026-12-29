@@ -8,6 +8,8 @@ export const computers: Texts['computers'] = {
   syncNow: 'Sinkronkan sekarang',
   runsOn: (name) =>
     `Wayang di proyek ini berjalan di ${name}. Di sini Anda bisa mengikutinya, serta menambah atau mengurutkan tugas. Bicara dengan Dalang di komputer itu.`,
+  runsNowhere:
+    'Proyek ini siap dipindah, jadi wayangnya sedang tidak berjalan di mana pun. Pilih tempat melanjutkannya.',
   outdated: 'Komputer lain memakai Dalang Kelir yang lebih baru',
   outdatedHelp:
     'Sebagian perubahannya belum bisa dibaca di sini. Pasang versi yang sama di komputer ini. Perubahan Anda sendiri tetap dibagikan.',
