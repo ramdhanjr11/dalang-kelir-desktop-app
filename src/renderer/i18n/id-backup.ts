@@ -7,7 +7,16 @@ export const backup: Texts['backup'] = {
   inside:
     'Salinan terenkripsi dari proyek Anda: nama, folder, aturan, izin, dan jadwal berulangnya.',
   never:
-    'Tidak ikut: Papan, obrolan, file proyek, akun, kunci, dan login Claude Anda. Siapkan lagi login di tiap komputer.',
+    'Tidak pernah ikut: Papan, obrolan, file proyek, server, kunci SSH, dan login Claude Anda. Siapkan lagi di tiap komputer.',
+  keys: 'Akun dan kunci API-nya',
+  leaveKeys: 'Jangan ikutkan',
+  includeKeys: 'Ikutkan',
+  keysWarning:
+    'Siapa pun yang punya file ini dan kata sandinya bisa memakai akun-akun ini. Pilih kata sandi yang kuat. Kotak harus terbuka.',
+  keyStates: { new: 'ditambah dengan kuncinya', needs_key: 'mendapat kuncinya' },
+  hasKey: { add: 'sudah punya kunci di sini, tidak berubah', replace: 'kuncinya di sini diganti' },
+  keysHelp:
+    'Kotak harus terbuka. Akun baru belum boleh dipakai proyek mana pun sampai Anda mengizinkannya di Kotak.',
   passwordHelp:
     'Simpan di pengelola kata sandi. Tanpa itu, filenya tidak bisa dibuka siapa pun, termasuk Dalang Kelir.',
   save: 'Simpan cadangan terenkripsi',

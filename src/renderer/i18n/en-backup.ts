@@ -6,7 +6,16 @@ export const backup = {
   inside:
     'An encrypted copy of your projects: their names, folders, rules, permissions and repeating schedules.',
   never:
-    'Not in the file: Boards, chats, project files, accounts, keys and your Claude sign-in. Set up sign-ins again on each computer.',
+    'Never in the file: Boards, chats, project files, servers, SSH keys and your Claude sign-in. Set those up again on each computer.',
+  keys: 'Accounts and their API keys',
+  leaveKeys: 'Leave out',
+  includeKeys: 'Include',
+  keysWarning:
+    'Anyone with this file and its password can use these accounts. Choose a strong password. The Vault has to be unlocked.',
+  keyStates: { new: 'is added with its key', needs_key: 'gets its key' },
+  hasKey: { add: 'has a key here, which stays', replace: 'its key here is replaced' },
+  keysHelp:
+    'The Vault has to be unlocked. No project may use a new account until you allow it in the Vault.',
   passwordHelp:
     'Keep it in your password manager. Without it, nobody can open the file, not even Dalang Kelir.',
   save: 'Save encrypted backup',

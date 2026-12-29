@@ -143,9 +143,11 @@ A project runs on one computer. Once another computer is connected, agents only 
 ## 8. Encrypted backup
 
 1. The user chooses a password of at least 12 characters and where to save the file.
-2. The file holds the name, folder, rules, permissions and repeating schedules of every project. It never holds Boards, chats, keys or sign-ins.
-3. On import, the app shows what would change before anything does.
-4. An import adds new projects. If the user chooses so, it also replaces the settings of projects that are already here. It never removes a project.
+2. The file holds the name, folder, rules, permissions and repeating schedules of every project. It never holds Boards, chats, servers, SSH keys or Claude sign-ins.
+3. Accounts with their API keys are left out, unless the user includes them. The Vault has to be unlocked for that.
+4. On import, the app shows what would change before anything does, also for each account.
+5. An import adds new projects. If the user chooses so, it also replaces the settings of projects that are already here. It never removes a project.
+6. Keys are imported only if the user chooses so. New accounts are added, and accounts without a key here get theirs. A key that is already here is only replaced together with the settings. No project may use a new account until the user allows it.
 
 - The key comes from the password with scrypt. The content is encrypted with AES-256-GCM, so a changed file is refused.
 - A project whose folder is not on this computer is left out until the user chooses another folder.

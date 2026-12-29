@@ -20,6 +20,7 @@ import { createRulesService, Spending } from './modules/rules';
 import { Schedules } from './modules/schedules';
 import { Sync, type Google, type OpenDrive } from './modules/sync';
 import {
+  AccountCopies,
   Accounts,
   Broker,
   createPermissionService,
@@ -52,7 +53,8 @@ function createAccess(outside: Outside) {
   const accounts = new Accounts({ bus, keys, services, findRemote });
   const sync = new Sync({ ...outside, keys, accounts, name: hostname() });
   const projects = createProjectService({ bus, isFolder, isCurrent: () => sync.isCurrent });
-  return { keys, accounts, sync, projects };
+  const copies = new AccountCopies({ bus, keys, accounts });
+  return { keys, accounts, copies, sync, projects };
 }
 
 /** Connects the business rules with each other. */
@@ -75,7 +77,7 @@ export function createServices(outside: Outside) {
   const dalang = new Dalang({ ...shared, supervisor });
   const schedules = new Schedules({ bus, board, projects, supervisor });
   const inbox = createInboxService({ bus, board, projects, schedules });
-  const saved = { projects, rules, permissions, schedules };
+  const saved = { projects, rules, permissions, schedules, copies: access.copies };
   const backups = new Backups({ ...saved, isFolder, computer: hostname() });
   return {
     ...access,
