@@ -54,8 +54,13 @@ export interface AgentSession {
   send: (text: string, files?: readonly MessageFile[]) => void;
   /** Ends only the current turn. It still reports its end and cost. */
   interrupt: () => void;
-  /** Resolves once the agent process has ended. Nothing is reported after that. */
-  stop: () => Promise<void>;
+  /**
+   * Ends the agent process and resolves once it is gone. Nothing is reported any more, so a turn
+   * that this cut off returns its cost here, if it is known: the total of the session so far.
+   */
+  stop: () => Promise<number | undefined>;
+  /** Ends the process at once, for example because the app closes. */
+  close: () => void;
 }
 
 /** The only door to an AI. Nothing outside an adapter knows which SDK is behind it. */

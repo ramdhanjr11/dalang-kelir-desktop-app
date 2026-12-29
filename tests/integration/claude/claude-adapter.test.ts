@@ -154,6 +154,24 @@ it('continues a stopped session with everything that was said', { timeout: 50_00
   expect(server.requests[0]).toContain('Hello from Bima');
 });
 
+it('says what a turn has cost that was cut off, and goes on from there', async () => {
+  const opened = await open([{ text: 'Once upon', isEndless: true }], { isChat: true });
+  await vi.waitFor(() => {
+    expect(events).toContainEqual({ type: 'drafted', text: 'Once upon' });
+  }, 20_000);
+  const started = events.find((event) => event.type === 'started');
+  const count = events.length;
+  const costUsd = await opened.stop();
+  expect(costUsd).toBeGreaterThan(0);
+  expect(events).toHaveLength(count);
+  server.close();
+
+  events = [];
+  await run([{ text: 'Welcome back' }], { resume: started?.sessionId ?? '' });
+  const ended = events.find((event) => event.type === 'turn_ended');
+  expect(ended?.costUsd).toBeGreaterThan(costUsd ?? 0);
+}, 50_000);
+
 it('reports nothing after it was stopped', { timeout: 30_000 }, async () => {
   await run([{ text: 'Hello from Bima' }]);
   const count = events.length;

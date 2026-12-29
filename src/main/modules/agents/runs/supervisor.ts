@@ -2,16 +2,16 @@ import type { AgentStop } from '../../../../shared/agent';
 import { Refusal } from '../../../refusal';
 import type { TaskRef } from '../../board';
 import type { ProjectService } from '../../projects';
-import type { RulesService, Spending } from '../../rules';
+import type { Budget, RulesService } from '../../rules';
 import { AgentRun, type RunDependencies } from './agent-run';
-import { chooseAgent, findBudget } from './choose-agent';
+import { chooseAgent } from './choose-agent';
 import { recordStop } from './record-stop';
 import { SessionHistory } from './session-history';
 
 export interface SupervisorDependencies extends RunDependencies {
   projects: ProjectService;
   rules: RulesService;
-  spending: Spending;
+  budget: Budget;
 }
 
 const paused: AgentStop = { reason: 'paused', detail: '' };
@@ -33,7 +33,13 @@ export class Supervisor {
   }
 
   isBusy(projectId: string): boolean {
-    return [...this.#runs.values()].some((run) => run.projectId === projectId);
+    return this.#runsOf(projectId).length > 0;
+  }
+
+  /** How many more agents may start in this project now. */
+  countFree(projectId: string): number {
+    const { agentLimit } = this.#dependencies.rules.read(projectId);
+    return Math.max(0, agentLimit - this.#runsOf(projectId).length);
   }
 
   /** Puts tasks back in Todo whose agent was gone when the app closed or crashed. */
@@ -61,32 +67,40 @@ export class Supervisor {
     this.#runs.forEach((run, taskId) => {
       if (this.#dependencies.projects.findHome(run.projectId).isHere) return;
       run.abandon();
-      this.#runs.delete(taskId);
+      this.#forget(taskId);
     });
   }
 
   /** Starts an agent on a task, or lets the earlier one go on, with an answer if there is one. */
   async start(ref: TaskRef, message?: string, wantedAgent?: string): Promise<void> {
-    const { board, projects, spending } = this.#dependencies;
+    const { board, budget, projects } = this.#dependencies;
     const rules = this.#dependencies.rules.read(ref.projectId);
     const project = projects.get(ref.projectId);
     projects.checkCanRun(ref.projectId);
     board.checkMove(ref, 'running');
     if (this.#runs.has(ref.taskId)) throw new Refusal('not_allowed');
-    const others = [...this.#runs.values()].filter(({ projectId }) => projectId === ref.projectId);
-    if (others.length >= rules.agentLimit) throw new Refusal('limit_reached');
+    const free = this.countFree(ref.projectId);
+    if (free === 0) throw new Refusal('limit_reached');
 
     const agent = chooseAgent(rules, {
-      taken: new Set(others.map((run) => run.agent)),
+      taken: new Set(this.#runsOf(ref.projectId).map((run) => run.agent)),
       preferred: [wantedAgent, board.get(ref).agent],
     });
+    const { limitUsd } = agent;
+    // One part more than there are places, because Dalang wants to answer too.
+    const budgetUsd = budget.hold(ref.projectId, ref.taskId, { limitUsd, parts: free + 1 });
     const run = new AgentRun(this.#dependencies, {
       ref,
       project,
       agent: { ...agent, model: this.#history.findModel(ref.taskId) ?? agent.model },
-      budgetUsd: findBudget(rules, agent, spending.read(ref.projectId)),
+      budgetUsd,
       resume: this.#history.find(ref.taskId),
-      onOver: () => this.#runs.delete(ref.taskId),
+      onPaid: () => {
+        budget.release(ref.taskId);
+      },
+      onOver: () => {
+        this.#forget(ref.taskId);
+      },
     });
     this.#runs.set(ref.taskId, run);
     await run.start(message);
@@ -120,12 +134,20 @@ export class Supervisor {
   }
 
   async stopProject(projectId: string): Promise<void> {
-    const runs = [...this.#runs.values()].filter((run) => run.projectId === projectId);
-    await Promise.all(runs.map((run) => run.stop(paused)));
+    await Promise.all(this.#runsOf(projectId).map((run) => run.stop(paused)));
   }
 
   async stopAll(): Promise<void> {
     await Promise.all([...this.#runs.values()].map((run) => run.stop(paused)));
+  }
+
+  #runsOf(projectId: string): AgentRun[] {
+    return [...this.#runs.values()].filter((run) => run.projectId === projectId);
+  }
+
+  #forget(taskId: string): void {
+    this.#runs.delete(taskId);
+    this.#dependencies.budget.release(taskId);
   }
 
   /** For closing the app. */

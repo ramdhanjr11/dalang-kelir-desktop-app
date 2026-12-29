@@ -7,7 +7,8 @@ export const refusals: Texts['refusals'] = {
   name_taken: 'Nama itu sudah dipakai proyek lain. Pilih nama yang berbeda.',
   folder_missing: 'Folder itu tidak ada. Pilih folder lain.',
   limit_reached: 'Semua tempat wayang terisi. Jeda salah satu atau tunggu sampai selesai.',
-  daily_limit: 'Batas harian proyek ini tercapai. Naikkan di Aturan, atau lanjutkan besok.',
+  daily_limit:
+    'Batas harian proyek ini habis atau sudah menjadi jatah wayang yang bekerja. Naikkan di Aturan, atau tunggu dulu.',
   no_repository:
     'Wayang butuh repositori Git dengan minimal satu commit di folder proyek. Buat dulu, lalu coba lagi.',
   no_git:

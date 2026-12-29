@@ -2,13 +2,12 @@ import type { AgentFailure, AgentStop } from '../../../../shared/agent';
 import type { MessageFile } from '../../../../shared/message-file';
 import type { Project } from '../../../../shared/board';
 import type { AgentEvent, AgentSession } from '../agent-provider';
+import { Allowance } from './allowance';
 import type { ChatHistory } from './chat-history';
 import type { ChatRecord, DalangDependencies } from './dalang';
-import { createDalangTools } from './dalang-tools';
-import { checkFileTool } from '../file-policy';
-import { writeDalangInstructions, writeStopReport } from '../instructions';
+import { openDalang } from './open-dalang';
+import { writeStopReport } from '../instructions';
 
-const readingTools = ['Read', 'Glob', 'Grep'];
 const INTERRUPT_LIMIT_MS = 5_000;
 
 interface DalangSessionOptions extends DalangDependencies {
@@ -29,6 +28,7 @@ export class DalangSession {
   readonly #project: Project;
   readonly #waiting: Outgoing[] = [];
   readonly #started = new Set<string>();
+  readonly #allowance: Allowance;
   #session: AgentSession | undefined;
   #model = '';
   #current: Outgoing | undefined;
@@ -41,6 +41,7 @@ export class DalangSession {
     this.#dependencies = options;
     this.#history = options.history;
     this.#project = options.project;
+    this.#allowance = new Allowance({ ...options, projectId: options.project.id });
   }
 
   get isThinking(): boolean {
@@ -71,7 +72,7 @@ export class DalangSession {
     this.#record({ type: 'chat.you_stopped', payload: { text: this.#draft } });
     this.#draft = '';
     if (!this.#session) {
-      this.#current = undefined;
+      this.#settle();
       this.#next();
       return;
     }
@@ -84,10 +85,10 @@ export class DalangSession {
     const session = this.#session;
     const wasThinking = this.isThinking;
     this.#session = undefined;
-    this.#current = undefined;
+    this.#settle();
     this.#waiting.length = 0;
-    await session?.stop();
-    if (wasThinking) this.#record({ type: 'chat.turn_ended', payload: { costUsd: 0 } });
+    const costUsd = (await session?.stop()) ?? 0;
+    if (wasThinking) this.#record({ type: 'chat.turn_ended', payload: { costUsd } });
   }
 
   #endInterrupt(): void {
@@ -109,48 +110,47 @@ export class DalangSession {
     void this.#deliver(this.#current);
   }
 
-  /** Opens a new session first if the rules name another model now. */
+  /** The end of an answer. The cost is the total of the session so far, if it is known. */
+  #settle(costUsd?: number): void {
+    this.#current = undefined;
+    this.#allowance.settle(() => {
+      if (costUsd !== undefined) this.#record({ type: 'chat.turn_ended', payload: { costUsd } });
+    });
+  }
+
+  /** Opens a new session first if the rules name another model or leave another budget now. */
   async #deliver(message: Outgoing): Promise<void> {
     const { dalangModel } = this.#dependencies.rules.read(this.#project.id);
+    const allowance = this.#allowance.take();
+    if (!allowance) {
+      this.#fail('over_budget', '');
+      return;
+    }
+    const { budgetUsd } = allowance;
     const old = this.#session;
-    if (old && this.#model !== dalangModel) {
+    if (old && (this.#model !== dalangModel || !this.#allowance.fits(budgetUsd))) {
       this.#session = undefined;
       await old.stop();
       // Someone may have pressed Stop all in the meantime.
       if (this.#current !== message) return;
     }
-    this.#session ??= this.#open(dalangModel);
+    this.#session ??= this.#open(dalangModel, budgetUsd);
     this.#session.send(message.text, message.files);
   }
 
-  #open(model: string): AgentSession {
-    const { board, provider, supervisor, rules } = this.#dependencies;
+  #open(model: string, budgetUsd: number | undefined): AgentSession {
     this.#model = model;
+    this.#allowance.open(budgetUsd);
     this.contextPercent = undefined;
     this.#record({ type: 'chat.model_chosen', payload: { model } });
-    const { id: projectId, folder } = this.#project;
-    const resume = this.#history.findSession(projectId);
+    const resume = this.#history.findSession(this.#project.id);
     this.#isResuming = resume !== undefined;
-    return provider.open({
-      folder,
-      instructions: writeDalangInstructions(this.#project),
+    return openDalang(this.#dependencies, {
+      project: this.#project,
       model,
-      ...(resume && { resume }),
-      isChat: true,
-      builtInTools: readingTools,
-      appTools: createDalangTools({
-        projectId,
-        board,
-        supervisor,
-        rules,
-        onStarted: (taskId) => this.#started.add(taskId),
-      }),
-      checkTool: (request) =>
-        Promise.resolve(
-          readingTools.includes(request.tool)
-            ? checkFileTool(folder, request)
-            : { allowed: false, message: 'Let an agent do this.' },
-        ),
+      budgetUsd,
+      resume,
+      onStarted: (taskId) => this.#started.add(taskId),
       onEvent: this.#handle,
     });
   }
@@ -198,8 +198,7 @@ export class DalangSession {
 
   #endTurn(costUsd: number): void {
     this.#endInterrupt();
-    this.#current = undefined;
-    this.#record({ type: 'chat.turn_ended', payload: { costUsd } });
+    this.#settle(costUsd);
     this.#next();
   }
 
@@ -207,9 +206,11 @@ export class DalangSession {
     const session = this.#session;
     const lost = this.#current;
     this.#session = undefined;
-    this.#current = undefined;
+    this.#settle();
     this.#draft = '';
-    void session?.stop();
+    void session?.stop().then((costUsd) => {
+      if (costUsd !== undefined) this.#record({ type: 'chat.turn_ended', payload: { costUsd } });
+    });
     if (this.#isResuming && reason === 'stopped_unexpectedly') {
       // The old session is gone, but the log still knows what was said.
       this.#isResuming = false;

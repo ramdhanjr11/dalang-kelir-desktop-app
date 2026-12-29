@@ -1,19 +1,19 @@
 import { dayOf } from '../../../shared/day';
 import type { AppEvent } from '../../../shared/events';
 import type { EventBus } from '../../platform/event-bus';
+import { CostMeter } from './cost-meter';
 
 /** What was spent in every project on every day, in dollars. */
 export class Spending {
   readonly #days = new Map<string, number>();
-  /** The last total that each open session reported. */
-  readonly #totals = new Map<string, number>();
+  readonly #meter = new CostMeter();
 
   constructor(bus: EventBus) {
     bus.follow({
       apply: this.#apply,
       reset: () => {
         this.#days.clear();
-        this.#totals.clear();
+        this.#meter.reset();
       },
     });
   }
@@ -26,30 +26,32 @@ export class Spending {
     const day = `${projectId} ${dayOf(createdAt)}`;
     switch (type) {
       case 'agent.assigned':
-        this.#totals.delete(payload.taskId);
+        this.#meter.assign(payload.taskId);
+        break;
+      case 'agent.session_started':
+        this.#meter.begin(payload.taskId, payload.sessionId);
         break;
       case 'agent.cost':
-        this.#add(day, payload.taskId, payload.costUsd);
+        this.#add(day, this.#meter.add(payload.taskId, payload.costUsd));
         break;
       case 'chat.model_chosen':
-        this.#totals.delete(projectId);
+        this.#meter.assign(projectId);
+        break;
+      case 'chat.session_started':
+        this.#meter.begin(projectId, payload.sessionId);
         break;
       case 'chat.turn_ended':
-        this.#add(day, projectId, payload.costUsd);
+        this.#add(day, this.#meter.add(projectId, payload.costUsd));
         break;
       case 'report.written':
-        this.#days.set(day, (this.#days.get(day) ?? 0) + payload.costUsd);
+        this.#add(day, payload.costUsd);
         break;
       default:
         break;
     }
   };
 
-  /** Sessions report a total, so only what is new counts. */
-  #add(day: string, session: string, total: number): void {
-    const before = this.#totals.get(session) ?? 0;
-    const added = total >= before ? total - before : total;
-    this.#totals.set(session, Math.max(total, before));
-    this.#days.set(day, (this.#days.get(day) ?? 0) + added);
+  #add(day: string, costUsd: number): void {
+    this.#days.set(day, (this.#days.get(day) ?? 0) + costUsd);
   }
 }

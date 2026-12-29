@@ -25,6 +25,8 @@ import { openSignIn } from './sign-in';
 import { translateMessage } from './translate-message';
 
 const CONTEXT_LIMIT_MS = 2_000;
+/** How long a cut off turn may take to say what it cost. */
+const COST_LIMIT_MS = 2_000;
 
 type Environment = Record<string, string>;
 
@@ -114,12 +116,21 @@ async function readContext(stream: Query): Promise<AgentEvent[]> {
   return usage ? [{ type: 'context_used', percent: Math.round(usage.percentage) }] : [];
 }
 
-async function reportAll(stream: Query, options: SessionOptions, isStopped: () => boolean) {
+interface Reporting {
+  isStopped: () => boolean;
+  /** Also called after a stop, for the turn that it cut off. */
+  onTurnEnded: (costUsd: number) => void;
+}
+
+async function reportAll(stream: Query, options: SessionOptions, reporting: Reporting) {
   const { onEvent, isChat = false } = options;
+  const { isStopped, onTurnEnded } = reporting;
   try {
     for await (const message of stream) {
-      const context = isChat && message.type === 'result' ? await readContext(stream) : [];
-      if (isStopped()) return;
+      const isEnd = message.type === 'result';
+      if (isEnd) onTurnEnded(message.total_cost_usd);
+      const context = isChat && isEnd && !isStopped() ? await readContext(stream) : [];
+      if (isStopped()) continue;
       context.forEach(onEvent);
       translateMessage(message).forEach(onEvent);
     }
@@ -129,18 +140,45 @@ async function reportAll(stream: Query, options: SessionOptions, isStopped: () =
   }
 }
 
+/** Nothing may start any more once the session is stopping. */
+function blockWhenStopped(options: SessionOptions, isStopped: () => boolean): SessionOptions {
+  return {
+    ...options,
+    checkTool: (request) =>
+      isStopped()
+        ? Promise.resolve({ allowed: false, message: 'Stopped.' })
+        : options.checkTool(request),
+    appTools: options.appTools.map((appTool) => ({
+      ...appTool,
+      run: (input) => (isStopped() ? Promise.reject(new Error('Stopped.')) : appTool.run(input)),
+    })),
+  };
+}
+
 function openSession(options: SessionOptions, settings: ClaudeSettings): AgentSession {
   const messages = new MessageQueue<SDKUserMessage>();
-  const stream = query({ prompt: messages, options: createSdkOptions(options, settings) });
   let isStopped = false;
-  const finished = reportAll(stream, options, () => isStopped);
+  /** The turn that is going on. It resolves with the cost once it ends. */
+  let turn: PromiseWithResolvers<number> | undefined;
+  const guarded = blockWhenStopped(options, () => isStopped);
+  const stream = query({ prompt: messages, options: createSdkOptions(guarded, settings) });
+  const finished = reportAll(stream, options, {
+    isStopped: () => isStopped,
+    onTurnEnded: (costUsd) => {
+      turn?.resolve(costUsd);
+      turn = undefined;
+    },
+  });
+  const close = () => {
+    isStopped = true;
+    messages.close();
+    stream.close();
+  };
   return {
     send: (text, files = []) => {
-      messages.push({
-        type: 'user',
-        message: { role: 'user', content: createContent(text, files) },
-        parent_tool_use_id: null,
-      });
+      turn ??= Promise.withResolvers();
+      const content = createContent(text, files);
+      messages.push({ type: 'user', message: { role: 'user', content }, parent_tool_use_id: null });
     },
     interrupt: () => {
       stream.interrupt().catch((error: unknown) => {
@@ -150,11 +188,22 @@ function openSession(options: SessionOptions, settings: ClaudeSettings): AgentSe
     },
     stop: async () => {
       isStopped = true;
-      messages.close();
-      stream.close();
+      const costUsd = turn && (await cutOff(stream, turn.promise));
+      close();
       await finished;
+      return costUsd;
     },
+    close,
   };
+}
+
+/** Claude Code says what a turn has cost only when the turn ends, so this ends it. */
+async function cutOff(stream: Query, cost: Promise<number>): Promise<number | undefined> {
+  const isOver = stream.interrupt().then(
+    () => cost,
+    () => undefined,
+  );
+  return Promise.race([isOver, setTimeout(COST_LIMIT_MS, undefined, { ref: false })]);
 }
 
 /**

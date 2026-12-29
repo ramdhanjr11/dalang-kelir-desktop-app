@@ -46,6 +46,8 @@ stateDiagram-v2
 - Each agent has its own model, role and spending limit in Rules. Dalang picks an agent by its role.
 - When an agent reaches its limit, the task moves to Needs you. Only the user can let it go on.
 - When the daily limit of a project is reached, nothing new starts there until the next day or until the user raises it.
+- Everyone who works in a project at the same time shares what is left of the day. An agent gets its own limit at most, and every free place and Dalang keep a part. What was not needed is free again afterwards.
+- Paused and stopped work counts too, as far as Claude Code says what it cost. A request that is already running can go a little over.
 - Dalang starts todos, approves issues and retries failed work alone only where Rules says so.
 
 ### Changing and removing
