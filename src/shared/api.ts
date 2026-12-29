@@ -10,6 +10,7 @@ import { newProjectSchema, type ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
 import { planSchema, type Schedule } from './schedule';
+import { closeChoiceSchema } from './closing';
 import type { RefusalReason } from './refusal-reason';
 import { moveRequests, type ReleaseCheck, type TakeCheck } from './move';
 import { syncRequests, type Conflict, type SyncState } from './sync';
@@ -91,6 +92,7 @@ export const requestSchemas = {
   readChange: taskRef.extend({ path: z.string().min(1) }),
   openTerminal: taskRef,
   signInToClaude: z.undefined(),
+  closeApp: closeChoiceSchema,
 } satisfies Record<RequestName, z.ZodType>;
 
 export type RequestInput<Name extends RequestName> = z.infer<(typeof requestSchemas)[Name]>;
@@ -181,6 +183,7 @@ interface Responses {
   openTerminal: null;
   /** Answers once the window of the sign-in is closed. */
   signInToClaude: null;
+  closeApp: null;
 }
 export type Response<Name extends RequestName> = Responses[Name];
 
@@ -198,4 +201,6 @@ export type DalangApi = {
   onChange: (listener: () => void) => () => void;
   /** Calls the listener while Dalang writes. Returns a function that stops it. */
   onDraft: (listener: (draft: Draft) => void) => () => void;
+  /** The user closed the window while agents work. */
+  onClosing: (listener: () => void) => () => void;
 };

@@ -103,6 +103,8 @@ The account never changes by itself when a usage limit is reached.
 3. If everything passes, the task starts. If not, it waits and the reason is shown.
 4. A schedule missed while the app was closed or the computer slept waits for approval.
 
+Closing the window while agents work asks first: go on in the background, with an icon in the system tray, or stop and close. Schedules only start while the app is open or in the background.
+
 - A task can start once, after another task, or on repeat. A repeating schedule adds a new task every time, but only after the last one is done.
 - A schedule that waits for a free place, a limit or another task starts by itself when it can. After Stop all it needs approval.
 

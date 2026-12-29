@@ -173,6 +173,10 @@ export function createHandlers(dependencies: Dependencies): Handlers {
     ...createVaultHandlers(dependencies),
     ...createSyncHandlers(dependencies),
     ...createMoveHandlers(dependencies),
+    closeApp: (choice) => {
+      dependencies.closeApp(choice);
+      return null;
+    },
     signInToClaude: async () => {
       const { provider } = dependencies;
       await provider.openSignIn();

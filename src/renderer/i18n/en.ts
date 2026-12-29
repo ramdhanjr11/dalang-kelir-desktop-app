@@ -60,6 +60,12 @@ export const en = {
   loading: 'Loading…',
   loadFailed: 'Your data could not be loaded',
   loadFailedHelp: 'Nothing was changed. Try again, or restart the app if it keeps happening.',
+  closing: {
+    title: 'Agents are still working',
+    help: 'They can go on in the background. The app is then in the system tray, next to the clock. If you stop them, their tasks go back to Todo and their files stay.',
+    keep: 'Keep working',
+    stop: 'Stop and close',
+  },
   project: {
     add: 'Add a Dalang',
     help: 'Each Dalang runs one project, with its own chat, board and permissions.',

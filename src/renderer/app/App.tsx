@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StatusNote } from '../components/StatusNote';
 import { useTexts } from '../i18n/language';
+import { ClosingDialog } from './ClosingDialog';
 import styles from './App.module.css';
 import { ProjectBackground } from './ProjectBackground';
 import { Screens } from './Screens';
@@ -66,6 +67,7 @@ export function App() {
             </HeldAnswerContext>
           </UnsentContext>
         </main>
+        <ClosingDialog />
         <StatusNote text={note?.(texts) ?? ''} />
       </div>
     </NoteContext>

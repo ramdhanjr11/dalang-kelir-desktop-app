@@ -1,3 +1,4 @@
+import type { CloseChoice } from '../../shared/closing';
 import type { AgentProvider, Dalang, Supervisor, WorkService } from '../modules/agents';
 import type { Backups } from '../modules/backups';
 import type { BackupFiles } from '../platform/backup-files';
@@ -43,6 +44,7 @@ export interface Dependencies {
   services: Services;
   copyText: (text: string) => Promise<void>;
   openTerminal: (folder: string) => Promise<void>;
+  closeApp: (choice: CloseChoice) => void;
   /** Opens the address in the normal browser. */
   openLink: (url: string) => Promise<void>;
 }

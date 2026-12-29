@@ -27,6 +27,12 @@ export const id: Texts = {
   loadFailed: 'Data Anda tidak bisa dimuat',
   loadFailedHelp:
     'Tidak ada yang berubah. Coba lagi, atau buka ulang aplikasi kalau masih terjadi.',
+  closing: {
+    title: 'Wayang masih bekerja',
+    help: 'Wayang bisa lanjut di latar belakang. Aplikasinya lalu ada di area ikon, di sebelah jam. Kalau dihentikan, tugasnya kembali ke Todo dan file-nya tetap ada.',
+    keep: 'Lanjut bekerja',
+    stop: 'Hentikan dan tutup',
+  },
   project: {
     add: 'Tambah Dalang',
     help: 'Tiap Dalang menjalankan satu proyek, dengan obrolan, papan, dan izinnya sendiri.',
