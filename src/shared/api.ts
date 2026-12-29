@@ -6,7 +6,7 @@ import { actionKindSchema, permissionLevelSchema } from './permission';
 import type { Chat, Draft } from './chat';
 import type { Inbox } from './inbox';
 import { FILES_PER_MESSAGE, messageFileSchema } from './message-file';
-import type { ProjectSummary } from './project';
+import { newProjectSchema, type ProjectSummary } from './project';
 import { daySchema, type Report } from './report';
 import { rulesSchema, type Rules } from './rules';
 import { planSchema, type Schedule } from './schedule';
@@ -26,7 +26,7 @@ const taskRef = projectRef.extend({ taskId: z.string().min(1) });
 export const requestSchemas = {
   listProjects: z.undefined(),
   chooseFolder: z.undefined(),
-  addProject: z.object({ name: z.string().trim().min(1).max(60), folder: z.string().min(1) }),
+  addProject: newProjectSchema,
   pinProject: projectRef.extend({ isPinned: z.boolean() }),
   getBoard: projectRef,
   addTask: projectRef.extend({

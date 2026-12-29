@@ -10,6 +10,10 @@ export const refusals: Texts['refusals'] = {
   daily_limit: 'Batas harian proyek ini tercapai. Naikkan di Aturan, atau lanjutkan besok.',
   no_repository:
     'Wayang butuh repositori Git dengan minimal satu commit di folder proyek. Buat dulu, lalu coba lagi.',
+  no_git:
+    'Git belum terpasang di komputer ini, padahal wayang membutuhkannya. Pasang dari git-scm.com, buka ulang Dalang Kelir, lalu coba lagi.',
+  no_git_name:
+    'Git belum tahu nama Anda, jadi hasil kerja wayang tidak bisa disimpan. Di terminal, jalankan git config --global user.name "Nama Anda" dan git config --global user.email "anda@example.com". Lalu coba lagi.',
   no_terminal: 'Terminal tidak bisa dibuka. Pastikan PowerShell berjalan di komputer ini.',
   vault_locked: 'Kotak terkunci. Buka dulu.',
   account_name_taken: 'Nama itu sudah dipakai akun lain. Pilih nama lain.',

@@ -1,15 +1,21 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createAgentSetup } from '../test/create-agent-setup';
+import type { Repositories } from '../platform/repository';
 import { answerRequest, type Handlers } from './answer-request';
 import { createHandlers } from './create-handlers';
 
 let handlers: Handlers;
+let hasRepository: boolean;
+const createRepository = vi.fn<Repositories['create']>(() => Promise.resolve());
 let setup: ReturnType<typeof createAgentSetup>;
 
 beforeEach(() => {
+  hasRepository = true;
+  createRepository.mockClear();
   setup = createAgentSetup();
   handlers = createHandlers({
     ...setup,
+    repositories: { exists: () => Promise.resolve(hasRepository), create: createRepository },
     chooseFolder: () => Promise.resolve(null),
     chooseKeyFile: () => Promise.resolve(null),
     backupFiles: { save: () => Promise.resolve(null), open: () => Promise.resolve(null) },
@@ -33,6 +39,21 @@ it('adds a project and a task that the Board then shows', async () => {
     ok: true,
     value: { project: { name: 'Shop' }, doneCount: 0, tasks: [{ title: 'Sign-in' }] },
   });
+});
+
+it('asks what to do about a folder without a repository, before it adds anything', async () => {
+  hasRepository = false;
+  const project = { name: 'Shop', folder: 'C:/a' };
+  const add = (input: object) => answerRequest(handlers, 'addProject', { ...project, ...input });
+  expect(await add({})).toEqual({ ok: false, reason: 'no_repository' });
+  expect(await add({ name: 'Store', repository: 'create' })).toMatchObject({
+    reason: 'name_taken',
+  });
+  expect(createRepository).not.toHaveBeenCalled();
+  expect(await add({ repository: 'create' })).toMatchObject({ ok: true });
+  expect(createRepository).toHaveBeenCalledExactlyOnceWith('C:/a');
+  expect(await add({ name: 'Notes', repository: 'none' })).toMatchObject({ ok: true });
+  expect(createRepository).toHaveBeenCalledOnce();
 });
 
 it('explains an expected refusal', async () => {

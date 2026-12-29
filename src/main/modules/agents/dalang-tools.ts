@@ -34,6 +34,8 @@ const refusals: Partial<Record<Refusal['reason'], string>> = {
   daily_limit: 'The daily spending limit is reached. Only the user can raise it, in Rules.',
   no_repository:
     'Agents need a Git repository with at least one commit in the project folder. Tell the user.',
+  no_git: 'Git is not installed on this computer. Agents need it. Tell the user.',
+  no_git_name: 'Git has no name and email for commits yet. Tell the user to set both.',
 };
 
 /** Lets the AI read an expected refusal as an answer. */

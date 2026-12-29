@@ -1,10 +1,12 @@
 import { useState, type SyntheticEvent } from 'react';
 import type { RefusalReason } from '../../../shared/api';
+import type { NewProject } from '../../../shared/project';
 import { Button } from '../../components/Button';
 import { FolderField } from '../../components/FolderField';
 import { TextField } from '../../components/TextField';
 import { useTexts } from '../../i18n/language';
 import styles from './ProjectForm.module.css';
+import { RepositoryQuestion } from './RepositoryQuestion';
 
 type Problem = 'nameMissing' | 'folderMissing' | RefusalReason;
 
@@ -18,8 +20,7 @@ export function ProjectForm({ onCreated }: ProjectFormProps) {
   const [folder, setFolder] = useState('');
   const [problem, setProblem] = useState<Problem>();
 
-  const create = async (event: SyntheticEvent) => {
-    event.preventDefault();
+  const create = async (repository?: NewProject['repository']) => {
     if (!name.trim()) {
       setProblem('nameMissing');
       return;
@@ -28,7 +29,7 @@ export function ProjectForm({ onCreated }: ProjectFormProps) {
       setProblem('folderMissing');
       return;
     }
-    const result = await window.dalang.addProject({ name, folder });
+    const result = await window.dalang.addProject({ name, folder, repository });
     if (result.ok) onCreated(result.value.id);
     else setProblem(result.reason);
   };
@@ -38,9 +39,15 @@ export function ProjectForm({ onCreated }: ProjectFormProps) {
       ? texts.project[reason]
       : texts.refusals[reason];
   const isNameProblem = problem === 'nameMissing' || problem === 'name_taken';
+  const isAsking = problem === 'no_repository';
+
+  const submit = (event: SyntheticEvent) => {
+    event.preventDefault();
+    void create();
+  };
 
   return (
-    <form className={styles['form']} onSubmit={(event) => void create(event)}>
+    <form className={styles['form']} onSubmit={submit}>
       <TextField
         label={texts.project.name}
         value={name}
@@ -53,16 +60,20 @@ export function ProjectForm({ onCreated }: ProjectFormProps) {
       />
       <FolderField
         folder={folder}
-        error={problem && !isNameProblem ? describe(problem) : undefined}
+        error={problem && !isNameProblem && !isAsking ? describe(problem) : undefined}
         onRefuse={setProblem}
         onChoose={(chosen) => {
           setFolder(chosen);
           setProblem(undefined);
         }}
       />
-      <Button type="submit" variant="primary">
-        {texts.project.create}
-      </Button>
+      {isAsking ? (
+        <RepositoryQuestion onAnswer={(answer) => void create(answer)} />
+      ) : (
+        <Button type="submit" variant="primary">
+          {texts.project.create}
+        </Button>
+      )}
     </form>
   );
 }

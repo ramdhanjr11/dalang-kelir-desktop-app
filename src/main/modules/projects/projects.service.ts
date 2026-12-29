@@ -12,6 +12,8 @@ export interface ProjectService extends ProjectHomes {
   get: (projectId: string) => Project;
   /** Refuses a folder that is not on this computer. */
   checkFolder: (folder: string) => void;
+  /** Refuses a name or folder that cannot be used. */
+  checkNew: (project: { name: string; folder: string }) => void;
   /** A project from a backup keeps its id. */
   add: (input: { id?: string; name: string; folder: string }) => Project;
   isPinned: (projectId: string) => boolean;
@@ -57,17 +59,22 @@ export function createProjectService({ bus, isFolder, isCurrent }: Dependencies)
     if (!isFolder(folder)) throw new Refusal('folder_missing');
   };
 
+  const checkNew = ({ name, folder }: { name: string; folder: string }) => {
+    const isTaken = [...projects.values()].some((one) => isSameName(one.name, name));
+    if (isTaken) throw new Refusal('name_taken');
+    checkFolder(folder);
+  };
+
   return {
     ...createProjectHomes({ bus, state, isCurrent }),
     get,
     checkFolder,
+    checkNew,
     list: () => [...projects.values()],
     isPinned: (projectId) => pinned.has(projectId),
     pin,
     add: ({ id: projectId = randomUUID(), name, folder }) => {
-      const isTaken = [...projects.values()].some((one) => isSameName(one.name, name));
-      if (isTaken) throw new Refusal('name_taken');
-      checkFolder(folder);
+      checkNew({ name, folder });
       bus.record({ type: 'project.added', version: 1, projectId, payload: { name, folder } });
       if (pinned.size < PINNED_LIMIT) bus.record(createPin(projectId, true));
       return get(projectId);

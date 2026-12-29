@@ -9,12 +9,14 @@ import type { Moves } from '../modules/moves';
 import type { ProjectService } from '../modules/projects';
 import type { ReportsService, UsageService } from '../modules/reports';
 import type { Schedules } from '../modules/schedules';
+import type { Repositories } from '../platform/repository';
 import type { EventBus } from '../platform/event-bus';
 import type { Sync } from '../modules/sync';
 import type { RulesService, Spending } from '../modules/rules';
 
 export interface Dependencies {
   projects: ProjectService;
+  repositories: Repositories;
   board: BoardService;
   supervisor: Supervisor;
   dalang: Dalang;

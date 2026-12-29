@@ -8,6 +8,8 @@ export type RefusalReason =
   | 'limit_reached'
   | 'daily_limit'
   | 'no_repository'
+  | 'no_git'
+  | 'no_git_name'
   | 'no_terminal'
   | 'wrong_password'
   | 'vault_locked'

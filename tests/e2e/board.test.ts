@@ -4,6 +4,7 @@ import {
   addTask,
   catchCopy,
   createDataFolder,
+  createRepository,
   launchApp,
   removeDataFolder,
   type RunningApp,
@@ -17,7 +18,7 @@ test.beforeEach(async () => {
   dataFolder = await createDataFolder();
   running = await launchApp(dataFolder);
   page = running.page;
-  await addProject(running, dataFolder);
+  await addProject(running, await createRepository(dataFolder));
   await addTask(page, 'Cart crash', 'Issues');
   await addTask(page, 'Blurry images', 'Issues');
 });

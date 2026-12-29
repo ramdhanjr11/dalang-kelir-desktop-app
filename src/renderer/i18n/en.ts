@@ -70,6 +70,12 @@ export const en = {
     chooseFolder: 'Choose folder',
     folderMissing: 'Choose the folder Dalang should work in.',
     create: 'Create Dalang',
+    noRepository:
+      'This folder has no Git repository with a commit yet. Agents need one, because each works on its own copy.',
+    repositoryHelp:
+      'The first version gets all files, apart from secret ones and node_modules. Nothing leaves this computer.',
+    createRepository: 'Create it and go on',
+    noRepositoryNow: 'Go on without',
     all: (count: number) => `All ${String(count)}`,
     list: 'Projects',
     search: 'Search projects',
