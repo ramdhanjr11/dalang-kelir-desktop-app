@@ -62,6 +62,7 @@ In Javanese shadow theatre, the *dalang* is the puppeteer who runs the whole sho
 
 ### Daily report
 - A short outline of the day across all projects: done, in progress, waiting and next.
+- Let Dalang write a complete text per project, only from what the app saved. Change it before you use it.
 - Leave lines out, add your own work, and copy the result as plain text.
 
 ![Daily report grouped by project](design/screens/daily-report.png)

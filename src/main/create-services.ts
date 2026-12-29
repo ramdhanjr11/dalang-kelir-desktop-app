@@ -14,8 +14,8 @@ import { createBoardService } from './modules/board';
 import { createInboxService } from './modules/inbox';
 import { Issues } from './modules/issues';
 import { Moves, ProjectChanges } from './modules/moves';
-import { createProjectService } from './modules/projects';
-import { createReportsService, createUsageService } from './modules/reports';
+import { type ProjectService, createProjectService } from './modules/projects';
+import { createReportsService, ReportWriter, createUsageService } from './modules/reports';
 import { createRulesService, Spending } from './modules/rules';
 import { Schedules } from './modules/schedules';
 import { Sync, type Google, type OpenDrive } from './modules/sync';
@@ -61,6 +61,15 @@ const createMoves = (
   shared: ConstructorParameters<typeof Moves>[0] & ConstructorParameters<typeof ProjectChanges>[0],
 ) => ({ moves: new Moves(shared), projectChanges: new ProjectChanges(shared) });
 
+function createReports(
+  shared: Omit<ConstructorParameters<typeof ReportWriter>[0], 'readFacts'> & {
+    projects: ProjectService;
+  },
+) {
+  const reports = createReportsService(shared.bus, shared.projects);
+  return { reports, reportWriter: new ReportWriter({ ...shared, readFacts: reports.readFacts }) };
+}
+
 /** Connects the business rules with each other. */
 export function createServices(outside: Outside) {
   const { bus, provider, workspaces, changes, isFolder, services } = outside;
@@ -73,7 +82,7 @@ export function createServices(outside: Outside) {
   const broker = new Broker({ bus, board, permissions, accounts });
   const shared = { bus, board, projects, provider, rules, spending };
   const work = createWorkService({ bus, board, projects, changes });
-  const reports = createReportsService(bus, projects);
+  const reports = createReports({ ...shared, projects });
   const usage = createUsageService({ bus, projects, rules, spending });
   const handover = new Handover(bus, work);
   const online = { accounts, services };
@@ -93,7 +102,7 @@ export function createServices(outside: Outside) {
     supervisor,
     dalang,
     work,
-    reports,
+    ...reports,
     usage,
     inbox,
     schedules,

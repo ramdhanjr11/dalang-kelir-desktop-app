@@ -14,6 +14,17 @@ export const report = {
   leaveOut: (text: string) => `Leave out ${text}`,
   restore: (count: number) =>
     count === 1 ? 'Show the line that is left out' : `Show the ${String(count)} lines left out`,
+  sections: { done: 'Done', inProgress: 'In progress', next: 'Next' },
+  write: 'Write with Dalang',
+  writeAgain: 'Write again',
+  writing: 'Dalang is writing…',
+  writeHelp:
+    'Dalang writes a complete report from what the app saved. It uses your Claude account. You can change the text afterwards.',
+  textOf: (name: string) => `Report of ${name}`,
+  written: 'The report is written. Read it before you send it.',
+  simpleList: 'Back to the simple list',
+  textRemoved: 'The simple list is back.',
+  later: 'Added after the text was written:',
   copy: 'Copy report',
   copied: 'The report is copied. You can paste it anywhere.',
   add: 'Add',

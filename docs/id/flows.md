@@ -150,12 +150,16 @@ Satu proyek berjalan di satu komputer. Setelah ada komputer lain yang tersambung
 
 1. Ambil peristiwa hari itu dari catatan.
 2. Kelompokkan menjadi selesai, berjalan, menunggu, dan berikutnya.
-3. AI hanya merapikan kalimat. Status dan angka selalu dari catatan.
-4. Pengguna merapikan lalu menyalin. Laporan tidak pernah terkirim sendiri.
+3. Tampilkan sebagai daftar sederhana. Ini tidak butuh login dan tidak memakan biaya.
+4. Saat pengguna memilih Tulis dengan Dalang, Claude menulis teks lengkap tiap proyek: selesai, sedang berjalan, dan berikutnya.
+5. Pengguna mengubah teksnya lalu menyalin. Laporan tidak pernah terkirim sendiri.
 
 - Pekerjaan sendiri bisa ditambah dan baris bisa dikeluarkan, per hari. Keduanya tersimpan.
 - Tugas yang dikerjakan lalu dijeda dihitung berjalan pada hari itu.
 - Setiap tugas dijelaskan dalam maksimal dua baris. Wayang menulisnya saat selesai: apa yang dikerjakan dan apa hasilnya. Pekerjaan yang belum selesai menampilkan langkahnya, dan yang menunggu menampilkan apa yang ditunggu.
+- Untuk teks lengkap, Claude hanya mendapat data yang tersimpan tentang proyek dan hari itu. Ia tidak punya akses file atau alat lain. Teks dengan nomor isu atau pull request yang tidak ada di data tersimpan ditolak.
+- Penulisan memakai model Dalang dan dihitung dalam batas harian proyek. Satu teks paling banyak $0,50.
+- Teksnya disimpan per hari dan bahasa. Perubahan tersimpan saat pengguna keluar dari kolomnya. Tulis ulang dan kembali ke daftar sederhana bisa diurungkan.
 
 ## 8. Cadangan terenkripsi
 

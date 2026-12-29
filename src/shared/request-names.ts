@@ -26,6 +26,8 @@ export const requestNames = [
   'getInbox',
   'getUsage',
   'getReport',
+  'writeReport',
+  'editReport',
   'addReportWork',
   'leaveOutOfReport',
   'restoreReport',

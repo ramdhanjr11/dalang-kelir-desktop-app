@@ -7,6 +7,7 @@ export type {
   ToolAnswer,
   ToolRequest,
 } from './agent-provider';
+export { defineAppTool } from './tools/task-tools';
 export { createClaudeProvider } from './claude/claude.adapter';
 export { findEngine } from './claude/find-engine';
 export { createBranches, type Branches } from './git/branches.adapter';

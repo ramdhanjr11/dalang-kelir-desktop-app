@@ -52,9 +52,9 @@ async function openReport(change: Partial<Report> = {}) {
 }
 
 it('writes the report as plain text in the chosen language', () => {
-  expect(writeReport(report, id, 'id')).toBe(
+  expect(writeReport(report, { all: id, language: 'id' })).toBe(
     [
-      'Laporan harian, Senin, 28 Desember 2026',
+      'Laporan harian, 28 Desember 2026',
       'Online store\n- Selesai: New checkout page\n  Built the page for paying.\n  Paying by card works.\n- Berjalan: Google sign-in, 3 dari 5 langkah\n  Sudah: Read the code\n  Sekarang: Add the button',
       'Pekerjaan lain\n- Selesai: Paid the bills',
     ].join('\n\n'),
@@ -94,7 +94,7 @@ it('opens earlier days, from the first one until today', async () => {
   const button = (name: string) => screen.getByRole<HTMLButtonElement>('button', { name });
   expect(button('Next day').disabled).toBe(true);
   await userEvent.click(button('Previous day'));
-  expect(dalang.getReport).toHaveBeenLastCalledWith({ day: moveDay(today, -1) });
+  expect(dalang.getReport).toHaveBeenLastCalledWith({ day: moveDay(today, -1), language: 'en' });
   expect(button('Previous day').disabled).toBe(true);
   expect(button('Next day').disabled).toBe(false);
 });

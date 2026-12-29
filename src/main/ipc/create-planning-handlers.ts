@@ -31,15 +31,25 @@ function createScheduleHandlers({
 
 function createReportHandlers({
   reports,
-  usage,
+  reportWriter,
   copyText,
 }: Dependencies): Pick<
   Handlers,
-  'getUsage' | 'getReport' | 'addReportWork' | 'leaveOutOfReport' | 'restoreReport' | 'copyText'
+  | 'getReport'
+  | 'writeReport'
+  | 'editReport'
+  | 'addReportWork'
+  | 'leaveOutOfReport'
+  | 'restoreReport'
+  | 'copyText'
 > {
   return {
-    getUsage: ({ period }) => usage.read(period),
-    getReport: ({ day }) => reports.read(day),
+    getReport: ({ day, language }) => reports.read(day, language),
+    writeReport: (ref) => reportWriter.write(ref),
+    editReport: (text) => {
+      reports.edit(text);
+      return null;
+    },
     addReportWork: (work) => {
       reports.addWork(work);
       return null;
@@ -76,7 +86,8 @@ function createRulesHandlers({
   };
 }
 
-type PlanningHandlers = ReturnType<typeof createRulesHandlers> &
+type PlanningHandlers = Pick<Handlers, 'getUsage'> &
+  ReturnType<typeof createRulesHandlers> &
   ReturnType<typeof createReportHandlers> &
   ReturnType<typeof createScheduleHandlers>;
 
@@ -84,6 +95,7 @@ type PlanningHandlers = ReturnType<typeof createRulesHandlers> &
 export function createPlanningHandlers(dependencies: Dependencies): PlanningHandlers {
   return {
     ...createRulesHandlers(dependencies),
+    getUsage: ({ period }) => dependencies.usage.read(period),
     ...createReportHandlers(dependencies),
     ...createScheduleHandlers(dependencies),
   };
