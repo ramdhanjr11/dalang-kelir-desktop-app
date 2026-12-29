@@ -87,3 +87,21 @@ it('cuts a very large change', { timeout: 20_000 }, async () => {
 it('has nothing to show before a task has a folder', async () => {
   expect(await changes().list(project, 'two')).toEqual([]);
 });
+
+it('shows the start of a very large change', { timeout: 40_000 }, async () => {
+  const line = `${'x'.repeat(99)}\n`;
+  writeFileSync(join(folder, 'long.txt'), line.repeat(300_000));
+  writeFileSync(join(folder, 'new.txt'), line.repeat(60_000));
+  for (const [path, added] of [
+    ['long.txt', 300_000],
+    ['new.txt', 60_000],
+  ] as const) {
+    const { lines, isCut } = await changes().read(project, 'one', path);
+    expect(isCut).toBe(true);
+    expect(lines).toHaveLength(5_000);
+    expect(lines.at(-1)).toMatchObject({ kind: 'added', text: 'x'.repeat(99) });
+    expect(await changes().list(project, 'one')).toContainEqual(
+      expect.objectContaining({ path, added }),
+    );
+  }
+});
