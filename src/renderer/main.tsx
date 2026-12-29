@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
 import './app/app.css';
+import { leaveSplash } from './app/splash';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { LanguageProvider } from './i18n/LanguageProvider';
 
@@ -17,3 +18,4 @@ createRoot(root).render(
     </LanguageProvider>
   </StrictMode>,
 );
+leaveSplash().catch(console.error);
