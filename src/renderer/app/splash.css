@@ -1,0 +1,100 @@
+@import './app.css';
+
+/* The app loads and works below this, so it never takes a click. */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+#splash svg {
+  position: relative;
+  width: 144px;
+  height: 168px;
+  overflow: visible;
+}
+
+#splash p {
+  position: relative;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  animation: appear var(--motion-slow) var(--ease) calc(var(--motion-slow) * 1.7) backwards;
+}
+
+/* The lamp behind the screen of the shadow theatre. */
+.splash-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 720px;
+  height: 720px;
+  margin: -400px 0 0 -360px;
+  background: radial-gradient(closest-side, var(--project-main), transparent);
+  animation: splash-light calc(var(--motion-slow) * 3) var(--ease) backwards;
+}
+
+.splash-mountain {
+  fill: var(--attention);
+  transform-origin: 120px 268px;
+  animation: splash-rise calc(var(--motion-slow) * 2) var(--ease) backwards;
+}
+
+/* The tree is drawn in the colour behind it, so it looks cut out. */
+.splash-trunk,
+.splash-low,
+.splash-high {
+  fill: var(--bg);
+  animation: splash-grow calc(var(--motion-slow) * 1.4) var(--ease) backwards;
+}
+
+#splash :is(.splash-trunk, .splash-low, .splash-high) path {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 10;
+}
+
+.splash-trunk {
+  transform-origin: 120px 231px;
+  animation-delay: calc(var(--motion-slow) * 0.7);
+}
+
+.splash-low {
+  transform-origin: 120px 214px;
+  animation-delay: calc(var(--motion-slow) * 1.1);
+}
+
+.splash-high {
+  transform-origin: 120px 168px;
+  animation-delay: calc(var(--motion-slow) * 1.5);
+}
+
+@keyframes splash-light {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+}
+
+@keyframes splash-grow {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}

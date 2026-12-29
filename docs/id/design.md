@@ -129,6 +129,7 @@ Gerakan menunjukkan apa yang berubah. Singkat, halus, dan tidak pernah menghalan
 - Aksi, teks, dan fokus keyboard langsung berubah. Gerakan hanya mengikuti.
 - Item yang berpindah diberi `data-glide` berisi ID-nya, di dalam wadah yang memakai `useGlide`. Item yang hilang memakai `useLeaveSoftly`.
 - Gerakkan hanya `transform` dan `opacity` supaya tetap mulus. Tanpa putaran terus-menerus, pantulan, atau gerakan sebagai hiasan.
+- Splash screen adalah satu-satunya pengecualian. Layar itu menyambut pengguna sekitar satu detik saat aplikasi dibuka, tidak pernah menghalangi klik atau tombol, dan tidak muncul lagi setelah crash. Letaknya di `index.html` dan `app/splash.css`, supaya terlihat sebelum aplikasinya selesai dimuat.
 
 ## Kata-kata
 

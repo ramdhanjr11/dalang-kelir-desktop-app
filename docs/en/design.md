@@ -129,6 +129,7 @@ Movement shows what changed. It is short, soft and never in the way.
 - The action, the text and the keyboard focus change at once. Movement only follows.
 - Items that change place get `data-glide` with their ID inside a container with `useGlide`. Items that disappear use `useLeaveSoftly`.
 - Move only `transform` and `opacity`, so it stays smooth. No loops, bounces or movement as decoration.
+- The splash screen is the one exception. It welcomes the user for about a second when the app opens, never blocks a click or key, and does not come back after a crash. It is in `index.html` and `app/splash.css`, so it is seen before the app has loaded.
 
 ## Wording
 
